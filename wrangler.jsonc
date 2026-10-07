@@ -4,6 +4,11 @@
   // Must match the Worker's name in the Cloudflare dashboard.
   "name": "app",
   "compatibility_date": "2026-10-01",
+  // Wrangler runs this before every deploy and preview, so the site is built
+  // even when the dashboard's build command is skipped or empty.
+  "build": {
+    "command": "npm run build"
+  },
   "assets": {
     "directory": "./dist",
     // Unknown URLs get the nearest 404.html with a real 404 status, so
