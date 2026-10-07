@@ -1,0 +1,47 @@
+import { Link } from 'react-router-dom';
+import { TbArrowRight } from 'react-icons/tb';
+import useI18n from '../i18n/useI18n';
+import ToolIcon from './ToolIcon';
+
+/**
+ * A live tool is one big link. A tool that is not built yet renders the same
+ * card with no link and a "soon" badge, so the grid keeps its shape.
+ */
+export default function ToolCard({ tool }) {
+  const { t, to } = useI18n();
+  const { name, description } = t.tools[tool.id];
+  const headingId = `tool-${tool.id}`;
+
+  const body = (
+    <>
+      <span className="tool-card__icon">
+        <ToolIcon id={tool.id} />
+      </span>
+      <h3 id={headingId} className="tool-card__name">
+        {name}
+      </h3>
+      <p className="tool-card__desc">{description}</p>
+      {tool.live ? (
+        <span className="tool-card__cta">
+          {t.home.open} <TbArrowRight aria-hidden="true" />
+        </span>
+      ) : (
+        <span className="tool-card__badge">{t.home.soon}</span>
+      )}
+    </>
+  );
+
+  return (
+    <li className="tool-grid__item">
+      {tool.live ? (
+        <Link to={to(tool.path)} className="tool-card" aria-labelledby={headingId}>
+          {body}
+        </Link>
+      ) : (
+        <div className="tool-card tool-card--soon" aria-labelledby={headingId}>
+          {body}
+        </div>
+      )}
+    </li>
+  );
+}

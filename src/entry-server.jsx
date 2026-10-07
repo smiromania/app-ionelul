@@ -1,0 +1,23 @@
+import { StrictMode } from 'react';
+import { prerenderToNodeStream } from 'react-dom/static';
+import App from './App.jsx';
+
+/**
+ * Renders one route to an HTML string, for scripts/prerender.js.
+ *
+ * @param {string} url Route path, e.g. '/ro/feedback'.
+ * @returns {Promise<string>}
+ */
+export async function render(url) {
+  const { prelude } = await prerenderToNodeStream(
+    <StrictMode>
+      <App location={url} />
+    </StrictMode>,
+  );
+
+  const chunks = [];
+  for await (const chunk of prelude) {
+    chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+  }
+  return Buffer.concat(chunks).toString('utf8');
+}
