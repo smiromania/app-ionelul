@@ -10,7 +10,7 @@ export default function Navbar() {
   return (
     <nav className="navbar" aria-label={t.nav.label}>
       <NavLink to={to('/')} className="logo" aria-label={t.nav.logoAria}>
-        <strong>ionel</strong>@stefan:~$ <span className="logo-cmd">cd</span>{' '}
+        <strong>ionel</strong>@stefan:~$ <span className="logo-cmd">ping</span>{' '}
         <span className="logo-host">app.ionelul.com</span>
         <span className="cursor" aria-hidden="true">_</span>
       </NavLink>
