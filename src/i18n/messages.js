@@ -87,6 +87,96 @@ export const messages = {
         description: 'Make QR codes for links, text or Wi-Fi, and download them as PNG or SVG.',
       },
     },
+    tool: {
+      feedbackLink: 'Something not working? Send feedback',
+      howHeading: 'How it works',
+      faqHeading: 'FAQ',
+      drop: {
+        title: 'Drop an image here',
+        hint: 'or click to choose a file, or paste with Ctrl+V',
+        formats: 'PNG, JPG, WebP, AVIF, GIF or BMP',
+        invalid: 'That file is not a supported image.',
+        tooLarge: 'That image is too large (max {max} megapixels).',
+      },
+    },
+    bgRemover: {
+      lead: 'Remove the background from any photo in seconds, right in your browser. Fine-tune the edges, pick a new background and download as PNG, WebP or JPG.',
+      status: {
+        downloading: 'Downloading the AI model',
+        modelNote: 'The model (~{size} MB) downloads once, then your browser keeps it for next time.',
+        starting: 'Starting the AI model...',
+        processing: 'Removing the background...',
+        error: 'Could not process this image.',
+        retry: 'Try again',
+      },
+      view: {
+        compare: 'Before / after',
+        original: 'Original',
+        result: 'Result',
+      },
+      edges: {
+        heading: 'Edges',
+        threshold: 'Threshold',
+        thresholdHint: 'Higher removes more of the background around the subject.',
+        softness: 'Edge softness',
+        softnessHint: 'Low gives crisp, hard edges. High keeps fine detail like hair.',
+        grow: 'Shrink / grow',
+        growHint: 'Pull the edge in (negative) or push it out (positive), in pixels.',
+        feather: 'Feather',
+        featherHint: 'Blur the edge for a smoother blend.',
+        reset: 'Reset edges',
+      },
+      background: {
+        heading: 'Background',
+        transparent: 'Transparent',
+        color: 'Color',
+        blur: 'Blurred',
+        colorLabel: 'Background color',
+        blurLabel: 'Blur strength',
+      },
+      output: {
+        heading: 'Download',
+        format: 'Format',
+        quality: 'Quality',
+        size: 'Size',
+        crop: 'Crop to subject',
+        jpegNote: 'JPG has no transparency, so the background becomes white.',
+        download: 'Download',
+        newImage: 'New image',
+      },
+      how: [
+        {
+          title: 'Pick a photo',
+          text: 'Drop, paste or choose an image. It opens straight in this page and is never sent anywhere.',
+        },
+        {
+          title: 'AI finds the subject',
+          text: 'ormbg, an open-source segmentation model, runs on your device and separates the subject from the background.',
+        },
+        {
+          title: 'Tweak and download',
+          text: 'Adjust the edges and the background, then save in full resolution as PNG, WebP or JPG.',
+        },
+      ],
+      faq: [
+        {
+          q: 'Is it really free?',
+          a: 'Yes. No account, no watermark and no limit on the number of images or their resolution.',
+        },
+        {
+          q: 'Are my images uploaded anywhere?',
+          a: 'No. The AI model is downloaded to your browser and the image is processed on your own device. Nothing you open here leaves your computer or phone.',
+        },
+        {
+          q: 'Why is the first image slow?',
+          a: 'The first time, your browser downloads the AI model (about 45 MB). After that it is cached and starts in seconds.',
+        },
+        {
+          q: 'Which format should I download?',
+          a: 'PNG keeps transparency without any quality loss and works everywhere. WebP keeps transparency in a much smaller file. JPG is the smallest but cannot be transparent.',
+        },
+      ],
+    },
     feedback: {
       heading: 'Feedback',
       lead: 'Report a bug, suggest a fix or ask for a new tool. Messages go straight to my inbox.',
@@ -198,6 +288,96 @@ export const messages = {
         name: 'Generator de coduri QR',
         description: 'Creează coduri QR pentru linkuri, text sau Wi-Fi și descarcă-le ca PNG sau SVG.',
       },
+    },
+    tool: {
+      feedbackLink: 'Ceva nu merge? Trimite feedback',
+      howHeading: 'Cum funcționează',
+      faqHeading: 'Întrebări frecvente',
+      drop: {
+        title: 'Trage o imagine aici',
+        hint: 'sau apasă pentru a alege un fișier, ori lipește cu Ctrl+V',
+        formats: 'PNG, JPG, WebP, AVIF, GIF sau BMP',
+        invalid: 'Fișierul nu este o imagine acceptată.',
+        tooLarge: 'Imaginea este prea mare (maximum {max} megapixeli).',
+      },
+    },
+    bgRemover: {
+      lead: 'Elimină fundalul din orice poză în câteva secunde, direct în browser. Ajustează marginile, alege un fundal nou și descarcă în format PNG, WebP sau JPG.',
+      status: {
+        downloading: 'Se descarcă modelul AI',
+        modelNote: 'Modelul (~{size} MB) se descarcă o singură dată, apoi browserul îl păstrează pentru data viitoare.',
+        starting: 'Se pornește modelul AI...',
+        processing: 'Se elimină fundalul...',
+        error: 'Imaginea nu a putut fi procesată.',
+        retry: 'Încearcă din nou',
+      },
+      view: {
+        compare: 'Înainte / după',
+        original: 'Original',
+        result: 'Rezultat',
+      },
+      edges: {
+        heading: 'Margini',
+        threshold: 'Prag',
+        thresholdHint: 'O valoare mai mare elimină mai mult din fundalul din jurul subiectului.',
+        softness: 'Moliciunea marginilor',
+        softnessHint: 'Mică pentru margini clare și dure. Mare pentru detalii fine, cum ar fi părul.',
+        grow: 'Micșorare / extindere',
+        growHint: 'Trage marginea spre interior (negativ) sau spre exterior (pozitiv), în pixeli.',
+        feather: 'Estompare',
+        featherHint: 'Estompează marginea pentru o îmbinare mai fină.',
+        reset: 'Resetează marginile',
+      },
+      background: {
+        heading: 'Fundal',
+        transparent: 'Transparent',
+        color: 'Culoare',
+        blur: 'Estompat',
+        colorLabel: 'Culoarea fundalului',
+        blurLabel: 'Intensitatea estompării',
+      },
+      output: {
+        heading: 'Descărcare',
+        format: 'Format',
+        quality: 'Calitate',
+        size: 'Dimensiune',
+        crop: 'Decupează pe subiect',
+        jpegNote: 'JPG nu suportă transparența, așa că fundalul devine alb.',
+        download: 'Descarcă',
+        newImage: 'Imagine nouă',
+      },
+      how: [
+        {
+          title: 'Alege o poză',
+          text: 'Trage, lipește sau alege o imagine. Se deschide direct în pagină și nu este trimisă nicăieri.',
+        },
+        {
+          title: 'AI-ul găsește subiectul',
+          text: 'ormbg, un model open-source de segmentare, rulează pe dispozitivul tău și separă subiectul de fundal.',
+        },
+        {
+          title: 'Ajustează și descarcă',
+          text: 'Reglează marginile și fundalul, apoi salvează la rezoluție maximă ca PNG, WebP sau JPG.',
+        },
+      ],
+      faq: [
+        {
+          q: 'Chiar este gratuit?',
+          a: 'Da. Fără cont, fără watermark și fără limită la numărul de imagini sau la rezoluția lor.',
+        },
+        {
+          q: 'Imaginile mele sunt urcate undeva?',
+          a: 'Nu. Modelul AI se descarcă în browser, iar imaginea este procesată pe dispozitivul tău. Nimic din ce deschizi aici nu părăsește calculatorul sau telefonul.',
+        },
+        {
+          q: 'De ce prima imagine durează mai mult?',
+          a: 'Prima dată, browserul descarcă modelul AI (aproximativ 45 MB). După aceea rămâne salvat și pornește în câteva secunde.',
+        },
+        {
+          q: 'Ce format ar trebui să aleg?',
+          a: 'PNG păstrează transparența fără pierderi de calitate și merge peste tot. WebP păstrează transparența într-un fișier mult mai mic. JPG este cel mai mic, dar nu poate fi transparent.',
+        },
+      ],
     },
     feedback: {
       heading: 'Feedback',

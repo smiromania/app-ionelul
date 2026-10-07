@@ -5,6 +5,7 @@ import Loading from './components/Loading';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Feedback from './pages/Feedback';
+import BackgroundRemover from './pages/tools/BackgroundRemover';
 import Home from './pages/Home';
 import NotFound from './pages/NotFound';
 import useI18n from './i18n/useI18n';
@@ -18,6 +19,7 @@ import './App.css';
 const PAGE_BY_KEY = {
   home: Home,
   feedback: Feedback,
+  'background-remover': BackgroundRemover,
 };
 
 const PAGE_TRANSITION = { duration: 0.18, ease: [0.4, 0, 0.2, 1] };

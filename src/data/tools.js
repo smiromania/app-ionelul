@@ -4,19 +4,20 @@
  * src/components/ToolIcon.jsx (react-icons can't load under plain Node,
  * which scripts/prerender.js runs in).
  *
- * `live: false` renders the card as "coming soon" with no link and keeps the
- * path out of the routes and the sitemap, so search engines never index an
- * empty placeholder page. Flip it once the tool's page exists.
+ * `version` marks a tool as live: its card links to the page and shows the
+ * version in place of "Soon". Bump it (semver) whenever the tool changes.
+ * Tools without one render as "coming soon" with no link and stay out of the
+ * routes and the sitemap, so search engines never index an empty placeholder.
  */
 export const CATEGORIES = ['image', 'document', 'utility'];
 
 export const tools = [
-  { id: 'background-remover', category: 'image', path: '/background-remover', live: false },
-  { id: 'image-compressor', category: 'image', path: '/image-compressor', live: false },
-  { id: 'image-resizer', category: 'image', path: '/image-resizer', live: false },
-  { id: 'image-converter', category: 'image', path: '/image-converter', live: false },
-  { id: 'ocr', category: 'document', path: '/ocr', live: false },
-  { id: 'document-scanner', category: 'document', path: '/document-scanner', live: false },
-  { id: 'images-to-pdf', category: 'document', path: '/images-to-pdf', live: false },
-  { id: 'qr-generator', category: 'utility', path: '/qr-generator', live: false },
+  { id: 'background-remover', category: 'image', path: '/background-remover', version: '1.0.0' },
+  { id: 'image-compressor', category: 'image', path: '/image-compressor' },
+  { id: 'image-resizer', category: 'image', path: '/image-resizer' },
+  { id: 'image-converter', category: 'image', path: '/image-converter' },
+  { id: 'ocr', category: 'document', path: '/ocr' },
+  { id: 'document-scanner', category: 'document', path: '/document-scanner' },
+  { id: 'images-to-pdf', category: 'document', path: '/images-to-pdf' },
+  { id: 'qr-generator', category: 'utility', path: '/qr-generator' },
 ];

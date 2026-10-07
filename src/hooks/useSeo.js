@@ -35,8 +35,9 @@ function setMeta(attr, name, content) {
  * @param {string}  meta.description
  * @param {string}  [meta.basePath] Unprefixed path; omitted for the 404.
  * @param {boolean} [meta.noindex]
+ * @param {object}  [meta.jsonLd]   Route-specific structured data.
  */
-export default function useSeo({ locale, title, description, basePath, noindex = false }) {
+export default function useSeo({ locale, title, description, basePath, noindex = false, jsonLd }) {
   useEffect(() => {
     const info = LOCALE_INFO[locale];
     const canonical = basePath ? canonicalUrl(localizePath(locale, basePath)) : null;
@@ -82,4 +83,21 @@ export default function useSeo({ locale, title, description, basePath, noindex =
       return el;
     }).textContent = JSON.stringify(siteJsonLd(locale));
   }, [locale, title, description, basePath, noindex]);
+
+  const jsonLdText = jsonLd ? JSON.stringify(jsonLd) : '';
+  useEffect(() => {
+    if (!jsonLdText) {
+      document.head.querySelector('script[data-route-jsonld]')?.remove();
+      return undefined;
+    }
+    // Reuses the tag scripts/prerender.js baked into the static HTML.
+    const script = upsertTag('script[data-route-jsonld]', () => {
+      const el = document.createElement('script');
+      el.type = 'application/ld+json';
+      el.dataset.routeJsonld = '';
+      return el;
+    });
+    script.textContent = jsonLdText;
+    return () => script.remove();
+  }, [jsonLdText]);
 }

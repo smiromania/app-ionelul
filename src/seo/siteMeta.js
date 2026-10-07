@@ -26,7 +26,7 @@ export const GITHUB_URL = 'https://github.com/smiromania';
 export const pages = {
   '/': 'home',
   '/feedback': 'feedback',
-  ...Object.fromEntries(tools.filter((tool) => tool.live).map((tool) => [tool.path, tool.id])),
+  ...Object.fromEntries(tools.filter((tool) => tool.version).map((tool) => [tool.path, tool.id])),
 };
 
 /** Title + description for a page in one locale. */
@@ -62,6 +62,34 @@ export const prerenderedRoutes = LOCALES.flatMap((locale) =>
     path: localizePath(locale, basePath),
   })),
 );
+
+/**
+ * Per-page structured data. Tool pages declare themselves as a free
+ * WebApplication so search results can show them as an app, not an article.
+ */
+export function pageJsonLd(locale, key) {
+  const tool = tools.find((item) => item.id === key);
+  if (!tool) return undefined;
+  const { name, description } = messages[locale].tools[key];
+  const url = canonicalUrl(localizePath(locale, tool.path));
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    '@id': `${url}#app`,
+    name,
+    description,
+    url,
+    applicationCategory: 'MultimediaApplication',
+    operatingSystem: 'Any',
+    browserRequirements: 'Requires a modern browser with JavaScript enabled',
+    softwareVersion: tool.version,
+    inLanguage: LOCALE_INFO[locale].htmlLang,
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+    author: { '@id': `${MAIN_SITE_URL}/#person` },
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+  };
+}
 
 /**
  * WebSite graph, emitted on every page. The publisher points at the Person

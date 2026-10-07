@@ -25,6 +25,7 @@ import { DEFAULT_LOCALE, LOCALES, LOCALE_INFO, localizePath } from '../src/i18n/
 import {
   alternates,
   canonicalUrl,
+  pageJsonLd,
   pageMeta,
   pages,
   prerenderedRoutes,
@@ -53,7 +54,7 @@ function setMeta(html, attr, key, value) {
   return mustReplace(html, pattern, `$1${escapeHtml(value)}$2`, `<meta ${attr}="${key}">`);
 }
 
-function buildPage(template, { locale, basePath, meta, markup }) {
+function buildPage(template, { locale, basePath, meta, markup, jsonLd }) {
   const info = LOCALE_INFO[locale];
   const indexable = Boolean(basePath);
 
@@ -90,6 +91,12 @@ function buildPage(template, { locale, basePath, meta, markup }) {
     /(<script type="application\/ld\+json" data-site-jsonld>)[\s\S]*?(<\/script>)/i,
     `$1${JSON.stringify(siteJsonLd(locale))}$2`,
     'site JSON-LD',
+  );
+  html = mustReplace(
+    html,
+    /<script type="application\/ld\+json" data-route-jsonld><\/script>/i,
+    jsonLd ? `<script type="application/ld+json" data-route-jsonld>${JSON.stringify(jsonLd)}</script>` : '',
+    'route JSON-LD placeholder',
   );
   html = mustReplace(
     html,
@@ -137,7 +144,9 @@ async function run() {
 
   for (const { locale, key, basePath, path } of prerenderedRoutes) {
     const markup = await render(path);
-    await writeRoute(path, buildPage(template, { locale, basePath, meta: pageMeta(locale, key), markup }));
+    const meta = pageMeta(locale, key);
+    const jsonLd = pageJsonLd(locale, key);
+    await writeRoute(path, buildPage(template, { locale, basePath, meta, markup, jsonLd }));
     console.log(`prerendered ${path}`);
   }
 
