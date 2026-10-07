@@ -6,13 +6,13 @@
  * lang>, title, description, canonical URL, hreflang alternates and Open Graph
  * tags. It then writes sitemap.xml listing each URL with its translations.
  *
- * Output layout (Cloudflare Pages matches static files before _redirects):
+ * Output layout (served as Cloudflare Workers static assets, see wrangler.jsonc):
  *   /              -> dist/index.html
- *   /feedback      -> dist/feedback/index.html
+ *   /feedback      -> dist/feedback.html
  *   /ro/           -> dist/ro/index.html
- *   /ro/feedback   -> dist/ro/feedback/index.html
- *   unknown /ro/*  -> dist/ro/404.html  } served with a real 404
- *   anything else  -> dist/404.html     } by _redirects
+ *   /ro/feedback   -> dist/ro/feedback.html
+ *   unknown /ro/*  -> dist/ro/404.html  } nearest 404.html, real 404 status
+ *   anything else  -> dist/404.html     } (not_found_handling: 404-page)
  *
  * ADDING A PAGE: add it to `pages` in src/seo/siteMeta.js (tools join it
  * automatically when `live: true`) and give it a component in App.jsx.
@@ -100,10 +100,16 @@ function buildPage(template, { locale, basePath, meta, markup }) {
   return html;
 }
 
+/**
+ * '/ro/' -> ro/index.html, '/feedback' -> feedback.html. Cloudflare serves
+ * each file at exactly that URL (no trailing-slash redirect), so the served
+ * URL always equals the canonical one.
+ */
 async function writeRoute(path, html) {
-  const dir = join(DIST, path.replace(/^\//, ''));
-  await mkdir(dir, { recursive: true });
-  await writeFile(join(dir, 'index.html'), html);
+  const rel = path.replace(/^\//, '');
+  const file = path.endsWith('/') ? join(DIST, rel, 'index.html') : join(DIST, `${rel}.html`);
+  await mkdir(dirname(file), { recursive: true });
+  await writeFile(file, html);
 }
 
 function buildSitemap() {

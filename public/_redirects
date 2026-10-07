@@ -1,6 +1,0 @@
-# Every real route is prerendered to its own HTML file at build time
-# (scripts/prerender.js), and Cloudflare Pages matches static files before these
-# rules. So these only ever see URLs that match no route, and answer them with a
-# real 404 in the visitor's language instead of a soft 404 under a 200.
-/ro/*  /ro/404.html  404
-/*     /404.html     404

@@ -1,15 +1,17 @@
 /**
- * Static server for dist/ that resolves URLs the way Cloudflare Pages does.
+ * Static server for dist/ that resolves URLs the way Cloudflare does.
  *
  * `vite preview` falls back to dist/index.html for any unmatched path, so it
  * serves the homepage's prerendered HTML at /projects and hides both the
  * per-route files and the 404. This resolves:
  *
  *   /path        -> dist/path            (exact file)
+ *   /path        -> dist/path.html       (prerendered page)
  *   /path        -> dist/path/index.html (directory index)
  *   anything else-> dist/404.html with a real HTTP 404
  *
- * Matching public/_redirects, so what you see locally is what deploys.
+ * Unknown /ro/* URLs get dist/ro/404.html, like not_found_handling in
+ * wrangler.jsonc, so what you see locally is what deploys.
  */
 import { createReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';
@@ -45,7 +47,7 @@ async function resolveFile(pathname) {
 
   // normalize() collapses any ../ before it can escape DIST.
   const rel = normalize(decoded).replace(/^(\.\.[/\\])+/, '');
-  const candidates = [join(DIST, rel), join(DIST, rel, 'index.html')];
+  const candidates = [join(DIST, rel), join(DIST, `${rel}.html`), join(DIST, rel, 'index.html')];
 
   for (const candidate of candidates) {
     if (!candidate.startsWith(DIST)) continue;
@@ -70,7 +72,8 @@ createServer(async (req, res) => {
   }
 
   res.writeHead(404, { 'Content-Type': TYPES['.html'] });
-  createReadStream(join(DIST, '404.html')).pipe(res);
+  const localized = pathname.startsWith('/ro/') ? join(DIST, 'ro', '404.html') : null;
+  createReadStream(localized ?? join(DIST, '404.html')).pipe(res);
 }).listen(PORT, () => {
   console.log(`serving dist/ like Cloudflare Pages on http://localhost:${PORT}`);
 });
