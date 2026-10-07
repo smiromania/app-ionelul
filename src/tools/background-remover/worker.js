@@ -27,6 +27,11 @@ const MODEL = 'onnx-community/ormbg-ONNX';
 
 env.allowLocalModels = false;
 
+// Hugging Face answers 404 (with no CORS headers) to any request whose
+// Referer is a *.workers.dev URL, which broke every Cloudflare preview
+// deploy. Model files don't need a referrer, so never send one.
+env.fetch = (url, init) => fetch(url, { ...init, referrerPolicy: 'no-referrer' });
+
 let segmenterPromise = null;
 
 function getSegmenter() {
