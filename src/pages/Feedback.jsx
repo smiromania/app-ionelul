@@ -7,11 +7,11 @@ import useI18n from '../i18n/useI18n';
 import { EMAIL, pageMeta } from '../seo/siteMeta';
 
 /**
- * FormSubmit relays a JSON POST to the inbox in the URL, so the static site
- * needs no backend. The first submission sends a one-time activation email to
- * that inbox; nothing is delivered until the link in it is clicked.
+ * FormSubmit relays a JSON POST to contact@ionelul.com, so the static site
+ * needs no backend. The path is the random alias FormSubmit issued when the
+ * form was activated: it keeps the address out of the shipped JS.
  */
-const FEEDBACK_ENDPOINT = `https://formsubmit.co/ajax/${EMAIL}`;
+const FEEDBACK_ENDPOINT = 'https://formsubmit.co/ajax/81fcba63687596446a247926b2dde6f6';
 
 export default function Feedback() {
   const { locale, t } = useI18n();
