@@ -1,0 +1,76 @@
+/**
+ * Static server for dist/ that resolves URLs the way Cloudflare Pages does.
+ *
+ * `vite preview` falls back to dist/index.html for any unmatched path, so it
+ * serves the homepage's prerendered HTML at /projects and hides both the
+ * per-route files and the 404. This resolves:
+ *
+ *   /path        -> dist/path            (exact file)
+ *   /path        -> dist/path/index.html (directory index)
+ *   anything else-> dist/404.html with a real HTTP 404
+ *
+ * Matching public/_redirects, so what you see locally is what deploys.
+ */
+import { createReadStream } from 'node:fs';
+import { stat } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import { dirname, extname, join, normalize } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const DIST = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
+const PORT = Number(process.env.PORT) || 4173;
+
+const TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.pdf': 'application/pdf',
+  '.xml': 'application/xml; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
+};
+
+async function resolveFile(pathname) {
+  let decoded;
+  try {
+    decoded = decodeURIComponent(pathname);
+  } catch {
+    // Malformed percent-encoding (e.g. "/%zz"): treat as not found.
+    return null;
+  }
+
+  // normalize() collapses any ../ before it can escape DIST.
+  const rel = normalize(decoded).replace(/^(\.\.[/\\])+/, '');
+  const candidates = [join(DIST, rel), join(DIST, rel, 'index.html')];
+
+  for (const candidate of candidates) {
+    if (!candidate.startsWith(DIST)) continue;
+    try {
+      const info = await stat(candidate);
+      if (info.isFile()) return candidate;
+    } catch {
+      // try the next candidate
+    }
+  }
+  return null;
+}
+
+createServer(async (req, res) => {
+  const { pathname } = new URL(req.url, `http://localhost:${PORT}`);
+  const file = await resolveFile(pathname);
+
+  if (file) {
+    res.writeHead(200, { 'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream' });
+    createReadStream(file).pipe(res);
+    return;
+  }
+
+  res.writeHead(404, { 'Content-Type': TYPES['.html'] });
+  createReadStream(join(DIST, '404.html')).pipe(res);
+}).listen(PORT, () => {
+  console.log(`serving dist/ like Cloudflare Pages on http://localhost:${PORT}`);
+});
