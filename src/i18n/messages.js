@@ -179,7 +179,7 @@ export const messages = {
         },
         {
           q: 'Why is the first image slow?',
-          a: 'The first time, your browser downloads the AI model (about 45 MB). After that it is cached and starts in seconds.',
+          a: 'The first time, your browser downloads the AI model (45 to 90 MB, depending on your device). After that it is cached and starts in seconds.',
         },
         {
           q: 'Which format should I download?',
@@ -391,7 +391,7 @@ export const messages = {
         },
         {
           q: 'De ce prima imagine durează mai mult?',
-          a: 'Prima dată, browserul descarcă modelul AI (aproximativ 45 MB). După aceea rămâne salvat și pornește în câteva secunde.',
+          a: 'Prima dată, browserul descarcă modelul AI (între 45 și 90 MB, în funcție de dispozitiv). După aceea rămâne salvat și pornește în câteva secunde.',
         },
         {
           q: 'Ce format ar trebui să aleg?',

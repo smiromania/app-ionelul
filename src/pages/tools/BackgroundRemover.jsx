@@ -29,8 +29,6 @@ const MAX_MEGAPIXELS = 50;
 const PREVIEW_MAX = 1280;
 /** Model input size. A full-size phone photo in the worker crashed mobile tabs. */
 const MODEL_INPUT = 1024;
-/** Approximate model download, for the first-run notice. */
-const MODEL_MB = 45;
 const SIZES = [100, 75, 50, 25];
 const TOOLS = ['compare', 'restore', 'erase'];
 
@@ -60,6 +58,7 @@ export default function BackgroundRemover() {
   const [phase, setPhase] = useState('idle');
   const [stage, setStage] = useState('starting'); // starting | downloading | processing
   const [progress, setProgress] = useState(null);
+  const [modelMb, setModelMb] = useState(45); // the worker reports the real size once it picks a backend
   const [dropError, setDropError] = useState(null);
   const [image, setImage] = useState(null); // { name, full, mask, preview }
 
@@ -91,6 +90,7 @@ export default function BackgroundRemover() {
     if (!segmenterRef.current) {
       const { createSegmenter } = await import('../../tools/background-remover/segmenter');
       segmenterRef.current = createSegmenter({
+        onBackend: ({ mb }) => setModelMb(mb),
         onReady: () => setStage('processing'),
         onProgress: (p) => {
           // Small config files finish first, so "all bytes loaded" isn't "ready";
@@ -278,7 +278,7 @@ export default function BackgroundRemover() {
             <progress className="tool-progress" />
           )}
           {stage !== 'processing' && (
-            <p className="field-hint">{s.status.modelNote.replace('{size}', MODEL_MB)}</p>
+            <p className="field-hint">{s.status.modelNote.replace('{size}', modelMb)}</p>
           )}
         </div>
       )}
