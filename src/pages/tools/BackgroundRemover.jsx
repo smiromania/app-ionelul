@@ -16,6 +16,7 @@ import {
   exportImage,
   rasterize,
   refineAlpha,
+  release,
   resizeMask,
   supportedFormats,
 } from '../../tools/background-remover/compose';
@@ -123,9 +124,9 @@ export default function BackgroundRemover() {
       bitmap.close();
 
       const segmenter = await getSegmenter();
-      const input = rasterize(full, MODEL_INPUT, MODEL_INPUT)
-        .getContext('2d')
-        .getImageData(0, 0, MODEL_INPUT, MODEL_INPUT);
+      const inputCanvas = rasterize(full, MODEL_INPUT, MODEL_INPUT);
+      const input = inputCanvas.getContext('2d').getImageData(0, 0, MODEL_INPUT, MODEL_INPUT);
+      release(inputCanvas);
       const result = await segmenter.segment(input);
       const mask = resizeMask(result.mask, result.width, result.height, full.width, full.height);
 
@@ -165,6 +166,7 @@ export default function BackgroundRemover() {
         ctx.clearRect(0, 0, width, height);
         ctx.drawImage(canvas, 0, 0);
       }
+      release(result);
     });
     return () => cancelAnimationFrame(frame);
   }, [phase, image, edges, background, paintVersion]);

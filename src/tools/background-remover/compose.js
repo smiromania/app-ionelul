@@ -16,6 +16,17 @@ function createCanvas(width, height) {
   return canvas;
 }
 
+/**
+ * Frees canvas backing stores now. WebKit otherwise holds them until GC, and on
+ * iOS that pushes the tab over its memory limit (the page silently reloads).
+ */
+export function release(...canvases) {
+  for (const canvas of canvases) {
+    canvas.width = 0;
+    canvas.height = 0;
+  }
+}
+
 /** Draws any image source at the given size onto a fresh canvas. */
 export function rasterize(source, width, height) {
   const canvas = createCanvas(width, height);
@@ -37,6 +48,7 @@ export function resizeMask(mask, width, height, toWidth, toHeight) {
 
   const dst = rasterize(src, toWidth, toHeight);
   const pixels = dst.getContext('2d').getImageData(0, 0, toWidth, toHeight).data;
+  release(src, dst);
   const out = new Uint8Array(toWidth * toHeight);
   for (let i = 0; i < out.length; i++) out[i] = pixels[i * 4];
   return out;
@@ -111,6 +123,7 @@ function blurAlpha(alpha, width, height, radius) {
   ctx.filter = `blur(${radius}px)`;
   ctx.drawImage(src, 0, 0);
   const pixels = ctx.getImageData(0, 0, width, height).data;
+  release(src, dst);
   const out = new Uint8ClampedArray(alpha.length);
   for (let i = 0; i < out.length; i++) out[i] = pixels[i * 4 + 3];
   return out;
@@ -129,7 +142,9 @@ export function refineAlpha(mask, width, height, edges, scale = 1) {
 
 /** Alpha channel of `canvas`, scaled to width x height. */
 function canvasAlpha(canvas, width, height) {
-  const pixels = rasterize(canvas, width, height).getContext('2d').getImageData(0, 0, width, height).data;
+  const scaled = rasterize(canvas, width, height);
+  const pixels = scaled.getContext('2d').getImageData(0, 0, width, height).data;
+  release(scaled);
   const out = new Uint8ClampedArray(width * height);
   for (let i = 0; i < out.length; i++) out[i] = pixels[i * 4 + 3];
   return out;
@@ -202,6 +217,7 @@ export function compose(source, alpha, width, height, background, scale = 1) {
     ctx.filter = 'none';
   }
   ctx.drawImage(cutout, 0, 0);
+  release(cutout);
   return out;
 }
 
@@ -264,12 +280,17 @@ export async function exportImage({ source, mask, edges, paint, background, form
     const ctx = resized.getContext('2d');
     ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(canvas, region.x, region.y, region.width, region.height, 0, 0, outWidth, outHeight);
+    release(canvas);
     canvas = resized;
   }
 
   return new Promise((resolve, reject) => {
     canvas.toBlob(
-      (blob) => (blob ? resolve(blob) : reject(new Error('Encoding failed'))),
+      (blob) => {
+        release(canvas);
+        if (blob) resolve(blob);
+        else reject(new Error('Encoding failed'));
+      },
       mime,
       FORMATS[format].lossy ? quality / 100 : undefined,
     );

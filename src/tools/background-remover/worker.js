@@ -58,6 +58,9 @@ async function load() {
   return pipeline('image-segmentation', MODEL, {
     device,
     dtype,
+    // Graph optimizations constant-fold the 8-bit weights into fp32 copies:
+    // about 800 MB more peak memory in WebKit, enough to crash iOS tabs.
+    session_options: { graphOptimizationLevel: 'disabled' },
     progress_callback: (event) => {
       if (event.status === 'progress' && event.total) {
         self.postMessage({
