@@ -1872,6 +1872,225 @@ a.tool-card:focus-visible {
   }
 }
 
+/* --- QR code generator --- */
+.qr-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.qr-options {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.qr-side {
+  position: sticky;
+  top: 5.5rem;
+}
+
+.qr-types {
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+}
+
+.qr-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.qr-fields > * {
+  flex: 1 1 100%;
+}
+
+.qr-fields > .field--half {
+  flex: 1 1 calc(50% - 0.45rem);
+  min-width: 160px;
+}
+
+/* `.field input` sizes every input; keep visually hidden ones (radio
+   buttons behind segmented controls) at 1px so they can't overflow. */
+.field input.visually-hidden {
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+}
+
+.field-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.segmented--wrap {
+  grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
+}
+
+.input-with-button {
+  display: flex;
+  gap: 6px;
+}
+
+.input-with-button input {
+  flex: 1;
+  min-width: 0;
+}
+
+.input-with-button .icon-btn {
+  flex: none;
+  height: auto;
+}
+
+.qr-color-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+}
+
+.qr-color-row .field--inline {
+  gap: 0.75rem;
+}
+
+.qr-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* A swatch: the background colour with a square of the code colour. */
+.qr-preset {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--panel-border);
+  background: var(--swatch-bg);
+  cursor: pointer;
+}
+
+.qr-preset::after {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border-radius: 3px;
+  background: var(--swatch-fg);
+}
+
+.qr-preset:hover {
+  border-color: var(--lime);
+}
+
+.qr-logo-btn {
+  cursor: pointer;
+}
+
+.qr-logo-btn:has(:focus-visible) {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+}
+
+.qr-preview-card {
+  gap: 0.85rem;
+}
+
+.qr-preview {
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  background: #ffffff;
+}
+
+.qr-preview--checker {
+  background-color: #f2f2f2;
+  background-image:
+    linear-gradient(45deg, #dcdcdc 25%, transparent 25%),
+    linear-gradient(-45deg, #dcdcdc 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #dcdcdc 75%),
+    linear-gradient(-45deg, transparent 75%, #dcdcdc 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+.qr-preview img {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+}
+
+/* The sample code shown before any content is entered. */
+.qr-preview--sample img {
+  opacity: 0.25;
+  filter: grayscale(1);
+}
+
+.tab-section .qr-scan {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0.55rem 0.8rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--panel-border);
+  color: var(--text-muted);
+}
+
+.tab-section .qr-scan--ok {
+  color: var(--lime);
+  border-color: var(--lime-border);
+  background: var(--lime-wash);
+}
+
+.tab-section .qr-scan--fail {
+  color: #ffc46b;
+  border-color: rgba(255, 196, 107, 0.45);
+  background: rgba(255, 196, 107, 0.08);
+}
+
+.qr-scan svg {
+  flex: none;
+  font-size: 1.1rem;
+}
+
+.qr-warnings {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: #ffc46b;
+}
+
+.qr-warnings li {
+  display: flex;
+  gap: 6px;
+}
+
+.qr-warnings svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+@media (max-width: 860px) {
+  .qr-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  /* On phones the preview comes first, so changes are visible while editing. */
+  .qr-side {
+    position: static;
+    order: -1;
+  }
+}
+
 /* --- 404 --- */
 .notfound {
   margin-top: 2vh;

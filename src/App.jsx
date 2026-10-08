@@ -8,6 +8,7 @@ import Feedback from './pages/Feedback';
 import BackgroundRemover from './pages/tools/BackgroundRemover';
 import DocumentScanner from './pages/tools/DocumentScanner';
 import PdfTools from './pages/tools/PdfTools';
+import QrGenerator from './pages/tools/QrGenerator';
 import Home from './pages/Home';
 import NotFound from './pages/NotFound';
 import useI18n from './i18n/useI18n';
@@ -24,6 +25,7 @@ const PAGE_BY_KEY = {
   'background-remover': BackgroundRemover,
   'document-scanner': DocumentScanner,
   'pdf-tools': PdfTools,
+  'qr-generator': QrGenerator,
 };
 
 const PAGE_TRANSITION = { duration: 0.18, ease: [0.4, 0, 0.2, 1] };
