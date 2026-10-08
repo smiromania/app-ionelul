@@ -2363,6 +2363,120 @@ a.tool-card:focus-visible {
   }
 }
 
+/* --- PDF tools: redact and fill --- */
+.redact-stage {
+  cursor: crosshair;
+}
+
+.redact-box {
+  position: absolute;
+  background: color-mix(in srgb, var(--redact-color, #000) 82%, transparent);
+  outline: 2px solid #e53935;
+  outline-offset: 0;
+  cursor: move;
+  touch-action: none;
+}
+
+.redact-box--draft {
+  outline-style: dashed;
+  pointer-events: none;
+}
+
+.redact-box:focus-visible {
+  outline-width: 3px;
+}
+
+.redact-patterns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.redact-patterns .preset-btn {
+  padding: 6px 10px;
+}
+
+.fill-stage {
+  container-type: inline-size;
+}
+
+.fill-stage--adding {
+  cursor: text;
+}
+
+.fill-field {
+  position: absolute;
+  padding: 0 2px;
+  font-size: max(9px, 1.4cqw);
+  color: #111;
+  background: rgba(92, 207, 255, 0.18);
+  border: 1px solid rgba(40, 120, 220, 0.6);
+  border-radius: 2px;
+  resize: none;
+}
+
+.fill-field:focus {
+  background: rgba(92, 207, 255, 0.3);
+  outline: 2px solid #1e88e5;
+  outline-offset: 0;
+}
+
+.fill-field--check {
+  margin: 0;
+  padding: 0;
+  accent-color: #1e88e5;
+}
+
+.fill-text {
+  position: absolute;
+  display: flex;
+  align-items: flex-start;
+  line-height: 1.2;
+}
+
+.fill-text__grip {
+  position: absolute;
+  left: -20px;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  font-size: 14px;
+  color: #1e88e5;
+  cursor: move;
+  touch-action: none;
+}
+
+.fill-text__input {
+  font: inherit;
+  color: inherit;
+  line-height: 1.2;
+  padding: 0;
+  overflow: hidden;
+  resize: none;
+  background: rgba(92, 207, 255, 0.12);
+  border: 1px dashed rgba(40, 120, 220, 0.7);
+  border-radius: 2px;
+  field-sizing: content;
+}
+
+.fill-text__input:focus {
+  outline: 2px solid #1e88e5;
+}
+
+.fill-text .sign-stamp__remove {
+  top: -10px;
+  right: -22px;
+  width: 20px;
+  height: 20px;
+}
+
+.social-btn--active {
+  color: var(--bg-color);
+  background: var(--lime);
+}
+
 /* --- QR code generator --- */
 .qr-workspace {
   display: grid;

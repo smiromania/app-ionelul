@@ -134,6 +134,57 @@ function drawPageNumber(page, font, nb, number, total) {
   drawCentered(page, frame, text, { cx, cy, font, size: nb.size, color: hexToRgb(nb.color), opacity: 1 });
 }
 
+/** Multi-line text whose top-left corner is at (x, y), in visual fractions. */
+function drawTextBox(page, font, { text, x, y, size, color }) {
+  const frame = visualFrame(page);
+  const lineHeight = size * 1.2;
+  text.split('\n').forEach((line, i) => {
+    if (!line) return;
+    // Baseline of line i, measured down from the box's top edge.
+    const baseline = frame.height - y * frame.height - size * 0.95 - i * lineHeight;
+    const start = frame.toUser(x * frame.width, baseline);
+    try {
+      page.drawText(line, { x: start.x, y: start.y, size, font, color: hexToRgb(color), rotate: degrees(frame.angle(0)) });
+    } catch {
+      // Characters the font can't encode are skipped rather than failing the file.
+    }
+  });
+}
+
+/**
+ * True redaction: each page with boxes is rendered to an image, the boxes are
+ * painted in, and the page is replaced by that image. Nothing under a box
+ * (text, vectors, hidden layers) survives; other pages stay untouched.
+ *
+ * @param {Uint8Array} bytes  Unencrypted PDF.
+ * @param {Map<number, Array<{x,y,w,h}>>} boxes  Page index -> boxes in visual fractions.
+ * @param {{ dpi: number, color: string }} options
+ */
+export async function redactPdf(bytes, boxes, { dpi = 200, color = '#000000' } = {}) {
+  const view = await openPdf(bytes);
+  const doc = await PDFDocument.load(bytes, { updateMetadata: false });
+  try {
+    for (const [index, list] of [...boxes].sort((a, b) => a[0] - b[0])) {
+      if (!list.length) continue;
+      const canvas = await renderPage(view, index, { dpi });
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = color;
+      for (const box of list) {
+        ctx.fillRect(box.x * canvas.width, box.y * canvas.height, box.w * canvas.width, box.h * canvas.height);
+      }
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+      const image = await doc.embedPng(new Uint8Array(await blob.arrayBuffer()));
+      const frame = visualFrame(doc.getPage(index));
+      doc.removePage(index);
+      const page = doc.insertPage(index, [frame.width, frame.height]);
+      page.drawImage(image, { x: 0, y: 0, width: frame.width, height: frame.height });
+    }
+  } finally {
+    await closePdf(view);
+  }
+  return doc.save({ useObjectStreams: true });
+}
+
 /** Draws an image given in visual page fractions (top-left origin), upright as displayed. */
 function drawStamp(page, image, { x, y, w, h }) {
   const frame = visualFrame(page);
@@ -219,6 +270,8 @@ function sourceLoader(sources) {
  * @param {object} [edits.protect]     { userPassword, ownerPassword, permissions }
  * @param {Map<string, Array>} [edits.stamps]  page key -> [{ png: Uint8Array, x, y, w, h }]
  *   Images (signatures) in visual page fractions, origin top-left.
+ * @param {Map<string, Array>} [edits.texts]   page key -> [{ text, x, y, size, color }]
+ *   Typed text (filling flat forms): x/y = top-left in visual fractions, size in pt.
  * @returns {Promise<Uint8Array>}
  */
 export async function buildPdf(pages, sources, edits = {}) {
@@ -270,6 +323,15 @@ export async function buildPdf(pages, sources, edits = {}) {
     if (page.rotation) {
       pdfPage.setRotation(degrees((pdfPage.getRotation().angle + page.rotation) % 360));
     }
+  }
+
+  if (edits.texts?.size) {
+    out.registerFontkit(fontkit);
+    const font = await out.embedFont(await loadFont(), { subset: false });
+    const outPages = out.getPages();
+    pages.forEach((page, i) => {
+      for (const box of edits.texts.get(page.key) ?? []) drawTextBox(outPages[i], font, box);
+    });
   }
 
   if (edits.watermark || edits.numbers) {

@@ -15,6 +15,8 @@ import {
   TbFilePlus,
   TbFileTypeDocx,
   TbFiles,
+  TbForms,
+  TbEyeOff,
   TbKey,
   TbListNumbers,
   TbLock,
@@ -26,6 +28,8 @@ import {
   TbSignature,
   TbSquarePlus,
   TbTags,
+  TbSearch,
+  TbTextPlus,
   TbTextScan2,
   TbTrash,
   TbX,
@@ -40,7 +44,10 @@ import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
 import PageGrid from '../../tools/pdf/PageGrid';
+import FillStage from '../../tools/pdf/FillStage';
+import RedactStage from '../../tools/pdf/RedactStage';
 import SignStage from '../../tools/pdf/SignStage';
+import { userRectToVisual } from '../../tools/pdf/coords';
 import SignaturePad from '../../tools/pdf/SignaturePad';
 import { trimCanvas, typedSignature, uploadedSignature } from '../../tools/pdf/signature';
 import { chunk, parseRanges } from '../../tools/pdf/ranges';
@@ -59,6 +66,8 @@ const TOOL_LIST = [
   { id: 'split', icon: TbCut },
   { id: 'compress', icon: TbArrowsDiagonalMinimize2 },
   { id: 'sign', icon: TbSignature },
+  { id: 'fill', icon: TbForms },
+  { id: 'redact', icon: TbEyeOff },
   { id: 'watermark', icon: TbDroplet },
   { id: 'numbers', icon: TbListNumbers },
   { id: 'ocr', icon: TbTextScan2 },
@@ -69,8 +78,13 @@ const TOOL_LIST = [
   { id: 'metadata', icon: TbTags },
 ];
 
-/** Size of the page shown while placing signatures. */
+/** Size of the page shown while signing, redacting or filling. */
 const STAGE_SIZE = 1100;
+/** Tools that work on one large page instead of the thumbnail grid. */
+const STAGE_TOOLS = ['sign', 'redact', 'fill'];
+const REDACT_PATTERNS = ['email', 'phone', 'iban', 'cnp', 'card'];
+/** A4 in points, for blank pages and image pages (long side). */
+const A4_PT = [595.28, 841.89];
 const OCR_LANGUAGES = ['eng+ron', 'eng', 'ron'];
 
 let nextId = 1;
@@ -466,6 +480,13 @@ export default function PdfTools() {
   const [ocrText, setOcrText] = useState('');
   const [word, setWord] = useState({ mode: 'text', ocr: true, languages: 'eng+ron' });
   const signatureFileRef = useRef(null);
+  const [redactions, setRedactions] = useState([]); // { id, pageKey, x, y, w, h }
+  const [redact, setRedact] = useState({ query: '', caseSensitive: false, wholeWord: true, color: '#000000', dpi: 200 });
+  const [forms, setForms] = useState({}); // sourceId -> { fields, widgets } | 'loading' | 'error'
+  const [fieldValues, setFieldValues] = useState({}); // sourceId -> { name: value }
+  const [textBoxes, setTextBoxes] = useState([]); // { id, pageKey, x, y, text, size, color }
+  const [addText, setAddText] = useState(false);
+  const [textStyle, setTextStyle] = useState({ size: 11, color: '#111111' });
 
   const visibleSources = Object.values(sources).filter(
     (source) => source.locked || pages.some((page) => page.sourceId === source.id),
@@ -504,6 +525,14 @@ export default function PdfTools() {
         edits.stamps.get(stamp.pageKey).push(stamp);
       }
     }
+    if (id === 'fill') {
+      edits.texts = new Map();
+      for (const box of textBoxes) {
+        if (!box.text.trim() || !pages.some((page) => page.key === box.pageKey)) continue;
+        if (!edits.texts.has(box.pageKey)) edits.texts.set(box.pageKey, []);
+        edits.texts.get(box.pageKey).push(box);
+      }
+    }
     if (id === 'protect') {
       edits.protect = {
         userPassword: protect.password,
@@ -534,6 +563,8 @@ export default function PdfTools() {
     metadata: '',
     sign: '-signed',
     ocr: '-ocr',
+    redact: '-redacted',
+    fill: '-filled',
   };
 
   async function run(task) {
@@ -562,6 +593,28 @@ export default function PdfTools() {
     if (tool === 'ocr') {
       const { built, results } = await recognizeWorkspace();
       return { bytes: results.size ? await addOcrText(built, results) : built, recognized: results.size };
+    }
+    if (tool === 'redact') {
+      const { redactPdf } = await import('../../tools/pdf/build');
+      const built = await buildPdf(pages, sourceMap(), { metadata });
+      const byIndex = new Map();
+      pages.forEach((page, i) => {
+        const boxes = redactions.filter((box) => box.pageKey === page.key);
+        if (boxes.length) byIndex.set(i, boxes);
+      });
+      return { bytes: await redactPdf(built, byIndex, { dpi: redact.dpi, color: redact.color }) };
+    }
+    if (tool === 'fill') {
+      // Filled forms are flattened into their source first, so the values
+      // survive being merged with other files.
+      const { fillForm } = await import('../../tools/pdf/forms');
+      const map = sourceMap();
+      for (const [sourceId, values] of Object.entries(fieldValues)) {
+        const source = map.get(sourceId);
+        if (!source || !Object.keys(values).length) continue;
+        map.set(sourceId, { ...source, bytes: await fillForm(source.bytes, source.password, values), password: null });
+      }
+      return { bytes: await buildPdf(pages, map, editsFor('fill')) };
     }
     const bytes = await buildPdf(pages, sourceMap(), editsFor(tool));
     if (tool !== 'compress' || compress.level === 'lossless') return { bytes };
@@ -742,14 +795,17 @@ export default function PdfTools() {
 
   const signPage = pages[Math.min(signIndex, pages.length - 1)];
 
-  // Render the page being signed, as displayed (rotation included).
+  // Render the page being signed/redacted/filled, as displayed (rotation included).
   useEffect(() => {
-    if (tool !== 'sign' || !signPage) return undefined;
+    if (!STAGE_TOOLS.includes(tool) || !signPage) return undefined;
     let cancelled = false;
     (async () => {
       let canvas;
+      let widthPt;
       const source = sources[signPage.sourceId];
+      const odd = signPage.rotation % 180 !== 0;
       if (signPage.index == null) {
+        widthPt = odd ? A4_PT[1] : A4_PT[0];
         const odd = signPage.rotation % 180 !== 0;
         canvas = document.createElement('canvas');
         canvas.width = odd ? 1100 : 778;
@@ -759,7 +815,6 @@ export default function PdfTools() {
         ctx.fillRect(0, 0, canvas.width, canvas.height);
       } else if (source.kind === 'image') {
         const bitmap = await createImageBitmap(new Blob([source.bytes], { type: source.mime }));
-        const odd = signPage.rotation % 180 !== 0;
         const scale = Math.min(1, STAGE_SIZE / Math.max(bitmap.width, bitmap.height));
         canvas = document.createElement('canvas');
         canvas.width = Math.round((odd ? bitmap.height : bitmap.width) * scale);
@@ -768,13 +823,14 @@ export default function PdfTools() {
         ctx.translate(canvas.width / 2, canvas.height / 2);
         ctx.rotate((signPage.rotation * Math.PI) / 180);
         ctx.drawImage(bitmap, (-bitmap.width * scale) / 2, (-bitmap.height * scale) / 2, bitmap.width * scale, bitmap.height * scale);
+        widthPt = (canvas.width / Math.max(canvas.width, canvas.height)) * A4_PT[1];
         bitmap.close();
       } else {
         const { renderPage } = await import('../../tools/pdf/render');
-        canvas = await renderPage(docsRef.current.get(signPage.sourceId), signPage.index, {
-          maxSize: STAGE_SIZE,
-          rotation: signPage.rotation,
-        });
+        const doc = docsRef.current.get(signPage.sourceId);
+        const pdfPage = await doc.getPage(signPage.index + 1);
+        widthPt = pdfPage.getViewport({ scale: 1, rotation: (pdfPage.rotate + signPage.rotation) % 360 }).width;
+        canvas = await renderPage(doc, signPage.index, { maxSize: STAGE_SIZE, rotation: signPage.rotation });
       }
       if (!cancelled) {
         setStagePage({
@@ -782,6 +838,7 @@ export default function PdfTools() {
           rotation: signPage.rotation,
           url: canvas.toDataURL('image/jpeg', 0.85),
           aspect: canvas.width / canvas.height,
+          widthPt,
         });
       }
     })();
@@ -809,6 +866,69 @@ export default function PdfTools() {
     ]);
   }
 
+  // --- Forms --------------------------------------------------------------------
+  // Read each PDF's form fields once, the first time Fill is opened.
+  useEffect(() => {
+    if (tool !== 'fill') return;
+    for (const source of Object.values(sources)) {
+      if (source.kind !== 'pdf' || source.locked || forms[source.id]) continue;
+      setForms((current) => ({ ...current, [source.id]: 'loading' }));
+      import('../../tools/pdf/forms')
+        .then(({ readForm }) => readForm(source.bytes, source.password))
+        .then((form) => {
+          setForms((current) => ({ ...current, [source.id]: form }));
+        })
+        .catch((error) => {
+          console.error(error);
+          setForms((current) => ({ ...current, [source.id]: 'error' }));
+        });
+    }
+  }, [tool, sources, forms]);
+
+  const formOf = (sourceId) => (typeof forms[sourceId] === 'object' ? forms[sourceId] : null);
+  const fieldCount = Object.values(sources)
+    .filter((source) => pages.some((page) => page.sourceId === source.id))
+    .reduce((sum, source) => sum + (formOf(source.id)?.fields.length ?? 0), 0);
+
+  const valuesFor = (sourceId) => {
+    const form = formOf(sourceId);
+    if (!form) return {};
+    const defaults = Object.fromEntries(form.fields.map((field) => [field.name, field.value]));
+    return { ...defaults, ...fieldValues[sourceId] };
+  };
+
+  const stageWidgets = (() => {
+    if (tool !== 'fill' || !signPage || signPage.index == null) return [];
+    const form = formOf(signPage.sourceId);
+    if (!form) return [];
+    const byName = Object.fromEntries(form.fields.map((field) => [field.name, field]));
+    return form.widgets
+      .filter((widget) => widget.pageIndex === signPage.index)
+      .map((widget, i) => ({
+        ...byName[widget.name],
+        ...widget,
+        id: `${widget.name}-${i}`,
+        rect: userRectToVisual(widget.rect, widget.box, widget.rotate + signPage.rotation),
+      }));
+  })();
+
+  // --- Redaction search -------------------------------------------------------------
+  async function findAndMark(options) {
+    const { findOnPage, makeMatcher } = await import('../../tools/pdf/search');
+    const matcher = makeMatcher(options);
+    if (!matcher) return;
+    const found = [];
+    for (const page of pages) {
+      if (page.index == null || sources[page.sourceId]?.kind !== 'pdf') continue;
+      const pdfPage = await docsRef.current.get(page.sourceId).getPage(page.index + 1);
+      for (const box of await findOnPage(pdfPage, page.rotation, matcher)) {
+        found.push({ id: newId('r'), pageKey: page.key, x: box.x, y: box.y, w: box.w, h: box.h });
+      }
+    }
+    setRedactions((current) => [...current, ...found]);
+    setStatus(found.length ? { ok: fill(p.redact.found, { n: found.length }) } : { error: p.redact.none });
+  }
+
   // --- Render --------------------------------------------------------------------
   const groups = tool === 'split' ? splitGroups() : null;
   const protectError =
@@ -819,7 +939,7 @@ export default function PdfTools() {
         : null;
   const protectReady = protect.password.length >= 4 && protect.confirm === protect.password;
   const canApply =
-    ['compress', 'watermark', 'numbers', 'metadata', 'sign'].includes(tool) ||
+    ['compress', 'watermark', 'numbers', 'metadata', 'sign', 'redact', 'fill'].includes(tool) ||
     (tool === 'ocr' && ocr.output === 'searchable');
 
   const actionButtons = (primary, { disabled = false, label = p.actions.download } = {}) => (
@@ -1264,6 +1384,139 @@ export default function PdfTools() {
           </>
         );
       }
+      case 'redact': {
+        const marked = redactions.filter((box) => pages.some((page) => page.key === box.pageKey)).length;
+        return (
+          <>
+            <p className="field-hint">{p.redact.intro}</p>
+            <form
+              className="redact-search"
+              onSubmit={(event) => {
+                event.preventDefault();
+                findAndMark({ query: redact.query, caseSensitive: redact.caseSensitive, wholeWord: redact.wholeWord });
+              }}
+            >
+              <div className="field">
+                <label htmlFor="pdf-redact-query">{p.redact.search}</label>
+                <div className="input-with-button">
+                  <input
+                    id="pdf-redact-query"
+                    value={redact.query}
+                    placeholder={p.redact.searchPlaceholder}
+                    onChange={(e) => setRedact((current) => ({ ...current, query: e.target.value }))}
+                  />
+                  <button type="submit" className="icon-btn" title={p.redact.find} disabled={!redact.query.trim()}>
+                    <TbSearch aria-hidden="true" />
+                    <span className="visually-hidden">{p.redact.find}</span>
+                  </button>
+                </div>
+              </div>
+              <div className="qr-color-row">
+                <label className="check-field">
+                  <input
+                    type="checkbox"
+                    checked={redact.wholeWord}
+                    onChange={(e) => setRedact((current) => ({ ...current, wholeWord: e.target.checked }))}
+                  />
+                  {p.redact.wholeWord}
+                </label>
+                <label className="check-field">
+                  <input
+                    type="checkbox"
+                    checked={redact.caseSensitive}
+                    onChange={(e) => setRedact((current) => ({ ...current, caseSensitive: e.target.checked }))}
+                  />
+                  {p.redact.caseSensitive}
+                </label>
+              </div>
+            </form>
+            <div className="field">
+              <span className="field-label">{p.redact.patterns}</span>
+              <div className="redact-patterns">
+                {REDACT_PATTERNS.map((pattern) => (
+                  <button key={pattern} type="button" className="preset-btn" onClick={() => findAndMark({ pattern })}>
+                    {p.redact.patternNames[pattern]}
+                  </button>
+                ))}
+              </div>
+              <small className="field-hint">{p.redact.patternsHint}</small>
+            </div>
+            <p className="field-hint">{marked ? fill(p.redact.marked, { n: marked }) : p.redact.drawHint}</p>
+            {marked > 0 && (
+              <button type="button" className="text-btn" onClick={() => setRedactions([])}>
+                <TbEraser aria-hidden="true" /> {p.redact.clear}
+              </button>
+            )}
+            <div className="field-row field-row--tight">
+              <div className="field">
+                <label htmlFor="pdf-redact-color">{p.redact.color}</label>
+                <select
+                  id="pdf-redact-color"
+                  value={redact.color}
+                  onChange={(e) => setRedact((current) => ({ ...current, color: e.target.value }))}
+                >
+                  <option value="#000000">{p.redact.black}</option>
+                  <option value="#ffffff">{p.redact.white}</option>
+                </select>
+              </div>
+              <div className="field">
+                <label htmlFor="pdf-redact-dpi">{p.redact.quality}</label>
+                <select
+                  id="pdf-redact-dpi"
+                  value={redact.dpi}
+                  onChange={(e) => setRedact((current) => ({ ...current, dpi: Number(e.target.value) }))}
+                >
+                  {[150, 200, 300].map((dpi) => (
+                    <option key={dpi} value={dpi}>
+                      {dpi} DPI
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+            <p className="field-hint">{p.redact.how}</p>
+            {actionButtons(downloadPdf, { disabled: !marked })}
+          </>
+        );
+      }
+      case 'fill': {
+        const loadingForms = Object.values(forms).includes('loading');
+        const typed = textBoxes.filter((box) => box.text.trim() && pages.some((page) => page.key === box.pageKey)).length;
+        return (
+          <>
+            <p className="field-hint">
+              {loadingForms ? p.fill.reading : fieldCount ? fill(p.fill.fields, { n: fieldCount }) : p.fill.noFields}
+            </p>
+            <button
+              type="button"
+              className={`social-btn${addText ? ' social-btn--active' : ''}`}
+              aria-pressed={addText}
+              onClick={() => setAddText((on) => !on)}
+            >
+              <TbTextPlus aria-hidden="true" /> {addText ? p.fill.clickToPlace : p.fill.addText}
+            </button>
+            <RangeField
+              label={p.fill.size}
+              value={textStyle.size}
+              min={6}
+              max={36}
+              unit=" pt"
+              onChange={(size) => setTextStyle((current) => ({ ...current, size }))}
+            />
+            <div className="field field--inline">
+              <label htmlFor="pdf-fill-color">{p.fill.color}</label>
+              <input
+                id="pdf-fill-color"
+                type="color"
+                value={textStyle.color}
+                onChange={(e) => setTextStyle((current) => ({ ...current, color: e.target.value }))}
+              />
+            </div>
+            <p className="field-hint">{p.fill.hint}</p>
+            {actionButtons(downloadPdf, { disabled: !typed && !Object.keys(fieldValues).length })}
+          </>
+        );
+      }
       case 'ocr':
         return (
           <>
@@ -1467,7 +1720,7 @@ export default function PdfTools() {
               ))}
             </ul>
 
-            {tool === 'sign' ? (
+            {STAGE_TOOLS.includes(tool) ? (
               <div className="sign-area">
                 <div className="scan-toolbar">
                   <span className="scan-toolbar__label">
@@ -1488,7 +1741,50 @@ export default function PdfTools() {
                     />
                   </div>
                 </div>
-                {signPage && (
+                {signPage && tool === 'redact' && (
+                  <RedactStage
+                    pageUrl={stagePage?.key === signPage.key && stagePage.rotation === signPage.rotation ? stagePage.url : null}
+                    aspect={stagePage?.key === signPage.key ? stagePage.aspect : 0.707}
+                    boxes={redactions.filter((box) => box.pageKey === signPage.key)}
+                    color={redact.color}
+                    onAdd={(rect) => setRedactions((current) => [...current, { id: newId('r'), pageKey: signPage.key, ...rect }])}
+                    onChange={(id, patch) =>
+                      setRedactions((current) => current.map((box) => (box.id === id ? { ...box, ...patch } : box)))
+                    }
+                    onRemove={(id) => setRedactions((current) => current.filter((box) => box.id !== id))}
+                    labels={p.redact.stage}
+                  />
+                )}
+                {signPage && tool === 'fill' && (
+                  <FillStage
+                    pageUrl={stagePage?.key === signPage.key && stagePage.rotation === signPage.rotation ? stagePage.url : null}
+                    aspect={stagePage?.key === signPage.key ? stagePage.aspect : 0.707}
+                    widthPt={stagePage?.widthPt ?? A4_PT[0]}
+                    widgets={stageWidgets}
+                    values={valuesFor(signPage.sourceId)}
+                    onValue={(name, value) =>
+                      setFieldValues((current) => ({
+                        ...current,
+                        [signPage.sourceId]: { ...current[signPage.sourceId], [name]: value },
+                      }))
+                    }
+                    texts={textBoxes.filter((box) => box.pageKey === signPage.key)}
+                    addMode={addText}
+                    onAddText={(point) => {
+                      setTextBoxes((current) => [
+                        ...current,
+                        { id: newId('t'), pageKey: signPage.key, ...point, text: '', ...textStyle },
+                      ]);
+                      setAddText(false);
+                    }}
+                    onTextChange={(id, patch) =>
+                      setTextBoxes((current) => current.map((box) => (box.id === id ? { ...box, ...patch } : box)))
+                    }
+                    onTextRemove={(id) => setTextBoxes((current) => current.filter((box) => box.id !== id))}
+                    labels={p.fill.stage}
+                  />
+                )}
+                {signPage && tool === 'sign' && (
                   <SignStage
                     pageUrl={stagePage?.key === signPage.key && stagePage.rotation === signPage.rotation ? stagePage.url : null}
                     aspect={stagePage?.key === signPage.key ? stagePage.aspect : 0.707}
