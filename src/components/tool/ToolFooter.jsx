@@ -20,6 +20,16 @@ const CREDITS = {
     { name: 'exifr', url: 'https://github.com/MikeKovarik/exifr', license: 'MIT' },
     { name: 'libheif via heic-to', url: 'https://github.com/strukturag/libheif', license: 'LGPL-3.0' },
   ],
+  zxing: [
+    { name: 'zxing-cpp', url: 'https://github.com/zxing-cpp/zxing-cpp', license: 'Apache-2.0' },
+    { name: 'zxing-wasm', url: 'https://github.com/Sec-ant/zxing-wasm', license: 'MIT' },
+    { name: 'libheif via heic-to', url: 'https://github.com/strukturag/libheif', license: 'LGPL-3.0' },
+  ],
+  bwip: [
+    { name: 'bwip-js', url: 'https://github.com/metafloor/bwip-js', license: 'MIT' },
+    { name: 'zxing-cpp', url: 'https://github.com/zxing-cpp/zxing-cpp', license: 'Apache-2.0' },
+    { name: 'pdf-lib', url: 'https://github.com/cantoo-scribe/pdf-lib', license: 'MIT' },
+  ],
   tesseract: [
     { name: 'Tesseract.js', url: 'https://github.com/naptha/tesseract.js', license: 'Apache-2.0' },
     { name: 'libheif via heic-to', url: 'https://github.com/strukturag/libheif', license: 'LGPL-3.0' },

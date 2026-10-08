@@ -3,7 +3,7 @@
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Permissions-Policy: camera=(self), microphone=(), geolocation=(), payment=()
 
   # Cross-origin isolation, so ONNX Runtime's WASM backend can use threads
   # (SharedArrayBuffer). `credentialless` rather than `require-corp` keeps

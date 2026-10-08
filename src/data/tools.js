@@ -25,4 +25,6 @@ export const tools = [
   { id: 'pdf-tools', category: 'document', path: '/pdf-tools', version: '1.2.0' },
   { id: 'images-to-pdf', category: 'document', path: '/images-to-pdf', version: '1.0.0' },
   { id: 'qr-generator', category: 'utility', path: '/qr-generator', version: '1.0.0' },
+  { id: 'qr-scanner', category: 'utility', path: '/qr-scanner', version: '1.0.0' },
+  { id: 'barcode-generator', category: 'utility', path: '/barcode-generator', version: '1.0.0' },
 ];

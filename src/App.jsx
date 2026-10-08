@@ -18,6 +18,8 @@ import ImagesToPdf from './pages/tools/ImagesToPdf';
 import OcrTool from './pages/tools/OcrTool';
 import PdfTools from './pages/tools/PdfTools';
 import QrGenerator from './pages/tools/QrGenerator';
+import QrScanner from './pages/tools/QrScanner';
+import BarcodeGenerator from './pages/tools/BarcodeGenerator';
 import Home from './pages/Home';
 import NotFound from './pages/NotFound';
 import useI18n from './i18n/useI18n';
@@ -44,6 +46,8 @@ const PAGE_BY_KEY = {
   'image-metadata': ImageMetadata,
   ocr: OcrTool,
   'qr-generator': QrGenerator,
+  'qr-scanner': QrScanner,
+  'barcode-generator': BarcodeGenerator,
 };
 
 const PAGE_TRANSITION = { duration: 0.18, ease: [0.4, 0, 0.2, 1] };

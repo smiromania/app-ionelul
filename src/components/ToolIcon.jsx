@@ -1,8 +1,10 @@
 import {
   TbArrowsMinimize,
   TbBackground,
+  TbBarcode,
   TbBlur,
   TbIdBadge2,
+  TbLineScan,
   TbMapPinOff,
   TbFileInvoice,
   TbFileTypePdf,
@@ -29,6 +31,8 @@ const ICONS = {
   'pdf-tools': TbFiles,
   'images-to-pdf': TbFileTypePdf,
   'qr-generator': TbQrcode,
+  'qr-scanner': TbLineScan,
+  'barcode-generator': TbBarcode,
 };
 
 export default function ToolIcon({ id, ...props }) {
