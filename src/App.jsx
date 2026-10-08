@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, StaticRouter, useLocation } from 'react-r
 import { AnimatePresence, LazyMotion, m, useReducedMotion } from 'framer-motion';
 import Loading from './components/Loading';
 import Navbar from './components/Navbar';
+import RouteScroll from './components/RouteScroll';
 import Footer from './components/Footer';
 import Feedback from './pages/Feedback';
 import BackgroundRemover from './pages/tools/BackgroundRemover';
@@ -97,6 +98,7 @@ function AnimatedRoutes() {
       exit={{ opacity: 0, y: -offset }}
       transition={transition}
     >
+      <RouteScroll />
       {page}
     </MotionSection>
   );
