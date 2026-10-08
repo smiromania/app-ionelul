@@ -1,64 +1,47 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { TbPhotoUp } from 'react-icons/tb';
+import { TbCamera, TbPhotoUp } from 'react-icons/tb';
 import useI18n from '../../i18n/useI18n';
-import { HEIC_ACCEPT, isHeicFile, toBrowserImage } from './heic';
-
-const IMAGE_TYPES = ['image/png', 'image/jpeg', 'image/webp', 'image/avif', 'image/gif', 'image/bmp'];
+import useImageFiles, { IMAGE_ACCEPT } from './useImageFiles';
 
 /**
  * File input for images: click to browse, drag and drop, or paste from the
  * clipboard anywhere on the page while it's mounted. HEIC photos are converted
  * before `onFile` sees them (see ./heic.js).
+ *
+ * @param {object}   props
+ * @param {(file: File) => void} props.onFile  Called once per accepted file.
+ * @param {string}   [props.error]    Error from the tool itself, shown below.
+ * @param {boolean}  [props.multiple] Accept several files at once.
+ * @param {boolean}  [props.camera]   Also offer "Take a photo" (opens the rear
+ *   camera on phones; a normal file picker on desktop).
  */
-export default function Dropzone({ onFile, error }) {
+export default function Dropzone({ onFile, error, multiple = false, camera = false }) {
   const { t } = useI18n();
   const inputId = useId();
-  const inputRef = useRef(null);
   const [dragging, setDragging] = useState(false);
-  const [localError, setLocalError] = useState(null);
-  const [converting, setConverting] = useState(false);
-
-  const accept = async (file) => {
-    if (!file || converting) return;
-    const heic = isHeicFile(file);
-    if (!heic && !IMAGE_TYPES.includes(file.type)) {
-      setLocalError(t.tool.drop.invalid);
-      return;
-    }
-    setLocalError(null);
-    if (!heic) {
-      onFile(file);
-      return;
-    }
-    setConverting(true);
-    try {
-      onFile(await toBrowserImage(file));
-    } catch (error) {
-      console.error(error);
-      setLocalError(t.tool.drop.heicError);
-    } finally {
-      setConverting(false);
-    }
-  };
+  const { accept, converting, error: fileError } = useImageFiles(onFile);
+  const pick = (files) => accept(multiple ? files : [...files].slice(0, 1));
 
   // Paste works from anywhere on the page, not just with the zone focused.
-  const acceptRef = useRef(accept);
+  const pickRef = useRef(pick);
   useEffect(() => {
-    acceptRef.current = accept;
+    pickRef.current = pick;
   });
   useEffect(() => {
     const onPaste = (event) => {
-      const item = [...(event.clipboardData?.items ?? [])].find((i) => i.kind === 'file');
-      if (item) {
+      const files = [...(event.clipboardData?.items ?? [])]
+        .filter((item) => item.kind === 'file')
+        .map((item) => item.getAsFile());
+      if (files.length) {
         event.preventDefault();
-        acceptRef.current(item.getAsFile());
+        pickRef.current(files);
       }
     };
     window.addEventListener('paste', onPaste);
     return () => window.removeEventListener('paste', onPaste);
   }, []);
 
-  const message = localError ?? error;
+  const message = fileError ?? error;
 
   return (
     <div>
@@ -74,7 +57,7 @@ export default function Dropzone({ onFile, error }) {
         onDrop={(event) => {
           event.preventDefault();
           setDragging(false);
-          accept(event.dataTransfer.files[0]);
+          pick(event.dataTransfer.files);
         }}
       >
         <TbPhotoUp aria-hidden="true" className="dropzone__icon" />
@@ -84,24 +67,44 @@ export default function Dropzone({ onFile, error }) {
           </span>
         ) : (
           <>
-            <span className="dropzone__title">{t.tool.drop.title}</span>
+            <span className="dropzone__title">
+              {multiple ? t.tool.drop.titleMultiple : t.tool.drop.title}
+            </span>
             <span className="dropzone__hint">{t.tool.drop.hint}</span>
             <span className="dropzone__formats">{t.tool.drop.formats}</span>
           </>
         )}
         <input
-          ref={inputRef}
           id={inputId}
           type="file"
-          accept={[...IMAGE_TYPES, ...HEIC_ACCEPT].join(',')}
+          accept={IMAGE_ACCEPT}
+          multiple={multiple}
           disabled={converting}
           className="visually-hidden"
           onChange={(event) => {
-            accept(event.target.files[0]);
+            pick(event.target.files);
             event.target.value = '';
           }}
         />
       </label>
+
+      {camera && (
+        <label className="social-btn dropzone__camera">
+          <TbCamera aria-hidden="true" /> {t.tool.drop.camera}
+          <input
+            type="file"
+            accept="image/*"
+            capture="environment"
+            disabled={converting}
+            className="visually-hidden"
+            onChange={(event) => {
+              pick(event.target.files);
+              event.target.value = '';
+            }}
+          />
+        </label>
+      )}
+
       {message && (
         <p className="form-status form-status--error dropzone__error" role="alert">
           {message}
