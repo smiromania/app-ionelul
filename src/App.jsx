@@ -11,6 +11,9 @@ import EFactura from './pages/tools/EFactura';
 import ImageCompressor from './pages/tools/ImageCompressor';
 import ImageConverter from './pages/tools/ImageConverter';
 import ImageResizer from './pages/tools/ImageResizer';
+import ImageMetadata from './pages/tools/ImageMetadata';
+import BlurFaces from './pages/tools/BlurFaces';
+import PassportPhoto from './pages/tools/PassportPhoto';
 import ImagesToPdf from './pages/tools/ImagesToPdf';
 import OcrTool from './pages/tools/OcrTool';
 import PdfTools from './pages/tools/PdfTools';
@@ -36,6 +39,9 @@ const PAGE_BY_KEY = {
   'image-compressor': ImageCompressor,
   'image-resizer': ImageResizer,
   'image-converter': ImageConverter,
+  'passport-photo': PassportPhoto,
+  'blur-faces': BlurFaces,
+  'image-metadata': ImageMetadata,
   ocr: OcrTool,
   'qr-generator': QrGenerator,
 };

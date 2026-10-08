@@ -16,7 +16,10 @@
  *   lang/            "best_int" models for the OCR languages offered (~2-4 MB each,
  *                    fetched only when that language is picked)
  *
- * Runs before `dev` and `build` (see package.json). Both folders are
+ * public/mediapipe/  MediaPipe Tasks Vision (face detection and landmarks)
+ *   wasm/            SIMD and non-SIMD builds; the models live in public/models/
+ *
+ * Runs before `dev` and `build` (see package.json). These folders are
  * gitignored, so they always match the installed package versions.
  */
 import { cp, mkdir, readdir, rm } from 'node:fs/promises';
@@ -60,6 +63,18 @@ async function copyTesseract() {
   }
 }
 
+async function copyMediapipe() {
+  const dest = join(PUBLIC, 'mediapipe', 'wasm');
+  await rm(join(PUBLIC, 'mediapipe'), { recursive: true, force: true });
+  await mkdir(dest, { recursive: true });
+  const src = join(MODULES, '@mediapipe', 'tasks-vision', 'wasm');
+  for (const file of await readdir(src)) {
+    // The "module" variants are for ES-module workers, which we don't use.
+    if (/^vision_wasm(_nosimd)?_internal\.(js|wasm)$/.test(file)) await cp(join(src, file), join(dest, file));
+  }
+}
+
 await copyPdfjs();
 await copyTesseract();
-console.log('copied vendor assets to public/pdfjs/ and public/tesseract/');
+await copyMediapipe();
+console.log('copied vendor assets to public/pdfjs/, public/tesseract/ and public/mediapipe/');

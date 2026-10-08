@@ -3087,3 +3087,144 @@ a.tool-card:focus-visible {
     width: 100%;
   }
 }
+
+/* Passport photo */
+.passport-preview {
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+  padding: 1rem;
+}
+.passport-photo {
+  position: relative;
+  width: min(100%, 300px);
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--panel-border), 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+.passport-photo img,
+.passport-photo svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.passport-band {
+  fill: rgba(114, 197, 6, 0.22);
+}
+.passport-line {
+  stroke: var(--lime);
+  stroke-width: 0.25;
+  stroke-dasharray: 1 0.8;
+}
+.passport-line--center {
+  stroke: rgba(92, 207, 255, 0.7);
+}
+.passport-checks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 1rem;
+  font-size: 0.9rem;
+}
+.passport-checks li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.passport-checks li.ok svg {
+  color: var(--lime);
+}
+.passport-checks li.warn svg {
+  color: #f0b429;
+}
+.passport-checks span {
+  color: var(--text-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+/* Image metadata */
+.meta-view {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+  margin-top: 1.25rem;
+}
+.meta-thumb {
+  width: 100%;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--panel-border);
+}
+.meta-details {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+.meta-findings ul {
+  margin: 0.35rem 0 0;
+  padding-left: 1.1rem;
+}
+.meta-section {
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-md);
+  padding: 0.8rem 1rem;
+  background: var(--surface-sunken);
+}
+.meta-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+}
+.meta-section dl {
+  margin: 0;
+  display: grid;
+}
+.meta-row {
+  display: grid;
+  grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.3rem 0;
+  border-top: 1px solid var(--panel-border-soft);
+  font-size: 0.9rem;
+}
+.meta-row:first-child {
+  border-top: 0;
+}
+.meta-row dt {
+  color: var(--text-muted);
+}
+.meta-row dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.tab-section .meta-section p {
+  margin: 0.2rem 0;
+}
+.meta-coords {
+  font-family: var(--font-mono);
+}
+.meta-all summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.meta-all[open] summary {
+  margin-bottom: 0.5rem;
+}
+@media (max-width: 640px) {
+  .meta-view {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .meta-thumb {
+    max-width: 240px;
+  }
+  .meta-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.1rem;
+  }
+}

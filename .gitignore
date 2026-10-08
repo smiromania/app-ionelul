@@ -156,3 +156,4 @@ vite.config.ts.timestamp-*
 # Copied from node_modules by scripts/copy-vendor-assets.js
 public/pdfjs/
 public/tesseract/
+public/mediapipe/
