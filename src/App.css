@@ -1164,6 +1164,12 @@ a.tool-card:focus-visible {
     grid-template-columns: 1fr;
   }
 
+  /* Tools whose result is meaningless without its inputs (colour pickers):
+     on one column the inputs come first instead of below everything. */
+  .bgr-workspace--controls-first > .bgr-panel {
+    order: -1;
+  }
+
   .bgr-stage-wrap {
     position: static;
   }

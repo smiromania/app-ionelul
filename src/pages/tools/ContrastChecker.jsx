@@ -44,7 +44,7 @@ export default function ContrastChecker() {
     <section className="tab-section tab-section--wide tool-page">
       <ToolHeader tool={TOOL} lead={s.lead} />
 
-      <div className="bgr-workspace">
+      <div className="bgr-workspace bgr-workspace--controls-first">
         <div className="pdf-main">
           <div className="cc-preview" style={{ background: bgCss, color: fgCss }}>
             <p className="cc-preview__large">{s.preview.large}</p>
