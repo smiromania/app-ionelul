@@ -5,11 +5,15 @@ import {
   TbArrowLeft,
   TbArrowRight,
   TbArrowsDiagonalMinimize2,
+  TbChevronLeft,
+  TbChevronRight,
   TbCopy,
   TbCut,
   TbDownload,
   TbDroplet,
+  TbEraser,
   TbFilePlus,
+  TbFileTypeDocx,
   TbFiles,
   TbKey,
   TbListNumbers,
@@ -19,8 +23,10 @@ import {
   TbRotate2,
   TbRotateClockwise2,
   TbSelectAll,
+  TbSignature,
   TbSquarePlus,
   TbTags,
+  TbTextScan2,
   TbTrash,
   TbX,
 } from 'react-icons/tb';
@@ -28,11 +34,15 @@ import FileDrop from '../../components/tool/FileDrop';
 import RangeField from '../../components/tool/RangeField';
 import ToolHeader from '../../components/tool/ToolHeader';
 import { HEIC_ACCEPT, isHeicFile, toBrowserImage } from '../../components/tool/heic';
+import useImageFiles, { IMAGE_ACCEPT } from '../../components/tool/useImageFiles';
 import { tools } from '../../data/tools';
 import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
 import PageGrid from '../../tools/pdf/PageGrid';
+import SignStage from '../../tools/pdf/SignStage';
+import SignaturePad from '../../tools/pdf/SignaturePad';
+import { trimCanvas, typedSignature, uploadedSignature } from '../../tools/pdf/signature';
 import { chunk, parseRanges } from '../../tools/pdf/ranges';
 
 const TOOL = tools.find((tool) => tool.id === 'pdf-tools');
@@ -48,13 +58,20 @@ const TOOL_LIST = [
   { id: 'organize', icon: TbFiles },
   { id: 'split', icon: TbCut },
   { id: 'compress', icon: TbArrowsDiagonalMinimize2 },
+  { id: 'sign', icon: TbSignature },
   { id: 'watermark', icon: TbDroplet },
   { id: 'numbers', icon: TbListNumbers },
+  { id: 'ocr', icon: TbTextScan2 },
+  { id: 'word', icon: TbFileTypeDocx },
+  { id: 'images', icon: TbPhoto },
   { id: 'protect', icon: TbLock },
   { id: 'unlock', icon: TbLockOpen },
-  { id: 'images', icon: TbPhoto },
   { id: 'metadata', icon: TbTags },
 ];
+
+/** Size of the page shown while placing signatures. */
+const STAGE_SIZE = 1100;
+const OCR_LANGUAGES = ['eng+ron', 'eng', 'ron'];
 
 let nextId = 1;
 const newId = (prefix) => `${prefix}${nextId++}`;
@@ -103,6 +120,11 @@ function IconButton({ label, icon: Icon, onClick, disabled = false, danger = fal
       <span className="visually-hidden">{label}</span>
     </button>
   );
+}
+
+function dataUrlToBytes(url) {
+  const binary = atob(url.split(',')[1]);
+  return Uint8Array.from(binary, (c) => c.charCodeAt(0));
 }
 
 const fill = (text, values) => text.replace(/\{(\w+)\}/g, (match, key) => values[key] ?? match);
@@ -434,6 +456,16 @@ export default function PdfTools() {
   const [protect, setProtect] = useState({ password: '', confirm: '', printing: true, copying: false, modifying: false });
   const [images, setImages] = useState({ format: 'jpeg', dpi: 150, scope: 'all' });
   const [metadata, setMetadata] = useState({ title: '', author: '', subject: '', keywords: '' });
+  const [sign, setSign] = useState({ mode: 'draw', color: '#1d2a8a', pen: 6, typed: '', removeBackground: true });
+  const [signature, setSignature] = useState(null); // { png, url, aspect }
+  const [padSignal, setPadSignal] = useState(0);
+  const [stamps, setStamps] = useState([]); // { id, pageKey, png, url, x, y, w, h }
+  const [signIndex, setSignIndex] = useState(0);
+  const [stagePage, setStagePage] = useState(null); // { key, rotation, url, aspect }
+  const [ocr, setOcr] = useState({ languages: 'eng+ron', output: 'searchable', skipText: true });
+  const [ocrText, setOcrText] = useState('');
+  const [word, setWord] = useState({ mode: 'text', ocr: true, languages: 'eng+ron' });
+  const signatureFileRef = useRef(null);
 
   const visibleSources = Object.values(sources).filter(
     (source) => source.locked || pages.some((page) => page.sourceId === source.id),
@@ -464,6 +496,14 @@ export default function PdfTools() {
       const format = numbers.format === 'custom' ? numbers.custom : p.numbers.formats[numbers.format];
       edits.numbers = { ...numbers, format, start: Number(numbers.start) || 1, from: Math.max(1, Number(numbers.from) || 1) };
     }
+    if (id === 'sign') {
+      edits.stamps = new Map();
+      for (const stamp of stamps) {
+        if (!pages.some((page) => page.key === stamp.pageKey)) continue;
+        if (!edits.stamps.has(stamp.pageKey)) edits.stamps.set(stamp.pageKey, []);
+        edits.stamps.get(stamp.pageKey).push(stamp);
+      }
+    }
     if (id === 'protect') {
       edits.protect = {
         userPassword: protect.password,
@@ -492,6 +532,8 @@ export default function PdfTools() {
     protect: '-protected',
     unlock: '-unlocked',
     metadata: '',
+    sign: '-signed',
+    ocr: '-ocr',
   };
 
   async function run(task) {
@@ -516,7 +558,11 @@ export default function PdfTools() {
    * lossless rebuild or the rasterized version (text-only PDFs can grow).
    */
   async function produce() {
-    const { buildPdf, rasterizePdf } = await import('../../tools/pdf/build');
+    const { buildPdf, rasterizePdf, addOcrText } = await import('../../tools/pdf/build');
+    if (tool === 'ocr') {
+      const { built, results } = await recognizeWorkspace();
+      return { bytes: results.size ? await addOcrText(built, results) : built, recognized: results.size };
+    }
     const bytes = await buildPdf(pages, sourceMap(), editsFor(tool));
     if (tool !== 'compress' || compress.level === 'lossless') return { bytes };
     const raster = await rasterizePdf(bytes, compress.level, metadata);
@@ -525,7 +571,7 @@ export default function PdfTools() {
 
   const downloadPdf = () =>
     run(async () => {
-      const { bytes, kept } = await produce();
+      const { bytes, kept, recognized } = await produce();
       const name = `${base}${SUFFIX[tool] ?? ''}.pdf`;
       saveFile(bytes, name, 'application/pdf');
       if (tool === 'compress') {
@@ -537,6 +583,8 @@ export default function PdfTools() {
           change: change >= 0 ? `-${change}%` : `+${-change}%`,
         });
         setStatus({ ok: kept ? `${sizes} ${p.compress.kept}` : sizes });
+      } else if (tool === 'ocr') {
+        setStatus({ ok: `${fill(p.actions.done, { file: name })} ${fill(p.ocr.recognized, { n: recognized })}` });
       } else {
         setStatus({ ok: fill(p.actions.done, { file: name }) });
       }
@@ -598,6 +646,169 @@ export default function PdfTools() {
       setStatus({ ok: fill(p.actions.done, { file: files.length === 1 ? files[0].name : `${base}-images.zip` }) });
     });
 
+  /**
+   * OCR over the whole workspace, as it will be saved (rotations applied).
+   * Pages that already have a text layer are skipped unless asked otherwise;
+   * their text still goes into the plain-text output.
+   */
+  async function recognizeWorkspace() {
+    const { buildPdf } = await import('../../tools/pdf/build');
+    const { closePdf, openPdf, renderPage } = await import('../../tools/pdf/render');
+    const { OCR_DPI, createOcr, recognize } = await import('../../tools/pdf/ocr');
+    const built = await buildPdf(pages, sourceMap(), { metadata });
+    const doc = await openPdf(built);
+    const results = new Map();
+    const texts = [];
+    let worker = null;
+    let current = 0;
+    const progress = (fraction) =>
+      setBusy(fill(p.ocr.progress, { n: current + 1, total: doc.numPages, percent: Math.round(fraction * 100) }));
+    try {
+      for (let i = 0; i < doc.numPages; i++) {
+        current = i;
+        progress(0);
+        const page = await doc.getPage(i + 1);
+        const existing = (await page.getTextContent()).items.map((item) => item.str).join(' ').trim();
+        if (ocr.skipText && existing) {
+          texts.push(existing);
+          continue;
+        }
+        worker ??= await createOcr(ocr.languages, progress);
+        const canvas = await renderPage(doc, i, { dpi: OCR_DPI });
+        const result = await recognize(worker, canvas);
+        results.set(i, result);
+        texts.push(result.paragraphs.join('\n\n'));
+      }
+    } finally {
+      await worker?.terminate();
+      await closePdf(doc);
+    }
+    return { built, results, texts };
+  }
+
+  const downloadOcrText = () =>
+    run(async () => {
+      const { texts } = await recognizeWorkspace();
+      const text = texts
+        .map((pageText, i) => (texts.length > 1 ? `--- ${fill(p.ocr.pageLabel, { n: i + 1 })} ---\n\n${pageText}` : pageText))
+        .join('\n\n');
+      setOcrText(text);
+      saveFile(new Blob([text], { type: 'text/plain;charset=utf-8' }), `${base}.txt`, 'text/plain');
+      setStatus({ ok: fill(p.actions.done, { file: `${base}.txt` }) });
+    });
+
+  const downloadWord = () =>
+    run(async () => {
+      const { buildPdf } = await import('../../tools/pdf/build');
+      const { pdfToWord } = await import('../../tools/pdf/toWord');
+      const built = await buildPdf(pages, sourceMap(), { metadata });
+      const docx = await pdfToWord(built, {
+        ...word,
+        title: metadata.title || base,
+        onProgress: (done, total) => setBusy(fill(p.word.progress, { n: done + 1, total })),
+      });
+      saveFile(docx, `${base}.docx`, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+      setStatus({ ok: fill(p.actions.done, { file: `${base}.docx` }) });
+    });
+
+  // --- Signatures ----------------------------------------------------------------
+  function applySignatureCanvas(canvas) {
+    if (!canvas) {
+      setSignature(null);
+      return;
+    }
+    const url = canvas.toDataURL('image/png');
+    setSignature({ url, png: dataUrlToBytes(url), aspect: canvas.width / canvas.height });
+  }
+
+  const signatureUpload = useImageFiles(async (file) => {
+    signatureFileRef.current = file;
+    applySignatureCanvas(await uploadedSignature(file, sign.removeBackground));
+  });
+
+  // Typed signatures re-render as the name, colour or mode changes.
+  useEffect(() => {
+    if (tool !== 'sign' || sign.mode !== 'type') return undefined;
+    let cancelled = false;
+    const timer = setTimeout(async () => {
+      const canvas = sign.typed.trim() ? await typedSignature(sign.typed.trim(), sign.color) : null;
+      if (!cancelled) applySignatureCanvas(canvas);
+    }, 200);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [tool, sign.mode, sign.typed, sign.color]);
+
+  const signPage = pages[Math.min(signIndex, pages.length - 1)];
+
+  // Render the page being signed, as displayed (rotation included).
+  useEffect(() => {
+    if (tool !== 'sign' || !signPage) return undefined;
+    let cancelled = false;
+    (async () => {
+      let canvas;
+      const source = sources[signPage.sourceId];
+      if (signPage.index == null) {
+        const odd = signPage.rotation % 180 !== 0;
+        canvas = document.createElement('canvas');
+        canvas.width = odd ? 1100 : 778;
+        canvas.height = odd ? 778 : 1100;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      } else if (source.kind === 'image') {
+        const bitmap = await createImageBitmap(new Blob([source.bytes], { type: source.mime }));
+        const odd = signPage.rotation % 180 !== 0;
+        const scale = Math.min(1, STAGE_SIZE / Math.max(bitmap.width, bitmap.height));
+        canvas = document.createElement('canvas');
+        canvas.width = Math.round((odd ? bitmap.height : bitmap.width) * scale);
+        canvas.height = Math.round((odd ? bitmap.width : bitmap.height) * scale);
+        const ctx = canvas.getContext('2d');
+        ctx.translate(canvas.width / 2, canvas.height / 2);
+        ctx.rotate((signPage.rotation * Math.PI) / 180);
+        ctx.drawImage(bitmap, (-bitmap.width * scale) / 2, (-bitmap.height * scale) / 2, bitmap.width * scale, bitmap.height * scale);
+        bitmap.close();
+      } else {
+        const { renderPage } = await import('../../tools/pdf/render');
+        canvas = await renderPage(docsRef.current.get(signPage.sourceId), signPage.index, {
+          maxSize: STAGE_SIZE,
+          rotation: signPage.rotation,
+        });
+      }
+      if (!cancelled) {
+        setStagePage({
+          key: signPage.key,
+          rotation: signPage.rotation,
+          url: canvas.toDataURL('image/jpeg', 0.85),
+          aspect: canvas.width / canvas.height,
+        });
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [tool, signPage, sources]);
+
+  function placeSignature() {
+    if (!signature || !stagePage) return;
+    const w = 0.3;
+    const h = (w * stagePage.aspect) / signature.aspect;
+    setStamps((current) => [
+      ...current,
+      {
+        id: newId('sig'),
+        pageKey: stagePage.key,
+        png: signature.png,
+        url: signature.url,
+        x: 0.5 - w / 2,
+        y: Math.min(1 - h, 0.72),
+        w,
+        h,
+      },
+    ]);
+  }
+
   // --- Render --------------------------------------------------------------------
   const groups = tool === 'split' ? splitGroups() : null;
   const protectError =
@@ -607,7 +818,9 @@ export default function PdfTools() {
         ? p.protect.mismatch
         : null;
   const protectReady = protect.password.length >= 4 && protect.confirm === protect.password;
-  const canApply = ['compress', 'watermark', 'numbers', 'metadata'].includes(tool);
+  const canApply =
+    ['compress', 'watermark', 'numbers', 'metadata', 'sign'].includes(tool) ||
+    (tool === 'ocr' && ocr.output === 'searchable');
 
   const actionButtons = (primary, { disabled = false, label = p.actions.download } = {}) => (
     <div className="tool-actions">
@@ -940,6 +1153,231 @@ export default function PdfTools() {
             {actionButtons(downloadPdf)}
           </>
         );
+      case 'sign': {
+        const placed = stamps.filter((stamp) => pages.some((page) => page.key === stamp.pageKey)).length;
+        return (
+          <>
+            <div className="segmented" role="radiogroup" aria-label={p.sign.method}>
+              {['draw', 'type', 'upload'].map((mode) => (
+                <label key={mode} className={sign.mode === mode ? 'active' : ''}>
+                  <input
+                    type="radio"
+                    name="pdf-sign-mode"
+                    value={mode}
+                    checked={sign.mode === mode}
+                    onChange={() => {
+                      setSign((current) => ({ ...current, mode }));
+                      setSignature(null);
+                      setPadSignal((n) => n + 1);
+                    }}
+                    className="visually-hidden"
+                  />
+                  {p.sign[mode]}
+                </label>
+              ))}
+            </div>
+            {sign.mode === 'draw' && (
+              <>
+                <SignaturePad
+                  color={sign.color}
+                  width={sign.pen}
+                  clearSignal={padSignal}
+                  label={p.sign.padLabel}
+                  onChange={(canvas, hasInk) => applySignatureCanvas(hasInk ? trimCanvas(canvas) : null)}
+                />
+                <div className="sign-row">
+                  <button type="button" className="text-btn" onClick={() => setPadSignal((n) => n + 1)}>
+                    <TbEraser aria-hidden="true" /> {p.sign.clear}
+                  </button>
+                  <RangeField
+                    label={p.sign.pen}
+                    value={sign.pen}
+                    min={2}
+                    max={14}
+                    onChange={(pen) => setSign((current) => ({ ...current, pen }))}
+                  />
+                </div>
+              </>
+            )}
+            {sign.mode === 'type' && (
+              <div className="field">
+                <label htmlFor="pdf-sign-name">{p.sign.name}</label>
+                <input
+                  id="pdf-sign-name"
+                  value={sign.typed}
+                  placeholder={p.sign.namePlaceholder}
+                  onChange={(e) => setSign((current) => ({ ...current, typed: e.target.value }))}
+                />
+              </div>
+            )}
+            {sign.mode === 'upload' && (
+              <>
+                <label className="social-btn qr-logo-btn">
+                  <TbSignature aria-hidden="true" /> {p.sign.uploadButton}
+                  <input
+                    type="file"
+                    accept={IMAGE_ACCEPT}
+                    className="visually-hidden"
+                    onChange={(event) => {
+                      signatureUpload.accept(event.target.files);
+                      event.target.value = '';
+                    }}
+                  />
+                </label>
+                <label className="check-field">
+                  <input
+                    type="checkbox"
+                    checked={sign.removeBackground}
+                    onChange={async (e) => {
+                      const removeBackground = e.target.checked;
+                      setSign((current) => ({ ...current, removeBackground }));
+                      if (signatureFileRef.current) {
+                        applySignatureCanvas(await uploadedSignature(signatureFileRef.current, removeBackground));
+                      }
+                    }}
+                  />
+                  {p.sign.removeBackground}
+                </label>
+              </>
+            )}
+            {sign.mode !== 'upload' && (
+              <div className="field field--inline">
+                <label htmlFor="pdf-sign-color">{p.sign.color}</label>
+                <input
+                  id="pdf-sign-color"
+                  type="color"
+                  value={sign.color}
+                  onChange={(e) => setSign((current) => ({ ...current, color: e.target.value }))}
+                />
+              </div>
+            )}
+            {signature && (
+              <div className="sign-preview">
+                <img src={signature.url} alt={p.sign.preview} />
+              </div>
+            )}
+            <button type="button" className="social-btn" onClick={placeSignature} disabled={!signature || !stagePage}>
+              <TbSignature aria-hidden="true" /> {p.sign.place}
+            </button>
+            <p className="field-hint">{placed ? fill(p.sign.placed, { n: placed }) : p.sign.hint}</p>
+            {actionButtons(downloadPdf, { disabled: !placed })}
+          </>
+        );
+      }
+      case 'ocr':
+        return (
+          <>
+            <p className="field-hint">{p.ocr.intro}</p>
+            <div className="field">
+              <label htmlFor="pdf-ocr-lang">{p.ocr.language}</label>
+              <select
+                id="pdf-ocr-lang"
+                value={ocr.languages}
+                onChange={(e) => setOcr((current) => ({ ...current, languages: e.target.value }))}
+              >
+                {OCR_LANGUAGES.map((value) => (
+                  <option key={value} value={value}>
+                    {p.ocr.languages[value]}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="choice-list" role="radiogroup" aria-label={p.ocr.output}>
+              {['searchable', 'text'].map((output) => (
+                <label key={output} className={`choice${ocr.output === output ? ' active' : ''}`}>
+                  <input
+                    type="radio"
+                    name="pdf-ocr-output"
+                    value={output}
+                    checked={ocr.output === output}
+                    onChange={() => setOcr((current) => ({ ...current, output }))}
+                  />
+                  <span>
+                    <strong>{p.ocr[output]}</strong>
+                    <small>{p.ocr[`${output}Hint`]}</small>
+                  </span>
+                </label>
+              ))}
+            </div>
+            <label className="check-field">
+              <input
+                type="checkbox"
+                checked={ocr.skipText}
+                onChange={(e) => setOcr((current) => ({ ...current, skipText: e.target.checked }))}
+              />
+              {p.ocr.skipText}
+            </label>
+            <p className="field-hint">{p.ocr.firstRun}</p>
+            {ocr.output === 'searchable'
+              ? actionButtons(downloadPdf)
+              : actionButtons(downloadOcrText, { label: p.ocr.downloadText })}
+            {ocr.output === 'text' && ocrText && (
+              <div className="field">
+                <label htmlFor="pdf-ocr-result">{p.ocr.result}</label>
+                <textarea id="pdf-ocr-result" rows={8} readOnly value={ocrText} />
+                <button
+                  type="button"
+                  className="text-btn"
+                  onClick={() => navigator.clipboard?.writeText(ocrText).then(() => setStatus({ ok: p.ocr.copied }))}
+                >
+                  <TbCopy aria-hidden="true" /> {p.ocr.copy}
+                </button>
+              </div>
+            )}
+          </>
+        );
+      case 'word':
+        return (
+          <>
+            <div className="choice-list" role="radiogroup" aria-label={p.word.mode}>
+              {['text', 'image'].map((mode) => (
+                <label key={mode} className={`choice${word.mode === mode ? ' active' : ''}`}>
+                  <input
+                    type="radio"
+                    name="pdf-word-mode"
+                    value={mode}
+                    checked={word.mode === mode}
+                    onChange={() => setWord((current) => ({ ...current, mode }))}
+                  />
+                  <span>
+                    <strong>{p.word[mode]}</strong>
+                    <small>{p.word[`${mode}Hint`]}</small>
+                  </span>
+                </label>
+              ))}
+            </div>
+            {word.mode === 'text' && (
+              <>
+                <label className="check-field">
+                  <input
+                    type="checkbox"
+                    checked={word.ocr}
+                    onChange={(e) => setWord((current) => ({ ...current, ocr: e.target.checked }))}
+                  />
+                  {p.word.ocr}
+                </label>
+                {word.ocr && (
+                  <div className="field">
+                    <label htmlFor="pdf-word-lang">{p.ocr.language}</label>
+                    <select
+                      id="pdf-word-lang"
+                      value={word.languages}
+                      onChange={(e) => setWord((current) => ({ ...current, languages: e.target.value }))}
+                    >
+                      {OCR_LANGUAGES.map((value) => (
+                        <option key={value} value={value}>
+                          {p.ocr.languages[value]}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                )}
+                <p className="field-hint">{p.word.limits}</p>
+              </>
+            )}
+            {actionButtons(downloadWord, { label: p.word.download })}
+          </>
+        );
       default:
         return null;
     }
@@ -1029,79 +1467,117 @@ export default function PdfTools() {
               ))}
             </ul>
 
-            <div className="pdf-toolbar" role="toolbar" aria-label={p.toolbar.add}>
-              <label className="social-btn pdf-toolbar__add" aria-busy={loading}>
-                <TbFilePlus aria-hidden="true" /> {loading ? p.drop.loading : p.toolbar.add}
-                <input
-                  type="file"
-                  accept={ACCEPT}
-                  multiple
-                  disabled={loading}
-                  className="visually-hidden"
-                  onChange={(event) => {
-                    addFiles([...event.target.files]);
-                    event.target.value = '';
-                  }}
-                />
-              </label>
-              <button
-                type="button"
-                className="icon-btn"
-                title={selected.size === pages.length && pages.length ? p.toolbar.selectNone : p.toolbar.selectAll}
-                onClick={() =>
-                  setSelected(selected.size === pages.length ? new Set() : new Set(pages.map((page) => page.key)))
-                }
-              >
-                <TbSelectAll aria-hidden="true" />
-                <span className="visually-hidden">
-                  {selected.size === pages.length && pages.length ? p.toolbar.selectNone : p.toolbar.selectAll}
-                </span>
-              </button>
-              <IconButton label={p.toolbar.rotateLeft} icon={TbRotate2} disabled={!selected.size} onClick={() => rotate(selectedKeys(), -90)} />
-              <IconButton label={p.toolbar.rotateRight} icon={TbRotateClockwise2} disabled={!selected.size} onClick={() => rotate(selectedKeys(), 90)} />
-              <IconButton label={p.toolbar.moveLeft} icon={TbArrowLeft} disabled={!selected.size} onClick={() => move(-1)} />
-              <IconButton label={p.toolbar.moveRight} icon={TbArrowRight} disabled={!selected.size} onClick={() => move(1)} />
-              <IconButton label={p.toolbar.duplicate} icon={TbCopy} disabled={!selected.size} onClick={() => duplicate(selectedKeys())} />
-              <IconButton label={p.toolbar.remove} icon={TbTrash} disabled={!selected.size} onClick={() => remove(selectedKeys())} danger />
-              <button type="button" className="icon-btn" title={p.toolbar.blank} onClick={insertBlank}>
-                <TbSquarePlus aria-hidden="true" />
-                <span className="visually-hidden">{p.toolbar.blank}</span>
-              </button>
-              <button
-                type="button"
-                className="icon-btn"
-                title={p.toolbar.undo}
-                disabled={!canUndo}
-                onClick={undo}
-              >
-                <TbArrowBackUp aria-hidden="true" />
-                <span className="visually-hidden">{p.toolbar.undo}</span>
-              </button>
-              {selected.size > 0 && (
-                <span className="pdf-toolbar__count">{fill(p.toolbar.selected, { n: selected.size })}</span>
+            {tool === 'sign' ? (
+              <div className="sign-area">
+                <div className="scan-toolbar">
+                  <span className="scan-toolbar__label">
+                    {signPage && fill(p.sign.pageOf, { n: Math.min(signIndex, pages.length - 1) + 1, total: pages.length })}
+                  </span>
+                  <div className="scan-toolbar__actions">
+                    <IconButton
+                      label={p.sign.prev}
+                      icon={TbChevronLeft}
+                      disabled={signIndex <= 0}
+                      onClick={() => setSignIndex((i) => Math.max(0, Math.min(i, pages.length - 1) - 1))}
+                    />
+                    <IconButton
+                      label={p.sign.next}
+                      icon={TbChevronRight}
+                      disabled={signIndex >= pages.length - 1}
+                      onClick={() => setSignIndex((i) => Math.min(pages.length - 1, i + 1))}
+                    />
+                  </div>
+                </div>
+                {signPage && (
+                  <SignStage
+                    pageUrl={stagePage?.key === signPage.key && stagePage.rotation === signPage.rotation ? stagePage.url : null}
+                    aspect={stagePage?.key === signPage.key ? stagePage.aspect : 0.707}
+                    stamps={stamps.filter((stamp) => stamp.pageKey === signPage.key)}
+                    onMove={(id, rect) =>
+                      setStamps((current) => current.map((stamp) => (stamp.id === id ? { ...stamp, ...rect } : stamp)))
+                    }
+                    onRemove={(id) => setStamps((current) => current.filter((stamp) => stamp.id !== id))}
+                    labels={p.sign.stage}
+                  />
+                )}
+              </div>
+            ) : (
+              <>
+              <div className="pdf-toolbar" role="toolbar" aria-label={p.toolbar.add}>
+                <label className="social-btn pdf-toolbar__add" aria-busy={loading}>
+                  <TbFilePlus aria-hidden="true" /> {loading ? p.drop.loading : p.toolbar.add}
+                  <input
+                    type="file"
+                    accept={ACCEPT}
+                    multiple
+                    disabled={loading}
+                    className="visually-hidden"
+                    onChange={(event) => {
+                      addFiles([...event.target.files]);
+                      event.target.value = '';
+                    }}
+                  />
+                </label>
+                <button
+                  type="button"
+                  className="icon-btn"
+                  title={selected.size === pages.length && pages.length ? p.toolbar.selectNone : p.toolbar.selectAll}
+                  onClick={() =>
+                    setSelected(selected.size === pages.length ? new Set() : new Set(pages.map((page) => page.key)))
+                  }
+                >
+                  <TbSelectAll aria-hidden="true" />
+                  <span className="visually-hidden">
+                    {selected.size === pages.length && pages.length ? p.toolbar.selectNone : p.toolbar.selectAll}
+                  </span>
+                </button>
+                <IconButton label={p.toolbar.rotateLeft} icon={TbRotate2} disabled={!selected.size} onClick={() => rotate(selectedKeys(), -90)} />
+                <IconButton label={p.toolbar.rotateRight} icon={TbRotateClockwise2} disabled={!selected.size} onClick={() => rotate(selectedKeys(), 90)} />
+                <IconButton label={p.toolbar.moveLeft} icon={TbArrowLeft} disabled={!selected.size} onClick={() => move(-1)} />
+                <IconButton label={p.toolbar.moveRight} icon={TbArrowRight} disabled={!selected.size} onClick={() => move(1)} />
+                <IconButton label={p.toolbar.duplicate} icon={TbCopy} disabled={!selected.size} onClick={() => duplicate(selectedKeys())} />
+                <IconButton label={p.toolbar.remove} icon={TbTrash} disabled={!selected.size} onClick={() => remove(selectedKeys())} danger />
+                <button type="button" className="icon-btn" title={p.toolbar.blank} onClick={insertBlank}>
+                  <TbSquarePlus aria-hidden="true" />
+                  <span className="visually-hidden">{p.toolbar.blank}</span>
+                </button>
+                <button
+                  type="button"
+                  className="icon-btn"
+                  title={p.toolbar.undo}
+                  disabled={!canUndo}
+                  onClick={undo}
+                >
+                  <TbArrowBackUp aria-hidden="true" />
+                  <span className="visually-hidden">{p.toolbar.undo}</span>
+                </button>
+                {selected.size > 0 && (
+                  <span className="pdf-toolbar__count">{fill(p.toolbar.selected, { n: selected.size })}</span>
+                )}
+              </div>
+              <p className="field-hint">{p.toolbar.hint}</p>
+              {fileErrors.length > 0 && (
+                <p className="form-status form-status--error" role="alert">
+                  {fileErrors.join(' ')}
+                </p>
               )}
-            </div>
-            <p className="field-hint">{p.toolbar.hint}</p>
-            {fileErrors.length > 0 && (
-              <p className="form-status form-status--error" role="alert">
-                {fileErrors.join(' ')}
-              </p>
-            )}
 
-            <PageGrid
-              pages={pages}
-              sources={sources}
-              thumbs={thumbs}
-              selected={selected}
-              onVisible={requestThumb}
-              onToggle={toggle}
-              onRotate={(page) => rotate([page.key], 90)}
-              onRemove={(page) => remove([page.key])}
-              onReorder={reorder}
-              onFiles={addFiles}
-              onKeyDown={onGridKey}
-              t={p}
-            />
+              <PageGrid
+                pages={pages}
+                sources={sources}
+                thumbs={thumbs}
+                selected={selected}
+                onVisible={requestThumb}
+                onToggle={toggle}
+                onRotate={(page) => rotate([page.key], 90)}
+                onRemove={(page) => remove([page.key])}
+                onReorder={reorder}
+                onFiles={addFiles}
+                onKeyDown={onGridKey}
+                t={p}
+              />
+              </>
+            )}
           </div>
 
           <div className="bgr-panel">

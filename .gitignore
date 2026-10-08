@@ -153,5 +153,6 @@ vite.config.ts.timestamp-*
 .ssr/
 .wrangler/
 
-# Copied from pdfjs-dist by scripts/copy-pdfjs-assets.js
+# Copied from node_modules by scripts/copy-vendor-assets.js
 public/pdfjs/
+public/tesseract/

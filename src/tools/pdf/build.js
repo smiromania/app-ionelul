@@ -134,6 +134,61 @@ function drawPageNumber(page, font, nb, number, total) {
   drawCentered(page, frame, text, { cx, cy, font, size: nb.size, color: hexToRgb(nb.color), opacity: 1 });
 }
 
+/** Draws an image given in visual page fractions (top-left origin), upright as displayed. */
+function drawStamp(page, image, { x, y, w, h }) {
+  const frame = visualFrame(page);
+  const width = w * frame.width;
+  const height = h * frame.height;
+  const start = frame.toUser(x * frame.width, frame.height - (y + h) * frame.height);
+  page.drawImage(image, { x: start.x, y: start.y, width, height, rotate: degrees(frame.angle(0)) });
+}
+
+/**
+ * Adds an invisible, selectable text layer from OCR results, so scanned
+ * pages become searchable without changing how they look.
+ *
+ * @param {Uint8Array} bytes  Unencrypted PDF.
+ * @param {Map<number, { width: number, height: number, lines: Array }>} results
+ *   Page index -> OCR result; boxes are pixels of the page rendered as displayed.
+ */
+export async function addOcrText(bytes, results) {
+  const doc = await PDFDocument.load(bytes, { updateMetadata: false });
+  doc.registerFontkit(fontkit);
+  const font = await doc.embedFont(await loadFont(), { subset: false });
+  const pages = doc.getPages();
+  for (const [index, result] of results) {
+    const page = pages[index];
+    const frame = visualFrame(page);
+    const sx = frame.width / result.width;
+    const sy = frame.height / result.height;
+    for (const line of result.lines) {
+      for (const word of line.words) {
+        const { x0, y0, x1, y1 } = word.bbox;
+        const boxWidth = (x1 - x0) * sx;
+        const boxHeight = (y1 - y0) * sy;
+        let size;
+        try {
+          // Size the text so its width matches the word on the page; that is
+          // what makes selections line up with what the reader sees.
+          size = boxWidth / font.widthOfTextAtSize(word.text, 1);
+        } catch {
+          continue; // a glyph the font can't encode
+        }
+        if (!Number.isFinite(size) || size <= 0) continue;
+        size = Math.min(size, boxHeight * 1.6);
+        // Baseline sits a little above the bottom of the box (descenders).
+        const start = frame.toUser(x0 * sx, frame.height - y1 * sy + boxHeight * 0.18);
+        try {
+          page.drawText(word.text, { x: start.x, y: start.y, size, font, opacity: 0, rotate: degrees(frame.angle(0)) });
+        } catch {
+          // Skip words with characters outside the font.
+        }
+      }
+    }
+  }
+  return doc.save({ useObjectStreams: true });
+}
+
 /** Loads each PDF source at most once per build. */
 function sourceLoader(sources) {
   const cache = new Map();
@@ -162,6 +217,8 @@ function sourceLoader(sources) {
  * @param {object} [edits.numbers]     see drawPageNumber
  * @param {object} [edits.metadata]    { title, author, subject, keywords }
  * @param {object} [edits.protect]     { userPassword, ownerPassword, permissions }
+ * @param {Map<string, Array>} [edits.stamps]  page key -> [{ png: Uint8Array, x, y, w, h }]
+ *   Images (signatures) in visual page fractions, origin top-left.
  * @returns {Promise<Uint8Array>}
  */
 export async function buildPdf(pages, sources, edits = {}) {
@@ -231,6 +288,17 @@ export async function buildPdf(pages, sources, edits = {}) {
         drawPageNumber(pdfPage, font, nb, nb.start + i + 1 - nb.from, nb.start + total - nb.from);
       }
     });
+  }
+
+  if (edits.stamps?.size) {
+    const images = new Map();
+    const outPages = out.getPages();
+    for (const [i, page] of pages.entries()) {
+      for (const stamp of edits.stamps.get(page.key) ?? []) {
+        if (!images.has(stamp.png)) images.set(stamp.png, await out.embedPng(stamp.png));
+        drawStamp(outPages[i], images.get(stamp.png), stamp);
+      }
+    }
   }
 
   const meta = edits.metadata ?? {};

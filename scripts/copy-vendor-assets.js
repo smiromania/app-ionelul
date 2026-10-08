@@ -1,0 +1,61 @@
+/**
+ * Copies runtime files that libraries fetch on demand into public/, so they
+ * are served from this origin (the CSP only allows 'self' for most of them)
+ * and documents never depend on a third-party CDN:
+ *
+ * public/pdfjs/      PDF.js
+ *   cmaps/           character maps for CJK and other non-embedded fonts
+ *   standard_fonts/  the 14 standard PDF fonts, for files that don't embed them
+ *   wasm/            JPEG 2000 / JBIG2 decoders and colour management
+ *   iccs/            colour profiles
+ *   (quickjs, the scripting engine, is skipped: PDF JavaScript never runs)
+ *
+ * public/tesseract/  Tesseract.js OCR
+ *   worker.min.js    the OCR worker
+ *   core/            LSTM engine builds (relaxed SIMD, SIMD, plain; the worker picks one)
+ *   lang/            English and Romanian "best_int" models (~3 and ~2 MB)
+ *
+ * Runs before `dev` and `build` (see package.json). Both folders are
+ * gitignored, so they always match the installed package versions.
+ */
+import { cp, mkdir, readdir, rm } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const MODULES = join(ROOT, 'node_modules');
+const PUBLIC = join(ROOT, 'public');
+
+async function copyPdfjs() {
+  const src = join(MODULES, 'pdfjs-dist');
+  const dest = join(PUBLIC, 'pdfjs');
+  await rm(dest, { recursive: true, force: true });
+  for (const dir of ['cmaps', 'standard_fonts', 'wasm', 'iccs']) {
+    await cp(join(src, dir), join(dest, dir), { recursive: true, filter: (path) => !/quickjs/i.test(path) });
+  }
+  await cp(join(src, 'LICENSE'), join(dest, 'LICENSE'));
+}
+
+async function copyTesseract() {
+  const dest = join(PUBLIC, 'tesseract');
+  await rm(dest, { recursive: true, force: true });
+  await mkdir(join(dest, 'core'), { recursive: true });
+  await mkdir(join(dest, 'lang'), { recursive: true });
+
+  await cp(join(MODULES, 'tesseract.js', 'dist', 'worker.min.js'), join(dest, 'worker.min.js'));
+  await cp(join(MODULES, 'tesseract.js', 'LICENSE.md'), join(dest, 'LICENSE.md'));
+
+  const core = join(MODULES, 'tesseract.js-core');
+  for (const file of await readdir(core)) {
+    if (/^tesseract-core(-simd|-relaxedsimd)?-lstm\.(js|wasm|wasm\.js)$/.test(file)) await cp(join(core, file), join(dest, 'core', file));
+  }
+
+  for (const lang of ['eng', 'ron']) {
+    const file = `${lang}.traineddata.gz`;
+    await cp(join(MODULES, '@tesseract.js-data', lang, '4.0.0_best_int', file), join(dest, 'lang', file));
+  }
+}
+
+await copyPdfjs();
+await copyTesseract();
+console.log('copied vendor assets to public/pdfjs/ and public/tesseract/');

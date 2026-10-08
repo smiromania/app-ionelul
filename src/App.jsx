@@ -7,6 +7,7 @@ import Footer from './components/Footer';
 import Feedback from './pages/Feedback';
 import BackgroundRemover from './pages/tools/BackgroundRemover';
 import DocumentScanner from './pages/tools/DocumentScanner';
+import ImagesToPdf from './pages/tools/ImagesToPdf';
 import PdfTools from './pages/tools/PdfTools';
 import QrGenerator from './pages/tools/QrGenerator';
 import Home from './pages/Home';
@@ -25,6 +26,7 @@ const PAGE_BY_KEY = {
   'background-remover': BackgroundRemover,
   'document-scanner': DocumentScanner,
   'pdf-tools': PdfTools,
+  'images-to-pdf': ImagesToPdf,
   'qr-generator': QrGenerator,
 };
 

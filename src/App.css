@@ -1872,6 +1872,115 @@ a.tool-card:focus-visible {
   }
 }
 
+/* --- PDF tools: signing --- */
+.sign-area {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sign-stage {
+  position: relative;
+  width: min(100%, calc(72vh * var(--stage-aspect, 0.707)));
+  max-width: 100%;
+  margin-inline: auto;
+  background: #fff;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+  user-select: none;
+  touch-action: none;
+}
+
+.sign-stage > img,
+.sign-stage > .pdf-page__loading {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.sign-stamp {
+  position: absolute;
+  cursor: move;
+  outline: 1.5px dashed var(--lime);
+  outline-offset: 2px;
+  touch-action: none;
+}
+
+.sign-stamp:focus-visible {
+  outline-style: solid;
+  outline-width: 2px;
+}
+
+.sign-stamp img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.sign-stamp__remove {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  color: #fff;
+  background: #c62828;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.sign-stamp__resize {
+  position: absolute;
+  right: -7px;
+  bottom: -7px;
+  width: 14px;
+  height: 14px;
+  background: var(--lime);
+  border: 2px solid #fff;
+  border-radius: 3px;
+  cursor: nwse-resize;
+}
+
+.signature-pad {
+  width: 100%;
+  aspect-ratio: 3 / 1;
+  background: #fff;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--panel-border);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.sign-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.sign-row .range-field {
+  flex: 1;
+}
+
+.sign-preview {
+  display: grid;
+  place-items: center;
+  padding: 0.75rem;
+  background: #fff;
+  border-radius: var(--radius-md);
+}
+
+.sign-preview img {
+  max-height: 70px;
+  max-width: 100%;
+}
+
+.pdf-tools-grid .pdf-tool-btn span {
+  overflow-wrap: anywhere;
+}
+
 /* --- QR code generator --- */
 .qr-workspace {
   display: grid;
