@@ -6,6 +6,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Feedback from './pages/Feedback';
 import BackgroundRemover from './pages/tools/BackgroundRemover';
+import DocumentScanner from './pages/tools/DocumentScanner';
 import Home from './pages/Home';
 import NotFound from './pages/NotFound';
 import useI18n from './i18n/useI18n';
@@ -20,6 +21,7 @@ const PAGE_BY_KEY = {
   home: Home,
   feedback: Feedback,
   'background-remover': BackgroundRemover,
+  'document-scanner': DocumentScanner,
 };
 
 const PAGE_TRANSITION = { duration: 0.18, ease: [0.4, 0, 0.2, 1] };
