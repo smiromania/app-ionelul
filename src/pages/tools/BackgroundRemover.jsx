@@ -304,7 +304,11 @@ export default function BackgroundRemover() {
           <div className="bgr-stage-wrap">
             <div
               className={`bgr-stage${tool === 'compare' ? '' : ' bgr-stage--paint'}`}
-              style={{ '--split': `${split}%`, aspectRatio: `${image.preview.width} / ${image.preview.height}` }}
+              style={{
+                '--split': `${split}%`,
+                '--aspect': image.preview.width / image.preview.height,
+                aspectRatio: `${image.preview.width} / ${image.preview.height}`,
+              }}
             >
               <canvas ref={originalRef} className="bgr-stage__original" aria-label={s.view.original} />
               <canvas ref={resultRef} className="bgr-stage__result" aria-label={s.view.result} />
