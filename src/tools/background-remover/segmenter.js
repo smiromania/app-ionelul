@@ -34,12 +34,15 @@ export function createSegmenter({ onProgress, onReady }) {
   });
 
   return {
-    /** @returns {Promise<{width: number, height: number, mask: Uint8Array}>} */
-    segment(blob) {
+    /**
+     * @param {ImageData} image  Transferred: unusable by the caller afterwards.
+     * @returns {Promise<{width: number, height: number, mask: Uint8Array}>}
+     */
+    segment(image) {
       const id = nextId++;
       return new Promise((resolve, reject) => {
         pending.set(id, { resolve, reject });
-        worker.postMessage({ type: 'segment', id, blob });
+        worker.postMessage({ type: 'segment', id, image }, [image.data.buffer]);
       });
     },
     terminate() {

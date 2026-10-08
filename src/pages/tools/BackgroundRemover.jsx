@@ -25,6 +25,8 @@ const TOOL = tools.find((tool) => tool.id === 'background-remover');
 const MAX_MEGAPIXELS = 50;
 /** Longest side of the on-screen preview; the download is always full size. */
 const PREVIEW_MAX = 1280;
+/** Model input size. A full-size phone photo in the worker crashed mobile tabs. */
+const MODEL_INPUT = 1024;
 /** Approximate model download, for the first-run notice. */
 const MODEL_MB = 45;
 const SIZES = [100, 75, 50, 25];
@@ -111,7 +113,10 @@ export default function BackgroundRemover() {
       bitmap.close();
 
       const segmenter = await getSegmenter();
-      const result = await segmenter.segment(file);
+      const input = rasterize(full, MODEL_INPUT, MODEL_INPUT)
+        .getContext('2d')
+        .getImageData(0, 0, MODEL_INPUT, MODEL_INPUT);
+      const result = await segmenter.segment(input);
       const mask = resizeMask(result.mask, result.width, result.height, full.width, full.height);
 
       const fit = fitWithin(full.width, full.height, PREVIEW_MAX);

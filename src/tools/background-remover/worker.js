@@ -1,7 +1,7 @@
 /**
  * Runs background segmentation in a Web Worker so it never blocks the page.
  *
- * Messages in:  { type: 'segment', id, blob }
+ * Messages in:  { type: 'segment', id, image }  (image: ImageData at the model's input size)
  * Messages out: { type: 'progress', file, loaded, total }
  *               { type: 'ready' }  model loaded, inference starting
  *               { type: 'result', id, width, height, mask }  (mask: Uint8Array, 0-255)
@@ -60,9 +60,9 @@ self.addEventListener('message', async ({ data }) => {
   try {
     const segmenter = await getSegmenter();
     self.postMessage({ type: 'ready' });
-    const image = await RawImage.fromBlob(data.blob);
-    const [{ mask }] = await segmenter(image);
-    // Mask is single-channel and already resized to the original image size.
+    const { data: pixelsIn, width, height } = data.image;
+    const [{ mask }] = await segmenter(new RawImage(pixelsIn, width, height, 4));
+    // Single-channel, at the input size; the page scales it to the full image.
     const pixels = new Uint8Array(mask.data);
     self.postMessage(
       { type: 'result', id: data.id, width: mask.width, height: mask.height, mask: pixels },
