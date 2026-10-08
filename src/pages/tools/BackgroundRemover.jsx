@@ -408,6 +408,30 @@ export default function BackgroundRemover() {
           {t.tool.feedbackLink}
         </Link>
       </p>
+      {/* libheif is LGPL-3.0: name it and link its source. */}
+      <p className="tool-credits">
+        {t.tool.credits}{' '}
+        <a href="https://huggingface.co/schirrmacher/ormbg" target="_blank" rel="noreferrer">
+          ormbg
+        </a>{' '}
+        (Apache-2.0) ·{' '}
+        <a href="https://github.com/microsoft/onnxruntime" target="_blank" rel="noreferrer">
+          ONNX Runtime
+        </a>{' '}
+        (MIT) ·{' '}
+        <a href="https://github.com/huggingface/transformers.js" target="_blank" rel="noreferrer">
+          Transformers.js
+        </a>{' '}
+        (Apache-2.0) ·{' '}
+        <a href="https://github.com/strukturag/libheif" target="_blank" rel="noreferrer">
+          libheif
+        </a>{' '}
+        via{' '}
+        <a href="https://github.com/hoppergee/heic-to" target="_blank" rel="noreferrer">
+          heic-to
+        </a>{' '}
+        (LGPL-3.0)
+      </p>
 
       <section className="tool-info" aria-labelledby="how-heading">
         <h2 id="how-heading" className="section-heading">

@@ -697,6 +697,12 @@ a.tool-card:focus-visible {
   outline-offset: 3px;
 }
 
+.dropzone--busy {
+  cursor: progress;
+  border-color: var(--lime);
+  background: var(--lime-wash);
+}
+
 .dropzone__icon {
   font-size: 2.6rem;
   color: var(--lime);
@@ -1059,6 +1065,16 @@ a.tool-card:focus-visible {
 .tab-section .tool-feedback {
   margin: 1.5rem 0 2.5rem;
   font-size: 0.92rem;
+}
+
+.tab-section .tool-credits {
+  margin: -1.75rem 0 2.5rem;
+  font-size: 0.8rem;
+  color: var(--text-faint);
+}
+
+.tool-credits a {
+  color: var(--text-muted);
 }
 
 .tool-info {
