@@ -1,6 +1,7 @@
 import {
   TbArrowsMinimize,
   TbBackground,
+  TbFileInvoice,
   TbFileTypePdf,
   TbFiles,
   TbQrcode,
@@ -18,6 +19,7 @@ const ICONS = {
   'image-converter': TbTransform,
   ocr: TbTextScan2,
   'document-scanner': TbScan,
+  'e-factura': TbFileInvoice,
   'pdf-tools': TbFiles,
   'images-to-pdf': TbFileTypePdf,
   'qr-generator': TbQrcode,

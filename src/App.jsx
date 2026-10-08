@@ -7,6 +7,7 @@ import Footer from './components/Footer';
 import Feedback from './pages/Feedback';
 import BackgroundRemover from './pages/tools/BackgroundRemover';
 import DocumentScanner from './pages/tools/DocumentScanner';
+import EFactura from './pages/tools/EFactura';
 import ImageCompressor from './pages/tools/ImageCompressor';
 import ImageConverter from './pages/tools/ImageConverter';
 import ImageResizer from './pages/tools/ImageResizer';
@@ -29,6 +30,7 @@ const PAGE_BY_KEY = {
   feedback: Feedback,
   'background-remover': BackgroundRemover,
   'document-scanner': DocumentScanner,
+  'e-factura': EFactura,
   'pdf-tools': PdfTools,
   'images-to-pdf': ImagesToPdf,
   'image-compressor': ImageCompressor,
