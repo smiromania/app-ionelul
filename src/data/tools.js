@@ -12,12 +12,12 @@
 export const CATEGORIES = ['image', 'document', 'utility'];
 
 export const tools = [
-  { id: 'background-remover', category: 'image', path: '/background-remover', version: '1.0.0' },
+  { id: 'background-remover', category: 'image', path: '/background-remover', version: '1.1.0' },
   { id: 'image-compressor', category: 'image', path: '/image-compressor' },
   { id: 'image-resizer', category: 'image', path: '/image-resizer' },
   { id: 'image-converter', category: 'image', path: '/image-converter' },
   { id: 'ocr', category: 'document', path: '/ocr' },
-  { id: 'document-scanner', category: 'document', path: '/document-scanner' },
+  { id: 'document-scanner', category: 'document', path: '/document-scanner', version: '1.0.0' },
   { id: 'images-to-pdf', category: 'document', path: '/images-to-pdf' },
   { id: 'qr-generator', category: 'utility', path: '/qr-generator' },
 ];
