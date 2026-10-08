@@ -4,8 +4,9 @@ import useI18n from '../i18n/useI18n';
 import ToolIcon from './ToolIcon';
 
 /**
- * A live tool is one big link. A tool that is not built yet renders the same
- * card with no link and a "soon" badge, so the grid keeps its shape.
+ * A live tool (one with a version) is one big link showing its version. A tool
+ * that is not built yet renders the same card with no link and a "soon" badge,
+ * so the grid keeps its shape.
  */
 export default function ToolCard({ tool }) {
   const { t, to } = useI18n();
@@ -21,9 +22,12 @@ export default function ToolCard({ tool }) {
         {name}
       </h3>
       <p className="tool-card__desc">{description}</p>
-      {tool.live ? (
-        <span className="tool-card__cta">
-          {t.home.open} <TbArrowRight aria-hidden="true" />
+      {tool.version ? (
+        <span className="tool-card__footer">
+          <span className="tool-card__cta">
+            {t.home.open} <TbArrowRight aria-hidden="true" />
+          </span>
+          <span className="tool-card__version">v{tool.version}</span>
         </span>
       ) : (
         <span className="tool-card__badge">{t.home.soon}</span>
@@ -33,7 +37,7 @@ export default function ToolCard({ tool }) {
 
   return (
     <li className="tool-grid__item">
-      {tool.live ? (
+      {tool.version ? (
         <Link to={to(tool.path)} className="tool-card" aria-labelledby={headingId}>
           {body}
         </Link>

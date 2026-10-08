@@ -5,9 +5,20 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
 
-  # Same policy as ionelul.com, plus formsubmit.co for the feedback form.
-  # Tools that load models or WASM will need their origins added here.
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://formsubmit.co; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+  # Cross-origin isolation, so ONNX Runtime's WASM backend can use threads
+  # (SharedArrayBuffer). `credentialless` rather than `require-corp` keeps
+  # Google Analytics working without CORP headers on its scripts.
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: credentialless
+
+  # Same policy as ionelul.com, plus:
+  # - formsubmit.co: the feedback form.
+  # - huggingface.co / *.hf.co: AI model downloads (cached by the browser).
+  # - cdn.jsdelivr.net: ONNX Runtime's WASM files, too big for Cloudflare's
+  #   25 MiB per-file limit to self-host.
+  # - 'wasm-unsafe-eval' + blob:: compiling WebAssembly, and the runtime
+  #   loading its cached loader script from a blob: URL inside the worker.
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://www.googletagmanager.com https://www.google-analytics.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data: https://*.google-analytics.com https://*.analytics.google.com https://formsubmit.co https://huggingface.co https://*.huggingface.co https://*.hf.co https://cdn.jsdelivr.net; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
 
 # Hashed build assets never change under the same name: cache them hard.
 /assets/*
