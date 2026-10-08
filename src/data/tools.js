@@ -12,17 +12,17 @@
 export const CATEGORIES = ['image', 'document', 'text', 'audio', 'utility'];
 
 export const tools = [
-  { id: 'background-remover', category: 'image', path: '/background-remover', version: '1.1.0' },
+  { id: 'background-remover', category: 'image', path: '/background-remover', version: '1.1.1' },
   { id: 'image-compressor', category: 'image', path: '/image-compressor', version: '1.0.0' },
   { id: 'image-resizer', category: 'image', path: '/image-resizer', version: '1.0.0' },
   { id: 'image-converter', category: 'image', path: '/image-converter', version: '1.0.0' },
   { id: 'passport-photo', category: 'image', path: '/passport-photo', version: '1.0.0' },
-  { id: 'blur-faces', category: 'image', path: '/blur-faces', version: '1.0.0' },
+  { id: 'blur-faces', category: 'image', path: '/blur-faces', version: '1.1.0' },
   { id: 'image-metadata', category: 'image', path: '/image-metadata', version: '1.0.0' },
   { id: 'image-upscaler', category: 'image', path: '/image-upscaler', version: '1.0.0' },
   { id: 'ocr', category: 'document', path: '/ocr', version: '1.0.0' },
   { id: 'e-factura', category: 'document', path: '/e-factura', version: '1.0.0' },
-  { id: 'document-scanner', category: 'document', path: '/document-scanner', version: '1.0.0' },
+  { id: 'document-scanner', category: 'document', path: '/document-scanner', version: '1.0.1' },
   { id: 'pdf-tools', category: 'document', path: '/pdf-tools', version: '1.2.0' },
   { id: 'images-to-pdf', category: 'document', path: '/images-to-pdf', version: '1.0.0' },
   { id: 'word-counter', category: 'text', path: '/word-counter', version: '1.0.0' },

@@ -9,6 +9,7 @@ import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
 import RedactStage from '../../tools/pdf/RedactStage';
+import { blurCanvas } from '../../tools/image/blur';
 import { INPUT_ACCEPT, decodeFile, isSupportedInput, saveBlob } from '../../tools/image/codecs';
 
 const TOOL = tools.find((tool) => tool.id === 'blur-faces');
@@ -69,10 +70,19 @@ function render(source, boxes, s) {
       ctx.imageSmoothingEnabled = false;
       ctx.drawImage(tiny, x, y, w, h);
     } else {
-      // Blur, drawn twice so even a strong blur leaves no recognisable detail.
-      ctx.filter = `blur(${Math.max(2, size * (0.04 + (s.strength / 100) * 0.22))}px)`;
-      ctx.drawImage(source, 0, 0);
-      ctx.drawImage(out, 0, 0);
+      // Blur just this area plus a margin (the blur pulls in its surroundings).
+      // 1.4x the old two-pass radius: strong enough to leave no recognisable detail.
+      const radius = Math.max(2, size * (0.04 + (s.strength / 100) * 0.22)) * 1.4;
+      const pad = Math.ceil(radius * 2);
+      const rx = Math.max(0, Math.floor(x - pad));
+      const ry = Math.max(0, Math.floor(y - pad));
+      const rw = Math.min(out.width, Math.ceil(x + w + pad)) - rx;
+      const rh = Math.min(out.height, Math.ceil(y + h + pad)) - ry;
+      const region = document.createElement('canvas');
+      region.width = rw;
+      region.height = rh;
+      region.getContext('2d').drawImage(source, rx, ry, rw, rh, 0, 0, rw, rh);
+      ctx.drawImage(blurCanvas(region, radius), rx, ry);
     }
     ctx.restore();
   }
