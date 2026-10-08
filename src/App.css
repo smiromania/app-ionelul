@@ -4262,3 +4262,213 @@ del.diff-del {
     min-height: 70px;
   }
 }
+
+/* Before/after compare */
+.compare-view {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-sunken);
+  user-select: none;
+}
+.compare-view__img {
+  grid-area: 1 / 1;
+  width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+}
+.compare-view__line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--lime-bright);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+}
+.compare-view__line::after {
+  content: '⟷';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  transform: translate(-50%, -50%);
+  font-size: 1rem;
+  color: var(--bg-color);
+  background: var(--lime-bright);
+  border-radius: 50%;
+}
+.compare-view__tag {
+  position: absolute;
+  top: 10px;
+  padding: 3px 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 999px;
+  pointer-events: none;
+}
+.compare-view__tag--left {
+  left: 10px;
+}
+.compare-view__tag--right {
+  right: 10px;
+}
+.compare-view__range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+.compare-view:has(.compare-view__range:focus-visible) {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+}
+
+/* AI upscaler / speech settings */
+.up-preview img {
+  max-height: 65vh;
+  cursor: default;
+}
+.up-models {
+  display: grid;
+  gap: 6px;
+}
+.up-model {
+  display: grid;
+  gap: 2px;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+  cursor: pointer;
+  transition: border-color var(--dur) var(--ease);
+}
+.up-model strong {
+  font-size: 0.9rem;
+}
+.up-model span {
+  font-size: 0.78rem;
+  color: var(--text-subtle);
+}
+.up-model.active {
+  border-color: var(--lime);
+  background: var(--lime-wash);
+}
+.up-model:has(:focus-visible) {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+}
+.up-model:has(:disabled) {
+  cursor: default;
+  opacity: 0.7;
+}
+.up-progress {
+  display: grid;
+  gap: 0.5rem;
+}
+.tab-section .up-warn {
+  color: #ffc46b;
+}
+.stt-mb {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 0.72rem;
+  color: var(--text-faint);
+}
+.stt-record {
+  align-items: center;
+  text-align: center;
+  padding-block: 2rem;
+}
+.tab-section .stt-record__time {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 2rem;
+  color: var(--text-color);
+}
+.stt-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ff5a4a;
+  animation: stt-pulse 1.2s ease-in-out infinite;
+}
+@keyframes stt-pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stt-dot {
+    animation: none;
+  }
+}
+.stt-audio {
+  display: grid;
+  gap: 0.4rem;
+  margin: 1rem 0;
+}
+.stt-audio audio {
+  width: 100%;
+}
+.tab-section .stt-partial {
+  margin: 0 0 1rem;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  border-left: 3px solid var(--lime-border);
+  background: var(--surface-1);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+.stt-result {
+  display: grid;
+  gap: 1rem;
+}
+.stt-segments {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 26rem;
+  overflow: auto;
+  display: grid;
+  gap: 2px;
+}
+.stt-segments button {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  gap: 0.5rem;
+  width: 100%;
+  padding: 5px 8px;
+  font: inherit;
+  font-size: 0.9rem;
+  text-align: left;
+  color: var(--text-color);
+  background: none;
+  border: 0;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.stt-segments button:hover,
+.stt-segments button:focus-visible {
+  background: var(--surface-sunken);
+}
+.stt-stamp {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--lime);
+  padding-top: 2px;
+}

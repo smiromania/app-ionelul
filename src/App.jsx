@@ -29,6 +29,8 @@ import FileChecksum from './pages/tools/FileChecksum';
 import ColorConverter from './pages/tools/ColorConverter';
 import ContrastChecker from './pages/tools/ContrastChecker';
 import ColorPalette from './pages/tools/ColorPalette';
+import ImageUpscaler from './pages/tools/ImageUpscaler';
+import SpeechToText from './pages/tools/SpeechToText';
 import Home from './pages/Home';
 import NotFound from './pages/NotFound';
 import useI18n from './i18n/useI18n';
@@ -66,6 +68,8 @@ const PAGE_BY_KEY = {
   'color-converter': ColorConverter,
   'contrast-checker': ContrastChecker,
   'color-palette': ColorPalette,
+  'image-upscaler': ImageUpscaler,
+  'speech-to-text': SpeechToText,
 };
 
 const PAGE_TRANSITION = { duration: 0.18, ease: [0.4, 0, 0.2, 1] };

@@ -9,7 +9,7 @@
  * Tools without one render as "coming soon" with no link and stay out of the
  * routes and the sitemap, so search engines never index an empty placeholder.
  */
-export const CATEGORIES = ['image', 'document', 'text', 'utility'];
+export const CATEGORIES = ['image', 'document', 'text', 'audio', 'utility'];
 
 export const tools = [
   { id: 'background-remover', category: 'image', path: '/background-remover', version: '1.1.0' },
@@ -19,6 +19,7 @@ export const tools = [
   { id: 'passport-photo', category: 'image', path: '/passport-photo', version: '1.0.0' },
   { id: 'blur-faces', category: 'image', path: '/blur-faces', version: '1.0.0' },
   { id: 'image-metadata', category: 'image', path: '/image-metadata', version: '1.0.0' },
+  { id: 'image-upscaler', category: 'image', path: '/image-upscaler', version: '1.0.0' },
   { id: 'ocr', category: 'document', path: '/ocr', version: '1.0.0' },
   { id: 'e-factura', category: 'document', path: '/e-factura', version: '1.0.0' },
   { id: 'document-scanner', category: 'document', path: '/document-scanner', version: '1.0.0' },
@@ -28,6 +29,7 @@ export const tools = [
   { id: 'case-converter', category: 'text', path: '/case-converter', version: '1.0.0' },
   { id: 'text-diff', category: 'text', path: '/text-diff', version: '1.0.0' },
   { id: 'romanian-diacritics', category: 'text', path: '/romanian-diacritics', version: '1.0.0' },
+  { id: 'speech-to-text', category: 'audio', path: '/speech-to-text', version: '1.0.0' },
   { id: 'qr-generator', category: 'utility', path: '/qr-generator', version: '1.0.0' },
   { id: 'qr-scanner', category: 'utility', path: '/qr-scanner', version: '1.0.0' },
   { id: 'barcode-generator', category: 'utility', path: '/barcode-generator', version: '1.0.0' },
