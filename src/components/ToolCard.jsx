@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { TbArrowRight } from 'react-icons/tb';
 import useI18n from '../i18n/useI18n';
 import ToolIcon from './ToolIcon';
+import { preloadTool } from '../pages/tools/loaders';
 
 /**
  * A live tool (one with a version) is one big link showing its version. A tool
@@ -38,7 +39,14 @@ export default function ToolCard({ tool }) {
   return (
     <li className="tool-grid__item">
       {tool.version ? (
-        <Link to={to(tool.path)} className="tool-card" aria-labelledby={headingId}>
+        <Link
+          to={to(tool.path)}
+          className="tool-card"
+          aria-labelledby={headingId}
+          onPointerEnter={() => preloadTool(tool.id)}
+          onTouchStart={() => preloadTool(tool.id)}
+          onFocus={() => preloadTool(tool.id)}
+        >
           {body}
         </Link>
       ) : (

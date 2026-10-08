@@ -1,0 +1,45 @@
+/**
+ * Code for each tool page, loaded on demand. Tool pages are split from the
+ * main bundle so the home page and each tool load only what they use (Core
+ * Web Vitals are a ranking factor, and phones feel it most).
+ *
+ * Prerendering still outputs the full page HTML: react-dom/static waits for
+ * these imports. On the client, React keeps that HTML on screen until the
+ * page's code arrives, then hydrates it.
+ */
+export const TOOL_PAGES = {
+  'background-remover': () => import('./BackgroundRemover.jsx'),
+  'document-scanner': () => import('./DocumentScanner.jsx'),
+  'e-factura': () => import('./EFactura.jsx'),
+  'image-compressor': () => import('./ImageCompressor.jsx'),
+  'image-converter': () => import('./ImageConverter.jsx'),
+  'image-resizer': () => import('./ImageResizer.jsx'),
+  'image-metadata': () => import('./ImageMetadata.jsx'),
+  'blur-faces': () => import('./BlurFaces.jsx'),
+  'passport-photo': () => import('./PassportPhoto.jsx'),
+  'images-to-pdf': () => import('./ImagesToPdf.jsx'),
+  'ocr': () => import('./OcrTool.jsx'),
+  'pdf-tools': () => import('./PdfTools.jsx'),
+  'qr-generator': () => import('./QrGenerator.jsx'),
+  'qr-scanner': () => import('./QrScanner.jsx'),
+  'barcode-generator': () => import('./BarcodeGenerator.jsx'),
+  'word-counter': () => import('./WordCounter.jsx'),
+  'case-converter': () => import('./CaseConverter.jsx'),
+  'text-diff': () => import('./TextDiff.jsx'),
+  'romanian-diacritics': () => import('./Diacritics.jsx'),
+  'password-generator': () => import('./PasswordGenerator.jsx'),
+  'file-checksum': () => import('./FileChecksum.jsx'),
+  'color-converter': () => import('./ColorConverter.jsx'),
+  'contrast-checker': () => import('./ContrastChecker.jsx'),
+  'color-palette': () => import('./ColorPalette.jsx'),
+  'image-upscaler': () => import('./ImageUpscaler.jsx'),
+  'speech-to-text': () => import('./SpeechToText.jsx'),
+};
+
+const started = new Set();
+/** Starts downloading a tool page's code (on hover or touch of its card), once. */
+export function preloadTool(id) {
+  if (started.has(id) || !TOOL_PAGES[id]) return;
+  started.add(id);
+  TOOL_PAGES[id]().catch(() => started.delete(id));
+}

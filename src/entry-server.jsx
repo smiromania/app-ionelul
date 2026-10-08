@@ -13,6 +13,11 @@ export async function render(url) {
     <StrictMode>
       <App location={url} />
     </StrictMode>,
+    // Large Suspense boundaries are otherwise "outlined": emitted hidden and
+    // revealed by an inline <script>, which the Content-Security-Policy
+    // (script-src 'self') blocks. Hydration then fails (React #419) and the
+    // page renders twice. Keep everything inline, in document order.
+    { progressiveChunkSize: Number.MAX_SAFE_INTEGER },
   );
 
   const chunks = [];

@@ -4478,3 +4478,13 @@ del.diff-del {
   color: var(--lime);
   padding-top: 2px;
 }
+
+/* Related tools, after a tool's FAQ */
+.tool-related {
+  margin-top: 1.5rem;
+  margin-bottom: 2rem;
+}
+.tool-related .tool-grid {
+  margin-top: 1rem;
+}
+.route-loading { min-height: 60vh; }

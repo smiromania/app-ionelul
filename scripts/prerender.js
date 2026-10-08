@@ -120,6 +120,8 @@ async function writeRoute(path, html) {
 }
 
 function buildSitemap() {
+  // Every page is rebuilt on each deploy, so the build date is when it last changed.
+  const lastmod = new Date().toISOString().slice(0, 10);
   const urls = Object.keys(pages).flatMap((basePath) =>
     LOCALES.map((locale) => {
       const links = alternates(basePath)
@@ -128,7 +130,7 @@ function buildSitemap() {
             `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${href}" />`,
         )
         .join('\n');
-      return `  <url>\n    <loc>${canonicalUrl(localizePath(locale, basePath))}</loc>\n${links}\n  </url>`;
+      return `  <url>\n    <loc>${canonicalUrl(localizePath(locale, basePath))}</loc>\n    <lastmod>${lastmod}</lastmod>\n${links}\n  </url>`;
     }),
   );
   return `<?xml version="1.0" encoding="UTF-8"?>

@@ -1,76 +1,29 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route, StaticRouter, useLocation } from 'react-router-dom';
 import { AnimatePresence, LazyMotion, m, useReducedMotion } from 'framer-motion';
 import Loading from './components/Loading';
 import Navbar from './components/Navbar';
+import RelatedTools from './components/RelatedTools';
 import RouteScroll from './components/RouteScroll';
 import Footer from './components/Footer';
 import Feedback from './pages/Feedback';
-import BackgroundRemover from './pages/tools/BackgroundRemover';
-import DocumentScanner from './pages/tools/DocumentScanner';
-import EFactura from './pages/tools/EFactura';
-import ImageCompressor from './pages/tools/ImageCompressor';
-import ImageConverter from './pages/tools/ImageConverter';
-import ImageResizer from './pages/tools/ImageResizer';
-import ImageMetadata from './pages/tools/ImageMetadata';
-import BlurFaces from './pages/tools/BlurFaces';
-import PassportPhoto from './pages/tools/PassportPhoto';
-import ImagesToPdf from './pages/tools/ImagesToPdf';
-import OcrTool from './pages/tools/OcrTool';
-import PdfTools from './pages/tools/PdfTools';
-import QrGenerator from './pages/tools/QrGenerator';
-import QrScanner from './pages/tools/QrScanner';
-import BarcodeGenerator from './pages/tools/BarcodeGenerator';
-import WordCounter from './pages/tools/WordCounter';
-import CaseConverter from './pages/tools/CaseConverter';
-import TextDiff from './pages/tools/TextDiff';
-import Diacritics from './pages/tools/Diacritics';
-import PasswordGenerator from './pages/tools/PasswordGenerator';
-import FileChecksum from './pages/tools/FileChecksum';
-import ColorConverter from './pages/tools/ColorConverter';
-import ContrastChecker from './pages/tools/ContrastChecker';
-import ColorPalette from './pages/tools/ColorPalette';
-import ImageUpscaler from './pages/tools/ImageUpscaler';
-import SpeechToText from './pages/tools/SpeechToText';
 import Home from './pages/Home';
 import NotFound from './pages/NotFound';
 import useI18n from './i18n/useI18n';
 import { prerenderedRoutes } from './seo/siteMeta';
+import { TOOL_PAGES } from './pages/tools/loaders';
+import { tools } from './data/tools';
 import './App.css';
+
 
 /**
  * Which component renders each page key in siteMeta.js's `pages` map. Tool
- * pages are added here as each tool is built.
+ * pages are code-split (see pages/tools/loaders.js); add new ones there.
  */
 const PAGE_BY_KEY = {
   home: Home,
   feedback: Feedback,
-  'background-remover': BackgroundRemover,
-  'document-scanner': DocumentScanner,
-  'e-factura': EFactura,
-  'pdf-tools': PdfTools,
-  'images-to-pdf': ImagesToPdf,
-  'image-compressor': ImageCompressor,
-  'image-resizer': ImageResizer,
-  'image-converter': ImageConverter,
-  'passport-photo': PassportPhoto,
-  'blur-faces': BlurFaces,
-  'image-metadata': ImageMetadata,
-  ocr: OcrTool,
-  'qr-generator': QrGenerator,
-  'qr-scanner': QrScanner,
-  'barcode-generator': BarcodeGenerator,
-  'word-counter': WordCounter,
-  'case-converter': CaseConverter,
-  'text-diff': TextDiff,
-  'romanian-diacritics': Diacritics,
-  'password-generator': PasswordGenerator,
-  'file-checksum': FileChecksum,
-  'color-converter': ColorConverter,
-  'contrast-checker': ContrastChecker,
-  'color-palette': ColorPalette,
-  'image-upscaler': ImageUpscaler,
-  'speech-to-text': SpeechToText,
+  ...Object.fromEntries(Object.entries(TOOL_PAGES).map(([id, load]) => [id, lazy(load)])),
 };
 
 const PAGE_TRANSITION = { duration: 0.18, ease: [0.4, 0, 0.2, 1] };
@@ -90,7 +43,7 @@ function AnimatedRoutes() {
   const offset = reduceMotion ? 0 : 8;
   const transition = reduceMotion ? REDUCED_TRANSITION : PAGE_TRANSITION;
 
-  const wrap = (page) => (
+  const wrap = (page, key) => (
     <MotionSection
       className="route-view"
       initial={{ opacity: 0, y: offset }}
@@ -99,7 +52,8 @@ function AnimatedRoutes() {
       transition={transition}
     >
       <RouteScroll />
-      {page}
+      <Suspense fallback={<div className="route-loading" aria-hidden="true" />}>{page}</Suspense>
+      {tools.some((tool) => tool.id === key) && <RelatedTools id={key} />}
     </MotionSection>
   );
 
@@ -111,7 +65,7 @@ function AnimatedRoutes() {
               getting a prerendered HTML file in every locale, or vice versa. */}
           {prerenderedRoutes.map(({ path, key }) => {
             const Page = PAGE_BY_KEY[key];
-            return <Route key={path} path={path} element={wrap(<Page />)} />;
+            return <Route key={path} path={path} element={wrap(<Page />, key)} />;
           })}
           <Route path="*" element={wrap(<NotFound />)} />
         </Routes>

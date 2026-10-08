@@ -36,7 +36,7 @@ export const messages = {
     boot: ['app.ionelul.com --boot', 'loading tools ... [ok]', 'mounting routes ... [ok]', 'ready.'],
     home: {
       heading: 'Free tools that run in your browser',
-      lead: 'Small, focused utilities for images and documents. No sign-up, no watermarks, no limits.',
+      lead: 'Free tools for images, PDFs, text, audio and everyday tasks: background remover, PDF tools, OCR, e-Factura viewer, QR codes, speech to text and more. No sign-up, no watermarks, no limits.',
       privacy:
         'Your files are processed on your own device and are never uploaded to a server.',
       facts: ['100% free', 'Runs locally', 'No account'],
@@ -1963,6 +1963,120 @@ export const messages = {
         { q: 'Is my audio uploaded?', a: 'No. The model runs in your browser; the audio never leaves your device. That makes it suitable for private recordings.' },
       ],
     },
+    seo: {
+      home: {
+        title: 'Free Online Tools – PDF, Image, OCR, QR & AI, No Upload',
+        description: '{n} free tools that run in your browser: remove backgrounds, edit PDFs, OCR, e-Factura viewer, QR and barcodes, speech to text and more. No sign-up, files never uploaded.',
+      },
+      related: 'Related tools',
+      breadcrumbHome: 'Free tools',
+      tools: {
+        'background-remover': {
+          title: 'Remove Background from Image – Free, No Upload',
+          description: 'Remove the background from any photo in seconds, free. The AI runs in your browser: no upload, no sign-up, no watermark. Download a transparent PNG, WebP or JPG.',
+        },
+        'image-compressor': {
+          title: 'Compress Images Online – Reduce JPG, PNG, WebP Size',
+          description: 'Compress JPG, PNG, WebP and AVIF images in your browser, free. Reduce file size up to 90% with a before/after preview. No upload, no limits, batch ZIP download.',
+        },
+        'image-resizer': {
+          title: 'Resize Image Online – Change Photo Size in Pixels',
+          description: 'Resize photos to exact pixels, percent or social media sizes, free and private. Batch resize many images at once, crop, keep proportions. Works with iPhone HEIC.',
+        },
+        'image-converter': {
+          title: 'Image Converter – HEIC to JPG, PNG, WebP, AVIF Free',
+          description: 'Convert images between JPG, PNG, WebP, AVIF, GIF, BMP and ICO, and iPhone HEIC to JPG. Free, batch convert, files never leave your device. No sign-up.',
+        },
+        'passport-photo': {
+          title: 'Passport Photo Maker – 35x45 mm Visa & ID Photos',
+          description: 'Make passport, visa and ID photos from a selfie: white background, official head size for Romania, Schengen, UK, US and more. Print sheet or 600 DPI photo, free.',
+        },
+        'blur-faces': {
+          title: 'Blur Faces & License Plates in Photos – Free Online',
+          description: 'Automatically blur faces and number plates before sharing photos. Blur, pixelate or black bar, batch download. Runs in your browser: photos are never uploaded.',
+        },
+        'image-metadata': {
+          title: 'Remove EXIF & GPS Location from Photos – Free',
+          description: 'See the GPS location, camera, serial number and date hidden in your photos, then remove EXIF metadata losslessly. JPG, PNG, WebP, HEIC. Free, no upload.',
+        },
+        'image-upscaler': {
+          title: 'AI Image Upscaler – Enlarge Photos 2x or 4x Free',
+          description: 'Upscale images 2x or 4x with AI that adds real detail instead of blur. Free, no sign-up, no watermark. Runs in your browser, so your photo is never uploaded.',
+        },
+        'ocr': {
+          title: 'Image to Text Converter (OCR) – Free Online',
+          description: 'Extract text from photos, screenshots and scanned PDFs with OCR in 8 languages, including Romanian. Copy or download TXT and searchable PDF. Free, no upload.',
+        },
+        'e-factura': {
+          title: 'e-Factura Viewer – Open ANAF XML Invoices as PDF',
+          description: 'Open e-Factura XML invoices from ANAF SPV (or the ZIP) and see them as a readable invoice. Check totals, print or download PDF. Free, files stay on your device.',
+        },
+        'document-scanner': {
+          title: 'Online Document Scanner – Photo to Scanned PDF Free',
+          description: 'Turn phone photos of documents into clean scanned PDFs: auto crop, perspective fix, shadow removal, black & white or real scanner look. Free, no app needed.',
+        },
+        'pdf-tools': {
+          title: 'PDF Tools – Merge, Split, Compress & Sign PDF Free',
+          description: 'Merge, split, compress, sign, fill, redact, watermark, protect and unlock PDFs online, free. Also OCR and PDF to Word. Files are processed in your browser.',
+        },
+        'images-to-pdf': {
+          title: 'JPG to PDF Converter – Images to PDF Free Online',
+          description: 'Convert JPG, PNG, HEIC and other images to one PDF. Reorder pages, choose A4 or Letter, margins and orientation. Free, no watermark, files never uploaded.',
+        },
+        'word-counter': {
+          title: 'Word Counter – Count Words & Characters Online',
+          description: 'Count words, characters (with and without spaces), sentences and paragraphs, with reading time, keyword density and SEO and SMS limits. Free and private.',
+        },
+        'case-converter': {
+          title: 'Case Converter – UPPERCASE, lowercase, Title Case',
+          description: 'Convert text to UPPERCASE, lowercase, Sentence case, Title Case, camelCase, snake_case and more. Clean up spaces and broken lines. Free online text tool.',
+        },
+        'text-diff': {
+          title: 'Text Compare – Find Differences Between Two Texts',
+          description: 'Compare two texts and highlight the differences by line, word or character, side by side or in one column. Download a .diff. Free, text stays in your browser.',
+        },
+        'romanian-diacritics': {
+          title: 'Add Romanian Diacritics Online – ă â î ș ț',
+          description: 'Add missing Romanian diacritics automatically, fix the wrong ş and ţ (cedilla) to ș and ț, or remove diacritics. Free online tool for Romanian text.',
+        },
+        'speech-to-text': {
+          title: 'Speech to Text – Transcribe Audio & Video Free',
+          description: 'Transcribe audio, voice messages and videos to text with Whisper AI, in Romanian, English and 100 languages. Export TXT, SRT or VTT subtitles. Free, no upload.',
+        },
+        'qr-generator': {
+          title: 'Free QR Code Generator – Logo, Colors, No Expiry',
+          description: 'Create QR codes for links, Wi-Fi, contacts, SMS, email and events. Custom colors, dot styles, logo and frame; download PNG or SVG. Free, codes never expire.',
+        },
+        'qr-scanner': {
+          title: 'QR Code Scanner Online – Scan from Camera or Image',
+          description: 'Scan QR codes and barcodes with your camera or from a photo or screenshot. Reads links, Wi-Fi passwords, contacts, EAN product codes. Free, nothing uploaded.',
+        },
+        'barcode-generator': {
+          title: 'Barcode Generator – EAN-13, Code 128, GS1 Free',
+          description: 'Create EAN-13, UPC, ISBN, Code 128, GS1-128, ITF-14, Data Matrix and PDF417 barcodes at exact print sizes. SVG, PNG, batch ZIP or A4 sheet. Free.',
+        },
+        'password-generator': {
+          title: 'Strong Password Generator – Random & Passphrases',
+          description: 'Generate strong random passwords, memorable passphrases and PINs with a cryptographic generator. Strength and crack-time estimate. Free, nothing is stored.',
+        },
+        'file-checksum': {
+          title: 'File Checksum Calculator – MD5, SHA-256, SHA-512',
+          description: 'Calculate MD5, SHA-1, SHA-256, SHA-512, SHA-3, BLAKE3 and CRC32 checksums of files or text, and verify downloads. Works with large files. Free, no upload.',
+        },
+        'color-converter': {
+          title: 'Color Converter – HEX to RGB, HSL, CMYK, OKLCH',
+          description: 'Convert colors between HEX, RGB, HSL, HSV, CMYK, Lab, LCH and OKLCH, with tints, shades and color harmonies. Free online color code converter.',
+        },
+        'contrast-checker': {
+          title: 'Color Contrast Checker – WCAG AA & AAA Test',
+          description: 'Check text and background color contrast against WCAG 2.2 AA and AAA, with suggested accessible colors and color-blindness previews. Free online tool.',
+        },
+        'color-palette': {
+          title: 'Color Palette from Image – Extract Colors Free',
+          description: 'Extract the main colors from any photo or image and get a color palette with HEX codes. Export CSS, SCSS, Tailwind or JSON. Free, image never uploaded.',
+        },
+      },
+    },
     feedback: {
       heading: 'Feedback',
       lead: 'Report a bug, suggest a fix or ask for a new tool. Messages go straight to my inbox.',
@@ -2025,7 +2139,7 @@ export const messages = {
     ],
     home: {
       heading: 'Unelte gratuite care rulează în browser',
-      lead: 'Utilitare simple pentru imagini și documente. Fără cont, fără watermark, fără limite.',
+      lead: 'Unelte gratuite pentru poze, PDF-uri, text, audio și treburi de zi cu zi: eliminare fundal, unelte PDF, OCR, vizualizare e-Factura, coduri QR, transcriere audio și altele. Fără cont, fără watermark, fără limite.',
       privacy: 'Fișierele tale sunt procesate pe dispozitivul tău și nu sunt urcate pe niciun server.',
       facts: ['100% gratuit', 'Rulează local', 'Fără cont'],
       toolsHeading: 'Unelte',
@@ -3950,6 +4064,120 @@ export const messages = {
         { q: 'Cât durează?', a: 'Pe un laptop recent, modelul Echilibrat transcrie cam cât durează înregistrarea sau mai repede; modelul Precis e de câteva ori mai lent. Telefoanele sunt mai lente.' },
         { q: 'Sunetul meu este urcat?', a: 'Nu. Modelul rulează în browser; sunetul nu părăsește dispozitivul. Asta îl face potrivit pentru înregistrări private.' },
       ],
+    },
+    seo: {
+      home: {
+        title: 'Unelte online gratuite – PDF, poze, OCR, QR și AI',
+        description: '{n} unelte gratuite care rulează în browser: eliminare fundal, unelte PDF, OCR, vizualizare e-Factura, coduri QR, transcriere audio și altele. Fără cont și fără upload.',
+      },
+      related: 'Unelte similare',
+      breadcrumbHome: 'Unelte gratuite',
+      tools: {
+        'background-remover': {
+          title: 'Eliminare fundal poză online gratis – fără upload',
+          description: 'Elimină fundalul din orice poză în câteva secunde, gratuit. AI-ul rulează în browser: fără upload, fără cont, fără watermark. Descarcă PNG transparent, WebP sau JPG.',
+        },
+        'image-compressor': {
+          title: 'Comprimare poze online gratis – micșorează JPG, PNG',
+          description: 'Comprimă imagini JPG, PNG, WebP și AVIF direct în browser, gratuit. Reduce mărimea fișierului până la 90%, cu previzualizare. Fără upload, fără limite, ZIP.',
+        },
+        'image-resizer': {
+          title: 'Redimensionare poze online – schimbă mărimea pozei',
+          description: 'Redimensionează poze la pixeli exacți, procent sau mărimi pentru rețele sociale, gratuit. Mai multe poze deodată, decupare, păstrează proporțiile. Merge și HEIC.',
+        },
+        'image-converter': {
+          title: 'Convertor imagini – HEIC în JPG, PNG, WebP gratis',
+          description: 'Convertește imagini între JPG, PNG, WebP, AVIF, GIF, BMP și ICO și poze HEIC de pe iPhone în JPG. Gratuit, mai multe deodată, fișierele nu părăsesc dispozitivul.',
+        },
+        'passport-photo': {
+          title: 'Poze pașaport și acte online – 35x45 mm gratis',
+          description: 'Fă poze pentru pașaport, viză și acte dintr-un selfie: fundal alb, mărimea capului după regulile oficiale pentru România, Schengen, SUA. Foaie de printat, gratuit.',
+        },
+        'blur-faces': {
+          title: 'Blurare fețe și numere de înmatriculare în poze',
+          description: 'Blurează automat fețele și numerele de înmatriculare înainte să distribui poze. Blur, pixelare sau bandă neagră. Rulează în browser: pozele nu sunt urcate.',
+        },
+        'image-metadata': {
+          title: 'Șterge metadate EXIF și locația GPS din poze',
+          description: 'Vezi locația GPS, camera, numărul de serie și data ascunse în poze, apoi șterge metadatele EXIF fără pierderi. JPG, PNG, WebP, HEIC. Gratuit, fără upload.',
+        },
+        'image-upscaler': {
+          title: 'Mărire poze cu AI – crește rezoluția 2x sau 4x gratis',
+          description: 'Mărește imagini de 2x sau 4x cu AI care adaugă detalii reale, nu blur. Gratuit, fără cont, fără watermark. Rulează în browser, deci poza ta nu este urcată.',
+        },
+        'ocr': {
+          title: 'OCR online gratis – extrage text din poză',
+          description: 'Extrage text din poze, capturi de ecran și PDF-uri scanate cu OCR în 8 limbi, inclusiv română cu diacritice. Copiază sau descarcă TXT ori PDF cu text. Gratuit.',
+        },
+        'e-factura': {
+          title: 'Vizualizare e-Factura XML ANAF – deschide ca PDF',
+          description: 'Deschide facturile e-Factura XML din SPV ANAF (sau arhiva ZIP) și vezi-le ca factură. Verifică totalurile, printează sau descarcă PDF. Gratuit, fără upload.',
+        },
+        'document-scanner': {
+          title: 'Scanner documente online – din poză în PDF gratis',
+          description: 'Transformă pozele cu documente în PDF-uri scanate: decupare automată, îndreptare, eliminarea umbrelor, alb-negru sau aspect de scanner real. Fără aplicație.',
+        },
+        'pdf-tools': {
+          title: 'Unelte PDF online – unire, împărțire, comprimare PDF',
+          description: 'Unește, împarte, comprimă, semnează, completează, cenzurează, protejează și deblochează PDF-uri gratuit. Plus OCR și PDF în Word. Fișierele rămân în browser.',
+        },
+        'images-to-pdf': {
+          title: 'JPG în PDF – transformă poze în PDF online gratis',
+          description: 'Transformă poze JPG, PNG, HEIC și alte imagini într-un singur PDF. Reordonează paginile, alege A4, margini și orientare. Gratuit, fără watermark, fără upload.',
+        },
+        'word-counter': {
+          title: 'Numărare cuvinte și caractere online – gratuit',
+          description: 'Numără cuvintele, caracterele (cu și fără spații), propozițiile și paragrafele, cu timp de citire, densitatea cuvintelor cheie și limite SEO și SMS. Gratuit.',
+        },
+        'case-converter': {
+          title: 'Transformare litere mari în mici – convertor text',
+          description: 'Transformă textul în MAJUSCULE, minuscule, propoziție, titlu, camelCase, snake_case și altele. Curăță spațiile și rândurile rupte. Unealtă text gratuită.',
+        },
+        'text-diff': {
+          title: 'Comparare texte online – găsește diferențele',
+          description: 'Compară două texte și evidențiază diferențele pe rânduri, cuvinte sau caractere, alăturat sau într-o coloană. Descarcă un .diff. Gratuit, textul rămâne la tine.',
+        },
+        'romanian-diacritics': {
+          title: 'Adaugă diacritice online – ă â î ș ț automat',
+          description: 'Adaugă automat diacriticele lipsă în textele în română, corectează ş și ţ cu sedilă în ș și ț sau elimină diacriticele. Unealtă online gratuită.',
+        },
+        'speech-to-text': {
+          title: 'Transcriere audio în text online gratis – română',
+          description: 'Transcrie audio, mesaje vocale și videoclipuri în text cu AI-ul Whisper, în română, engleză și 100 de limbi. Exportă TXT sau subtitrări SRT. Gratuit, fără upload.',
+        },
+        'qr-generator': {
+          title: 'Generator cod QR gratuit – cu logo, fără expirare',
+          description: 'Creează coduri QR pentru linkuri, Wi-Fi, contacte, SMS, email și evenimente. Culori, stiluri, logo și chenar; descarcă PNG sau SVG. Gratuit, nu expiră niciodată.',
+        },
+        'qr-scanner': {
+          title: 'Scanare cod QR online – din cameră sau din poză',
+          description: 'Scanează coduri QR și coduri de bare cu camera sau dintr-o poză ori captură de ecran. Citește linkuri, parole Wi-Fi, contacte, coduri EAN. Gratuit, fără upload.',
+        },
+        'barcode-generator': {
+          title: 'Generator cod de bare – EAN-13, Code 128 gratis',
+          description: 'Creează coduri de bare EAN-13, UPC, ISBN, Code 128, GS1-128, ITF-14, Data Matrix și PDF417 la dimensiuni exacte de print. SVG, PNG, ZIP sau foaie A4. Gratuit.',
+        },
+        'password-generator': {
+          title: 'Generator parole puternice – parole aleatorii gratis',
+          description: 'Generează parole aleatorii puternice, fraze-parolă ușor de ținut minte și coduri PIN cu un generator criptografic. Puterea parolei și timpul de spargere. Gratuit.',
+        },
+        'file-checksum': {
+          title: 'Calculator checksum – MD5, SHA-256 pentru fișiere',
+          description: 'Calculează sume de control MD5, SHA-1, SHA-256, SHA-512, SHA-3, BLAKE3 și CRC32 pentru fișiere sau text și verifică descărcările. Fișiere mari, fără upload.',
+        },
+        'color-converter': {
+          title: 'Convertor culori – HEX în RGB, HSL, CMYK online',
+          description: 'Convertește culori între HEX, RGB, HSL, HSV, CMYK, Lab, LCH și OKLCH, cu nuanțe deschise și închise și armonii de culori. Convertor de coduri de culoare gratuit.',
+        },
+        'contrast-checker': {
+          title: 'Verificare contrast culori – test WCAG AA și AAA',
+          description: 'Verifică contrastul dintre text și fundal după WCAG 2.2 AA și AAA, cu culori accesibile sugerate și previzualizări pentru daltonism. Unealtă online gratuită.',
+        },
+        'color-palette': {
+          title: 'Extrage culori din imagine – paletă din poză',
+          description: 'Extrage culorile principale din orice poză și obține o paletă de culori cu coduri HEX. Exportă CSS, SCSS, Tailwind sau JSON. Gratuit, imaginea nu este urcată.',
+        },
+      },
     },
     feedback: {
       heading: 'Feedback',
