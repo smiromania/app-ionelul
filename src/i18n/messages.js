@@ -126,6 +126,16 @@ export const messages = {
         featherHint: 'Blur the edge for a smoother blend.',
         reset: 'Reset edges',
       },
+      paint: {
+        heading: 'Touch up',
+        compare: 'Compare',
+        restore: 'Restore',
+        erase: 'Erase',
+        hint: 'Paint on the image: Restore brings back parts the AI removed, Erase removes what it missed.',
+        size: 'Brush size',
+        undo: 'Undo',
+        reset: 'Clear touch-ups',
+      },
       background: {
         heading: 'Background',
         transparent: 'Transparent',
@@ -155,7 +165,7 @@ export const messages = {
         },
         {
           title: 'Tweak and download',
-          text: 'Adjust the edges and the background, then save in full resolution as PNG, WebP or JPG.',
+          text: 'Adjust the edges and the background, fix any missed spots with the brush, then save in full resolution as PNG, WebP or JPG.',
         },
       ],
       faq: [
@@ -328,6 +338,16 @@ export const messages = {
         featherHint: 'Estompează marginea pentru o îmbinare mai fină.',
         reset: 'Resetează marginile',
       },
+      paint: {
+        heading: 'Retușare',
+        compare: 'Compară',
+        restore: 'Restaurează',
+        erase: 'Șterge',
+        hint: 'Pictează pe imagine: Restaurează readuce părțile eliminate greșit de AI, Șterge elimină ce a scăpat.',
+        size: 'Mărimea pensulei',
+        undo: 'Anulează',
+        reset: 'Șterge retușurile',
+      },
       background: {
         heading: 'Fundal',
         transparent: 'Transparent',
@@ -357,7 +377,7 @@ export const messages = {
         },
         {
           title: 'Ajustează și descarcă',
-          text: 'Reglează marginile și fundalul, apoi salvează la rezoluție maximă ca PNG, WebP sau JPG.',
+          text: 'Reglează marginile și fundalul, corectează cu pensula zonele ratate, apoi salvează la rezoluție maximă ca PNG, WebP sau JPG.',
         },
       ],
       faq: [

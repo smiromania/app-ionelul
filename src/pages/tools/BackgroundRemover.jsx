@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { TbDownload, TbPhotoPlus, TbRefresh } from 'react-icons/tb';
+import { TbArrowBackUp, TbDownload, TbPhotoPlus, TbRefresh } from 'react-icons/tb';
 import Dropzone from '../../components/tool/Dropzone';
 import RangeField from '../../components/tool/RangeField';
 import ToolHeader from '../../components/tool/ToolHeader';
@@ -11,6 +11,7 @@ import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
 import {
   DEFAULT_EDGES,
   FORMATS,
+  applyPaint,
   compose,
   exportImage,
   rasterize,
@@ -18,6 +19,7 @@ import {
   resizeMask,
   supportedFormats,
 } from '../../tools/background-remover/compose';
+import { createPaint } from '../../tools/background-remover/paint';
 
 const TOOL = tools.find((tool) => tool.id === 'background-remover');
 
@@ -30,6 +32,7 @@ const MODEL_INPUT = 1024;
 /** Approximate model download, for the first-run notice. */
 const MODEL_MB = 45;
 const SIZES = [100, 75, 50, 25];
+const TOOLS = ['compare', 'restore', 'erase'];
 
 const DEFAULT_BACKGROUND = { type: 'transparent', color: '#ffffff', blur: 12 };
 const DEFAULT_OUTPUT = { format: 'png', quality: 90, size: 100, crop: false };
@@ -66,11 +69,18 @@ export default function BackgroundRemover() {
   const [formats, setFormats] = useState(['png']);
   const [split, setSplit] = useState(50);
   const [exporting, setExporting] = useState(false);
+  // compare: before/after slider; restore / erase: brush on the preview
+  const [tool, setTool] = useState('compare');
+  const [brush, setBrush] = useState(40); // diameter in screen pixels
+  const [paintVersion, setPaintVersion] = useState(0);
 
   const segmenterRef = useRef(null);
   const fileRef = useRef(null);
   const originalRef = useRef(null);
   const resultRef = useRef(null);
+  const paintRef = useRef(null);
+  const strokeRef = useRef(null);
+  const cursorRef = useRef(null);
 
   useEffect(() => {
     supportedFormats().then(setFormats);
@@ -126,6 +136,8 @@ export default function BackgroundRemover() {
         mask: resizeMask(mask, full.width, full.height, fit.width, fit.height),
       };
 
+      paintRef.current = createPaint(fit.width, fit.height);
+      setTool('compare');
       setImage({ name: file.name, full, mask, preview });
       setPhase('ready');
     } catch (error) {
@@ -139,7 +151,7 @@ export default function BackgroundRemover() {
     if (phase !== 'ready' || !image) return undefined;
     const frame = requestAnimationFrame(() => {
       const { source, mask, width, height, scale } = image.preview;
-      const alpha = refineAlpha(mask, width, height, edges, scale);
+      const alpha = applyPaint(refineAlpha(mask, width, height, edges, scale), width, height, currentPaint());
       const result = compose(source, alpha, width, height, background, scale);
       for (const [ref, canvas] of [
         [resultRef, result],
@@ -155,12 +167,67 @@ export default function BackgroundRemover() {
       }
     });
     return () => cancelAnimationFrame(frame);
-  }, [phase, image, edges, background]);
+  }, [phase, image, edges, background, paintVersion]);
+
+  const redrawPaint = () => setPaintVersion((v) => v + 1);
+
+  function undoPaint() {
+    paintRef.current?.undo();
+    redrawPaint();
+  }
+
+  useEffect(() => {
+    if (phase !== 'ready') return undefined;
+    const onKey = (event) => {
+      if ((event.metaKey || event.ctrlKey) && !event.shiftKey && event.key.toLowerCase() === 'z') {
+        if (event.target.closest?.('input, textarea, select')) return;
+        event.preventDefault();
+        paintRef.current?.undo();
+        setPaintVersion((v) => v + 1);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [phase]);
+
+  /** Pointer position in preview pixels, plus the screen-to-preview ratio. */
+  function toPreview(event) {
+    const rect = event.currentTarget.getBoundingClientRect();
+    const ratio = image.preview.width / rect.width;
+    return {
+      x: (event.clientX - rect.left) * ratio,
+      y: (event.clientY - rect.top) * (image.preview.height / rect.height),
+      ratio,
+    };
+  }
+
+  function moveCursor(event) {
+    const cursor = cursorRef.current;
+    if (!cursor) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    cursor.style.display = 'block';
+    cursor.style.left = `${event.clientX - rect.left}px`;
+    cursor.style.top = `${event.clientY - rect.top}px`;
+  }
+
+  function paintTo(event) {
+    const point = toPreview(event);
+    paintRef.current.line(strokeRef.current ?? point, point, brush * point.ratio, tool);
+    strokeRef.current = point;
+    redrawPaint();
+  }
 
   async function download() {
     setExporting(true);
     try {
-      const blob = await exportImage({ source: image.full, mask: image.mask, edges, background, ...output });
+      const blob = await exportImage({
+        source: image.full,
+        mask: image.mask,
+        edges,
+        paint: currentPaint(),
+        background,
+        ...output,
+      });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
@@ -170,6 +237,12 @@ export default function BackgroundRemover() {
     } finally {
       setExporting(false);
     }
+  }
+
+  /** The brush layers, or null when nothing is painted (saves two full-size canvases on export). */
+  function currentPaint() {
+    const paint = paintRef.current;
+    return paint && !paint.isEmpty ? paint : null;
   }
 
   function reset() {
@@ -230,27 +303,58 @@ export default function BackgroundRemover() {
         <div className="bgr-workspace">
           <div className="bgr-stage-wrap">
             <div
-              className="bgr-stage"
+              className={`bgr-stage${tool === 'compare' ? '' : ' bgr-stage--paint'}`}
               style={{ '--split': `${split}%`, aspectRatio: `${image.preview.width} / ${image.preview.height}` }}
             >
               <canvas ref={originalRef} className="bgr-stage__original" aria-label={s.view.original} />
               <canvas ref={resultRef} className="bgr-stage__result" aria-label={s.view.result} />
-              <span className="bgr-stage__divider" aria-hidden="true" />
-              <span className="bgr-stage__tag bgr-stage__tag--left" aria-hidden="true">
-                {s.view.result}
-              </span>
-              <span className="bgr-stage__tag bgr-stage__tag--right" aria-hidden="true">
-                {s.view.original}
-              </span>
-              <input
-                type="range"
-                className="bgr-stage__slider"
-                min={0}
-                max={100}
-                value={split}
-                aria-label={s.view.compare}
-                onChange={(event) => setSplit(Number(event.target.value))}
-              />
+              {tool === 'compare' ? (
+                <>
+                  <span className="bgr-stage__divider" aria-hidden="true" />
+                  <span className="bgr-stage__tag bgr-stage__tag--left" aria-hidden="true">
+                    {s.view.result}
+                  </span>
+                  <span className="bgr-stage__tag bgr-stage__tag--right" aria-hidden="true">
+                    {s.view.original}
+                  </span>
+                  <input
+                    type="range"
+                    className="bgr-stage__slider"
+                    min={0}
+                    max={100}
+                    value={split}
+                    aria-label={s.view.compare}
+                    onChange={(event) => setSplit(Number(event.target.value))}
+                  />
+                </>
+              ) : (
+                <div
+                  className="bgr-stage__paint"
+                  data-testid="bgr-paint"
+                  onPointerDown={(event) => {
+                    event.currentTarget.setPointerCapture(event.pointerId);
+                    paintRef.current.begin();
+                    strokeRef.current = null;
+                    paintTo(event);
+                  }}
+                  onPointerMove={(event) => {
+                    moveCursor(event);
+                    if (strokeRef.current) paintTo(event);
+                  }}
+                  onPointerUp={() => (strokeRef.current = null)}
+                  onPointerCancel={() => (strokeRef.current = null)}
+                  onPointerLeave={() => {
+                    if (cursorRef.current) cursorRef.current.style.display = 'none';
+                  }}
+                >
+                  <span
+                    ref={cursorRef}
+                    className="bgr-stage__cursor"
+                    style={{ width: brush, height: brush }}
+                    aria-hidden="true"
+                  />
+                </div>
+              )}
             </div>
           </div>
 
@@ -296,6 +400,45 @@ export default function BackgroundRemover() {
               <button type="button" className="text-btn" onClick={() => setEdges(DEFAULT_EDGES)}>
                 <TbRefresh aria-hidden="true" /> {s.edges.reset}
               </button>
+            </fieldset>
+
+            <fieldset className="panel-group">
+              <legend>{s.paint.heading}</legend>
+              <div className="segmented" role="radiogroup" aria-label={s.paint.heading}>
+                {TOOLS.map((key) => (
+                  <label key={key} className={tool === key ? 'active' : ''}>
+                    <input
+                      type="radio"
+                      name="bgr-tool"
+                      value={key}
+                      checked={tool === key}
+                      onChange={() => setTool(key)}
+                      className="visually-hidden"
+                    />
+                    {s.paint[key]}
+                  </label>
+                ))}
+              </div>
+              <p className="field-hint">{s.paint.hint}</p>
+              {tool !== 'compare' && (
+                <RangeField label={s.paint.size} value={brush} min={5} max={150} unit=" px" onChange={setBrush} />
+              )}
+              <div className="text-btn-row">
+                <button type="button" className="text-btn" onClick={undoPaint} disabled={!paintRef.current?.canUndo}>
+                  <TbArrowBackUp aria-hidden="true" /> {s.paint.undo}
+                </button>
+                <button
+                  type="button"
+                  className="text-btn"
+                  onClick={() => {
+                    paintRef.current?.clear();
+                    redrawPaint();
+                  }}
+                  disabled={!currentPaint()}
+                >
+                  <TbRefresh aria-hidden="true" /> {s.paint.reset}
+                </button>
+              </div>
             </fieldset>
 
             <fieldset className="panel-group">

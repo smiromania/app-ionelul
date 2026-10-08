@@ -806,6 +806,18 @@ a.tool-card:focus-visible {
   color: var(--lime);
 }
 
+.text-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+  color: var(--text-muted);
+}
+
+.text-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+}
+
 /* Background remover workspace: preview left, controls right. */
 .bgr-workspace {
   display: grid;
@@ -900,6 +912,33 @@ a.tool-card:focus-visible {
   margin: 0;
   opacity: 0;
   cursor: ew-resize;
+}
+
+/* Brush modes: the full result over a faint original, to see what to restore. */
+.bgr-stage--paint .bgr-stage__original {
+  clip-path: none;
+  opacity: 0.35;
+}
+
+.bgr-stage--paint .bgr-stage__result {
+  clip-path: none;
+}
+
+.bgr-stage__paint {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  cursor: none;
+}
+
+.bgr-stage__cursor {
+  display: none;
+  position: absolute;
+  border: 1.5px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
 }
 
 .bgr-stage:has(.bgr-stage__slider:focus-visible) {

@@ -127,6 +127,28 @@ export function refineAlpha(mask, width, height, edges, scale = 1) {
   return blurAlpha(alpha, width, height, edges.feather * scale);
 }
 
+/** Alpha channel of `canvas`, scaled to width x height. */
+function canvasAlpha(canvas, width, height) {
+  const pixels = rasterize(canvas, width, height).getContext('2d').getImageData(0, 0, width, height).data;
+  const out = new Uint8ClampedArray(width * height);
+  for (let i = 0; i < out.length; i++) out[i] = pixels[i * 4 + 3];
+  return out;
+}
+
+/**
+ * Brush touch-ups on top of the refined alpha. `paint.keep` and `paint.drop`
+ * are canvases (any size) whose alpha marks restored and erased areas.
+ */
+export function applyPaint(alpha, width, height, paint) {
+  if (!paint) return alpha;
+  const keep = canvasAlpha(paint.keep, width, height);
+  const drop = canvasAlpha(paint.drop, width, height);
+  for (let i = 0; i < alpha.length; i++) {
+    alpha[i] = Math.min(Math.max(alpha[i], keep[i]), 255 - drop[i]);
+  }
+  return alpha;
+}
+
 /** Tight bounding box of the visible subject, or null if nothing is left. */
 export function subjectBounds(alpha, width, height) {
   let top = height;
@@ -214,6 +236,7 @@ export async function supportedFormats() {
  * @param {HTMLCanvasElement} job.source  Original image at full size.
  * @param {Uint8Array} job.mask           Raw model mask at full size.
  * @param {object} job.edges
+ * @param {{ keep: HTMLCanvasElement, drop: HTMLCanvasElement } | null} job.paint  Brush touch-ups.
  * @param {object} job.background
  * @param {keyof FORMATS} job.format
  * @param {number} job.quality            0-100, lossy formats only.
@@ -221,9 +244,9 @@ export async function supportedFormats() {
  * @param {boolean} job.crop
  * @returns {Promise<Blob>}
  */
-export async function exportImage({ source, mask, edges, background, format, quality, size, crop }) {
+export async function exportImage({ source, mask, edges, paint, background, format, quality, size, crop }) {
   const { width, height } = source;
-  const alpha = refineAlpha(mask, width, height, edges);
+  const alpha = applyPaint(refineAlpha(mask, width, height, edges), width, height, paint);
   const { mime, alpha: keepsAlpha } = FORMATS[format];
   // Formats without transparency get white rather than black behind the subject.
   const bg =
