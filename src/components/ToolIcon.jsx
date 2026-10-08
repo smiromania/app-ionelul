@@ -2,6 +2,7 @@ import {
   TbArrowsMinimize,
   TbBackground,
   TbFileTypePdf,
+  TbFiles,
   TbQrcode,
   TbResize,
   TbScan,
@@ -17,6 +18,7 @@ const ICONS = {
   'image-converter': TbTransform,
   ocr: TbTextScan2,
   'document-scanner': TbScan,
+  'pdf-tools': TbFiles,
   'images-to-pdf': TbFileTypePdf,
   'qr-generator': TbQrcode,
 };

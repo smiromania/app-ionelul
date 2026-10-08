@@ -18,6 +18,7 @@ export const tools = [
   { id: 'image-converter', category: 'image', path: '/image-converter' },
   { id: 'ocr', category: 'document', path: '/ocr' },
   { id: 'document-scanner', category: 'document', path: '/document-scanner', version: '1.0.0' },
+  { id: 'pdf-tools', category: 'document', path: '/pdf-tools', version: '1.0.0' },
   { id: 'images-to-pdf', category: 'document', path: '/images-to-pdf' },
   { id: 'qr-generator', category: 'utility', path: '/qr-generator' },
 ];

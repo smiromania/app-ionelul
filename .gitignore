@@ -152,3 +152,6 @@ vite.config.ts.timestamp-*
 # Build output
 .ssr/
 .wrangler/
+
+# Copied from pdfjs-dist by scripts/copy-pdfjs-assets.js
+public/pdfjs/

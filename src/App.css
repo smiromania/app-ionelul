@@ -1453,6 +1453,425 @@ a.tool-card:focus-visible {
   border-color: var(--lime);
 }
 
+/* --- PDF tools --- */
+/* A workspace wants more width than a reading column. */
+.tab-section--xwide {
+  max-width: 1240px;
+}
+
+.pdf-workspace {
+  grid-template-columns: minmax(0, 1fr) 320px;
+}
+
+.pdf-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.pdf-files {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pdf-file {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 6px 6px 6px 10px;
+  font-size: 0.85rem;
+  background: var(--surface-1);
+  border: 1px solid var(--panel-border);
+  border-left: 3px solid var(--file-color);
+  border-radius: var(--radius-sm);
+}
+
+.pdf-file__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--file-color);
+}
+
+.pdf-file__name {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-color);
+  font-weight: 600;
+}
+
+.pdf-file__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-faint);
+}
+
+.pdf-file__unlock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.pdf-file__unlock input {
+  width: 140px;
+  padding: 5px 8px;
+  font-size: 0.85rem;
+  background: var(--surface-sunken);
+  border: 1px solid var(--lime-border);
+  border-radius: var(--radius-sm);
+}
+
+.pdf-file__unlock input[aria-invalid] {
+  border-color: rgba(255, 107, 107, 0.7);
+}
+
+.pdf-file__unlock .icon-btn {
+  width: 30px;
+  height: 30px;
+  font-size: 1rem;
+}
+
+.pdf-file__error {
+  color: #ffb4b4;
+  font-size: 0.8rem;
+}
+
+.pdf-file__remove {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  color: var(--text-faint);
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.pdf-file__remove:hover {
+  color: #ff8a8a;
+  background: rgba(255, 107, 107, 0.1);
+}
+
+.pdf-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.pdf-toolbar__add {
+  padding: 7px 14px;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.pdf-toolbar__add:has(:focus-visible) {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+}
+
+.pdf-toolbar__count {
+  margin-left: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--lime);
+}
+
+.pdf-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 14px;
+  min-height: 220px;
+  padding: 14px;
+  background: var(--surface-sunken);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-lg);
+}
+
+.pdf-grid:focus {
+  outline: none;
+}
+
+.pdf-tile {
+  position: relative;
+}
+
+.pdf-tile--dragging {
+  opacity: 0.4;
+}
+
+/* Insertion marker on the side the dragged pages will land. */
+.pdf-tile--drop-before::before,
+.pdf-tile--drop-after::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--lime);
+  box-shadow: 0 0 8px var(--lime-glow);
+}
+
+.pdf-tile--drop-before::before {
+  left: -9px;
+}
+
+.pdf-tile--drop-after::after {
+  right: -9px;
+}
+
+.pdf-page {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  padding: 8px 8px 6px;
+  background: var(--surface-1);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-md);
+  cursor: grab;
+  user-select: none;
+  transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+}
+
+.pdf-page:hover {
+  border-color: var(--lime-border);
+}
+
+.pdf-page--selected {
+  border-color: var(--lime);
+  background: var(--lime-wash);
+  box-shadow: 0 0 0 1px var(--lime);
+}
+
+.pdf-page__sheet {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+}
+
+.pdf-page__sheet img {
+  max-width: 100%;
+  max-height: 100%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  transition: transform var(--dur) var(--ease);
+}
+
+.pdf-page__blank,
+.pdf-page__loading {
+  width: 74%;
+  aspect-ratio: 1 / 1.414;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.pdf-page__loading {
+  background: linear-gradient(90deg, #1a221e, #232d28, #1a221e);
+  background-size: 200% 100%;
+  animation: pdf-shimmer 1.2s linear infinite;
+}
+
+@keyframes pdf-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.pdf-page__footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.pdf-page--selected .pdf-page__footer {
+  color: var(--lime);
+}
+
+.pdf-page__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+/* Per-page rotate/delete: on hover or focus with a mouse, always on touch. */
+.pdf-tile__actions {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: flex;
+  gap: 3px;
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease);
+}
+
+.pdf-tile:hover .pdf-tile__actions,
+.pdf-tile:focus-within .pdf-tile__actions {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .pdf-tile__actions {
+    opacity: 1;
+  }
+}
+
+.pdf-tile__action {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  font-size: 0.95rem;
+  color: var(--text-color);
+  background: rgba(10, 15, 12, 0.85);
+  border: 1px solid var(--panel-border);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.pdf-tile__action:hover {
+  color: var(--lime);
+  border-color: var(--lime-border);
+}
+
+.pdf-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.pdf-tool-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 9px 4px 8px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--text-muted);
+  background: var(--surface-sunken);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease),
+    background-color var(--dur) var(--ease);
+}
+
+.pdf-tool-btn svg {
+  font-size: 1.3rem;
+}
+
+.pdf-tool-btn:hover {
+  color: var(--text-color);
+  border-color: var(--lime-border);
+}
+
+.pdf-tool-btn.active {
+  color: var(--bg-color);
+  background: var(--lime);
+  border-color: var(--lime);
+}
+
+.choice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--surface-sunken);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.choice.active {
+  border-color: var(--lime);
+  background: var(--lime-wash);
+}
+
+.choice input {
+  margin-top: 3px;
+  accent-color: var(--lime);
+}
+
+.choice span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.choice strong {
+  font-size: 0.9rem;
+  color: var(--text-color);
+}
+
+.choice small {
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--text-faint);
+}
+
+.check-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border: 0;
+}
+
+.check-group legend {
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.tab-section .form-status--ok-inline {
+  padding: 0.65rem 0.85rem;
+  font-size: 0.85rem;
+  color: var(--lime);
+  border: 1px solid var(--lime-border);
+  background: var(--lime-wash);
+  border-radius: var(--radius-md);
+  margin: 0;
+}
+
+@media (max-width: 860px) {
+  /* Repeated here because the two-column rule above is more recent than
+     the shared .bgr-workspace stacking rule. */
+  .pdf-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .pdf-grid {
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: 10px;
+    padding: 10px;
+  }
+}
+
 /* --- 404 --- */
 .notfound {
   margin-top: 2vh;
