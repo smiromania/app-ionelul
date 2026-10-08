@@ -20,6 +20,15 @@ import PdfTools from './pages/tools/PdfTools';
 import QrGenerator from './pages/tools/QrGenerator';
 import QrScanner from './pages/tools/QrScanner';
 import BarcodeGenerator from './pages/tools/BarcodeGenerator';
+import WordCounter from './pages/tools/WordCounter';
+import CaseConverter from './pages/tools/CaseConverter';
+import TextDiff from './pages/tools/TextDiff';
+import Diacritics from './pages/tools/Diacritics';
+import PasswordGenerator from './pages/tools/PasswordGenerator';
+import FileChecksum from './pages/tools/FileChecksum';
+import ColorConverter from './pages/tools/ColorConverter';
+import ContrastChecker from './pages/tools/ContrastChecker';
+import ColorPalette from './pages/tools/ColorPalette';
 import Home from './pages/Home';
 import NotFound from './pages/NotFound';
 import useI18n from './i18n/useI18n';
@@ -48,6 +57,15 @@ const PAGE_BY_KEY = {
   'qr-generator': QrGenerator,
   'qr-scanner': QrScanner,
   'barcode-generator': BarcodeGenerator,
+  'word-counter': WordCounter,
+  'case-converter': CaseConverter,
+  'text-diff': TextDiff,
+  'romanian-diacritics': Diacritics,
+  'password-generator': PasswordGenerator,
+  'file-checksum': FileChecksum,
+  'color-converter': ColorConverter,
+  'contrast-checker': ContrastChecker,
+  'color-palette': ColorPalette,
 };
 
 const PAGE_TRANSITION = { duration: 0.18, ease: [0.4, 0, 0.2, 1] };
