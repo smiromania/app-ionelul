@@ -675,7 +675,7 @@ export default function PdfTools() {
         }
         worker ??= await createOcr(ocr.languages, progress);
         const canvas = await renderPage(doc, i, { dpi: OCR_DPI });
-        const result = await recognize(worker, canvas);
+        const result = await recognize(worker, canvas, { romanian: ocr.languages.includes('ron') });
         results.set(i, result);
         texts.push(result.paragraphs.join('\n\n'));
       }

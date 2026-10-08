@@ -7,6 +7,9 @@ import { OEM, createWorker } from 'tesseract.js';
 
 const BASE = '/tesseract';
 
+/** Languages shipped in public/tesseract/lang (see scripts/copy-vendor-assets.js). */
+export const OCR_LANGUAGES = ['eng', 'ron', 'deu', 'fra', 'spa', 'ita', 'hun', 'por'];
+
 /** Tesseract renders best at about 300 DPI; also the size words are mapped from. */
 export const OCR_DPI = 300;
 
@@ -19,7 +22,7 @@ const MIN_WORD_CONFIDENCE = 30;
 const MIN_PARAGRAPH_CONFIDENCE = 55;
 
 /**
- * @param {'eng' | 'ron' | 'eng+ron'} languages
+ * @param {string} languages  One or more of OCR_LANGUAGES joined with '+', e.g. 'eng+ron'.
  * @param {(progress: number) => void} [onProgress]  0-1 within the current page.
  */
 export function createOcr(languages, onProgress) {
@@ -40,12 +43,23 @@ export function createOcr(languages, onProgress) {
  *
  * @returns {Promise<{ text: string, width: number, height: number,
  *   lines: Array<{ text: string, bbox: object, words: Array<{ text: string, bbox: {x0,y0,x1,y1}, confidence: number }> }>,
- *   paragraphs: string[] }>}  Boxes are in canvas pixels.
+ *   paragraphs: string[], paragraphLines: string[][], confidence: number }>}
+ *   Boxes are in canvas pixels; `paragraphs` joins lines (re-joining hyphenated
+ *   words), `paragraphLines` keeps the original line breaks.
  */
-export async function recognize(worker, canvas) {
+/**
+ * Romanian uses comma-below Ș/ș and Ț/ț; the model often outputs the
+ * older cedilla forms (Ş ş Ţ ţ), which look similar but break search.
+ */
+const ROMANIAN_COMMAS = { Ş: 'Ș', ş: 'ș', Ţ: 'Ț', ţ: 'ț' };
+const fixRomanian = (text) => text.replace(/[ŞşŢţ]/g, (c) => ROMANIAN_COMMAS[c]);
+
+export async function recognize(worker, canvas, { romanian = false } = {}) {
   const { data } = await worker.recognize(canvas, {}, { text: true, blocks: true });
+  const clean = romanian ? fixRomanian : (text) => text;
   const lines = [];
   const paragraphs = [];
+  const allParagraphLines = [];
   for (const block of data.blocks ?? []) {
     for (const paragraph of block.paragraphs ?? []) {
       const allWords = (paragraph.lines ?? []).flatMap((line) => line.words ?? []);
@@ -55,14 +69,25 @@ export async function recognize(worker, canvas) {
       for (const line of paragraph.lines ?? []) {
         const words = (line.words ?? [])
           .filter((word) => word.text.trim() && word.confidence >= MIN_WORD_CONFIDENCE)
-          .map((word) => ({ text: word.text, bbox: word.bbox, confidence: word.confidence }));
+          .map((word) => ({ text: clean(word.text), bbox: word.bbox, confidence: word.confidence }));
         if (!words.length) continue;
         const text = words.map((word) => word.text).join(' ');
         lines.push({ text, bbox: line.bbox, words });
         paragraphLines.push(text);
       }
-      if (paragraphLines.length) paragraphs.push(paragraphLines.join(' ').replace(/-\s(?=\p{Ll})/gu, ''));
+      if (paragraphLines.length) {
+        paragraphs.push(paragraphLines.join(' ').replace(/-\s(?=\p{Ll})/gu, ''));
+        allParagraphLines.push(paragraphLines);
+      }
     }
   }
-  return { text: data.text ?? '', width: canvas.width, height: canvas.height, lines, paragraphs };
+  return {
+    text: clean(data.text ?? ''),
+    width: canvas.width,
+    height: canvas.height,
+    lines,
+    paragraphs,
+    paragraphLines: allParagraphLines,
+    confidence: data.confidence ?? 0,
+  };
 }

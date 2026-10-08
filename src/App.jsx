@@ -7,7 +7,11 @@ import Footer from './components/Footer';
 import Feedback from './pages/Feedback';
 import BackgroundRemover from './pages/tools/BackgroundRemover';
 import DocumentScanner from './pages/tools/DocumentScanner';
+import ImageCompressor from './pages/tools/ImageCompressor';
+import ImageConverter from './pages/tools/ImageConverter';
+import ImageResizer from './pages/tools/ImageResizer';
 import ImagesToPdf from './pages/tools/ImagesToPdf';
+import OcrTool from './pages/tools/OcrTool';
 import PdfTools from './pages/tools/PdfTools';
 import QrGenerator from './pages/tools/QrGenerator';
 import Home from './pages/Home';
@@ -27,6 +31,10 @@ const PAGE_BY_KEY = {
   'document-scanner': DocumentScanner,
   'pdf-tools': PdfTools,
   'images-to-pdf': ImagesToPdf,
+  'image-compressor': ImageCompressor,
+  'image-resizer': ImageResizer,
+  'image-converter': ImageConverter,
+  ocr: OcrTool,
   'qr-generator': QrGenerator,
 };
 

@@ -13,7 +13,8 @@
  * public/tesseract/  Tesseract.js OCR
  *   worker.min.js    the OCR worker
  *   core/            LSTM engine builds (relaxed SIMD, SIMD, plain; the worker picks one)
- *   lang/            English and Romanian "best_int" models (~3 and ~2 MB)
+ *   lang/            "best_int" models for the OCR languages offered (~2-4 MB each,
+ *                    fetched only when that language is picked)
  *
  * Runs before `dev` and `build` (see package.json). Both folders are
  * gitignored, so they always match the installed package versions.
@@ -25,6 +26,9 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const MODULES = join(ROOT, 'node_modules');
 const PUBLIC = join(ROOT, 'public');
+
+/** Keep in step with src/tools/pdf/ocr.js (OCR_LANGUAGES). */
+const OCR_LANGUAGES = ['eng', 'ron', 'deu', 'fra', 'spa', 'ita', 'hun', 'por'];
 
 async function copyPdfjs() {
   const src = join(MODULES, 'pdfjs-dist');
@@ -50,7 +54,7 @@ async function copyTesseract() {
     if (/^tesseract-core(-simd|-relaxedsimd)?-lstm\.(js|wasm|wasm\.js)$/.test(file)) await cp(join(core, file), join(dest, 'core', file));
   }
 
-  for (const lang of ['eng', 'ron']) {
+  for (const lang of OCR_LANGUAGES) {
     const file = `${lang}.traineddata.gz`;
     await cp(join(MODULES, '@tesseract.js-data', lang, '4.0.0_best_int', file), join(dest, 'lang', file));
   }

@@ -1,0 +1,75 @@
+import { Link } from 'react-router-dom';
+import useI18n from '../../i18n/useI18n';
+
+/** Open-source credits per tool; LGPL libheif is listed wherever HEIC input is accepted. */
+const CREDITS = {
+  jsquash: [
+    { name: 'Squoosh codecs via jSquash', url: 'https://github.com/jamsinclair/jSquash', license: 'Apache-2.0' },
+    { name: 'libheif via heic-to', url: 'https://github.com/strukturag/libheif', license: 'LGPL-3.0' },
+  ],
+  tesseract: [
+    { name: 'Tesseract.js', url: 'https://github.com/naptha/tesseract.js', license: 'Apache-2.0' },
+    { name: 'libheif via heic-to', url: 'https://github.com/strukturag/libheif', license: 'LGPL-3.0' },
+  ],
+};
+
+/**
+ * Feedback link, open-source credits, "How it works" and FAQ: the same block
+ * at the bottom of every tool page.
+ */
+export default function ToolFooter({ tool, credits, how, faq }) {
+  const { t, to } = useI18n();
+  const list = CREDITS[credits] ?? [];
+
+  return (
+    <>
+      <p className="tool-feedback">
+        <Link to={`${to('/feedback')}?tool=${tool.id}`} className="link-normal">
+          {t.tool.feedbackLink}
+        </Link>
+      </p>
+      {list.length > 0 && (
+        <p className="tool-credits">
+          {t.tool.credits}{' '}
+          {list.map((credit, i) => (
+            <span key={credit.name}>
+              {i > 0 && ' · '}
+              <a href={credit.url} target="_blank" rel="noreferrer">
+                {credit.name}
+              </a>{' '}
+              ({credit.license})
+            </span>
+          ))}
+        </p>
+      )}
+
+      <section className="tool-info" aria-labelledby="how-heading">
+        <h2 id="how-heading" className="section-heading">
+          {t.tool.howHeading}
+        </h2>
+        <ol className="how-steps">
+          {how.map((step) => (
+            <li key={step.title}>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="tool-info" aria-labelledby="faq-heading">
+        <h2 id="faq-heading" className="section-heading">
+          {t.tool.faqHeading}
+        </h2>
+        <div className="faq">
+          {faq.map((item) => (
+            <details key={item.q}>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </>
+  );
+}

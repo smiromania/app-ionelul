@@ -172,7 +172,7 @@ export async function pdfToWord(pdfBytes, { mode, ocr, languages, title, onProgr
       // Scanned page: OCR it and use Tesseract's own paragraphs.
       ocrWorker ??= await createOcr(languages);
       const canvas = await renderPage(doc, i, { dpi: OCR_DPI });
-      const result = await recognize(ocrWorker, canvas);
+      const result = await recognize(ocrWorker, canvas, { romanian: languages.includes('ron') });
       pages.push({ paragraphs: result.paragraphs });
     }
 
