@@ -34,6 +34,17 @@ export const TOOL_PAGES = {
   'color-palette': () => import('./ColorPalette.jsx'),
   'image-upscaler': () => import('./ImageUpscaler.jsx'),
   'speech-to-text': () => import('./SpeechToText.jsx'),
+  'logo-maker': () => import('./LogoMaker.jsx'),
+  'text-to-speech': () => import('./TextToSpeech.jsx'),
+  'video-to-gif': () => import('./VideoToGif.jsx'),
+  'screen-recorder': () => import('./ScreenRecorder.jsx'),
+  'voice-recorder': () => import('./VoiceRecorder.jsx'),
+  'invoice-maker': () => import('./InvoiceMaker.jsx'),
+  'gif-maker': () => import('./GifMaker.jsx'),
+  'collage-maker': () => import('./CollageMaker.jsx'),
+  'text-on-image': () => import('./TextOnImage.jsx'),
+  'photo-editor': () => import('./PhotoEditor.jsx'),
+  'image-watermark': () => import('./ImageWatermark.jsx'),
 };
 
 const started = new Set();

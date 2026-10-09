@@ -26,6 +26,17 @@ import {
   TbTextScan2,
   TbTool,
   TbTransform,
+  TbDroplet,
+  TbPhotoEdit,
+  TbTypography,
+  TbLayoutGrid,
+  TbMovie,
+  TbReceipt2,
+  TbDeviceDesktop,
+  TbPlayerRecord,
+  TbVideo,
+  TbVolume,
+  TbHexagonLetterL,
 } from 'react-icons/tb';
 
 const ICONS = {
@@ -55,6 +66,17 @@ const ICONS = {
   'color-palette': TbPalette,
   'image-upscaler': TbZoomInArea,
   'speech-to-text': TbMicrophone2,
+  'logo-maker': TbHexagonLetterL,
+  'text-to-speech': TbVolume,
+  'video-to-gif': TbVideo,
+  'screen-recorder': TbDeviceDesktop,
+  'voice-recorder': TbPlayerRecord,
+  'invoice-maker': TbReceipt2,
+  'gif-maker': TbMovie,
+  'collage-maker': TbLayoutGrid,
+  'text-on-image': TbTypography,
+  'photo-editor': TbPhotoEdit,
+  'image-watermark': TbDroplet,
 };
 
 export default function ToolIcon({ id, ...props }) {

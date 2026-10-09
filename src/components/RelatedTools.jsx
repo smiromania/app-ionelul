@@ -19,6 +19,17 @@ const ALSO = {
   'speech-to-text': ['word-counter', 'romanian-diacritics'],
   'romanian-diacritics': ['word-counter', 'case-converter', 'speech-to-text'],
   'color-palette': ['color-converter', 'contrast-checker'],
+  'image-watermark': ['image-resizer', 'image-compressor'],
+  'photo-editor': ['image-resizer', 'background-remover', 'image-watermark'],
+  'text-on-image': ['photo-editor', 'image-watermark', 'image-resizer'],
+  'collage-maker': ['photo-editor', 'image-resizer', 'image-compressor'],
+  'gif-maker': ['video-to-gif', 'image-resizer', 'image-compressor', 'collage-maker'],
+  'invoice-maker': ['e-factura', 'pdf-tools', 'qr-generator'],
+  'voice-recorder': ['speech-to-text', 'word-counter'],
+  'screen-recorder': ['voice-recorder', 'speech-to-text', 'image-metadata'],
+  'video-to-gif': ['gif-maker', 'screen-recorder'],
+  'text-to-speech': ['speech-to-text', 'word-counter', 'voice-recorder'],
+  'logo-maker': ['text-on-image', 'image-resizer', 'background-remover'],
 };
 const MAX = 4;
 
