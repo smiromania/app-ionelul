@@ -53,8 +53,11 @@ function AnimatedRoutes() {
       transition={transition}
     >
       <RouteScroll />
-      <Suspense fallback={<div className="route-loading" aria-hidden="true" />}>{page}</Suspense>
-      {tools.some((tool) => tool.id === key) && <RelatedTools id={key} placement="side" />}
+      {/* Related tools sit inside the boundary: outside it they showed alone, centred, until the page's code arrived. */}
+      <Suspense fallback={<div className="route-loading" aria-hidden="true" />}>
+        {page}
+        {tools.some((tool) => tool.id === key) && <RelatedTools id={key} placement="side" />}
+      </Suspense>
     </MotionSection>
   );
 
