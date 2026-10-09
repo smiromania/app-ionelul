@@ -181,6 +181,10 @@ export default {
       name: 'Convertor timestamp și fus orar',
       description: 'Convertește timestamp-uri Unix în date și invers, și o dată și oră între fusuri orare.',
     },
+    'favicon-generator': {
+      name: 'Generator de favicon',
+      description: 'Fă un pachet complet de favicon dintr-o imagine, o literă sau un emoji: ICO, PNG, iconuri Apple și Android.',
+    },
     'word-counter': {
       name: 'Numărător de cuvinte și caractere',
       description: 'Numără cuvinte, caractere, propoziții și timpul de citire, cu densitatea cuvintelor cheie și limite SEO/SMS.',
@@ -2911,6 +2915,63 @@ export default {
       { q: 'Se trimite ceva pe un server?', a: 'Nu. Toate calculele rulează în browserul tău.' },
     ],
   },
+  favicon: {
+    lead: 'Transformă un logo, o literă sau un emoji în tot ce îi trebuie unui site: favicon.ico, PNG-uri de 16, 32 și 48 px, Apple touch icon și iconurile Android, plus un manifest web și HTML-ul de lipit în pagină. Se face în browser, deci imaginea ta nu pleacă de pe dispozitiv.',
+    previews: 'Previzualizare',
+    previewLabel: 'Icon la {size} pixeli',
+    download: 'Descarcă pachetul (.zip)',
+    working: 'Se construiește…',
+    snippetTitle: 'HTML pentru pagina ta',
+    copySnippet: 'Copiază HTML-ul',
+    snippetHint: 'Pune fișierele în rădăcina site-ului și lipește aceste linii în <head>.',
+    copied: 'Copiat.',
+    source: 'Sursă',
+    modes: { text: 'Literă sau emoji', image: 'Imagine' },
+    text: 'Literă, emoji sau text scurt',
+    textHint: 'Până la trei caractere. O literă sau un emoji merge cel mai bine.',
+    textColor: 'Culoarea textului',
+    style: 'Stil',
+    shape: 'Formă',
+    shapes: { square: 'Pătrat', rounded: 'Pătrat cu colțuri rotunjite', circle: 'Cerc' },
+    transparent: 'Fundal transparent',
+    background: 'Culoarea fundalului',
+    padding: 'Spațiu în jur',
+    appName: 'Numele site-ului (pentru manifest)',
+    appNameHint: 'Opțional. Apare când cineva adaugă site-ul pe ecranul principal.',
+    unreadable: 'Imaginea nu a putut fi citită.',
+    failed: 'Pachetul nu a putut fi construit. Încearcă altă imagine.',
+    privacy: 'Imaginea ta rămâne pe dispozitiv.',
+    how: [
+      { title: 'Alege sursa', text: 'Trage un logo sau scrie o literă ori un emoji.' },
+      {
+  title: 'Ajustează aspectul',
+  text: 'Alege forma, culorile și spațiul din jur. Previzualizările se actualizează pe loc.',
+},
+      {
+  title: 'Descarcă și adaugă pe site',
+  text: 'Descarcă .zip-ul, încarcă fișierele în rădăcina site-ului și lipește liniile HTML în <head>.',
+},
+    ],
+    faq: [
+      {
+  q: 'Ce fișiere primesc?',
+  a: 'favicon.ico (16, 32 și 48 px), iconuri PNG de 16, 32, 180 (Apple touch icon), 192 și 512 px (Android și PWA), un site.webmanifest și un snippet.html cu etichetele link.',
+},
+      {
+  q: 'Ce dimensiune să aibă imaginea sursă?',
+  a: 'Pătrată și de cel puțin 512 × 512 px dă cel mai clar rezultat. Un logo simplu, cu puține detalii, rămâne lizibil la 16 px.',
+},
+      {
+  q: 'De ce e iconul meu neclar în fila browserului?',
+  a: 'Fila îl arată la 16 px. Detaliile fine dispar la această mărime, deci o formă îndrăzneață sau o singură literă merg mai bine decât un logo detaliat.',
+},
+      {
+  q: 'Mai am nevoie de favicon.ico?',
+  a: 'Browserele moderne citesc și PNG-ul, dar unele unelte și programe vechi cer în continuare /favicon.ico, deci e bine să-l incluzi.',
+},
+      { q: 'Imaginea mea este încărcată pe un server?', a: 'Nu. Fiecare icon este desenat în browserul tău.' },
+    ],
+  },
   seo: {
     home: {
       title: 'Unelte online gratuite – PDF, poze, OCR, QR și AI',
@@ -3042,6 +3103,10 @@ export default {
       'timestamp-converter': {
         title: 'Convertor timestamp Unix și fus orar – gratuit, online',
         description: 'Convertește un timestamp Unix în dată și invers, vezi ora epoch curentă și convertește o oră între fusuri orare. Gratuit, fără cont, în browser.',
+      },
+      'favicon-generator': {
+        title: 'Generator favicon – fă favicon.ico și iconuri PNG gratuit',
+        description: 'Creează un pachet de favicon dintr-o imagine, literă sau emoji: favicon.ico, PNG-uri, Apple touch icon, iconuri Android și manifest. Gratuit, fără încărcare, în browser.',
       },
       'word-counter': {
         title: 'Numărare cuvinte și caractere online – gratuit',

@@ -5079,3 +5079,28 @@ del.diff-del {
     grid-column: 1 / -1;
   }
 }
+
+/* Favicon generator */
+.fav-previews {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+  padding: 12px;
+  background-color: var(--surface-sunken);
+  background-image: conic-gradient(rgba(255, 255, 255, 0.06) 25%, transparent 0 50%, rgba(255, 255, 255, 0.06) 0 75%, transparent 0);
+  background-size: 16px 16px;
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-sm);
+}
+.fav-preview {
+  margin: 0;
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+.fav-preview canvas {
+  image-rendering: auto;
+}

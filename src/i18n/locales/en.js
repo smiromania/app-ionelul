@@ -183,6 +183,10 @@ export default {
       name: 'Timestamp & Time Zone Converter',
       description: 'Convert Unix timestamps to dates and back, and a date and time between time zones.',
     },
+    'favicon-generator': {
+      name: 'Favicon Generator',
+      description: 'Make a full favicon pack from an image, a letter or an emoji: ICO, PNG, Apple and Android icons.',
+    },
     'word-counter': {
       name: 'Word & Character Counter',
       description: 'Count words, characters, sentences and reading time, with keyword density and SEO/SMS limits.',
@@ -2907,6 +2911,63 @@ export default {
       { q: 'Is anything sent to a server?', a: 'No. All the maths runs in your browser.' },
     ],
   },
+  favicon: {
+    lead: 'Turn a logo, a letter or an emoji into everything a website needs: favicon.ico, 16, 32 and 48 px PNGs, the Apple touch icon and the Android icons, plus a web manifest and the HTML to paste in your page. It is made in your browser, so your image never leaves your device.',
+    previews: 'Preview',
+    previewLabel: 'Icon at {size} pixels',
+    download: 'Download the pack (.zip)',
+    working: 'Building…',
+    snippetTitle: 'HTML for your page',
+    copySnippet: 'Copy the HTML',
+    snippetHint: 'Put the files in the root of your site and paste these lines inside <head>.',
+    copied: 'Copied.',
+    source: 'Source',
+    modes: { text: 'Letter or emoji', image: 'Image' },
+    text: 'Letter, emoji or short text',
+    textHint: 'Up to three characters. One letter or an emoji works best.',
+    textColor: 'Text colour',
+    style: 'Style',
+    shape: 'Shape',
+    shapes: { square: 'Square', rounded: 'Rounded square', circle: 'Circle' },
+    transparent: 'Transparent background',
+    background: 'Background colour',
+    padding: 'Space around',
+    appName: 'Site name (for the manifest)',
+    appNameHint: 'Optional. Shown when someone adds your site to their home screen.',
+    unreadable: 'This image could not be read.',
+    failed: 'The pack could not be built. Try another image.',
+    privacy: 'Your image stays on your device.',
+    how: [
+      { title: 'Choose the source', text: 'Drop a logo, or type a letter or an emoji.' },
+      {
+  title: 'Adjust the look',
+  text: 'Pick a shape, colours and the space around it. The previews update at once.',
+},
+      {
+  title: 'Download and add it to your site',
+  text: 'Download the .zip, upload the files to your site’s root, and paste the HTML lines in your <head>.',
+},
+    ],
+    faq: [
+      {
+  q: 'Which files do I get?',
+  a: 'favicon.ico (16, 32 and 48 px), PNG icons at 16, 32, 180 (Apple touch icon), 192 and 512 px (Android and PWA), a site.webmanifest and a snippet.html with the link tags.',
+},
+      {
+  q: 'What size should my source image be?',
+  a: 'Square and at least 512 × 512 px gives the sharpest result. A simple logo with few details stays readable at 16 px.',
+},
+      {
+  q: 'Why is my icon blurry in the browser tab?',
+  a: 'The tab shows it at 16 px. Fine details disappear at that size, so a bold shape or one letter works better than a detailed logo.',
+},
+      {
+  q: 'Do I still need favicon.ico?',
+  a: 'Modern browsers also read the PNG, but some tools and older software still request /favicon.ico, so it is good to include.',
+},
+      { q: 'Is my image uploaded?', a: 'No. Every icon is drawn in your browser.' },
+    ],
+  },
   seo: {
     home: {
       title: 'Free Online Tools – PDF, Image, OCR, QR & AI, No Upload',
@@ -3038,6 +3099,10 @@ export default {
       'timestamp-converter': {
         title: 'Unix Timestamp Converter & Time Zone Converter – Free Online',
         description: 'Convert a Unix timestamp to a date and back, see the current epoch time, and convert a time between time zones. Free, no sign-up, runs in your browser.',
+      },
+      'favicon-generator': {
+        title: 'Favicon Generator – Make favicon.ico and PNG Icons Free',
+        description: 'Create a favicon pack from an image, letter or emoji: favicon.ico, PNG sizes, Apple touch icon, Android icons and a manifest. Free, no upload, in your browser.',
       },
       'word-counter': {
         title: 'Word Counter – Count Words & Characters Online',

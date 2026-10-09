@@ -29,6 +29,7 @@ export const TOOL_PAGES = {
   'lorem-ipsum': () => import('./LoremIpsum.jsx'),
   'markdown-editor': () => import('./MarkdownEditor.jsx'),
   'timestamp-converter': () => import('./TimestampConverter.jsx'),
+  'favicon-generator': () => import('./FaviconGenerator.jsx'),
   'word-counter': () => import('./WordCounter.jsx'),
   'case-converter': () => import('./CaseConverter.jsx'),
   'text-diff': () => import('./TextDiff.jsx'),
