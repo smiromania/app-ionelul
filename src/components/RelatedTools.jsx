@@ -23,6 +23,7 @@ const ALSO = {
   'photo-editor': ['image-resizer', 'background-remover', 'image-watermark'],
   'text-on-image': ['photo-editor', 'image-watermark', 'image-resizer'],
   'collage-maker': ['photo-editor', 'image-resizer', 'image-compressor'],
+  'gif-maker': ['image-resizer', 'image-compressor', 'collage-maker'],
 };
 const MAX = 4;
 

@@ -26,6 +26,7 @@ export const tools = [
   { id: 'photo-editor', category: 'image', path: '/photo-editor', version: '1.0.0', copy: 'photoEditor' },
   { id: 'text-on-image', category: 'image', path: '/text-on-image', version: '1.0.0', copy: 'textOnImage' },
   { id: 'collage-maker', category: 'image', path: '/collage-maker', version: '1.0.0', copy: 'collage' },
+  { id: 'gif-maker', category: 'image', path: '/gif-maker', version: '1.0.0', copy: 'gifMaker' },
   { id: 'image-upscaler', category: 'image', path: '/image-upscaler', version: '1.0.0', copy: 'upscaler' },
   { id: 'ocr', category: 'document', path: '/ocr', version: '1.0.0', copy: 'ocrTool' },
   { id: 'e-factura', category: 'document', path: '/e-factura', version: '1.0.0', copy: 'efactura' },

@@ -30,6 +30,7 @@ import {
   TbPhotoEdit,
   TbTypography,
   TbLayoutGrid,
+  TbMovie,
 } from 'react-icons/tb';
 
 const ICONS = {
@@ -59,6 +60,7 @@ const ICONS = {
   'color-palette': TbPalette,
   'image-upscaler': TbZoomInArea,
   'speech-to-text': TbMicrophone2,
+  'gif-maker': TbMovie,
   'collage-maker': TbLayoutGrid,
   'text-on-image': TbTypography,
   'photo-editor': TbPhotoEdit,

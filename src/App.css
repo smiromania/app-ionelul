@@ -4657,3 +4657,9 @@ del.diff-del {
   white-space: nowrap;
   font-size: 0.85rem;
 }
+
+.gif-result {
+  display: block;
+  max-width: 100%;
+  border-radius: 10px;
+}

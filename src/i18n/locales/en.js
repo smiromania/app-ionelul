@@ -123,6 +123,10 @@ export default {
       name: 'Collage Maker',
       description: 'Combine several photos into one collage with ready layouts, spacing and rounded corners.',
     },
+    'gif-maker': {
+      name: 'GIF Maker',
+      description: 'Turn several images into an animated GIF with your own speed, size and order.',
+    },
     'word-counter': {
       name: 'Word & Character Counter',
       description: 'Count words, characters, sentences and reading time, with keyword density and SEO/SMS limits.',
@@ -2172,6 +2176,43 @@ export default {
       { q: 'Are my photos uploaded?', a: 'No. The collage is made in your browser.' },
     ],
   },
+  gifMaker: {
+    lead: 'Turn a set of pictures into an animated GIF. Put them in order, set the speed and size, watch the live preview, then create and download the GIF.',
+    dropHint: 'Choose 2 to {max} images',
+    previewLabel: 'Animation preview',
+    previewHint: 'The preview plays at the speed you set.',
+    add: 'Add images',
+    clear: 'Remove all',
+    up: 'Move earlier',
+    down: 'Move later',
+    remove: 'Remove image',
+    settings: 'Animation',
+    width: 'Width',
+    delay: 'Time per frame',
+    delayHint: 'About {fps} frames per second.',
+    fit: 'Different sized images',
+    fits: { cover: 'Fill the frame (crop)', contain: 'Fit inside (with background)' },
+    background: 'Background colour',
+    loop: 'Repeat forever',
+    result: 'Your GIF',
+    create: 'Create GIF',
+    working: 'Encoding frame {done} of {total}...',
+    needTwo: 'Add at least two images.',
+    error: 'The GIF could not be created. Try fewer or smaller images.',
+    resultAlt: 'The finished GIF',
+    download: 'Download GIF',
+    privacy: 'Your images stay on your device.',
+    how: [
+      { title: 'Add images', text: 'Choose 2 to 60 pictures. Use the arrows to put them in order.' },
+      { title: 'Set the animation', text: 'Choose the width and the time each picture stays on screen. The preview shows the result live.' },
+      { title: 'Create and download', text: 'Press Create GIF, then download the file.' },
+    ],
+    faq: [
+      { q: 'Why is my GIF large?', a: 'GIF files store every frame, so size grows with width and frame count. A smaller width, or fewer frames, makes it much smaller.' },
+      { q: 'Why do photos look grainy in a GIF?', a: 'A GIF can use only 256 colours per frame. Simple graphics and screenshots look best.' },
+      { q: 'Are my images uploaded?', a: 'No. The GIF is made in your browser.' },
+    ],
+  },
   seo: {
     home: {
       title: 'Free Online Tools – PDF, Image, OCR, QR & AI, No Upload',
@@ -2227,6 +2268,10 @@ export default {
       'collage-maker': {
         title: 'Photo Collage Maker – Free Online, No Upload',
         description: 'Make a photo collage from up to 12 pictures: pick a layout, set spacing, rounded corners and background, and download it as JPG, PNG or WebP. Free, no sign-up, nothing uploaded.',
+      },
+      'gif-maker': {
+        title: 'GIF Maker – Make an Animated GIF from Photos, Free',
+        description: 'Make an animated GIF from your pictures: set the order, speed, size and looping, preview it live and download. Free, no watermark, no upload, no sign-up.',
       },
       'ocr': {
         title: 'Image to Text Converter (OCR) – Free Online',

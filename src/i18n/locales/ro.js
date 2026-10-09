@@ -121,6 +121,10 @@ export default {
       name: 'Creator de colaje',
       description: 'Combină mai multe poze într-un colaj, cu machete gata făcute, spațiere și colțuri rotunjite.',
     },
+    'gif-maker': {
+      name: 'Creator de GIF',
+      description: 'Transformă mai multe imagini într-un GIF animat, cu viteza, dimensiunea și ordinea ta.',
+    },
     'word-counter': {
       name: 'Numărător de cuvinte și caractere',
       description: 'Numără cuvinte, caractere, propoziții și timpul de citire, cu densitatea cuvintelor cheie și limite SEO/SMS.',
@@ -2170,6 +2174,43 @@ export default {
       { q: 'Pozele sunt încărcate pe un server?', a: 'Nu. Colajul se face în browserul tău.' },
     ],
   },
+  gifMaker: {
+    lead: 'Transformă un set de imagini într-un GIF animat. Pune-le în ordine, setează viteza și dimensiunea, urmărește previzualizarea, apoi creează și descarcă GIF-ul.',
+    dropHint: 'Alege de la 2 la {max} imagini',
+    previewLabel: 'Previzualizarea animației',
+    previewHint: 'Previzualizarea rulează cu viteza setată.',
+    add: 'Adaugă imagini',
+    clear: 'Șterge tot',
+    up: 'Mută mai devreme',
+    down: 'Mută mai târziu',
+    remove: 'Scoate imaginea',
+    settings: 'Animație',
+    width: 'Lățime',
+    delay: 'Timp pe cadru',
+    delayHint: 'Aproximativ {fps} cadre pe secundă.',
+    fit: 'Imagini de mărimi diferite',
+    fits: { cover: 'Umple cadrul (se taie)', contain: 'Încape întreagă (cu fundal)' },
+    background: 'Culoarea fundalului',
+    loop: 'Repetă la nesfârșit',
+    result: 'GIF-ul tău',
+    create: 'Creează GIF',
+    working: 'Se codifică cadrul {done} din {total}...',
+    needTwo: 'Adaugă cel puțin două imagini.',
+    error: 'GIF-ul nu a putut fi creat. Încearcă cu mai puține sau mai mici imagini.',
+    resultAlt: 'GIF-ul gata făcut',
+    download: 'Descarcă GIF',
+    privacy: 'Imaginile tale rămân pe dispozitivul tău.',
+    how: [
+      { title: 'Adaugă imaginile', text: 'Alege de la 2 la 60 de imagini. Folosește săgețile ca să le pui în ordine.' },
+      { title: 'Setează animația', text: 'Alege lățimea și cât timp rămâne fiecare imagine pe ecran. Previzualizarea arată rezultatul pe loc.' },
+      { title: 'Creează și descarcă', text: 'Apasă Creează GIF, apoi descarcă fișierul.' },
+    ],
+    faq: [
+      { q: 'De ce e GIF-ul meu mare?', a: 'Un GIF păstrează fiecare cadru, deci mărimea crește cu lățimea și cu numărul de cadre. O lățime mai mică sau mai puține cadre îl fac mult mai mic.' },
+      { q: 'De ce par pozele granulate într-un GIF?', a: 'Un GIF poate folosi doar 256 de culori pe cadru. Graficele simple și capturile de ecran arată cel mai bine.' },
+      { q: 'Imaginile sunt încărcate pe un server?', a: 'Nu. GIF-ul se face în browserul tău.' },
+    ],
+  },
   seo: {
     home: {
       title: 'Unelte online gratuite – PDF, poze, OCR, QR și AI',
@@ -2225,6 +2266,10 @@ export default {
       'collage-maker': {
         title: 'Creator de colaje foto – gratuit, fără încărcare',
         description: 'Fă un colaj din până la 12 poze: alege machetă, spațiere, colțuri rotunjite și fundal și descarcă-l ca JPG, PNG sau WebP. Gratuit, fără cont, nimic nu se încarcă pe server.',
+      },
+      'gif-maker': {
+        title: 'Creator de GIF – fă un GIF animat din poze, gratuit',
+        description: 'Fă un GIF animat din imaginile tale: alege ordinea, viteza, dimensiunea și repetarea, vezi previzualizarea pe loc și descarcă. Gratuit, fără filigran, fără încărcare, fără cont.',
       },
       'ocr': {
         title: 'OCR online gratis – extrage text din poză',

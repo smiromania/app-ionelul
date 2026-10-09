@@ -34,6 +34,7 @@ export const TOOL_PAGES = {
   'color-palette': () => import('./ColorPalette.jsx'),
   'image-upscaler': () => import('./ImageUpscaler.jsx'),
   'speech-to-text': () => import('./SpeechToText.jsx'),
+  'gif-maker': () => import('./GifMaker.jsx'),
   'collage-maker': () => import('./CollageMaker.jsx'),
   'text-on-image': () => import('./TextOnImage.jsx'),
   'photo-editor': () => import('./PhotoEditor.jsx'),
