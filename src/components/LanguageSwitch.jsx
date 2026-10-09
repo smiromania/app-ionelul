@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { TbChevronDown, TbLanguage } from 'react-icons/tb';
+import { TbChevronDown } from 'react-icons/tb';
+import { FLAGS } from '../i18n/flags';
 import { LOCALES, LOCALE_INFO, localizePath, stripLocale } from '../i18n/locales';
 import { loadLocale } from '../i18n/messages';
 import useI18n from '../i18n/useI18n';
@@ -41,7 +42,7 @@ export default function LanguageSwitch() {
   return (
     <details className="lang-menu" ref={menu}>
       <summary aria-label={`${t.nav.language}: ${current.label}`}>
-        <TbLanguage aria-hidden="true" /> {current.short} <TbChevronDown aria-hidden="true" className="lang-menu__chevron" />
+        <img className="lang-flag" src={FLAGS[locale]} alt="" width="20" height="15" /> {current.short} <TbChevronDown aria-hidden="true" className="lang-menu__chevron" />
       </summary>
       <ul className="lang-menu__list" aria-label={t.nav.language}>
         {LOCALES.map((code) => {
@@ -70,6 +71,7 @@ export default function LanguageSwitch() {
                   if (!active) preload().then(() => navigate(href));
                 }}
               >
+                <img className="lang-flag" src={FLAGS[code]} alt="" width="20" height="15" loading="lazy" />{' '}
                 <span className="lang-menu__code">{info.short}</span> {info.label}
               </Link>
             </li>
