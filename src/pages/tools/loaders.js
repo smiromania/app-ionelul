@@ -34,6 +34,7 @@ export const TOOL_PAGES = {
   'color-palette': () => import('./ColorPalette.jsx'),
   'image-upscaler': () => import('./ImageUpscaler.jsx'),
   'speech-to-text': () => import('./SpeechToText.jsx'),
+  'image-watermark': () => import('./ImageWatermark.jsx'),
 };
 
 const started = new Set();

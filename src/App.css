@@ -4598,3 +4598,22 @@ del.diff-del {
   }
 }
 .route-loading { min-height: 60vh; }
+
+.wm-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 2.25rem);
+  gap: 0.35rem;
+  justify-content: start;
+}
+.wm-grid__cell {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 8px;
+  border: 1px solid var(--border, rgba(127, 127, 127, 0.4));
+  background: transparent;
+  cursor: pointer;
+}
+.wm-grid__cell.active {
+  background: currentColor;
+  opacity: 0.8;
+}

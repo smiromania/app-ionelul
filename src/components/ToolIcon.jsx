@@ -26,6 +26,7 @@ import {
   TbTextScan2,
   TbTool,
   TbTransform,
+  TbDroplet,
 } from 'react-icons/tb';
 
 const ICONS = {
@@ -55,6 +56,7 @@ const ICONS = {
   'color-palette': TbPalette,
   'image-upscaler': TbZoomInArea,
   'speech-to-text': TbMicrophone2,
+  'image-watermark': TbDroplet,
 };
 
 export default function ToolIcon({ id, ...props }) {

@@ -19,6 +19,7 @@ const ALSO = {
   'speech-to-text': ['word-counter', 'romanian-diacritics'],
   'romanian-diacritics': ['word-counter', 'case-converter', 'speech-to-text'],
   'color-palette': ['color-converter', 'contrast-checker'],
+  'image-watermark': ['image-resizer', 'image-compressor'],
 };
 const MAX = 4;
 

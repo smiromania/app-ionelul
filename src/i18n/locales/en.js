@@ -107,6 +107,10 @@ export default {
       name: 'QR Code Generator',
       description: 'Make QR codes for links, text or Wi-Fi, and download them as PNG or SVG.',
     },
+    'image-watermark': {
+      name: 'Image Watermark',
+      description: 'Add a text or logo watermark to photos, single or tiled, in batch. Runs in your browser.',
+    },
     'word-counter': {
       name: 'Word & Character Counter',
       description: 'Count words, characters, sentences and reading time, with keyword density and SEO/SMS limits.',
@@ -2002,6 +2006,39 @@ export default {
       { q: 'Is my audio uploaded?', a: 'No. The model runs in your browser; the audio never leaves your device. That makes it suitable for private recordings.' },
     ],
   },
+  watermark: {
+    lead: 'Protect your photos with a text or logo watermark. Place it in a corner or tile it across the whole image, change size, opacity and angle, and process many photos at once.',
+    heading: 'Watermark',
+    modes: { text: 'Text', image: 'Logo' },
+    text: 'Watermark text',
+    font: 'Font',
+    fonts: { 'sans-serif': 'Sans serif', serif: 'Serif', monospace: 'Monospace', cursive: 'Handwriting' },
+    color: 'Text colour',
+    bold: 'Bold',
+    shadow: 'Soft shadow (reads on any background)',
+    logo: 'Logo image',
+    logoHint: 'PNG with a transparent background works best.',
+    logoError: 'Could not read that image.',
+    size: 'Size',
+    opacity: 'Opacity',
+    rotation: 'Rotation',
+    tile: 'Repeat across the image',
+    gap: 'Spacing between marks',
+    position: 'Position',
+    positions: { tl: 'Top left', tc: 'Top centre', tr: 'Top right', ml: 'Middle left', mc: 'Centre', mr: 'Middle right', bl: 'Bottom left', bc: 'Bottom centre', br: 'Bottom right' },
+    margin: 'Margin from the edge',
+    privacy: 'Your photos stay on your device.',
+    how: [
+      { title: 'Add your photos', text: 'Drop one or many images, including iPhone HEIC photos.' },
+      { title: 'Design the mark', text: 'Type your text or pick a logo, then set position, size, opacity and angle. The preview updates as you go.' },
+      { title: 'Download', text: 'Save one photo, or all of them as a ZIP.' },
+    ],
+    faq: [
+      { q: 'Does the watermark replace the original photo?', a: 'No. Your original files are never changed. You download new copies with the watermark.' },
+      { q: 'Which setting is hardest to remove?', a: 'Repeating the mark across the whole image at an angle, with medium opacity, is the hardest to crop or retouch away.' },
+      { q: 'Are my photos uploaded?', a: 'No. Everything happens in your browser.' },
+    ],
+  },
   seo: {
     home: {
       title: 'Free Online Tools – PDF, Image, OCR, QR & AI, No Upload',
@@ -2041,6 +2078,10 @@ export default {
       'image-upscaler': {
         title: 'AI Image Upscaler – Enlarge Photos 2x or 4x Free',
         description: 'Upscale images 2x or 4x with AI that adds real detail instead of blur. Free, no sign-up, no watermark. Runs in your browser, so your photo is never uploaded.',
+      },
+      'image-watermark': {
+        title: 'Add Watermark to Photos Online – Text or Logo, Free',
+        description: 'Add a text or logo watermark to many photos at once: choose position, size, opacity and rotation, or tile it across the image. Free, no upload, no sign-up.',
       },
       'ocr': {
         title: 'Image to Text Converter (OCR) – Free Online',

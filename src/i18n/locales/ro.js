@@ -105,6 +105,10 @@ export default {
       name: 'Generator de coduri QR',
       description: 'Creează coduri QR pentru linkuri, text sau Wi-Fi și descarcă-le ca PNG sau SVG.',
     },
+    'image-watermark': {
+      name: 'Filigran pe imagini',
+      description: 'Adaugă filigran text sau logo pe poze, o dată sau repetat, pentru mai multe imagini deodată. Rulează în browser.',
+    },
     'word-counter': {
       name: 'Numărător de cuvinte și caractere',
       description: 'Numără cuvinte, caractere, propoziții și timpul de citire, cu densitatea cuvintelor cheie și limite SEO/SMS.',
@@ -2000,6 +2004,39 @@ export default {
       { q: 'Sunetul meu este urcat?', a: 'Nu. Modelul rulează în browser; sunetul nu părăsește dispozitivul. Asta îl face potrivit pentru înregistrări private.' },
     ],
   },
+  watermark: {
+    lead: 'Protejează-ți pozele cu filigran text sau logo. Pune-l într-un colț sau repetă-l pe toată imaginea, schimbă mărimea, opacitatea și unghiul și procesează mai multe poze deodată.',
+    heading: 'Filigran',
+    modes: { text: 'Text', image: 'Logo' },
+    text: 'Textul filigranului',
+    font: 'Font',
+    fonts: { 'sans-serif': 'Fără serife', serif: 'Cu serife', monospace: 'Monospace', cursive: 'Scris de mână' },
+    color: 'Culoarea textului',
+    bold: 'Aldin',
+    shadow: 'Umbră fină (se vede pe orice fundal)',
+    logo: 'Imaginea logo',
+    logoHint: 'Un PNG cu fundal transparent merge cel mai bine.',
+    logoError: 'Imaginea nu a putut fi citită.',
+    size: 'Mărime',
+    opacity: 'Opacitate',
+    rotation: 'Rotire',
+    tile: 'Repetă pe toată imaginea',
+    gap: 'Spațiu între filigrane',
+    position: 'Poziție',
+    positions: { tl: 'Stânga sus', tc: 'Centru sus', tr: 'Dreapta sus', ml: 'Stânga mijloc', mc: 'Centru', mr: 'Dreapta mijloc', bl: 'Stânga jos', bc: 'Centru jos', br: 'Dreapta jos' },
+    margin: 'Distanța față de margine',
+    privacy: 'Pozele tale rămân pe dispozitivul tău.',
+    how: [
+      { title: 'Adaugă pozele', text: 'Trage una sau mai multe imagini, inclusiv poze HEIC de pe iPhone.' },
+      { title: 'Creează filigranul', text: 'Scrie textul sau alege un logo, apoi setează poziția, mărimea, opacitatea și unghiul. Previzualizarea se actualizează pe loc.' },
+      { title: 'Descarcă', text: 'Salvează o poză sau pe toate într-un ZIP.' },
+    ],
+    faq: [
+      { q: 'Filigranul înlocuiește poza originală?', a: 'Nu. Fișierele originale nu se modifică. Descarci copii noi cu filigran.' },
+      { q: 'Ce setare e cel mai greu de scos?', a: 'Filigranul repetat pe toată imaginea, în unghi și cu opacitate medie, e cel mai greu de tăiat sau retușat.' },
+      { q: 'Pozele sunt încărcate pe un server?', a: 'Nu. Totul se întâmplă în browserul tău.' },
+    ],
+  },
   seo: {
     home: {
       title: 'Unelte online gratuite – PDF, poze, OCR, QR și AI',
@@ -2039,6 +2076,10 @@ export default {
       'image-upscaler': {
         title: 'Mărire poze cu AI – crește rezoluția 2x sau 4x gratis',
         description: 'Mărește imagini de 2x sau 4x cu AI care adaugă detalii reale, nu blur. Gratuit, fără cont, fără watermark. Rulează în browser, deci poza ta nu este urcată.',
+      },
+      'image-watermark': {
+        title: 'Filigran pe poze online – text sau logo, gratuit',
+        description: 'Adaugă filigran text sau logo pe mai multe poze deodată: alege poziția, mărimea, opacitatea și unghiul sau repetă-l pe toată imaginea. Gratuit, fără încărcare și fără cont.',
       },
       'ocr': {
         title: 'OCR online gratis – extrage text din poză',

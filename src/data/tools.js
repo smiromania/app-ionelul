@@ -22,6 +22,7 @@ export const tools = [
   { id: 'passport-photo', category: 'image', path: '/passport-photo', version: '1.0.0', copy: 'passport' },
   { id: 'blur-faces', category: 'image', path: '/blur-faces', version: '1.1.0', copy: 'blurFaces' },
   { id: 'image-metadata', category: 'image', path: '/image-metadata', version: '1.0.0', copy: 'metadata' },
+  { id: 'image-watermark', category: 'image', path: '/image-watermark', version: '1.0.0', copy: 'watermark' },
   { id: 'image-upscaler', category: 'image', path: '/image-upscaler', version: '1.0.0', copy: 'upscaler' },
   { id: 'ocr', category: 'document', path: '/ocr', version: '1.0.0', copy: 'ocrTool' },
   { id: 'e-factura', category: 'document', path: '/e-factura', version: '1.0.0', copy: 'efactura' },
