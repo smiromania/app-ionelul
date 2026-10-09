@@ -5178,3 +5178,47 @@ del.diff-del {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
+
+/* Unit & currency converter */
+.uc-categories {
+  margin-bottom: 0.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+}
+.uc-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 0.5rem;
+  align-items: end;
+}
+.uc-swap {
+  margin-bottom: 4px;
+}
+.uc-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 12px 14px;
+  background: var(--surface-sunken);
+  border: 1px solid var(--lime-border-soft);
+  border-radius: var(--radius-sm);
+}
+.uc-result span {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+.uc-result strong {
+  flex: 1;
+  min-width: 0;
+  font-size: 1.4rem;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 560px) {
+  .uc-pair {
+    grid-template-columns: 1fr;
+  }
+  .uc-swap {
+    justify-self: center;
+    transform: rotate(90deg);
+  }
+}

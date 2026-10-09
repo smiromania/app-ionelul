@@ -48,6 +48,7 @@ export const tools = [
   { id: 'video-to-audio', category: 'audio', path: '/video-to-audio', version: '1.0.0', copy: 'videoToAudio' },
   { id: 'office-to-pdf', category: 'document', path: '/office-to-pdf', version: '1.0.0', copy: 'officeToPdf' },
   { id: 'pdf-to-excel', category: 'document', path: '/pdf-to-excel', version: '1.0.0', copy: 'pdfToExcel' },
+  { id: 'unit-converter', category: 'utility', path: '/unit-converter', version: '1.0.0', copy: 'unitConverter' },
   { id: 'word-counter', category: 'text', path: '/word-counter', version: '1.0.0', copy: 'wordCounter' },
   { id: 'case-converter', category: 'text', path: '/case-converter', version: '1.0.0', copy: 'caseConverter' },
   { id: 'text-diff', category: 'text', path: '/text-diff', version: '1.0.0', copy: 'textDiff' },
