@@ -26,6 +26,7 @@ const ALSO = {
   'gif-maker': ['image-resizer', 'image-compressor', 'collage-maker'],
   'invoice-maker': ['e-factura', 'pdf-tools', 'qr-generator'],
   'voice-recorder': ['speech-to-text', 'word-counter'],
+  'screen-recorder': ['voice-recorder', 'speech-to-text', 'image-metadata'],
 };
 const MAX = 4;
 

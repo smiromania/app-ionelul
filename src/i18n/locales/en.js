@@ -135,6 +135,10 @@ export default {
       name: 'Voice Recorder',
       description: 'Record your voice from the microphone and download it as audio or WAV. Runs in your browser.',
     },
+    'screen-recorder': {
+      name: 'Screen Recorder',
+      description: 'Record your screen, a window or a tab, with sound if you want, and download the video.',
+    },
     'word-counter': {
       name: 'Word & Character Counter',
       description: 'Count words, characters, sentences and reading time, with keyword density and SEO/SMS limits.',
@@ -2313,6 +2317,41 @@ export default {
       { q: 'Is my voice uploaded?', a: 'No. Recording and conversion happen in your browser.' },
     ],
   },
+  screenRecorder: {
+    lead: 'Record your whole screen, a window or a browser tab, with system sound and your microphone if you want, and download the video. No install and no watermark. The video never leaves your device.',
+    start: 'Start recording',
+    again: 'Record again',
+    stop: 'Stop',
+    pause: 'Pause',
+    resume: 'Resume',
+    paused: 'Paused',
+    discard: 'Discard',
+    options: 'Recording options',
+    fps: 'Frame rate',
+    quality: 'Quality',
+    qualities: { high: 'High', medium: 'Medium', low: 'Small file' },
+    system: 'Record sound from the screen or tab',
+    mic: 'Record my microphone too',
+    systemHint: 'Sound from the screen works for tabs in Chrome and Edge, and for the whole screen on Windows. Tick the “share audio” box in the browser’s picker.',
+    unsupported: 'This browser cannot record the screen. On phones, use the built-in screen recorder.',
+    errors: {
+      denied: 'Screen sharing was cancelled or blocked.',
+      missing: 'Nothing to record was found.',
+      recorder: 'Recording failed. Try again.',
+    },
+    download: 'Download {format}',
+    privacy: 'The video stays on your device.',
+    how: [
+      { title: 'Choose what to record', text: 'Set the options, press Start recording and pick a screen, window or tab in the browser’s window.' },
+      { title: 'Record', text: 'Pause and resume as you need. Press Stop, or use the browser’s “Stop sharing” button.' },
+      { title: 'Watch and download', text: 'Play the video back, then download it.' },
+    ],
+    faq: [
+      { q: 'Does it work on a phone?', a: 'Most phone browsers cannot record the screen. Use the screen recorder built into iOS or Android instead.' },
+      { q: 'Why is there no sound?', a: 'Tick the share audio option in the browser’s picker. Chrome and Edge can share a tab’s sound on any system, and the whole screen’s sound on Windows. You can also record your microphone.' },
+      { q: 'Is the video uploaded?', a: 'No. It is recorded and kept in your browser until you download it.' },
+    ],
+  },
   seo: {
     home: {
       title: 'Free Online Tools – PDF, Image, OCR, QR & AI, No Upload',
@@ -2380,6 +2419,10 @@ export default {
       'voice-recorder': {
         title: 'Online Voice Recorder – Record Audio Free, No Upload',
         description: 'Record your voice with your microphone, play it back and download it as WebM, MP4 audio or WAV. Free online voice recorder with noise suppression. No sign-up, nothing uploaded.',
+      },
+      'screen-recorder': {
+        title: 'Free Online Screen Recorder – No Install, No Watermark',
+        description: 'Record your screen, a window or a browser tab with system sound and microphone, and download the video as WebM or MP4. Free, no watermark, no install, nothing uploaded.',
       },
       'ocr': {
         title: 'Image to Text Converter (OCR) – Free Online',

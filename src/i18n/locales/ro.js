@@ -133,6 +133,10 @@ export default {
       name: 'Înregistrare voce',
       description: 'Înregistrează-ți vocea cu microfonul și descarcă-o ca audio sau WAV. Rulează în browser.',
     },
+    'screen-recorder': {
+      name: 'Înregistrare ecran',
+      description: 'Înregistrează ecranul, o fereastră sau un tab, cu sunet dacă vrei, și descarcă videoclipul.',
+    },
     'word-counter': {
       name: 'Numărător de cuvinte și caractere',
       description: 'Numără cuvinte, caractere, propoziții și timpul de citire, cu densitatea cuvintelor cheie și limite SEO/SMS.',
@@ -2311,6 +2315,41 @@ export default {
       { q: 'Vocea mea este încărcată pe un server?', a: 'Nu. Înregistrarea și conversia se fac în browserul tău.' },
     ],
   },
+  screenRecorder: {
+    lead: 'Înregistrează tot ecranul, o fereastră sau un tab al browserului, cu sunetul sistemului și cu microfonul dacă vrei, și descarcă videoclipul. Fără instalare și fără filigran. Videoclipul nu părăsește dispozitivul tău.',
+    start: 'Începe înregistrarea',
+    again: 'Înregistrează din nou',
+    stop: 'Oprește',
+    pause: 'Pauză',
+    resume: 'Continuă',
+    paused: 'În pauză',
+    discard: 'Renunță',
+    options: 'Opțiuni de înregistrare',
+    fps: 'Cadre pe secundă',
+    quality: 'Calitate',
+    qualities: { high: 'Mare', medium: 'Medie', low: 'Fișier mic' },
+    system: 'Înregistrează sunetul ecranului sau al tabului',
+    mic: 'Înregistrează și microfonul meu',
+    systemHint: 'Sunetul ecranului merge pentru taburi în Chrome și Edge și pentru tot ecranul pe Windows. Bifează „partajează sunetul” în fereastra de alegere a browserului.',
+    unsupported: 'Acest browser nu poate înregistra ecranul. Pe telefon folosește înregistrarea de ecran din sistem.',
+    errors: {
+      denied: 'Partajarea ecranului a fost anulată sau blocată.',
+      missing: 'Nu a fost găsit nimic de înregistrat.',
+      recorder: 'Înregistrarea a eșuat. Încearcă din nou.',
+    },
+    download: 'Descarcă {format}',
+    privacy: 'Videoclipul rămâne pe dispozitivul tău.',
+    how: [
+      { title: 'Alege ce înregistrezi', text: 'Setează opțiunile, apasă Începe înregistrarea și alege un ecran, o fereastră sau un tab în fereastra browserului.' },
+      { title: 'Înregistrează', text: 'Pune pauză și continuă cum ai nevoie. Apasă Oprește sau folosește butonul „Oprește partajarea” al browserului.' },
+      { title: 'Vezi și descarcă', text: 'Redă videoclipul, apoi descarcă-l.' },
+    ],
+    faq: [
+      { q: 'Merge pe telefon?', a: 'Majoritatea browserelor de telefon nu pot înregistra ecranul. Folosește înregistrarea de ecran din iOS sau Android.' },
+      { q: 'De ce nu are sunet?', a: 'Bifează opțiunea de partajare a sunetului în fereastra de alegere a browserului. Chrome și Edge pot partaja sunetul unui tab pe orice sistem și sunetul întregului ecran pe Windows. Poți înregistra și microfonul.' },
+      { q: 'Videoclipul este încărcat pe un server?', a: 'Nu. Se înregistrează și rămâne în browserul tău până îl descarci.' },
+    ],
+  },
   seo: {
     home: {
       title: 'Unelte online gratuite – PDF, poze, OCR, QR și AI',
@@ -2378,6 +2417,10 @@ export default {
       'voice-recorder': {
         title: 'Reportofon online – înregistrează voce gratuit, fără încărcare',
         description: 'Înregistrează-ți vocea cu microfonul, ascultă-o și descarcă-o ca WebM, audio MP4 sau WAV. Reportofon online gratuit, cu reducere de zgomot. Fără cont, nimic nu se încarcă pe server.',
+      },
+      'screen-recorder': {
+        title: 'Înregistrare ecran online gratuită – fără instalare, fără filigran',
+        description: 'Înregistrează ecranul, o fereastră sau un tab al browserului, cu sunetul sistemului și microfon, și descarcă videoclipul ca WebM sau MP4. Gratuit, fără filigran, fără instalare, nimic nu se încarcă pe server.',
       },
       'ocr': {
         title: 'OCR online gratis – extrage text din poză',

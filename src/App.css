@@ -4746,3 +4746,10 @@ del.diff-del {
   display: grid;
   gap: 0.75rem;
 }
+
+.sr-video {
+  width: 100%;
+  max-height: 60vh;
+  border-radius: 10px;
+  background: #000;
+}
