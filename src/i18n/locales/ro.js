@@ -155,7 +155,7 @@ export default {
     },
     'pptx-to-pdf': {
       name: 'PowerPoint în PDF',
-      description: 'Convertește o prezentare PPTX în PDF, în browser: text, imagini, forme și tabele.',
+      description: 'Convertește o prezentare PPTX sau ODP în PDF, în browser: text, imagini, forme și tabele.',
     },
     'word-counter': {
       name: 'Numărător de cuvinte și caractere',
@@ -2475,9 +2475,10 @@ export default {
     ],
   },
   pptxToPdf: {
-    lead: 'Transformă o prezentare PowerPoint (.pptx) într-un PDF cu o pagină pe slide. Păstrează textul, imaginile, formele și tabelele, iar fișierul nu părăsește dispozitivul tău. Slide-urile complexe sunt aproximate, iar pagina îți spune ce nu s-a putut păstra.',
-    drop: 'Trage aici un fișier .pptx',
-    formats: 'PPTX (PowerPoint 2007 sau mai nou)',
+    lead: 'Transformă o prezentare PowerPoint (.pptx) sau OpenDocument (.odp) într-un PDF cu o pagină pe slide. Păstrează textul, imaginile, formele și tabelele, iar fișierul nu părăsește dispozitivul tău. Slide-urile complexe sunt aproximate, iar pagina îți spune ce nu s-a putut păstra.',
+    drop: 'Trage aici un fișier .pptx sau .odp',
+    formats: 'PPTX (PowerPoint 2007 sau mai nou) sau ODP (LibreOffice, OpenOffice)',
+    notPresentation: 'Acesta nu este o prezentare. Instrumentul convertește fișiere .pptx și .odp.',
     oldFormat: 'Fișierele vechi .ppt nu sunt acceptate. În PowerPoint alege Salvare ca și selectează .pptx, apoi încearcă din nou.',
     tooLarge: 'Fișierul are mai mult de {max} MB.',
     error: 'Fișierul nu a putut fi convertit. Verifică dacă este un fișier .pptx valid.',
@@ -2502,13 +2503,14 @@ export default {
     },
     privacy: 'Prezentarea ta rămâne pe dispozitivul tău.',
     how: [
-      { title: 'Deschide fișierul', text: 'Trage un fișier .pptx. Conversia pornește imediat.' },
+      { title: 'Deschide fișierul', text: 'Trage un fișier .pptx sau .odp. Conversia pornește imediat.' },
       { title: 'Verifică previzualizarea', text: 'Uită-te la miniaturile slide-urilor și la lista cu ce a fost aproximat.' },
       { title: 'Descarcă PDF-ul', text: 'Salvează PDF-ul, cu o pagină pe slide, la dimensiunea slide-ului.' },
     ],
     faq: [
       { q: 'PDF-ul va arăta exact ca slide-urile mele?', a: 'Pentru text, imagini, forme simple și tabele, aproape. Graficele, SmartArt, efectele, gradientele, animațiile și fonturile speciale nu sunt reproduse exact. Pentru un PDF perfect, folosește Export ca PDF din PowerPoint.' },
       { q: 'De ce arată fonturile altfel?', a: 'Tot textul este scris cu IBM Plex Sans, deci rupturile de rând pot diferi puțin față de PowerPoint. Acoperă litere latine, românești și chirilice.' },
+      { q: 'Merge cu fișiere LibreOffice sau OpenOffice?', a: 'Da, prezentările .odp sunt acceptate, cu aceleași limite: textul, imaginile, formele simple și tabelele se păstrează; graficele și efectele nu.' },
       { q: 'Dar fișierele vechi .ppt?', a: 'Folosesc un format binar mai vechi pe care acest instrument nu îl citește. Deschide-le în PowerPoint și salvează-le întâi ca .pptx.' },
       { q: 'Prezentarea mea este încărcată pe un server?', a: 'Nu. Este citită și convertită în browserul tău.' },
     ],
@@ -2599,7 +2601,7 @@ export default {
       },
       'pptx-to-pdf': {
         title: 'Convertor PowerPoint în PDF – PPTX în PDF gratuit, fără încărcare',
-        description: 'Convertește o prezentare PowerPoint (.pptx) în PDF, în browser: o pagină pe slide, cu text, imagini, forme și tabele. Gratuit, fără cont, fișierul tău nu este încărcat pe un server.',
+        description: 'Convertește o prezentare PowerPoint (.pptx) sau LibreOffice (.odp) în PDF, în browser: o pagină pe slide, cu text, imagini, forme și tabele. Gratuit, fără cont, fișierul tău nu este încărcat pe un server.',
       },
       'ocr': {
         title: 'OCR online gratis – extrage text din poză',

@@ -11,7 +11,7 @@ import { saveBlob } from '../../tools/files';
 import { formatBytes } from '../../tools/image/codecs';
 
 const TOOL = tools.find((tool) => tool.id === 'pptx-to-pdf');
-const ACCEPT = '.pptx,.pptm,.ppsx,application/vnd.openxmlformats-officedocument.presentationml.presentation';
+const ACCEPT = '.pptx,.pptm,.ppsx,.odp,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.oasis.opendocument.presentation';
 const MAX_MB = 150;
 const PREVIEWS = 6;
 
@@ -31,9 +31,9 @@ export default function PptxToPdf() {
     setResult(null);
     setProgress({ reading: true });
     try {
-      const { parsePptx } = await import('../../tools/pptx/parse');
+      const bytes_ = new Uint8Array(await source.arrayBuffer());
+      const deck = /\.odp$/i.test(source.name) ? (await import('../../tools/pptx/odp')).parseOdp(bytes_) : (await import('../../tools/pptx/parse')).parsePptx(bytes_);
       const { deckToPdf } = await import('../../tools/pptx/pdf');
-      const deck = parsePptx(new Uint8Array(await source.arrayBuffer()));
       const bytes = await deckToPdf(deck, { includeHidden: hidden, onProgress: (done, total) => setProgress({ done, total }) });
 
       // A few thumbnails, drawn from the PDF itself, show what the conversion looks like. They are a bonus: the PDF is fine without them.
@@ -67,6 +67,10 @@ export default function PptxToPdf() {
     }
     if (/\.ppt$/i.test(picked.name)) {
       setError(s.oldFormat);
+      return;
+    }
+    if (/\.(odt|ods|doc|docx|xls|xlsx)$/i.test(picked.name)) {
+      setError(s.notPresentation);
       return;
     }
     setFile(picked);
