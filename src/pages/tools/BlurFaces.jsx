@@ -9,11 +9,14 @@ import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
 import RedactStage from '../../tools/pdf/RedactStage';
+import { blurCanvas } from '../../tools/image/blur';
 import { INPUT_ACCEPT, decodeFile, isSupportedInput, saveBlob } from '../../tools/image/codecs';
 
 const TOOL = tools.find((tool) => tool.id === 'blur-faces');
 const PREVIEW_MAX = 1400;
-const DEFAULTS = { effect: 'blur', strength: 60, shape: 'ellipse', padding: 20, sensitivity: 50 };
+const DEFAULTS = { effect: 'blur', strength: 60, shape: 'ellipse', padding: 20, sensitivity: 50, plates: true };
+/** Plates are found on a copy at most this large (the model scans crops of it). */
+const PLATE_MAX = 2048;
 
 let nextId = 1;
 
@@ -51,7 +54,8 @@ function render(source, boxes, s) {
     const size = Math.min(w, h);
     ctx.save();
     ctx.beginPath();
-    if (s.shape === 'ellipse') ctx.ellipse(x + w / 2, y + h / 2, w / 2, h / 2, 0, 0, Math.PI * 2);
+    // Plates are wide rectangles: an oval would leave their corners readable.
+    if (s.shape === 'ellipse' && raw.kind !== 'plate') ctx.ellipse(x + w / 2, y + h / 2, w / 2, h / 2, 0, 0, Math.PI * 2);
     else ctx.rect(x, y, w, h);
     ctx.clip();
     if (s.effect === 'solid') {
@@ -66,10 +70,19 @@ function render(source, boxes, s) {
       ctx.imageSmoothingEnabled = false;
       ctx.drawImage(tiny, x, y, w, h);
     } else {
-      // Blur, drawn twice so even a strong blur leaves no recognisable detail.
-      ctx.filter = `blur(${Math.max(2, size * (0.04 + (s.strength / 100) * 0.22))}px)`;
-      ctx.drawImage(source, 0, 0);
-      ctx.drawImage(out, 0, 0);
+      // Blur just this area plus a margin (the blur pulls in its surroundings).
+      // 1.4x the old two-pass radius: strong enough to leave no recognisable detail.
+      const radius = Math.max(2, size * (0.04 + (s.strength / 100) * 0.22)) * 1.4;
+      const pad = Math.ceil(radius * 2);
+      const rx = Math.max(0, Math.floor(x - pad));
+      const ry = Math.max(0, Math.floor(y - pad));
+      const rw = Math.min(out.width, Math.ceil(x + w + pad)) - rx;
+      const rh = Math.min(out.height, Math.ceil(y + h + pad)) - ry;
+      const region = document.createElement('canvas');
+      region.width = rw;
+      region.height = rh;
+      region.getContext('2d').drawImage(source, rx, ry, rw, rh, 0, 0, rw, rh);
+      ctx.drawImage(blurCanvas(region, radius), rx, ry);
     }
     ctx.restore();
   }
@@ -87,25 +100,62 @@ export default function BlurFaces() {
   const [preview, setPreview] = useState(null); // { id, url, aspect }
   const [errors, setErrors] = useState([]);
   const [busy, setBusy] = useState(false);
+  const [plateDownload, setPlateDownload] = useState(null); // { loaded, total } while the model downloads
   const bitmaps = useRef(new Map());
+  const plateDetector = useRef(null);
   const set = (key) => (value) => setSettings((current) => ({ ...current, [key]: value }));
 
   const update = (id, patch) => setItems((current) => current.map((item) => (item.id === id ? { ...item, ...(typeof patch === 'function' ? patch(item) : patch) } : item)));
 
-  async function detect(id) {
+  async function detect(id, withPlates = settings.plates) {
     update(id, { status: 'detecting' });
     try {
       const { detectFaces } = await import('../../tools/faces');
       const faces = await detectFaces(canvasOf(bitmaps.current.get(id), 2048), 0.2);
       update(id, (item) => ({
-        status: 'done',
-        boxes: [...item.boxes.filter((box) => !box.auto), ...faces.map((face) => ({ id: nextId++, ...face, auto: true }))],
+        status: withPlates ? 'plates' : 'done',
+        boxes: [...item.boxes.filter((box) => !box.auto || box.kind === 'plate'), ...faces.map((face) => ({ id: nextId++, ...face, auto: true }))],
       }));
     } catch (error) {
       console.error(error);
       update(id, { status: 'error' });
+      return;
+    }
+    if (withPlates) await detectPlates(id);
+  }
+
+  async function detectPlates(id) {
+    update(id, { status: 'plates' });
+    try {
+      if (!plateDetector.current) {
+        const { createPlateDetector } = await import('../../tools/plates/client');
+        plateDetector.current = createPlateDetector({ onDownload: setPlateDownload });
+      }
+      const source = bitmaps.current.get(id);
+      const scale = Math.min(1, PLATE_MAX / Math.max(source.width, source.height));
+      const copy = await createImageBitmap(source, {
+        resizeWidth: Math.round(source.width * scale),
+        resizeHeight: Math.round(source.height * scale),
+        resizeQuality: 'high',
+      });
+      const plates = await plateDetector.current.detect(copy);
+      setPlateDownload(null);
+      update(id, (item) => ({
+        status: 'done',
+        platesChecked: true,
+        boxes: [
+          ...item.boxes.filter((box) => !(box.auto && box.kind === 'plate')),
+          ...plates.map((plate) => ({ id: nextId++, ...plate, auto: true, kind: 'plate' })),
+        ],
+      }));
+    } catch (error) {
+      console.error(error);
+      setPlateDownload(null);
+      update(id, { status: 'plateError' });
     }
   }
+
+  useEffect(() => () => plateDetector.current?.terminate(), []);
 
   async function addFiles(files) {
     const failed = [];
@@ -130,7 +180,11 @@ export default function BlurFaces() {
   }
 
   const selected = items.find((item) => item.id === selectedId) ?? null;
-  const visibleBoxes = (item) => item.boxes.filter((box) => !box.auto || box.score * 100 >= 100 - settings.sensitivity);
+  // Face boxes follow the sensitivity slider; plates already passed a high threshold.
+  const visibleBoxes = (item) =>
+    item.boxes.filter((box) =>
+      !box.auto ? true : box.kind === 'plate' ? settings.plates : box.score * 100 >= 100 - settings.sensitivity,
+    );
 
   // Live preview of the effect for the selected image.
   const previewKey = selected ? JSON.stringify([selected.id, visibleBoxes(selected), settings]) : '';
@@ -181,7 +235,8 @@ export default function BlurFaces() {
     }
   }
 
-  const faceCount = selected ? visibleBoxes(selected).filter((box) => box.auto).length : 0;
+  const faceCount = selected ? visibleBoxes(selected).filter((box) => box.auto && box.kind !== 'plate').length : 0;
+  const plateCount = selected ? visibleBoxes(selected).filter((box) => box.auto && box.kind === 'plate').length : 0;
   const manualCount = selected ? selected.boxes.filter((box) => !box.auto).length : 0;
 
   return (
@@ -207,7 +262,7 @@ export default function BlurFaces() {
               {items.map((item) => (
                 <div key={item.id} className={`ocr-file${item.id === selectedId ? ' ocr-file--selected' : ''}`}>
                   <button type="button" className="ocr-file__name" onClick={() => setSelectedId(item.id)} aria-pressed={item.id === selectedId}>
-                    {item.status === 'detecting' && <TbLoader2 className="spin" aria-hidden="true" />}
+                    {(item.status === 'detecting' || item.status === 'plates') && <TbLoader2 className="spin" aria-hidden="true" />}
                     {item.name}
                   </button>
                   <button
@@ -247,7 +302,20 @@ export default function BlurFaces() {
                     ? s.detecting
                     : selected.status === 'error'
                       ? s.detectError
-                      : `${s.found.replace('{n}', faceCount)} ${manualCount ? s.manual.replace('{n}', manualCount) : ''} ${s.drawHint}`}
+                      : [
+                          s.found.replace('{n}', faceCount),
+                          settings.plates && selected.platesChecked ? s.platesFound.replace('{n}', plateCount) : '',
+                          manualCount ? s.manual.replace('{n}', manualCount) : '',
+                          selected.status === 'plates'
+                            ? plateDownload?.total && plateDownload.loaded < plateDownload.total
+                              ? s.platesDownloading.replace('{pct}', Math.round((plateDownload.loaded / plateDownload.total) * 100))
+                              : s.platesDetecting
+                            : selected.status === 'plateError'
+                              ? s.platesError
+                              : s.drawHint,
+                        ]
+                          .filter(Boolean)
+                          .join(' ')}
                 </p>
                 <RedactStage
                   pageUrl={preview?.id === selected.id ? preview.url : null}
@@ -259,7 +327,7 @@ export default function BlurFaces() {
                     update(selected.id, (item) => ({
                       // Editing a detected box turns it into a manual one at its padded size.
                       boxes: item.boxes.map((box) =>
-                        box.id === id ? { ...(box.auto ? padded(box, settings.padding) : box), id, ...patch, auto: false } : box,
+                        box.id === id ? { ...(box.auto ? padded(box, settings.padding) : box), id, kind: box.kind, ...patch, auto: false } : box,
                       ),
                     }))
                   }
@@ -294,6 +362,20 @@ export default function BlurFaces() {
               </div>
               <RangeField label={s.padding} hint={s.paddingHint} value={settings.padding} min={0} max={60} unit="%" onChange={set('padding')} />
               <RangeField label={s.sensitivity} hint={s.sensitivityHint} value={settings.sensitivity} min={10} max={80} unit="%" onChange={set('sensitivity')} />
+              <label className="check-field">
+                <input
+                  type="checkbox"
+                  checked={settings.plates}
+                  onChange={(event) => {
+                    const on = event.target.checked;
+                    set('plates')(on);
+                    // Turning plates on checks images that were added while it was off.
+                    if (on) items.filter((item) => !item.platesChecked && item.status === 'done').forEach((item) => detectPlates(item.id));
+                  }}
+                />
+                {s.plates}
+              </label>
+              <small className="field-hint">{s.platesHint}</small>
               {selected && (
                 <div className="tool-actions">
                   <button type="button" className="text-btn" onClick={() => detect(selected.id)}>
@@ -323,7 +405,7 @@ export default function BlurFaces() {
         </div>
       )}
 
-      <ToolFooter tool={TOOL} credits="mediapipe" how={s.how} faq={s.faq} />
+      <ToolFooter tool={TOOL} credits="blur" how={s.how} faq={s.faq} />
     </section>
   );
 }

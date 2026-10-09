@@ -52,6 +52,8 @@ export default function ColorField({ id, label, value, onChange }) {
           value={text}
           spellCheck={false}
           autoComplete="off"
+          autoCorrect="off"
+          autoCapitalize="off"
           aria-invalid={invalid}
           onChange={(e) => {
             setText(e.target.value);

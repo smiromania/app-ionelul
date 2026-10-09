@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import useI18n from '../../i18n/useI18n';
+import RelatedTools from '../RelatedTools';
 
 /** Open-source credits per tool; LGPL libheif is listed wherever HEIC input is accepted. */
 const CREDITS = {
@@ -15,6 +16,11 @@ const CREDITS = {
     { name: 'MediaPipe', url: 'https://github.com/google-ai-edge/mediapipe', license: 'Apache-2.0' },
     { name: 'ormbg', url: 'https://huggingface.co/schirrmacher/ormbg', license: 'Apache-2.0' },
     { name: 'libheif via heic-to', url: 'https://github.com/strukturag/libheif', license: 'LGPL-3.0' },
+  ],
+  blur: [
+    { name: 'MediaPipe', url: 'https://github.com/google-ai-edge/mediapipe', license: 'Apache-2.0' },
+    { name: 'YOLOS plate detector', url: 'https://huggingface.co/nickmuchi/yolos-small-finetuned-license-plate-detection', license: 'YOLOS: Apache-2.0' },
+    { name: 'Transformers.js', url: 'https://github.com/huggingface/transformers.js', license: 'Apache-2.0' },
   ],
   exifr: [
     { name: 'exifr', url: 'https://github.com/MikeKovarik/exifr', license: 'MIT' },
@@ -38,6 +44,15 @@ const CREDITS = {
   eff: [{ name: 'EFF large wordlist', url: 'https://www.eff.org/dice', license: 'CC BY 3.0 US' }],
   hashwasm: [{ name: 'hash-wasm', url: 'https://github.com/Daninet/hash-wasm', license: 'MIT' }],
   heic: [{ name: 'libheif via heic-to', url: 'https://github.com/strukturag/libheif', license: 'LGPL-3.0' }],
+  swin2sr: [
+    { name: 'Swin2SR', url: 'https://github.com/mv-lab/swin2sr', license: 'Apache-2.0' },
+    { name: 'Transformers.js', url: 'https://github.com/huggingface/transformers.js', license: 'Apache-2.0' },
+    { name: 'libheif via heic-to', url: 'https://github.com/strukturag/libheif', license: 'LGPL-3.0' },
+  ],
+  whisper: [
+    { name: 'Whisper', url: 'https://github.com/openai/whisper', license: 'MIT' },
+    { name: 'Transformers.js', url: 'https://github.com/huggingface/transformers.js', license: 'Apache-2.0' },
+  ],
   tesseract: [
     { name: 'Tesseract.js', url: 'https://github.com/naptha/tesseract.js', license: 'Apache-2.0' },
     { name: 'libheif via heic-to', url: 'https://github.com/strukturag/libheif', license: 'LGPL-3.0' },
@@ -87,6 +102,8 @@ export default function ToolFooter({ tool, credits, how, faq }) {
           ))}
         </ol>
       </section>
+
+      <RelatedTools id={tool.id} placement="inline" />
 
       <section className="tool-info" aria-labelledby="faq-heading">
         <h2 id="faq-heading" className="section-heading">

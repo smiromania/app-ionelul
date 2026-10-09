@@ -5,6 +5,7 @@ import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
 import { tools } from '../../data/tools';
 import useSeo from '../../hooks/useSeo';
+import { intlLocale } from '../../i18n/locales';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
 import { UNIT_CODES, checkTotals, extractInvoices, parseEFactura } from '../../tools/efactura/parse';
@@ -15,7 +16,7 @@ const ACCEPT = '.xml,.zip,application/xml,text/xml,application/zip';
 let nextId = 1;
 
 function formatters(locale) {
-  const tag = locale === 'ro' ? 'ro-RO' : 'en-GB';
+  const tag = intlLocale(locale);
   const cache = new Map();
   const fmt = (value, digits = 2) => {
     if (value == null || Number.isNaN(value)) return '';

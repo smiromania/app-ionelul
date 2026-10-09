@@ -4,6 +4,7 @@ import { TbArrowBackUp, TbDownload, TbPhotoPlus, TbRefresh } from 'react-icons/t
 import Dropzone from '../../components/tool/Dropzone';
 import RangeField from '../../components/tool/RangeField';
 import ToolHeader from '../../components/tool/ToolHeader';
+import RelatedTools from '../../components/RelatedTools';
 import { tools } from '../../data/tools';
 import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
@@ -600,6 +601,8 @@ export default function BackgroundRemover() {
           ))}
         </ol>
       </section>
+
+      <RelatedTools id={TOOL.id} placement="inline" />
 
       <section className="tool-info" aria-labelledby="faq-heading">
         <h2 id="faq-heading" className="section-heading">

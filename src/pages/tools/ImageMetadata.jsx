@@ -6,6 +6,7 @@ import ToolHeader from '../../components/tool/ToolHeader';
 import { HEIC_ACCEPT, isHeicFile, toBrowserImage } from '../../components/tool/heic';
 import { tools } from '../../data/tools';
 import useSeo from '../../hooks/useSeo';
+import { intlLocale } from '../../i18n/locales';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
 
@@ -33,7 +34,7 @@ let nextId = 1;
 
 function formatValue(key, value, locale) {
   if (value == null) return '';
-  if (value instanceof Date) return value.toLocaleString(locale === 'ro' ? 'ro-RO' : 'en-GB');
+  if (value instanceof Date) return value.toLocaleString(intlLocale(locale));
   if (key === 'ExposureTime' && typeof value === 'number') return value < 1 ? `1/${Math.round(1 / value)} s` : `${value} s`;
   if (key === 'FNumber' && typeof value === 'number') return `f/${value}`;
   if (/FocalLength/.test(key) && typeof value === 'number') return `${value} mm`;
