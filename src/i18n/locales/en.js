@@ -179,6 +179,10 @@ export default {
       name: 'Markdown Editor',
       description: 'Write Markdown with a live preview, then copy or download it as Markdown or HTML.',
     },
+    'timestamp-converter': {
+      name: 'Timestamp & Time Zone Converter',
+      description: 'Convert Unix timestamps to dates and back, and a date and time between time zones.',
+    },
     'word-counter': {
       name: 'Word & Character Counter',
       description: 'Count words, characters, sentences and reading time, with keyword density and SEO/SMS limits.',
@@ -2837,6 +2841,72 @@ export default {
 },
     ],
   },
+  timestamp: {
+    lead: 'See the current Unix time, turn a timestamp (seconds, milliseconds or more) into a readable date, turn a date into a timestamp, and convert a time between any time zones, with daylight saving handled. It uses your browser’s own time zone data and runs offline.',
+    nowTitle: 'Now',
+    seconds: 'Unix seconds',
+    milliseconds: 'Unix milliseconds',
+    iso: 'ISO 8601 (UTC)',
+    tabsLabel: 'Converter',
+    tabs: { timestamp: 'Timestamp', zones: 'Time zones' },
+    toDate: 'Timestamp to date',
+    timestampLabel: 'Unix timestamp',
+    unit: 'Unit',
+    units: { auto: 'Detect automatically', s: 'Seconds', ms: 'Milliseconds', us: 'Microseconds', ns: 'Nanoseconds' },
+    invalid: 'This is not a valid timestamp.',
+    detected: 'Unit',
+    utc: 'UTC',
+    isoLabel: 'ISO 8601',
+    relative: 'Relative',
+    toTimestamp: 'Date to timestamp',
+    dateLabel: 'Date and time',
+    convertTitle: 'Convert a time between zones',
+    useNow: 'Use the current time',
+    dayShift: '{n} day',
+    remove: 'Remove',
+    addZone: 'Add a time zone',
+    chooseZone: 'Choose a time zone…',
+    zoneTitle: 'Time zone',
+    zone: 'Show dates in',
+    sourceZone: 'The time above is in',
+    zoneHint: 'Your device’s time zone is {zone}.',
+    copy: 'Copy',
+    copied: 'Copied.',
+    privacy: 'Everything is worked out in your browser.',
+    how: [
+      {
+  title: 'Paste a timestamp',
+  text: 'Paste a Unix timestamp. Seconds, milliseconds, microseconds and nanoseconds are detected by their length.',
+},
+      {
+  title: 'Pick a time zone',
+  text: 'Choose the zone to read the date in, or the zone of the time you are converting.',
+},
+      {
+  title: 'Copy what you need',
+  text: 'Copy any value, or use the Time zones tab to see one moment in many cities.',
+},
+    ],
+    faq: [
+      {
+  q: 'What is a Unix timestamp?',
+  a: 'The number of seconds since 1 January 1970 00:00:00 UTC. It is the same everywhere, which is why programs and databases use it to store moments in time.',
+},
+      {
+  q: 'How does it tell seconds from milliseconds?',
+  a: 'By length. Up to 11 digits is treated as seconds, 12 to 14 as milliseconds, 15 to 17 as microseconds and more as nanoseconds. You can also pick the unit yourself.',
+},
+      {
+  q: 'Is daylight saving time handled?',
+  a: 'Yes. Offsets come from your browser’s time zone database, so a date in summer and a date in winter get the right offset for each zone.',
+},
+      {
+  q: 'What happens at the hour that is skipped or repeated?',
+  a: 'When clocks change, one hour in spring does not exist and one in autumn happens twice. The tool picks the standard reading for such a time. Check the offset shown next to it.',
+},
+      { q: 'Is anything sent to a server?', a: 'No. All the maths runs in your browser.' },
+    ],
+  },
   seo: {
     home: {
       title: 'Free Online Tools – PDF, Image, OCR, QR & AI, No Upload',
@@ -2964,6 +3034,10 @@ export default {
       'markdown-editor': {
         title: 'Markdown Editor Online – Live Preview, Export HTML, Free',
         description: 'Write Markdown with a live side-by-side preview, a formatting toolbar and tables, then copy or download Markdown or HTML. Free, no sign-up, private.',
+      },
+      'timestamp-converter': {
+        title: 'Unix Timestamp Converter & Time Zone Converter – Free Online',
+        description: 'Convert a Unix timestamp to a date and back, see the current epoch time, and convert a time between time zones. Free, no sign-up, runs in your browser.',
       },
       'word-counter': {
         title: 'Word Counter – Count Words & Characters Online',

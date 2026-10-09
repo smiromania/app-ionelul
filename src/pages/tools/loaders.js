@@ -28,6 +28,7 @@ export const TOOL_PAGES = {
   'uuid-generator': () => import('./UuidGenerator.jsx'),
   'lorem-ipsum': () => import('./LoremIpsum.jsx'),
   'markdown-editor': () => import('./MarkdownEditor.jsx'),
+  'timestamp-converter': () => import('./TimestampConverter.jsx'),
   'word-counter': () => import('./WordCounter.jsx'),
   'case-converter': () => import('./CaseConverter.jsx'),
   'text-diff': () => import('./TextDiff.jsx'),

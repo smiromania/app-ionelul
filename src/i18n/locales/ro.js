@@ -177,6 +177,10 @@ export default {
       name: 'Editor Markdown',
       description: 'Scrie Markdown cu previzualizare live, apoi copiază-l sau descarcă-l ca Markdown sau HTML.',
     },
+    'timestamp-converter': {
+      name: 'Convertor timestamp și fus orar',
+      description: 'Convertește timestamp-uri Unix în date și invers, și o dată și oră între fusuri orare.',
+    },
     'word-counter': {
       name: 'Numărător de cuvinte și caractere',
       description: 'Numără cuvinte, caractere, propoziții și timpul de citire, cu densitatea cuvintelor cheie și limite SEO/SMS.',
@@ -2841,6 +2845,72 @@ export default {
 },
     ],
   },
+  timestamp: {
+    lead: 'Vezi ora Unix curentă, transformă un timestamp (secunde, milisecunde sau mai mult) într-o dată lizibilă, transformă o dată în timestamp și convertește o oră între orice fusuri orare, cu ora de vară luată în calcul. Folosește datele de fus orar ale browserului tău și merge offline.',
+    nowTitle: 'Acum',
+    seconds: 'Secunde Unix',
+    milliseconds: 'Milisecunde Unix',
+    iso: 'ISO 8601 (UTC)',
+    tabsLabel: 'Convertor',
+    tabs: { timestamp: 'Timestamp', zones: 'Fusuri orare' },
+    toDate: 'Din timestamp în dată',
+    timestampLabel: 'Timestamp Unix',
+    unit: 'Unitate',
+    units: { auto: 'Detectează automat', s: 'Secunde', ms: 'Milisecunde', us: 'Microsecunde', ns: 'Nanosecunde' },
+    invalid: 'Acesta nu este un timestamp valid.',
+    detected: 'Unitate',
+    utc: 'UTC',
+    isoLabel: 'ISO 8601',
+    relative: 'Relativ',
+    toTimestamp: 'Din dată în timestamp',
+    dateLabel: 'Data și ora',
+    convertTitle: 'Convertește o oră între fusuri',
+    useNow: 'Folosește ora curentă',
+    dayShift: '{n} zi',
+    remove: 'Elimină',
+    addZone: 'Adaugă un fus orar',
+    chooseZone: 'Alege un fus orar…',
+    zoneTitle: 'Fus orar',
+    zone: 'Arată datele în',
+    sourceZone: 'Ora de mai sus este în',
+    zoneHint: 'Fusul orar al dispozitivului tău este {zone}.',
+    copy: 'Copiază',
+    copied: 'Copiat.',
+    privacy: 'Totul se calculează în browserul tău.',
+    how: [
+      {
+  title: 'Lipește un timestamp',
+  text: 'Lipește un timestamp Unix. Secundele, milisecundele, microsecundele și nanosecundele se detectează după lungime.',
+},
+      {
+  title: 'Alege un fus orar',
+  text: 'Alege fusul în care citești data sau fusul orei pe care o convertești.',
+},
+      {
+  title: 'Copiază ce îți trebuie',
+  text: 'Copiază orice valoare sau folosește fila Fusuri orare ca să vezi un moment în mai multe orașe.',
+},
+    ],
+    faq: [
+      {
+  q: 'Ce este un timestamp Unix?',
+  a: 'Numărul de secunde de la 1 ianuarie 1970 00:00:00 UTC. Este același peste tot, de aceea programele și bazele de date îl folosesc ca să rețină momente în timp.',
+},
+      {
+  q: 'Cum deosebește secundele de milisecunde?',
+  a: 'După lungime. Până la 11 cifre sunt secunde, de la 12 la 14 milisecunde, de la 15 la 17 microsecunde, iar mai mult nanosecunde. Poți alege și tu unitatea.',
+},
+      {
+  q: 'Se ține cont de ora de vară?',
+  a: 'Da. Decalajele vin din baza de date de fusuri orare a browserului, deci o dată din vară și una din iarnă primesc decalajul corect pentru fiecare fus.',
+},
+      {
+  q: 'Ce se întâmplă la ora care lipsește sau se repetă?',
+  a: 'La schimbarea orei, o oră din primăvară nu există, iar una din toamnă apare de două ori. Unealta alege citirea standard pentru o asemenea oră. Verifică decalajul afișat lângă ea.',
+},
+      { q: 'Se trimite ceva pe un server?', a: 'Nu. Toate calculele rulează în browserul tău.' },
+    ],
+  },
   seo: {
     home: {
       title: 'Unelte online gratuite – PDF, poze, OCR, QR și AI',
@@ -2968,6 +3038,10 @@ export default {
       'markdown-editor': {
         title: 'Editor Markdown online – previzualizare live, export HTML',
         description: 'Scrie Markdown cu previzualizare live alături, bară de formatare și tabele, apoi copiază sau descarcă Markdown sau HTML. Gratuit, fără cont, privat.',
+      },
+      'timestamp-converter': {
+        title: 'Convertor timestamp Unix și fus orar – gratuit, online',
+        description: 'Convertește un timestamp Unix în dată și invers, vezi ora epoch curentă și convertește o oră între fusuri orare. Gratuit, fără cont, în browser.',
       },
       'word-counter': {
         title: 'Numărare cuvinte și caractere online – gratuit',
