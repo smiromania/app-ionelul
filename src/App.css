@@ -5028,3 +5028,13 @@ html.a11y-focus :focus-visible {
     display: none;
   }
 }
+
+.lang-flag {
+  display: inline-block;
+  width: 1.25rem;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  vertical-align: -0.15em;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
