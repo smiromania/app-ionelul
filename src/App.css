@@ -4770,3 +4770,26 @@ del.diff-del {
   max-width: 100%;
   max-height: 22rem;
 }
+
+.tool-search {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: 32rem;
+  margin: 0 0 1.25rem;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--border, rgba(127, 127, 127, 0.4));
+  border-radius: 10px;
+}
+.tool-search input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: inherit;
+  font: inherit;
+}
+.tool-search:focus-within {
+  border-color: var(--accent, #77c800);
+}
