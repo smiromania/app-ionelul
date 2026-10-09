@@ -7,7 +7,18 @@ import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
 import { copyText } from '../../tools/files';
-import { dayShift, formatWall, fromInputValue, localZone, offsetLabel, offsetMinutes, relative, supportedZones, timestampToMs, toInputValue } from '../../tools/time';
+import {
+  dayShift,
+  formatWall,
+  fromInputValue,
+  localZone,
+  offsetLabel,
+  offsetMinutes,
+  relative,
+  supportedZones,
+  timestampToMs,
+  toInputValue,
+} from '../../tools/time';
 
 const TOOL = tools.find((tool) => tool.id === 'timestamp-converter');
 const ZONES = supportedZones();
@@ -36,7 +47,11 @@ export default function TimestampConverter() {
   const s = t.timestamp;
   useSeo({ locale, ...pageMeta(locale, TOOL.id), basePath: TOOL.path, jsonLd: pageJsonLd(locale, TOOL.id) });
 
-  const now = useSyncExternalStore(subscribe, () => Math.floor(Date.now() / 1000), () => 0);
+  const now = useSyncExternalStore(
+    subscribe,
+    () => Math.floor(Date.now() / 1000),
+    () => 0,
+  );
   const ready = now > 0;
   const nowMs = now * 1000;
   const local = ready ? localZone() : 'UTC';
@@ -72,7 +87,7 @@ export default function TimestampConverter() {
     <section className="tab-section tab-section--wide tab-section--xwide tool-page">
       <ToolHeader tool={TOOL} lead={s.lead} />
 
-      <div className="bgr-workspace">
+      <div>
         <div className="pdf-main">
           <div className="panel-group ts-now">
             <h2 className="panel-group__title">{s.nowTitle}</h2>
@@ -87,9 +102,39 @@ export default function TimestampConverter() {
             )}
           </div>
 
-          <div className="segmented scan-modes" role="tablist" aria-label={s.tabsLabel} style={{ gridTemplateColumns: 'repeat(2, 1fr)', maxWidth: 480 }}>
+          <fieldset className="panel-group">
+            <legend>{s.zoneTitle}</legend>
+            <div className="field">
+              <label htmlFor="ts-zone">{tab === 'zones' ? s.sourceZone : s.zone}</label>
+              <select
+                id="ts-zone"
+                value={zone}
+                onChange={(event) => {
+                  setZone(event.target.value);
+                  setWall(null);
+                }}
+              >
+                {zoneOptions}
+              </select>
+            </div>
+            <small className="field-hint">{s.zoneHint.replace('{zone}', local)}</small>
+          </fieldset>
+
+          <div
+            className="segmented scan-modes"
+            role="tablist"
+            aria-label={s.tabsLabel}
+            style={{ gridTemplateColumns: 'repeat(2, 1fr)', maxWidth: 480 }}
+          >
             {['timestamp', 'zones'].map((id) => (
-              <button key={id} type="button" role="tab" aria-selected={tab === id} className={tab === id ? 'active' : ''} onClick={() => setTab(id)}>
+              <button
+                key={id}
+                type="button"
+                role="tab"
+                aria-selected={tab === id}
+                className={tab === id ? 'active' : ''}
+                onClick={() => setTab(id)}
+              >
                 {s.tabs[id]}
               </button>
             ))}
@@ -101,7 +146,15 @@ export default function TimestampConverter() {
                 <h2 className="panel-group__title">{s.toDate}</h2>
                 <div className="field">
                   <label htmlFor="ts-input">{s.timestampLabel}</label>
-                  <input id="ts-input" className="rx-pattern" inputMode="numeric" value={input} onChange={(event) => setInput(event.target.value)} placeholder={ready ? String(now) : ''} autoComplete="off" />
+                  <input
+                    id="ts-input"
+                    className="rx-pattern"
+                    inputMode="numeric"
+                    value={input}
+                    onChange={(event) => setInput(event.target.value)}
+                    placeholder={ready ? String(now) : ''}
+                    autoComplete="off"
+                  />
                 </div>
                 <div className="field">
                   <label htmlFor="ts-unit">{s.unit}</label>
@@ -122,7 +175,11 @@ export default function TimestampConverter() {
                   <ul className="ts-list" aria-live="polite">
                     <Row label={s.detected} value={s.units[parsed.unit]} onCopy={copy} />
                     <Row label={s.utc} value={`${formatWall(parsed.ms, 'UTC')} UTC`} onCopy={copy} />
-                    <Row label={zone.replace(/_/g, ' ')} value={`${formatWall(parsed.ms, zone)} (${offsetLabel(offsetMinutes(parsed.ms, zone))})`} onCopy={copy} />
+                    <Row
+                      label={zone.replace(/_/g, ' ')}
+                      value={`${formatWall(parsed.ms, zone)} (${offsetLabel(offsetMinutes(parsed.ms, zone))})`}
+                      onCopy={copy}
+                    />
                     <Row label={s.isoLabel} value={new Date(parsed.ms).toISOString()} onCopy={copy} />
                     <Row label={s.relative} value={relative(parsed.ms, nowMs, locale)} onCopy={copy} />
                   </ul>
@@ -166,11 +223,17 @@ export default function TimestampConverter() {
                         <strong>{id.replace(/_/g, ' ')}</strong>
                         <small>
                           {offsetLabel(offsetMinutes(wallMs, id))}
-                          {dayShift(wallMs, zone, id) !== 0 && ` · ${s.dayShift.replace('{n}', (dayShift(wallMs, zone, id) > 0 ? '+' : '') + dayShift(wallMs, zone, id))}`}
+                          {dayShift(wallMs, zone, id) !== 0 &&
+                            ` · ${s.dayShift.replace('{n}', (dayShift(wallMs, zone, id) > 0 ? '+' : '') + dayShift(wallMs, zone, id))}`}
                         </small>
                       </div>
                       <code>{formatWall(wallMs, id)}</code>
-                      <button type="button" className="icon-btn" title={s.remove} onClick={() => setTargets((list) => list.filter((x) => x !== id))}>
+                      <button
+                        type="button"
+                        className="icon-btn"
+                        title={s.remove}
+                        onClick={() => setTargets((list) => list.filter((x) => x !== id))}
+                      >
                         <TbX aria-hidden="true" />
                         <span className="visually-hidden">{s.remove}</span>
                       </button>
@@ -197,28 +260,8 @@ export default function TimestampConverter() {
           <small className="field-hint" role="status">
             {notice}
           </small>
-        </div>
-
-        <aside className="bgr-panel">
-          <fieldset className="panel-group">
-            <legend>{s.zoneTitle}</legend>
-            <div className="field">
-              <label htmlFor="ts-zone">{tab === 'zones' ? s.sourceZone : s.zone}</label>
-              <select
-                id="ts-zone"
-                value={zone}
-                onChange={(event) => {
-                  setZone(event.target.value);
-                  setWall(null);
-                }}
-              >
-                {zoneOptions}
-              </select>
-            </div>
-            <small className="field-hint">{s.zoneHint.replace('{zone}', local)}</small>
-          </fieldset>
           <p className="field-hint">{s.privacy}</p>
-        </aside>
+        </div>
       </div>
 
       <ToolFooter tool={TOOL} how={s.how} faq={s.faq} />

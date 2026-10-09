@@ -123,39 +123,41 @@ export default function MarkdownEditor() {
     <section className="tab-section tab-section--wide tab-section--xwide tool-page">
       <ToolHeader tool={TOOL} lead={s.lead} />
 
-      <div className="md-toolbar" role="toolbar" aria-label={s.toolbar}>
-        {ACTIONS.map(([id, Icon, edit]) => (
-          <button key={id} type="button" className="icon-btn" title={s.actions[id]} onClick={() => apply(edit)}>
-            <Icon aria-hidden="true" />
-            <span className="visually-hidden">{s.actions[id]}</span>
-          </button>
-        ))}
-      </div>
-
-      <div className="segmented scan-modes md-views" role="tablist" aria-label={s.viewLabel} style={{ gridTemplateColumns: 'repeat(2, 1fr)' }}>
-        {['write', 'preview'].map((id) => (
-          <button key={id} type="button" role="tab" aria-selected={view === id} className={view === id ? 'active' : ''} onClick={() => setView(id)}>
-            {s.views[id]}
-          </button>
-        ))}
-      </div>
-
-      <div className={`md-split md-split--${view}`}>
-        <div className="field md-pane md-pane--write">
-          <label htmlFor="md-text" className="visually-hidden">
-            {s.label}
-          </label>
-          <textarea
-            id="md-text"
-            ref={area}
-            value={text}
-            spellCheck
-            placeholder={s.placeholder}
-            onChange={(event) => change(event.target.value)}
-          />
+      <div className="qc">
+        <div className="md-toolbar" role="toolbar" aria-label={s.toolbar}>
+          {ACTIONS.map(([id, Icon, edit]) => (
+            <button key={id} type="button" className="icon-btn" title={s.actions[id]} onClick={() => apply(edit)}>
+              <Icon aria-hidden="true" />
+              <span className="visually-hidden">{s.actions[id]}</span>
+            </button>
+          ))}
         </div>
-        <div className="md-pane md-pane--preview">
-          <div className="md-preview" aria-label={s.preview} dangerouslySetInnerHTML={{ __html: html }} />
+
+        <div className="segmented scan-modes md-views" role="tablist" aria-label={s.viewLabel} style={{ gridTemplateColumns: 'repeat(2, 1fr)' }}>
+          {['write', 'preview'].map((id) => (
+            <button key={id} type="button" role="tab" aria-selected={view === id} className={view === id ? 'active' : ''} onClick={() => setView(id)}>
+              {s.views[id]}
+            </button>
+          ))}
+        </div>
+
+        <div className={`md-split md-split--${view}`}>
+          <div className="field md-pane md-pane--write">
+            <label htmlFor="md-text" className="visually-hidden">
+              {s.label}
+            </label>
+            <textarea
+              id="md-text"
+              ref={area}
+              value={text}
+              spellCheck
+              placeholder={s.placeholder}
+              onChange={(event) => change(event.target.value)}
+            />
+          </div>
+          <div className="md-pane md-pane--preview">
+            <div className="md-preview" aria-label={s.preview} dangerouslySetInnerHTML={{ __html: html }} />
+          </div>
         </div>
       </div>
 

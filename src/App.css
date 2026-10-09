@@ -4821,6 +4821,11 @@ del.diff-del {
   padding-left: 1.1rem;
 }
 
+/* Containers whose layout follows their own width: the tool column is narrow next to the related-tools column. */
+.qc {
+  container-type: inline-size;
+}
+
 /* Regex tester */
 .rx-pattern {
   font-family: var(--font-mono, ui-monospace, monospace);
@@ -5009,12 +5014,12 @@ del.diff-del {
   list-style: none;
   padding-left: 0.5rem;
 }
-@media (min-width: 900px) {
+@container (min-width: 720px) {
   .md-views {
     display: none;
   }
 }
-@media (max-width: 899px) {
+@container (max-width: 719px) {
   .md-split {
     grid-template-columns: 1fr;
   }
@@ -5034,8 +5039,8 @@ del.diff-del {
 }
 .ts-row {
   display: grid;
-  grid-template-columns: minmax(6rem, 10rem) minmax(0, 1fr) auto;
-  gap: 8px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 8px;
   align-items: center;
   padding: 6px 10px;
   background: var(--surface-sunken);
@@ -5044,7 +5049,9 @@ del.diff-del {
   font-size: 0.9rem;
 }
 .ts-row span {
+  grid-column: 1 / -1;
   color: var(--text-muted);
+  font-size: 0.8rem;
   overflow-wrap: anywhere;
 }
 .ts-row code {
@@ -5070,14 +5077,6 @@ del.diff-del {
 .ts-zones small {
   display: block;
   color: var(--text-muted);
-}
-@media (max-width: 560px) {
-  .ts-row {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-  .ts-row span {
-    grid-column: 1 / -1;
-  }
 }
 
 /* Favicon generator */
@@ -5108,8 +5107,12 @@ del.diff-del {
 /* Image to SVG */
 .svg-compare {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
+}
+@container (min-width: 520px) {
+  .svg-compare {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 .svg-compare figure {
   margin: 0;
@@ -5139,11 +5142,6 @@ del.diff-del {
 .svg-compare figcaption {
   font-size: 0.85rem;
   color: var(--text-muted);
-}
-@media (max-width: 640px) {
-  .svg-compare {
-    grid-template-columns: 1fr;
-  }
 }
 
 /* Video compressor, video to audio */
@@ -5186,12 +5184,22 @@ del.diff-del {
 }
 .uc-pair {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   gap: 0.5rem;
-  align-items: end;
+  justify-items: stretch;
 }
 .uc-swap {
-  margin-bottom: 4px;
+  justify-self: center;
+  transform: rotate(90deg);
+}
+@container (min-width: 500px) {
+  .uc-pair {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: end;
+  }
+  .uc-swap {
+    margin-bottom: 4px;
+    transform: none;
+  }
 }
 .uc-result {
   display: flex;
@@ -5212,13 +5220,4 @@ del.diff-del {
   min-width: 0;
   font-size: 1.4rem;
   overflow-wrap: anywhere;
-}
-@media (max-width: 560px) {
-  .uc-pair {
-    grid-template-columns: 1fr;
-  }
-  .uc-swap {
-    justify-self: center;
-    transform: rotate(90deg);
-  }
 }

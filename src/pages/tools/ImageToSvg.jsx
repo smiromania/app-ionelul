@@ -85,7 +85,7 @@ export default function ImageToSvg() {
         </>
       ) : (
         <div className="bgr-workspace">
-          <div className="pdf-main">
+          <div className="pdf-main qc">
             <div className="svg-compare">
               <figure>
                 <img src={source.url} alt={s.originalAlt} />
