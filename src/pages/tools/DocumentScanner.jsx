@@ -46,7 +46,11 @@ const IMAGE_FORMATS = {
   webp: { mime: 'image/webp', ext: 'webp' },
 };
 
-const DEFAULT_OUTPUT = { format: 'pdf', pageSize: 'auto', dpi: 200, quality: 85 };
+const DEFAULT_OUTPUT = { format: 'pdf', pageSize: 'auto', dpi: 200, quality: 85, layout: 'single' };
+/** ID-1 card (ISO 7810), the size of an ID card or driving licence, in mm. */
+const CARD_MM = { long: 85.6, short: 54 };
+const CARD_MARGIN_MM = 20;
+const CARD_GAP_MM = 10;
 /**
  * Pull each corner this far towards the middle before flattening, so the
  * desk and the paper's own shadow don't show as a dark line along the edges.
@@ -105,13 +109,50 @@ function pageGeometry(page, output) {
 function flatten(page, source, output, max = Infinity) {
   const { width, height } = pageGeometry(page, output);
   const scale = Math.min(1, max / Math.max(width, height));
-  const w = Math.max(1, Math.round(width * scale));
-  const h = Math.max(1, Math.round(height * scale));
+  return flattenTo(page, source, Math.max(1, Math.round(width * scale)), Math.max(1, Math.round(height * scale)));
+}
+
+/** Flattens a page to exactly w x h pixels (after rotation). */
+function flattenTo(page, source, w, h) {
   const odd = page.rotation % 2 !== 0;
   const cx = page.quad.reduce((sum, p) => sum + p.x, 0) / 4;
   const cy = page.quad.reduce((sum, p) => sum + p.y, 0) / 4;
   const trimmed = page.quad.map((p) => ({ x: p.x + (cx - p.x) * EDGE_TRIM, y: p.y + (cy - p.y) * EDGE_TRIM }));
   return warpQuad(source, trimmed, odd ? h : w, odd ? w : h, page.rotation);
+}
+
+/** Pixel size of a page at real ID-card size, keeping its proportions. */
+function cardPixels(page, dpi) {
+  const measured = measureQuad(page.quad, page.full.width, page.full.height);
+  const odd = page.rotation % 2 !== 0;
+  const width = odd ? measured.height : measured.width;
+  const height = odd ? measured.width : measured.height;
+  const landscape = width >= height;
+  const boxW = ((landscape ? CARD_MM.long : CARD_MM.short) / 25.4) * dpi;
+  const boxH = ((landscape ? CARD_MM.short : CARD_MM.long) / 25.4) * dpi;
+  const k = Math.min(boxW / width, boxH / height);
+  return { w: Math.max(1, Math.round(width * k)), h: Math.max(1, Math.round(height * k)) };
+}
+
+/** Two pages (front and back) at real card size on one sheet, stacked and centred. */
+function cardSheet(pair, output, settings) {
+  const paper = output.pageSize === 'letter' ? 'letter' : 'a4';
+  const [shortIn, longIn] = PAPER_INCHES[paper];
+  const sheet = document.createElement('canvas');
+  sheet.width = Math.round(shortIn * output.dpi);
+  sheet.height = Math.round(longIn * output.dpi);
+  const ctx = sheet.getContext('2d');
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, sheet.width, sheet.height);
+  const mm = output.dpi / 25.4;
+  let y = CARD_MARGIN_MM * mm;
+  for (const page of pair) {
+    const { w, h } = cardPixels(page, output.dpi);
+    const scan = renderScan(flattenTo(page, page.full, w, h), settings);
+    ctx.drawImage(scan, Math.round((sheet.width - w) / 2), Math.round(y), w, h);
+    y += h + CARD_GAP_MM * mm;
+  }
+  return { sheet, paper };
 }
 
 function canvasToBlob(canvas, type, quality) {
@@ -254,15 +295,25 @@ export default function DocumentScanner() {
 
   async function download() {
     const pdf = output.format === 'pdf';
-    const targets = pdf ? pages : [selected];
+    const cards = pdf && output.layout === 'idcard';
+    const targets = cards ? Array.from({ length: Math.ceil(pages.length / 2) }, (_, i) => pages.slice(i * 2, i * 2 + 2)) : pdf ? pages : [selected];
     setExporting({ done: 0, total: targets.length });
     try {
       const rendered = [];
       for (const [i, page] of targets.entries()) {
         setExporting({ done: i, total: targets.length });
         await nextFrame();
-        const geometry = pageGeometry(page, output);
-        const scan = renderScan(flatten(page, page.full, output), settings);
+        let geometry;
+        let scan;
+        if (cards) {
+          const built = cardSheet(page, output, settings);
+          scan = built.sheet;
+          const paper = PAGE_SIZES[built.paper];
+          geometry = { pageWidth: paper.width, pageHeight: paper.height };
+        } else {
+          geometry = pageGeometry(page, output);
+          scan = renderScan(flatten(page, page.full, output), settings);
+        }
         const format = pdf ? IMAGE_FORMATS.jpeg : IMAGE_FORMATS[output.format];
         const lossy = format.mime !== 'image/png';
         const blob = await canvasToBlob(scan, format.mime, lossy ? output.quality / 100 : undefined);
@@ -625,6 +676,19 @@ export default function DocumentScanner() {
                   </select>
                 </div>
               </div>
+              {output.format === 'pdf' && (
+                <div className="field">
+                  <label htmlFor="scan-layout">{s.save.layout}</label>
+                  <select id="scan-layout" value={output.layout} onChange={(e) => setOut('layout')(e.target.value)}>
+                    {['single', 'idcard'].map((key) => (
+                      <option key={key} value={key}>
+                        {s.save.layouts[key]}
+                      </option>
+                    ))}
+                  </select>
+                  {output.layout === 'idcard' && <small className="field-hint">{s.save.idcardHint}</small>}
+                </div>
+              )}
               {output.format !== 'png' && (
                 <RangeField
                   label={s.save.quality}

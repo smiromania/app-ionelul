@@ -42,6 +42,11 @@ const CREDITS = {
     { name: 'hunspell ro (dictionary-ro)', url: 'https://github.com/wooorm/dictionaries', license: 'MPL-1.1' },
   ],
   eff: [{ name: 'EFF large wordlist', url: 'https://www.eff.org/dice', license: 'CC BY 3.0 US' }],
+  gifenc: [{ name: 'gifenc', url: 'https://github.com/mattdesl/gifenc', license: 'MIT' }],
+  gifencHeic: [
+    { name: 'gifenc', url: 'https://github.com/mattdesl/gifenc', license: 'MIT' },
+    { name: 'libheif via heic-to', url: 'https://github.com/strukturag/libheif', license: 'LGPL-3.0' },
+  ],
   hashwasm: [{ name: 'hash-wasm', url: 'https://github.com/Daninet/hash-wasm', license: 'MIT' }],
   heic: [{ name: 'libheif via heic-to', url: 'https://github.com/strukturag/libheif', license: 'LGPL-3.0' }],
   swin2sr: [
