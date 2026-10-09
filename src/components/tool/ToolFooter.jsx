@@ -52,6 +52,10 @@ const CREDITS = {
     { name: 'pdf-lib', url: 'https://github.com/cantoo-scribe/pdf-lib', license: 'MIT' },
     { name: 'IBM Plex Sans', url: 'https://github.com/IBM/plex', license: 'OFL-1.1' },
   ],
+  markdown: [
+    { name: 'marked', url: 'https://github.com/markedjs/marked', license: 'MIT' },
+    { name: 'DOMPurify', url: 'https://github.com/cure53/DOMPurify', license: 'MPL-2.0 OR Apache-2.0' },
+  ],
   hashwasm: [{ name: 'hash-wasm', url: 'https://github.com/Daninet/hash-wasm', license: 'MIT' }],
   heic: [{ name: 'libheif via heic-to', url: 'https://github.com/strukturag/libheif', license: 'LGPL-3.0' }],
   swin2sr: [

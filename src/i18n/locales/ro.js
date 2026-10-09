@@ -173,6 +173,10 @@ export default {
       name: 'Generator Lorem Ipsum',
       description: 'Generează text de umplutură pe paragrafe, propoziții sau cuvinte, ca text simplu sau HTML.',
     },
+    'markdown-editor': {
+      name: 'Editor Markdown',
+      description: 'Scrie Markdown cu previzualizare live, apoi copiază-l sau descarcă-l ca Markdown sau HTML.',
+    },
     'word-counter': {
       name: 'Numărător de cuvinte și caractere',
       description: 'Numără cuvinte, caractere, propoziții și timpul de citire, cu densitatea cuvintelor cheie și limite SEO/SMS.',
@@ -2768,6 +2772,75 @@ export default {
       { q: 'Se încarcă ceva pe un server?', a: 'Nu. Textul este creat în browserul tău.' },
     ],
   },
+  markdown: {
+    lead: 'Scrie Markdown în stânga și vezi rezultatul în dreapta, pe măsură ce scrii. O bară de unelte adaugă bold, titluri, liste, linkuri, tabele și blocuri de cod, iar rezultatul îl copiezi sau îl descarci ca Markdown sau HTML. Ciorna se salvează în acest browser și nu este încărcată nicăieri.',
+    toolbar: 'Formatare',
+    actions: {
+      bold: 'Bold',
+      italic: 'Cursiv',
+      strike: 'Tăiat',
+      heading: 'Titlu',
+      quote: 'Citat',
+      list: 'Listă cu buline',
+      numbered: 'Listă numerotată',
+      task: 'Listă de sarcini',
+      code: 'Cod în rând',
+      codeBlock: 'Bloc de cod',
+      link: 'Link',
+      image: 'Imagine',
+      table: 'Tabel',
+      rule: 'Linie orizontală',
+    },
+    viewLabel: 'Vedere',
+    views: { write: 'Scrie', preview: 'Previzualizare' },
+    label: 'Text Markdown',
+    placeholder: 'Scrie Markdown aici.',
+    preview: 'Previzualizare',
+    open: 'Deschide un fișier',
+    copyMarkdown: 'Copiază Markdown',
+    copyHtml: 'Copiază HTML',
+    copiedMarkdown: 'Markdown copiat.',
+    copiedHtml: 'HTML copiat.',
+    downloadMarkdown: 'Descarcă .md',
+    downloadHtml: 'Descarcă .html',
+    clear: 'Șterge tot',
+    tooLarge: 'Fișierul are mai mult de 5 MB.',
+    counts: '{words} cuvinte · {chars} caractere',
+    privacy: 'Textul tău rămâne în browser. Ciorna se salvează doar pe acest dispozitiv.',
+    sample: '# Salut, Markdown\n\nScrie în stânga, citește în dreapta. Poți folosi **bold**, _cursiv_, ~~tăiat~~ și `cod în rând`.\n\n## O listă\n\n- Primul element\n- Al doilea element\n- [x] O sarcină terminată\n\n## Un tabel\n\n| Nume | Rol |\n| --- | --- |\n| Ana | Redactor |\n| Ion | Editor |\n\n> Un citat arată așa.\n\n[Un link](https://example.com)\n',
+    how: [
+      {
+  title: 'Scrie sau deschide un fișier',
+  text: 'Scrie Markdown în panoul din stânga sau deschide un fișier .md sau .txt.',
+},
+      {
+  title: 'Formatează cu bara de unelte',
+  text: 'Selectează textul și folosește butoanele sau scrie tu Markdown. Previzualizarea se actualizează pe loc.',
+},
+      {
+  title: 'Copiază sau descarcă',
+  text: 'Copiază Markdown sau HTML ori descarcă un fișier .md sau o pagină HTML gata făcută.',
+},
+    ],
+    faq: [
+      {
+  q: 'Ce este Markdown?',
+  a: 'O metodă simplă de a formata text cu caractere obișnuite, de exemplu # pentru titlu și ** pentru bold. Se folosește în fișiere README, documentație, notițe și multe site-uri.',
+},
+      {
+  q: 'Ce variantă de Markdown suportă?',
+  a: 'CommonMark plus extra din GitHub: tabele, liste de sarcini, text tăiat și blocuri de cod.',
+},
+      {
+  q: 'Previzualizarea este sigură?',
+  a: 'Da. HTML-ul este curățat înainte să fie afișat, deci scripturile și atributele nesigure sunt eliminate. Linkurile se deschid într-o filă nouă.',
+},
+      {
+  q: 'Textul meu este salvat?',
+  a: 'Ciorna ta este păstrată în acest browser, ca o reîncărcare să nu o piardă. Nu este trimisă pe un server, iar ștergerea datelor browserului o elimină.',
+},
+    ],
+  },
   seo: {
     home: {
       title: 'Unelte online gratuite – PDF, poze, OCR, QR și AI',
@@ -2891,6 +2964,10 @@ export default {
       'lorem-ipsum': {
         title: 'Generator Lorem Ipsum – text de umplutură online, gratuit',
         description: 'Generează text Lorem ipsum pe paragrafe, propoziții sau cuvinte, ca text simplu sau HTML. Gratuit, fără cont, făcut în browserul tău.',
+      },
+      'markdown-editor': {
+        title: 'Editor Markdown online – previzualizare live, export HTML',
+        description: 'Scrie Markdown cu previzualizare live alături, bară de formatare și tabele, apoi copiază sau descarcă Markdown sau HTML. Gratuit, fără cont, privat.',
       },
       'word-counter': {
         title: 'Numărare cuvinte și caractere online – gratuit',

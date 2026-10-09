@@ -175,6 +175,10 @@ export default {
       name: 'Lorem Ipsum Generator',
       description: 'Generate placeholder text by paragraphs, sentences or words, as plain text or HTML.',
     },
+    'markdown-editor': {
+      name: 'Markdown Editor',
+      description: 'Write Markdown with a live preview, then copy or download it as Markdown or HTML.',
+    },
     'word-counter': {
       name: 'Word & Character Counter',
       description: 'Count words, characters, sentences and reading time, with keyword density and SEO/SMS limits.',
@@ -2767,6 +2771,72 @@ export default {
       { q: 'Is anything uploaded?', a: 'No. The text is created in your browser.' },
     ],
   },
+  markdown: {
+    lead: 'Write Markdown on the left and see the result on the right as you type. A toolbar adds bold, headings, lists, links, tables and code blocks, and you can copy or download the result as Markdown or HTML. Your draft is saved in this browser and never uploaded.',
+    toolbar: 'Formatting',
+    actions: {
+      bold: 'Bold',
+      italic: 'Italic',
+      strike: 'Strikethrough',
+      heading: 'Heading',
+      quote: 'Quote',
+      list: 'Bulleted list',
+      numbered: 'Numbered list',
+      task: 'Task list',
+      code: 'Inline code',
+      codeBlock: 'Code block',
+      link: 'Link',
+      image: 'Image',
+      table: 'Table',
+      rule: 'Horizontal line',
+    },
+    viewLabel: 'View',
+    views: { write: 'Write', preview: 'Preview' },
+    label: 'Markdown text',
+    placeholder: 'Write Markdown here.',
+    preview: 'Preview',
+    open: 'Open a file',
+    copyMarkdown: 'Copy Markdown',
+    copyHtml: 'Copy HTML',
+    copiedMarkdown: 'Markdown copied.',
+    copiedHtml: 'HTML copied.',
+    downloadMarkdown: 'Download .md',
+    downloadHtml: 'Download .html',
+    clear: 'Clear',
+    tooLarge: 'The file is larger than 5 MB.',
+    counts: '{words} words · {chars} characters',
+    privacy: 'Your text stays in your browser. The draft is saved on this device only.',
+    sample: '# Hello, Markdown\n\nWrite on the left, read on the right. You can use **bold**, _italic_, ~~strikethrough~~ and `inline code`.\n\n## A list\n\n- First item\n- Second item\n- [x] A finished task\n\n## A table\n\n| Name | Role |\n| --- | --- |\n| Ana | Writer |\n| Ion | Editor |\n\n> A quote looks like this.\n\n[A link](https://example.com)\n',
+    how: [
+      { title: 'Write or open a file', text: 'Type Markdown in the left pane, or open a .md or .txt file.' },
+      {
+  title: 'Format with the toolbar',
+  text: 'Select text and use the buttons, or type the Markdown yourself. The preview updates at once.',
+},
+      {
+  title: 'Copy or download',
+  text: 'Copy the Markdown or the HTML, or download a .md file or a ready HTML page.',
+},
+    ],
+    faq: [
+      {
+  q: 'What is Markdown?',
+  a: 'A simple way to format text using plain characters, such as # for a heading and ** for bold. It is used in README files, documentation, notes and many websites.',
+},
+      {
+  q: 'Which Markdown does it support?',
+  a: 'CommonMark plus the GitHub extras: tables, task lists, strikethrough and fenced code blocks.',
+},
+      {
+  q: 'Is the preview safe?',
+  a: 'Yes. The HTML is cleaned before it is shown, so scripts and unsafe attributes are removed. Links open in a new tab.',
+},
+      {
+  q: 'Is my text saved?',
+  a: 'Your draft is kept in this browser so a refresh does not lose it. It is never sent to a server, and clearing the browser data removes it.',
+},
+    ],
+  },
   seo: {
     home: {
       title: 'Free Online Tools – PDF, Image, OCR, QR & AI, No Upload',
@@ -2890,6 +2960,10 @@ export default {
       'lorem-ipsum': {
         title: 'Lorem Ipsum Generator – Placeholder Text Online, Free',
         description: 'Generate Lorem ipsum placeholder text by paragraphs, sentences or words, as plain text or HTML. Free, no sign-up, made in your browser.',
+      },
+      'markdown-editor': {
+        title: 'Markdown Editor Online – Live Preview, Export HTML, Free',
+        description: 'Write Markdown with a live side-by-side preview, a formatting toolbar and tables, then copy or download Markdown or HTML. Free, no sign-up, private.',
       },
       'word-counter': {
         title: 'Word Counter – Count Words & Characters Online',

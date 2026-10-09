@@ -27,6 +27,7 @@ export const TOOL_PAGES = {
   'regex-tester': () => import('./RegexTester.jsx'),
   'uuid-generator': () => import('./UuidGenerator.jsx'),
   'lorem-ipsum': () => import('./LoremIpsum.jsx'),
+  'markdown-editor': () => import('./MarkdownEditor.jsx'),
   'word-counter': () => import('./WordCounter.jsx'),
   'case-converter': () => import('./CaseConverter.jsx'),
   'text-diff': () => import('./TextDiff.jsx'),
