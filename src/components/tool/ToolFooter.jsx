@@ -57,6 +57,7 @@ const CREDITS = {
     { name: 'DOMPurify', url: 'https://github.com/cure53/DOMPurify', license: 'MPL-2.0 OR Apache-2.0' },
   ],
   tracer: [{ name: 'imagetracerjs', url: 'https://github.com/jankovicsandras/imagetracerjs', license: 'Unlicense' }],
+  mediabunny: [{ name: 'Mediabunny', url: 'https://github.com/Vanilagy/mediabunny', license: 'MPL-2.0' }],
   hashwasm: [{ name: 'hash-wasm', url: 'https://github.com/Daninet/hash-wasm', license: 'MIT' }],
   heic: [{ name: 'libheif via heic-to', url: 'https://github.com/strukturag/libheif', license: 'LGPL-3.0' }],
   swin2sr: [
