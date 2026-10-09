@@ -24,6 +24,7 @@ export const tools = [
   { id: 'image-metadata', category: 'image', path: '/image-metadata', version: '1.0.0', copy: 'metadata' },
   { id: 'image-watermark', category: 'image', path: '/image-watermark', version: '1.0.0', copy: 'watermark' },
   { id: 'photo-editor', category: 'image', path: '/photo-editor', version: '1.0.0', copy: 'photoEditor' },
+  { id: 'text-on-image', category: 'image', path: '/text-on-image', version: '1.0.0', copy: 'textOnImage' },
   { id: 'image-upscaler', category: 'image', path: '/image-upscaler', version: '1.0.0', copy: 'upscaler' },
   { id: 'ocr', category: 'document', path: '/ocr', version: '1.0.0', copy: 'ocrTool' },
   { id: 'e-factura', category: 'document', path: '/e-factura', version: '1.0.0', copy: 'efactura' },

@@ -4626,3 +4626,8 @@ del.diff-del {
   border-radius: 12px;
   background: repeating-conic-gradient(rgba(127, 127, 127, 0.18) 0% 25%, transparent 0% 50%) 0 0 / 16px 16px;
 }
+
+.pe-canvas--drag {
+  cursor: grab;
+  touch-action: none;
+}

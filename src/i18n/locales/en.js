@@ -115,6 +115,10 @@ export default {
       name: 'Photo Editor',
       description: 'Crop, rotate, flip, adjust light and colour, and apply filters to a photo. Runs in your browser.',
     },
+    'text-on-image': {
+      name: 'Text on Image',
+      description: 'Add text to a photo or make a meme: fonts, colours, outline, rotation. Runs in your browser.',
+    },
     'word-counter': {
       name: 'Word & Character Counter',
       description: 'Count words, characters, sentences and reading time, with keyword density and SEO/SMS limits.',
@@ -2098,6 +2102,42 @@ export default {
       { q: 'Are my photos uploaded?', a: 'No. Everything is done in your browser.' },
     ],
   },
+  textOnImage: {
+    lead: 'Write on any photo or make a meme. Drag each caption where you want it, choose the font, colour, outline and angle, and download the result without a watermark.',
+    previewLabel: 'Photo with text',
+    dragHint: 'Drag a caption on the photo to move it.',
+    layers: 'Captions',
+    layer: 'Caption',
+    newText: 'Your text',
+    add: 'Add text',
+    remove: 'Delete',
+    text: 'Text',
+    font: 'Font',
+    fonts: { impact: 'Meme (Impact)', sans: 'Sans serif', serif: 'Serif', mono: 'Monospace', script: 'Handwriting' },
+    size: 'Size',
+    color: 'Text colour',
+    stroke: 'Outline colour',
+    strokeWidth: 'Outline width',
+    rotation: 'Rotation',
+    opacity: 'Opacity',
+    bold: 'Bold',
+    italic: 'Italic',
+    upper: 'UPPERCASE',
+    save: 'Save',
+    download: 'Download',
+    another: 'Another photo',
+    privacy: 'Your photo stays on your device.',
+    how: [
+      { title: 'Open a photo', text: 'Drop any JPG, PNG, WebP or iPhone HEIC photo. Two meme captions are added for you.' },
+      { title: 'Edit the text', text: 'Change the words, drag them into place, and set the font, size, colour and outline. Add more captions if you need them.' },
+      { title: 'Download', text: 'Save the photo with the text as JPG, PNG or WebP, at full size and with no watermark.' },
+    ],
+    faq: [
+      { q: 'Is there a watermark?', a: 'No. The image you download has only your text on it.' },
+      { q: 'Why does the meme font look different on my phone?', a: 'The Meme font uses Impact where your device has it and a similar bold font where it does not.' },
+      { q: 'Are my photos uploaded?', a: 'No. Everything is done in your browser.' },
+    ],
+  },
   seo: {
     home: {
       title: 'Free Online Tools – PDF, Image, OCR, QR & AI, No Upload',
@@ -2145,6 +2185,10 @@ export default {
       'photo-editor': {
         title: 'Free Online Photo Editor – Crop, Rotate, Filters',
         description: 'Edit photos online for free: crop, rotate, flip, adjust brightness, contrast and colour, and add filters like black and white, vintage or pencil sketch. No upload, no sign-up.',
+      },
+      'text-on-image': {
+        title: 'Add Text to Photo & Meme Maker – Free Online',
+        description: 'Write text on any photo or make a meme: drag captions into place, pick fonts, colours, outline and angle. Free, no watermark, no upload, no sign-up.',
       },
       'ocr': {
         title: 'Image to Text Converter (OCR) – Free Online',

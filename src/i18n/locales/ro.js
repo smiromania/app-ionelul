@@ -113,6 +113,10 @@ export default {
       name: 'Editor foto',
       description: 'Decupează, rotește, oglindește, ajustează lumina și culorile și aplică filtre pe o poză. Rulează în browser.',
     },
+    'text-on-image': {
+      name: 'Text pe imagine',
+      description: 'Scrie text pe o poză sau fă un meme: fonturi, culori, contur, rotire. Rulează în browser.',
+    },
     'word-counter': {
       name: 'Numărător de cuvinte și caractere',
       description: 'Numără cuvinte, caractere, propoziții și timpul de citire, cu densitatea cuvintelor cheie și limite SEO/SMS.',
@@ -2096,6 +2100,42 @@ export default {
       { q: 'Pozele sunt încărcate pe un server?', a: 'Nu. Totul se întâmplă în browserul tău.' },
     ],
   },
+  textOnImage: {
+    lead: 'Scrie pe orice poză sau fă un meme. Trage fiecare text unde vrei, alege fontul, culoarea, conturul și unghiul și descarcă rezultatul fără filigran.',
+    previewLabel: 'Poză cu text',
+    dragHint: 'Trage un text pe poză ca să-l muți.',
+    layers: 'Texte',
+    layer: 'Text',
+    newText: 'Textul tău',
+    add: 'Adaugă text',
+    remove: 'Șterge',
+    text: 'Text',
+    font: 'Font',
+    fonts: { impact: 'Meme (Impact)', sans: 'Fără serife', serif: 'Cu serife', mono: 'Monospace', script: 'Scris de mână' },
+    size: 'Mărime',
+    color: 'Culoarea textului',
+    stroke: 'Culoarea conturului',
+    strokeWidth: 'Grosimea conturului',
+    rotation: 'Rotire',
+    opacity: 'Opacitate',
+    bold: 'Aldin',
+    italic: 'Cursiv',
+    upper: 'MAJUSCULE',
+    save: 'Salvare',
+    download: 'Descarcă',
+    another: 'Altă poză',
+    privacy: 'Poza ta rămâne pe dispozitivul tău.',
+    how: [
+      { title: 'Deschide o poză', text: 'Trage orice poză JPG, PNG, WebP sau HEIC de pe iPhone. Se adaugă singure două texte de meme.' },
+      { title: 'Editează textul', text: 'Schimbă cuvintele, trage-le la locul lor și setează fontul, mărimea, culoarea și conturul. Adaugă alte texte dacă ai nevoie.' },
+      { title: 'Descarcă', text: 'Salvează poza cu text ca JPG, PNG sau WebP, la dimensiunea completă și fără filigran.' },
+    ],
+    faq: [
+      { q: 'Are filigran?', a: 'Nu. Imaginea descărcată conține doar textul tău.' },
+      { q: 'De ce arată fontul de meme altfel pe telefon?', a: 'Fontul Meme folosește Impact acolo unde dispozitivul îl are și un font gros asemănător în rest.' },
+      { q: 'Pozele sunt încărcate pe un server?', a: 'Nu. Totul se întâmplă în browserul tău.' },
+    ],
+  },
   seo: {
     home: {
       title: 'Unelte online gratuite – PDF, poze, OCR, QR și AI',
@@ -2143,6 +2183,10 @@ export default {
       'photo-editor': {
         title: 'Editor foto online gratuit – decupare, rotire, filtre',
         description: 'Editează poze online, gratuit: decupează, rotește, oglindește, ajustează luminozitatea, contrastul și culorile și aplică filtre alb-negru, vintage sau schiță în creion. Fără încărcare, fără cont.',
+      },
+      'text-on-image': {
+        title: 'Scrie text pe poze și creează meme – gratuit',
+        description: 'Scrie text pe orice poză sau fă un meme: trage textele la locul lor și alege fontul, culorile, conturul și unghiul. Gratuit, fără filigran, fără încărcare, fără cont.',
       },
       'ocr': {
         title: 'OCR online gratis – extrage text din poză',

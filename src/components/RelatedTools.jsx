@@ -21,6 +21,7 @@ const ALSO = {
   'color-palette': ['color-converter', 'contrast-checker'],
   'image-watermark': ['image-resizer', 'image-compressor'],
   'photo-editor': ['image-resizer', 'background-remover', 'image-watermark'],
+  'text-on-image': ['photo-editor', 'image-watermark', 'image-resizer'],
 };
 const MAX = 4;
 
