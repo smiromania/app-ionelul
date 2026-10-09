@@ -15,7 +15,7 @@
 export const CATEGORIES = ['image', 'document', 'text', 'audio', 'utility'];
 
 export const tools = [
-  { id: 'background-remover', category: 'image', path: '/background-remover', version: '1.1.1', copy: 'bgRemover' },
+  { id: 'background-remover', category: 'image', path: '/background-remover', version: '1.2.0', copy: 'bgRemover' },
   { id: 'image-compressor', category: 'image', path: '/image-compressor', version: '1.0.0', copy: 'imageCompressor' },
   { id: 'image-resizer', category: 'image', path: '/image-resizer', version: '1.0.0', copy: 'imageResizer' },
   { id: 'image-converter', category: 'image', path: '/image-converter', version: '1.0.0', copy: 'imageConverter' },

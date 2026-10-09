@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { TbArrowBackUp, TbDownload, TbPhotoPlus, TbRefresh } from 'react-icons/tb';
+import ColorField from '../../components/tool/ColorField';
 import Dropzone from '../../components/tool/Dropzone';
+import { toBrowserImage } from '../../components/tool/heic';
 import RangeField from '../../components/tool/RangeField';
 import ToolHeader from '../../components/tool/ToolHeader';
 import RelatedTools from '../../components/RelatedTools';
@@ -11,6 +13,7 @@ import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
 import {
   DEFAULT_EDGES,
+  DEFAULT_EFFECTS,
   FORMATS,
   applyPaint,
   compose,
@@ -34,7 +37,8 @@ const MODEL_INPUT = 1024;
 const SIZES = [100, 75, 50, 25];
 const TOOLS = ['compare', 'restore', 'erase'];
 
-const DEFAULT_BACKGROUND = { type: 'transparent', color: '#ffffff', blur: 12 };
+const DEFAULT_BACKGROUND = { type: 'transparent', color: '#ffffff', color2: '#4f46e5', angle: 135, image: null, blur: 12 };
+const BACKGROUND_TYPES = ['transparent', 'color', 'gradient', 'image', 'blur'];
 const DEFAULT_OUTPUT = { format: 'png', quality: 90, size: 100, crop: false };
 
 function fitWithin(width, height, max) {
@@ -66,6 +70,8 @@ export default function BackgroundRemover() {
 
   const [edges, setEdges] = useState(DEFAULT_EDGES);
   const [background, setBackground] = useState(DEFAULT_BACKGROUND);
+  const [effects, setEffects] = useState(DEFAULT_EFFECTS);
+  const [backgroundError, setBackgroundError] = useState(false);
   const [output, setOutput] = useState(DEFAULT_OUTPUT);
   const [formats, setFormats] = useState(['png']);
   const [split, setSplit] = useState(50);
@@ -154,7 +160,7 @@ export default function BackgroundRemover() {
     const frame = requestAnimationFrame(() => {
       const { source, mask, width, height, scale } = image.preview;
       const alpha = applyPaint(refineAlpha(mask, width, height, edges, scale), width, height, currentPaint());
-      const result = compose(source, alpha, width, height, background, scale);
+      const result = compose(source, alpha, width, height, background, scale, effects);
       for (const [ref, canvas] of [
         [resultRef, result],
         [originalRef, source],
@@ -170,7 +176,7 @@ export default function BackgroundRemover() {
       release(result);
     });
     return () => cancelAnimationFrame(frame);
-  }, [phase, image, edges, background, paintVersion]);
+  }, [phase, image, edges, background, effects, paintVersion]);
 
   const redrawPaint = () => setPaintVersion((v) => v + 1);
 
@@ -229,6 +235,7 @@ export default function BackgroundRemover() {
         edges,
         paint: currentPaint(),
         background,
+        effects,
         ...output,
       });
       const url = URL.createObjectURL(blob);
@@ -246,6 +253,17 @@ export default function BackgroundRemover() {
   function currentPaint() {
     const paint = paintRef.current;
     return paint && !paint.isEmpty ? paint : null;
+  }
+
+  async function pickBackgroundImage(file) {
+    if (!file) return;
+    setBackgroundError(false);
+    try {
+      const bitmap = await createImageBitmap(await toBrowserImage(file));
+      setBackground((current) => ({ ...current, image: bitmap }));
+    } catch {
+      setBackgroundError(true);
+    }
   }
 
   function reset() {
@@ -451,7 +469,7 @@ export default function BackgroundRemover() {
             <fieldset className="panel-group">
               <legend>{s.background.heading}</legend>
               <div className="segmented" role="radiogroup" aria-label={s.background.heading}>
-                {['transparent', 'color', 'blur'].map((type) => (
+                {BACKGROUND_TYPES.map((type) => (
                   <label key={type} className={background.type === type ? 'active' : ''}>
                     <input
                       type="radio"
@@ -465,17 +483,46 @@ export default function BackgroundRemover() {
                   </label>
                 ))}
               </div>
-              {background.type === 'color' && (
-                <div className="field field--inline">
-                  <label htmlFor="bgr-color">{s.background.colorLabel}</label>
-                  <input
-                    id="bgr-color"
-                    type="color"
-                    value={background.color}
-                    onChange={(event) =>
-                      setBackground((current) => ({ ...current, color: event.target.value }))
-                    }
+              {(background.type === 'color' || background.type === 'gradient') && (
+                <ColorField
+                  id="bgr-color"
+                  label={s.background.colorLabel}
+                  value={background.color}
+                  onChange={(color) => setBackground((current) => ({ ...current, color }))}
+                />
+              )}
+              {background.type === 'gradient' && (
+                <>
+                  <ColorField
+                    id="bgr-color2"
+                    label={s.background.color2Label}
+                    value={background.color2}
+                    onChange={(color2) => setBackground((current) => ({ ...current, color2 }))}
                   />
+                  <RangeField
+                    label={s.background.angleLabel}
+                    value={background.angle}
+                    min={0}
+                    max={360}
+                    step={15}
+                    unit="°"
+                    onChange={(angle) => setBackground((current) => ({ ...current, angle }))}
+                  />
+                </>
+              )}
+              {background.type === 'image' && (
+                <div className="field">
+                  <label htmlFor="bgr-bg-image">{s.background.imageLabel}</label>
+                  <input
+                    id="bgr-bg-image"
+                    type="file"
+                    accept="image/*"
+                    onChange={(event) => {
+                      pickBackgroundImage(event.target.files?.[0]);
+                      event.target.value = '';
+                    }}
+                  />
+                  {backgroundError && <small className="field-hint" role="alert">{s.background.imageError}</small>}
                 </div>
               )}
               {background.type === 'blur' && (
@@ -488,6 +535,70 @@ export default function BackgroundRemover() {
                   onChange={(blur) => setBackground((current) => ({ ...current, blur }))}
                 />
               )}
+            </fieldset>
+
+            <fieldset className="panel-group">
+              <legend>{s.effects.heading}</legend>
+              <label className="check-field">
+                <input
+                  type="checkbox"
+                  checked={effects.outline.on}
+                  onChange={(event) =>
+                    setEffects((current) => ({ ...current, outline: { ...current.outline, on: event.target.checked } }))
+                  }
+                />
+                {s.effects.outline}
+              </label>
+              {effects.outline.on && (
+                <>
+                  <RangeField
+                    label={s.effects.outlineWidth}
+                    value={effects.outline.width}
+                    min={2}
+                    max={60}
+                    unit=" px"
+                    onChange={(width) =>
+                      setEffects((current) => ({ ...current, outline: { ...current.outline, width } }))
+                    }
+                  />
+                  <ColorField
+                    id="bgr-outline-color"
+                    label={s.effects.outlineColor}
+                    value={effects.outline.color}
+                    onChange={(color) =>
+                      setEffects((current) => ({ ...current, outline: { ...current.outline, color } }))
+                    }
+                  />
+                </>
+              )}
+              <label className="check-field">
+                <input
+                  type="checkbox"
+                  checked={effects.shadow.on}
+                  onChange={(event) =>
+                    setEffects((current) => ({ ...current, shadow: { ...current.shadow, on: event.target.checked } }))
+                  }
+                />
+                {s.effects.shadow}
+              </label>
+              {effects.shadow.on &&
+                [
+                  ['blur', s.effects.shadowBlur, 0, 60, ' px'],
+                  ['y', s.effects.shadowOffset, -60, 60, ' px'],
+                  ['opacity', s.effects.shadowOpacity, 5, 100, '%'],
+                ].map(([key, label, min, max, unit]) => (
+                  <RangeField
+                    key={key}
+                    label={label}
+                    value={effects.shadow[key]}
+                    min={min}
+                    max={max}
+                    unit={unit}
+                    onChange={(value) =>
+                      setEffects((current) => ({ ...current, shadow: { ...current.shadow, [key]: value } }))
+                    }
+                  />
+                ))}
             </fieldset>
 
             <fieldset className="panel-group">
