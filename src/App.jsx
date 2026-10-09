@@ -6,10 +6,12 @@ import Loading from './components/Loading';
 import Navbar from './components/Navbar';
 import RelatedTools from './components/RelatedTools';
 import RouteScroll from './components/RouteScroll';
+import AccessibilityMenu from './components/AccessibilityMenu';
 import Footer from './components/Footer';
 import Feedback from './pages/Feedback';
 import Home from './pages/Home';
 import NotFound from './pages/NotFound';
+import useAccessibility from './hooks/useAccessibility';
 import useI18n from './i18n/useI18n';
 import { prerenderedRoutes } from './seo/siteMeta';
 import { TOOL_PAGES } from './pages/tools/loaders';
@@ -40,7 +42,8 @@ const loadMotionFeatures = () => import('./motion-features').then((mod) => mod.d
  */
 function AnimatedRoutes() {
   const location = useLocation();
-  const reduceMotion = useReducedMotion();
+  const a11y = useAccessibility();
+  const reduceMotion = useReducedMotion() || a11y.motion;
   const offset = reduceMotion ? 0 : 8;
   const transition = reduceMotion ? REDUCED_TRANSITION : PAGE_TRANSITION;
 
@@ -106,6 +109,7 @@ function Shell() {
         <Footer />
       </div>
 
+      <AccessibilityMenu />
       <Loading hidden={introDone} />
     </>
   );

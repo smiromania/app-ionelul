@@ -5221,3 +5221,221 @@ del.diff-del {
   font-size: 1.4rem;
   overflow-wrap: anywhere;
 }
+
+/* --- Accessibility menu: a round button fixed to the corner, and its dialog --- */
+.a11y-fab {
+  position: fixed;
+  left: 1rem;
+  /* Above the sticky footer bar (z-index 100), clear of its text. */
+  bottom: 4.75rem;
+  z-index: 150;
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  padding: 0;
+  border: 2px solid var(--bg-color);
+  border-radius: 50%;
+  background: var(--lime);
+  color: #0a0f0c;
+  font-size: 1.75rem;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+.a11y-fab:hover {
+  background: var(--lime-bright);
+}
+.a11y-fab:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+.a11y-fab__dot {
+  position: absolute;
+  top: 0.1rem;
+  right: 0.1rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 2px solid var(--bg-color);
+  border-radius: 50%;
+  background: var(--blue);
+}
+.a11y-dialog {
+  width: min(30rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--lime-border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-1);
+  color: var(--text-color);
+  overflow: auto;
+}
+.a11y-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.65);
+}
+.a11y-dialog__body {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+}
+.a11y-dialog__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.a11y-dialog__head h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+.a11y-group {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.a11y-group legend {
+  padding: 0;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+.a11y-switches {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.a11y-switch {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.6rem 0.5rem;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+.a11y-switch:hover {
+  background: var(--lime-wash);
+}
+.a11y-switch input {
+  position: absolute;
+  opacity: 0;
+  width: 2.75rem;
+  height: 1.5rem;
+  margin: 0;
+  cursor: pointer;
+}
+.a11y-switch__track {
+  position: relative;
+  width: 2.75rem;
+  height: 1.5rem;
+  border: 2px solid var(--text-subtle);
+  border-radius: 999px;
+  background: transparent;
+  transition: background var(--dur) var(--ease);
+}
+.a11y-switch__track::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--text-subtle);
+  transition: transform var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+.a11y-switch input:checked + .a11y-switch__track {
+  border-color: var(--lime);
+  background: var(--lime-wash);
+}
+.a11y-switch input:checked + .a11y-switch__track::after {
+  transform: translateX(1.2rem);
+  background: var(--lime);
+}
+.a11y-switch input:focus-visible + .a11y-switch__track {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+.a11y-switch__text {
+  display: grid;
+  gap: 0.1rem;
+}
+.a11y-switch__text small {
+  color: var(--text-muted);
+}
+
+/* The options themselves, switched by classes on <html> (see hooks/useAccessibility.js). */
+html.a11y-size-1 {
+  font-size: 112.5%;
+}
+html.a11y-size-2 {
+  font-size: 125%;
+}
+html.a11y-contrast {
+  --bg-color: #000;
+  --surface-1: #000;
+  --surface-2: #000;
+  --text-color: #fff;
+  --text-muted: #fff;
+  --text-subtle: #f2f2f2;
+  --text-faint: #e8e8e8;
+  --panel-border: #fff;
+  --panel-border-soft: #cfcfcf;
+  --lime: #b4ff2e;
+  --lime-bright: #d2ff7a;
+  --lime-border: #b4ff2e;
+  --blue: #7fdcff;
+  --blue-border: #7fdcff;
+}
+html.a11y-links a:not(.tool-card):not(.contact-btn):not(.social-btn) {
+  text-decoration: underline !important;
+  text-underline-offset: 0.2em;
+}
+html.a11y-spacing body {
+  letter-spacing: 0.05em;
+  word-spacing: 0.12em;
+}
+html.a11y-spacing p,
+html.a11y-spacing li,
+html.a11y-spacing label,
+html.a11y-spacing dd {
+  line-height: 1.85 !important;
+}
+html.a11y-font body,
+html.a11y-font button,
+html.a11y-font input,
+html.a11y-font select,
+html.a11y-font textarea {
+  font-family: Verdana, 'Trebuchet MS', Arial, sans-serif !important;
+}
+html.a11y-motion *,
+html.a11y-motion *::before,
+html.a11y-motion *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+html.a11y-focus :focus-visible {
+  outline: 4px solid #ffbf00 !important;
+  outline-offset: 3px !important;
+}
+@media print {
+  .a11y-fab,
+  .a11y-dialog {
+    display: none;
+  }
+}
+
+.lang-flag {
+  display: inline-block;
+  width: 1.25rem;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  vertical-align: -0.15em;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
