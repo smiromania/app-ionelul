@@ -197,6 +197,10 @@ export default {
       name: 'Video în MP3 și convertor audio',
       description: 'Extrage sunetul dintr-un video ca MP3, M4A, OGG sau WAV ori convertește un fișier audio, în browser.',
     },
+    'office-to-pdf': {
+      name: 'Word și Excel în PDF',
+      description: 'Convertește un fișier Word (.docx) sau Excel (.xlsx) în PDF, în browser: text, tabele, liste și imagini.',
+    },
     'word-counter': {
       name: 'Numărător de cuvinte și caractere',
       description: 'Numără cuvinte, caractere, propoziții și timpul de citire, cu densitatea cuvintelor cheie și limite SEO/SMS.',
@@ -2997,6 +3001,49 @@ export default {
       { q: 'Fișierul meu este încărcat pe un server?', a: 'Nu. Conversia rulează în browserul tău.' },
     ],
   },
+  officeToPdf: {
+    lead: 'Transformă un document Word (.docx) sau un registru Excel (.xlsx) într-un PDF. Păstrează textul, listele, tabelele, imaginile și formatarea celulelor, iar fișierul nu părăsește dispozitivul tău. Aranjările complexe sunt aproximate, iar pagina îți spune ce nu s-a putut păstra.',
+    drop: 'Trage aici un fișier .docx sau .xlsx',
+    formats: 'DOCX (Word 2007 sau mai nou) și XLSX (Excel 2007 sau mai nou)',
+    oldFormat: 'Fișierele vechi .doc și .xls nu sunt acceptate. În Word sau Excel alege Salvare ca și selectează .docx sau .xlsx, apoi încearcă din nou.',
+    notSupported: 'Acest tip de fișier nu este acceptat. Folosește un fișier .docx sau .xlsx.',
+    tooLarge: 'Fișierul are mai mult de {max} MB.',
+    error: 'Fișierul nu a putut fi convertit. Verifică dacă este un fișier .docx sau .xlsx valid.',
+    reading: 'Se citește fișierul...',
+    convertingPages: 'Se așază pagina {pages}...',
+    convertingSheets: 'Se desenează foaia {done} din {total}...',
+    result: 'Rezultat',
+    pageNumbers: 'Adaugă numere de pagină',
+    gridlines: 'Desenează liniile grilei',
+    summary: '{pages} pagini, {size}',
+    download: 'Descarcă PDF',
+    another: 'Convertește alt fișier',
+    pageAlt: 'Pagina {n}',
+    morePages: '...și încă {n} pagini în PDF.',
+    warningsTitle: 'Aproximate la această conversie',
+    warnings: {
+      image: 'Unele imagini nu au putut fi citite.',
+      object: 'Obiectele încorporate și desenele vechi sunt omise.',
+      textbox: 'Casetele de text sunt omise.',
+      headerFooter: 'Antetele și subsolurile nu sunt desenate.',
+      chart: 'Graficele nu sunt desenate.',
+      drawings: 'Imaginile și formele din foile de calcul nu sunt desenate.',
+      truncated: 'Foaia este foarte mare, deci a fost convertită doar prima parte.',
+    },
+    privacy: 'Fișierul tău rămâne pe dispozitiv.',
+    how: [
+      { title: 'Deschide fișierul', text: 'Trage un fișier .docx sau .xlsx. Conversia pornește imediat.' },
+      { title: 'Verifică previzualizarea', text: 'Uită-te la miniaturile paginilor și la lista cu ce a fost aproximat.' },
+      { title: 'Descarcă PDF-ul', text: 'Salvează PDF-ul. La un fișier Word poți adăuga numere de pagină, iar la Excel poți desena liniile grilei.' },
+    ],
+    faq: [
+      { q: 'PDF-ul va arăta exact ca documentul meu?', a: 'Pentru text, liste, tabele și imagini, aproape. Fonturile sunt înlocuite cu IBM Plex Sans, deci rupturile de rând și de pagină pot diferi puțin. Antetele, subsolurile, casetele de text, graficele și aranjările complexe nu sunt reproduse exact. Pentru un PDF perfect, folosește Salvare ca PDF din Word sau Excel.' },
+      { q: 'Cum sunt așezate foile Excel?', a: 'Fiecare foaie începe pe o pagină nouă. O foaie lată merge pe pagini orizontale, iar una foarte lată este micșorată sau împărțită în blocuri de coloane. Numerele, datele și procentele apar așa cum le formatează Excel.' },
+      { q: 'De ce arată fonturile altfel?', a: 'Tot textul este scris cu IBM Plex Sans, care acoperă litere latine, românești și chirilice. Alte scrieri apar ca semne de întrebare.' },
+      { q: 'Dar fișierele vechi .doc și .xls?', a: 'Folosesc un format binar mai vechi pe care această unealtă nu îl citește. Deschide-le în Word sau Excel și salvează-le întâi ca .docx sau .xlsx.' },
+      { q: 'Fișierul meu este încărcat pe un server?', a: 'Nu. Este citit și convertit în browserul tău.' },
+    ],
+  },
   seo: {
     home: {
       title: 'Unelte online gratuite – PDF, poze, OCR, QR și AI',
@@ -3144,6 +3191,10 @@ export default {
       'video-to-audio': {
         title: 'Convertor video în MP3 – extrage audio din video gratuit',
         description: 'Extrage sunetul dintr-un video ca MP3, M4A, OGG sau WAV, taie-l sau convertește orice fișier audio. Gratuit, fără cont, nu se încarcă nimic: rulează în browser.',
+      },
+      'office-to-pdf': {
+        title: 'Convertor Word și Excel în PDF – DOCX, XLSX în PDF gratuit',
+        description: 'Convertește un fișier Word (.docx) sau Excel (.xlsx) în PDF, în browser: text, liste, tabele și imagini. Gratuit, fără cont, fișierul tău nu este încărcat pe un server.',
       },
       'word-counter': {
         title: 'Numărare cuvinte și caractere online – gratuit',

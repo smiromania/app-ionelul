@@ -33,6 +33,7 @@ export const TOOL_PAGES = {
   'image-to-svg': () => import('./ImageToSvg.jsx'),
   'video-compressor': () => import('./VideoCompressor.jsx'),
   'video-to-audio': () => import('./VideoToAudio.jsx'),
+  'office-to-pdf': () => import('./OfficeToPdf.jsx'),
   'word-counter': () => import('./WordCounter.jsx'),
   'case-converter': () => import('./CaseConverter.jsx'),
   'text-diff': () => import('./TextDiff.jsx'),

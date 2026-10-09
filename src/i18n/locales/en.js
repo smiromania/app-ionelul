@@ -199,6 +199,10 @@ export default {
       name: 'Video to MP3 & Audio Converter',
       description: 'Extract the sound from a video as MP3, M4A, OGG or WAV, or convert an audio file, in your browser.',
     },
+    'office-to-pdf': {
+      name: 'Word & Excel to PDF',
+      description: 'Convert a Word (.docx) or Excel (.xlsx) file to PDF in your browser: text, tables, lists and pictures.',
+    },
     'word-counter': {
       name: 'Word & Character Counter',
       description: 'Count words, characters, sentences and reading time, with keyword density and SEO/SMS limits.',
@@ -2996,6 +3000,49 @@ export default {
       { q: 'Is my file uploaded?', a: 'No. The conversion runs in your browser.' },
     ],
   },
+  officeToPdf: {
+    lead: 'Turn a Word document (.docx) or an Excel workbook (.xlsx) into a PDF. Text, lists, tables, pictures and cell formatting are kept, and the file never leaves your device. Complex layouts are approximated, and the page tells you what could not be kept.',
+    drop: 'Drop a .docx or .xlsx file here',
+    formats: 'DOCX (Word 2007 or newer) and XLSX (Excel 2007 or newer)',
+    oldFormat: 'Old .doc and .xls files are not supported. In Word or Excel choose Save As and pick .docx or .xlsx, then try again.',
+    notSupported: 'This file type is not supported. Use a .docx or .xlsx file.',
+    tooLarge: 'The file is larger than {max} MB.',
+    error: 'The file could not be converted. Check that it is a valid .docx or .xlsx file.',
+    reading: 'Reading the file...',
+    convertingPages: 'Laying out page {pages}...',
+    convertingSheets: 'Drawing sheet {done} of {total}...',
+    result: 'Result',
+    pageNumbers: 'Add page numbers',
+    gridlines: 'Draw grid lines',
+    summary: '{pages} pages, {size}',
+    download: 'Download PDF',
+    another: 'Convert another file',
+    pageAlt: 'Page {n}',
+    morePages: '...and {n} more pages in the PDF.',
+    warningsTitle: 'Approximated in this conversion',
+    warnings: {
+      image: 'Some pictures could not be read.',
+      object: 'Embedded objects and old-style drawings are left out.',
+      textbox: 'Text boxes are left out.',
+      headerFooter: 'Headers and footers are not drawn.',
+      chart: 'Charts are not drawn.',
+      drawings: 'Pictures and shapes on worksheets are not drawn.',
+      truncated: 'The sheet is very large, so only the first part was converted.',
+    },
+    privacy: 'Your file stays on your device.',
+    how: [
+      { title: 'Open the file', text: 'Drop a .docx or .xlsx file. The conversion starts at once.' },
+      { title: 'Check the preview', text: 'Look at the page thumbnails and at the list of what was approximated.' },
+      { title: 'Download the PDF', text: 'Save the PDF. For a Word file you can add page numbers, and for Excel you can draw grid lines.' },
+    ],
+    faq: [
+      { q: 'Will the PDF look exactly like my document?', a: 'For text, lists, tables and pictures it comes close. Fonts are replaced by IBM Plex Sans, so line and page breaks can differ a little. Headers, footers, text boxes, charts and complex layouts are not reproduced exactly. For a perfect PDF, use Save as PDF in Word or Excel.' },
+      { q: 'How are Excel sheets laid out?', a: 'Each sheet starts on a new page. A wide sheet goes on landscape pages, and a very wide one is shrunk or split into blocks of columns. Numbers, dates and percentages show the way Excel formats them.' },
+      { q: 'Why do the fonts look different?', a: 'All text is drawn in IBM Plex Sans, which covers Latin, Romanian and Cyrillic letters. Other scripts show as question marks.' },
+      { q: 'What about old .doc and .xls files?', a: 'They use an older binary format that this tool does not read. Open them in Word or Excel and save them as .docx or .xlsx first.' },
+      { q: 'Is my file uploaded to a server?', a: 'No. It is read and converted in your browser.' },
+    ],
+  },
   seo: {
     home: {
       title: 'Free Online Tools – PDF, Image, OCR, QR & AI, No Upload',
@@ -3143,6 +3190,10 @@ export default {
       'video-to-audio': {
         title: 'Video to MP3 Converter – Extract Audio from Video Free, No Upload',
         description: 'Extract the audio from a video as MP3, M4A, OGG or WAV, trim it, or convert any audio file. Free, no sign-up, nothing is uploaded: it runs in your browser.',
+      },
+      'office-to-pdf': {
+        title: 'Word & Excel to PDF Converter – DOCX, XLSX to PDF Free, No Upload',
+        description: 'Convert a Word (.docx) or Excel (.xlsx) file to PDF in your browser: text, lists, tables and pictures. Free, no sign-up, your file is never uploaded to a server.',
       },
       'word-counter': {
         title: 'Word Counter – Count Words & Characters Online',
