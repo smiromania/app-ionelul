@@ -111,6 +111,10 @@ export default {
       name: 'Image Watermark',
       description: 'Add a text or logo watermark to photos, single or tiled, in batch. Runs in your browser.',
     },
+    'photo-editor': {
+      name: 'Photo Editor',
+      description: 'Crop, rotate, flip, adjust light and colour, and apply filters to a photo. Runs in your browser.',
+    },
     'word-counter': {
       name: 'Word & Character Counter',
       description: 'Count words, characters, sentences and reading time, with keyword density and SEO/SMS limits.',
@@ -2039,6 +2043,61 @@ export default {
       { q: 'Are my photos uploaded?', a: 'No. Everything happens in your browser.' },
     ],
   },
+  photoEditor: {
+    lead: 'Crop, rotate and flip a photo, tune brightness, contrast and colour, and add a one-tap filter, from black and white to a pencil sketch. Download as JPG, PNG or WebP.',
+    previewLabel: 'Edited photo preview',
+    transform: 'Rotate, flip and crop',
+    rotateLeft: 'Rotate left',
+    rotateRight: 'Rotate right',
+    flipX: 'Flip horizontally',
+    flipY: 'Flip vertically',
+    crop: {
+      button: 'Crop',
+      ratio: 'Crop shape',
+      free: 'Free',
+      apply: 'Apply crop',
+      cancel: 'Cancel',
+      remove: 'Remove crop',
+      labels: { box: 'Crop area: drag to move', corner: 'Drag to resize' },
+    },
+    filters: {
+      heading: 'Filters',
+      none: 'Original',
+      mono: 'Black & white',
+      sepia: 'Sepia',
+      vivid: 'Vivid',
+      warm: 'Warm',
+      cool: 'Cool',
+      vintage: 'Vintage',
+      noir: 'Noir',
+      sketch: 'Pencil sketch',
+    },
+    adjust: {
+      heading: 'Adjust',
+      brightness: 'Brightness',
+      contrast: 'Contrast',
+      saturation: 'Saturation',
+      warmth: 'Warmth',
+      fade: 'Fade',
+      vignette: 'Vignette',
+    },
+    save: 'Save',
+    download: 'Download',
+    undo: 'Undo',
+    reset: 'Reset all',
+    another: 'Another photo',
+    privacy: 'Your photo stays on your device.',
+    how: [
+      { title: 'Open a photo', text: 'Drop a JPG, PNG, WebP or iPhone HEIC photo.' },
+      { title: 'Edit', text: 'Rotate, flip or crop it, pick a filter and move the sliders. The preview updates at once, and Undo steps back.' },
+      { title: 'Download', text: 'Save the result at full size as JPG, PNG or WebP.' },
+    ],
+    faq: [
+      { q: 'Is the full-size photo edited, or only the preview?', a: 'The preview is smaller so it stays fast, but the download applies the same edits to the full-size photo.' },
+      { q: 'Does it change my original file?', a: 'No. You always download a new file and the original is untouched.' },
+      { q: 'Are my photos uploaded?', a: 'No. Everything is done in your browser.' },
+    ],
+  },
   seo: {
     home: {
       title: 'Free Online Tools – PDF, Image, OCR, QR & AI, No Upload',
@@ -2082,6 +2141,10 @@ export default {
       'image-watermark': {
         title: 'Add Watermark to Photos Online – Text or Logo, Free',
         description: 'Add a text or logo watermark to many photos at once: choose position, size, opacity and rotation, or tile it across the image. Free, no upload, no sign-up.',
+      },
+      'photo-editor': {
+        title: 'Free Online Photo Editor – Crop, Rotate, Filters',
+        description: 'Edit photos online for free: crop, rotate, flip, adjust brightness, contrast and colour, and add filters like black and white, vintage or pencil sketch. No upload, no sign-up.',
       },
       'ocr': {
         title: 'Image to Text Converter (OCR) – Free Online',

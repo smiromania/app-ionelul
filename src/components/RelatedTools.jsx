@@ -20,6 +20,7 @@ const ALSO = {
   'romanian-diacritics': ['word-counter', 'case-converter', 'speech-to-text'],
   'color-palette': ['color-converter', 'contrast-checker'],
   'image-watermark': ['image-resizer', 'image-compressor'],
+  'photo-editor': ['image-resizer', 'background-remover', 'image-watermark'],
 };
 const MAX = 4;
 

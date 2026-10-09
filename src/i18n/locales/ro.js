@@ -109,6 +109,10 @@ export default {
       name: 'Filigran pe imagini',
       description: 'Adaugă filigran text sau logo pe poze, o dată sau repetat, pentru mai multe imagini deodată. Rulează în browser.',
     },
+    'photo-editor': {
+      name: 'Editor foto',
+      description: 'Decupează, rotește, oglindește, ajustează lumina și culorile și aplică filtre pe o poză. Rulează în browser.',
+    },
     'word-counter': {
       name: 'Numărător de cuvinte și caractere',
       description: 'Numără cuvinte, caractere, propoziții și timpul de citire, cu densitatea cuvintelor cheie și limite SEO/SMS.',
@@ -2037,6 +2041,61 @@ export default {
       { q: 'Pozele sunt încărcate pe un server?', a: 'Nu. Totul se întâmplă în browserul tău.' },
     ],
   },
+  photoEditor: {
+    lead: 'Decupează, rotește și oglindește o poză, ajustează luminozitatea, contrastul și culorile și aplică un filtru dintr-o atingere, de la alb-negru la schiță în creion. Descarcă ca JPG, PNG sau WebP.',
+    previewLabel: 'Previzualizarea pozei editate',
+    transform: 'Rotire, oglindire și decupare',
+    rotateLeft: 'Rotește la stânga',
+    rotateRight: 'Rotește la dreapta',
+    flipX: 'Oglindește pe orizontală',
+    flipY: 'Oglindește pe verticală',
+    crop: {
+      button: 'Decupează',
+      ratio: 'Forma decupării',
+      free: 'Liberă',
+      apply: 'Aplică decuparea',
+      cancel: 'Renunță',
+      remove: 'Scoate decuparea',
+      labels: { box: 'Zona de decupare: trage pentru a o muta', corner: 'Trage pentru a redimensiona' },
+    },
+    filters: {
+      heading: 'Filtre',
+      none: 'Original',
+      mono: 'Alb-negru',
+      sepia: 'Sepia',
+      vivid: 'Intens',
+      warm: 'Cald',
+      cool: 'Rece',
+      vintage: 'Vintage',
+      noir: 'Noir',
+      sketch: 'Schiță în creion',
+    },
+    adjust: {
+      heading: 'Ajustări',
+      brightness: 'Luminozitate',
+      contrast: 'Contrast',
+      saturation: 'Saturație',
+      warmth: 'Căldură',
+      fade: 'Decolorare',
+      vignette: 'Vignetă',
+    },
+    save: 'Salvare',
+    download: 'Descarcă',
+    undo: 'Anulează',
+    reset: 'Resetează tot',
+    another: 'Altă poză',
+    privacy: 'Poza ta rămâne pe dispozitivul tău.',
+    how: [
+      { title: 'Deschide o poză', text: 'Trage o poză JPG, PNG, WebP sau HEIC de pe iPhone.' },
+      { title: 'Editează', text: 'Rotește, oglindește sau decupează, alege un filtru și mișcă cursoarele. Previzualizarea se schimbă pe loc, iar Anulează revine un pas.' },
+      { title: 'Descarcă', text: 'Salvează rezultatul la dimensiunea completă ca JPG, PNG sau WebP.' },
+    ],
+    faq: [
+      { q: 'Se editează poza completă sau doar previzualizarea?', a: 'Previzualizarea e mai mică ca să rămână rapidă, dar la descărcare aceleași modificări se aplică pe poza la dimensiunea completă.' },
+      { q: 'Se modifică fișierul meu original?', a: 'Nu. Descarci mereu un fișier nou, iar originalul rămâne neatins.' },
+      { q: 'Pozele sunt încărcate pe un server?', a: 'Nu. Totul se întâmplă în browserul tău.' },
+    ],
+  },
   seo: {
     home: {
       title: 'Unelte online gratuite – PDF, poze, OCR, QR și AI',
@@ -2080,6 +2139,10 @@ export default {
       'image-watermark': {
         title: 'Filigran pe poze online – text sau logo, gratuit',
         description: 'Adaugă filigran text sau logo pe mai multe poze deodată: alege poziția, mărimea, opacitatea și unghiul sau repetă-l pe toată imaginea. Gratuit, fără încărcare și fără cont.',
+      },
+      'photo-editor': {
+        title: 'Editor foto online gratuit – decupare, rotire, filtre',
+        description: 'Editează poze online, gratuit: decupează, rotește, oglindește, ajustează luminozitatea, contrastul și culorile și aplică filtre alb-negru, vintage sau schiță în creion. Fără încărcare, fără cont.',
       },
       'ocr': {
         title: 'OCR online gratis – extrage text din poză',

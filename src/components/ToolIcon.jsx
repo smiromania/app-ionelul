@@ -27,6 +27,7 @@ import {
   TbTool,
   TbTransform,
   TbDroplet,
+  TbPhotoEdit,
 } from 'react-icons/tb';
 
 const ICONS = {
@@ -56,6 +57,7 @@ const ICONS = {
   'color-palette': TbPalette,
   'image-upscaler': TbZoomInArea,
   'speech-to-text': TbMicrophone2,
+  'photo-editor': TbPhotoEdit,
   'image-watermark': TbDroplet,
 };
 
