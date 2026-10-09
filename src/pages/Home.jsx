@@ -1,14 +1,31 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { TbMessageReport } from 'react-icons/tb';
+import { TbMessageReport, TbSearch } from 'react-icons/tb';
 import ToolCard from '../components/ToolCard';
 import { CATEGORIES, tools } from '../data/tools';
 import useSeo from '../hooks/useSeo';
 import useI18n from '../i18n/useI18n';
+import { messages } from '../i18n/messages';
 import { pageJsonLd, pageMeta } from '../seo/siteMeta';
+
+/** Lowercase without accents, so "imagine", "Imaginé" and "IMAGINE" match alike (ă, ș, ț, ä, é...). */
+const fold = (text) => text.normalize('NFD').replace(/\p{M}+/gu, '').toLowerCase();
+
+/** Words each query term must find in a tool's name or description, in the page language and in English. */
+function matches(tool, terms, t) {
+  const en = messages.en.tools[tool.id];
+  const own = t.tools[tool.id];
+  const haystack = fold([own?.name, own?.description, en?.name, en?.description, tool.id.replace(/-/g, ' ')].filter(Boolean).join(' '));
+  return terms.every((term) => haystack.includes(term));
+}
 
 export default function Home() {
   const { locale, t, to } = useI18n();
   useSeo({ locale, ...pageMeta(locale, 'home'), basePath: '/', jsonLd: pageJsonLd(locale, 'home') });
+
+  const [query, setQuery] = useState('');
+  const terms = fold(query).split(/\s+/).filter(Boolean);
+  const visible = terms.length ? tools.filter((tool) => matches(tool, terms, t)) : tools;
 
   return (
     <section className="tab-section tab-section--wide">
@@ -29,8 +46,26 @@ export default function Home() {
 
       <h2 className="visually-hidden">{t.home.toolsHeading}</h2>
 
+      <div className="tool-search" role="search">
+        <TbSearch aria-hidden="true" />
+        <input
+          type="search"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder={t.home.searchPlaceholder}
+          aria-label={t.home.searchLabel}
+          autoComplete="off"
+          spellCheck={false}
+        />
+      </div>
+      {terms.length > 0 && (
+        <p className="field-hint" role="status">
+          {visible.length ? t.home.resultsCount.replace('{n}', visible.length) : t.home.noResults}
+        </p>
+      )}
+
       {CATEGORIES.map((category) => {
-        const items = tools.filter((tool) => tool.category === category);
+        const items = visible.filter((tool) => tool.category === category);
         if (items.length === 0) return null;
         const headingId = `category-${category}`;
         return (
