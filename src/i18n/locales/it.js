@@ -11,6 +11,11 @@ export default {
       description:
         'Hai trovato un bug o manca uno strumento? Invia una segnalazione o una richiesta per gli strumenti gratuiti di app.ionelul.com.',
     },
+    mcp: {
+      title: 'Server MCP per assistenti IA: PDF, Office, e-Factura',
+      description:
+        'Usa gli strumenti gratuiti per PDF, Office in PDF, e-Factura e metadati delle foto da Claude, Cursor e altri assistenti IA. In locale: i tuoi file restano sul tuo computer.',
+    },
     notFound: {
       title: '404: pagina non trovata | app.ionelul.com',
       description: 'La pagina richiesta non esiste su app.ionelul.com.',
@@ -21,6 +26,7 @@ export default {
     label: 'Principale',
     home: 'Strumenti',
     feedback: 'Feedback',
+    mcp: 'MCP',
     mainSite: 'ionelul.com',
     mainSiteAria: 'ionelul.com, sito principale',
     logoAria: 'app.ionelul.com, home',
@@ -2227,8 +2233,65 @@ export default {
     error: 'Qualcosa è andato storto. Riprova, o scrivimi direttamente a',
     sendAnother: 'Invia un altro',
   },
+  mcp: {
+    heading: 'Strumenti per il tuo assistente IA',
+    lead:
+      'Gli strumenti per file di questo sito come server MCP per Claude, Cursor e altri assistenti IA. Chiedi con parole semplici e l’assistente unisce PDF, converte documenti o controlla una e-Factura. Gira sul tuo computer, quindi i tuoi file non lo lasciano mai.',
+    installHeading: 'Installazione',
+    requires: 'Serve {node} 20 o successivo; npx scarica il server al primo utilizzo.',
+    claudeCode: { title: 'Claude Code', text: 'Esegui una volta in un terminale:' },
+    json: { title: 'Claude Desktop, Cursor e altri', text: 'Aggiungi il server alla configurazione MCP dell’app, poi riavviala:' },
+    copy: 'Copia',
+    copied: 'Copiato',
+    npm: 'Pacchetto su npm',
+    toolsHeading: 'Cosa può fare',
+    tools: {
+      pdfInfo: 'Numero di pagine, formato, metadati e campi modulo di un PDF.',
+      pdfMerge: 'Unire PDF in uno solo, scegliendo le pagine di ciascuno.',
+      pdfSplit: 'Dividere un PDF per intervalli di pagine o ogni N pagine.',
+      pdfOrganize: 'Riordinare, ruotare ed eliminare pagine.',
+      pdfEdit: 'Filigrana, numeri di pagina, metadati, protezione con password e sblocco.',
+      pdfForms: 'Leggere e compilare moduli PDF, accenti compresi.',
+      pdfToWord: 'Un documento Word modificabile dal testo di un PDF.',
+      pdfToExcel: 'Le tabelle di un PDF in Excel o CSV.',
+      officeToPdf: 'Word, Excel e PowerPoint in PDF, senza Office.',
+      efactura: 'Leggere una e-Factura (XML o zip SPV), controllarne i totali e salvarla in PDF.',
+      metadata: 'Rimuovere GPS, dati della fotocamera e altri metadati dalle foto, senza ricompressione.',
+      checksum: 'Hash MD5, SHA e BLAKE3, confrontati con un valore atteso.',
+    },
+    examplesHeading: 'Prova a chiedere',
+    examples: [
+      'Unisci i PDF nella mia cartella Download in un unico file, ordinati per nome.',
+      'Converti relazione.docx in PDF e aggiungi i numeri di pagina.',
+      'Controlla lo zip e-Factura scaricato dallo SPV e dimmi se i totali tornano.',
+      'Rimuovi la posizione dalle foto in questa cartella.',
+    ],
+    faq: [
+      {
+        q: 'I miei file vengono caricati online?',
+        a: 'No. Il server gira sul tuo computer e lavora sui file del tuo disco; nulla viene inviato ad app.ionelul.com. Il tuo assistente IA vede solo ciò che gli strumenti riportano, come il numero di pagine o i dettagli di una fattura.',
+      },
+      {
+        q: 'Che cos’è MCP?',
+        a: 'Il Model Context Protocol è uno standard aperto che permette agli assistenti IA di usare strumenti esterni. Qualsiasi app che supporta i server MCP può usare questo.',
+      },
+      {
+        q: 'Sovrascrive i miei file?',
+        a: 'No. I risultati vengono salvati accanto agli originali, e un file esistente viene sostituito solo se lo chiedi.',
+      },
+      {
+        q: 'È gratuito?',
+        a: 'Sì, come tutti gli strumenti di questo sito. Senza account e senza chiave API.',
+      },
+      {
+        q: 'Cosa non è ancora disponibile?',
+        a: 'OCR, compressione PDF, oscuramento e gli strumenti per immagini richiedono ancora il browser. Usali qui sul sito.',
+      },
+    ],
+  },
   footer: {
     feedback: 'Feedback',
+    mcp: 'Server MCP',
   },
   notFound: {
     heading: 'Errore di sistema',

@@ -11,6 +11,11 @@ export default {
       description:
         'Hibát találtál, vagy hiányzik egy eszköz? Küldj hibajelentést vagy funkciókérést az app.ionelul.com ingyenes eszközeihez.',
     },
+    mcp: {
+      title: 'MCP-szerver AI-asszisztensekhez: PDF, Office, e-Factura',
+      description:
+        'Használd az ingyenes PDF-, Office–PDF-, e-Factura- és fotómetaadat-eszközöket a Claude-ból, a Cursorból és más AI-asszisztensekből. Helyben fut: a fájljaid nálad maradnak.',
+    },
     notFound: {
       title: '404: Az oldal nem található | app.ionelul.com',
       description: 'A keresett oldal nem létezik az app.ionelul.com-on.',
@@ -21,6 +26,7 @@ export default {
     label: 'Fő',
     home: 'Eszközök',
     feedback: 'Visszajelzés',
+    mcp: 'MCP',
     mainSite: 'ionelul.com',
     mainSiteAria: 'ionelul.com, fő oldal',
     logoAria: 'app.ionelul.com, kezdőlap',
@@ -2224,8 +2230,65 @@ export default {
     error: 'Hiba történt. Próbáld újra, vagy írj nekem közvetlenül ide:',
     sendAnother: 'Újabb küldése',
   },
+  mcp: {
+    heading: 'Eszközök az AI-asszisztensedhez',
+    lead:
+      'Az oldal fájlkezelő eszközei MCP-szerverként a Claude, a Cursor és más AI-asszisztensek számára. Kérd egyszerű szavakkal, és az asszisztens összefűzi a PDF-eket, átalakítja a dokumentumokat vagy ellenőrzi az e-Facturát. A saját gépeden fut, így a fájljaid sosem hagyják el.',
+    installHeading: 'Telepítés',
+    requires: '{node} 20 vagy újabb kell hozzá; az npx első használatkor letölti a szervert.',
+    claudeCode: { title: 'Claude Code', text: 'Futtasd egyszer egy terminálban:' },
+    json: { title: 'Claude Desktop, Cursor és mások', text: 'Add hozzá a szervert az alkalmazás MCP-beállításaihoz, majd indítsd újra az alkalmazást:' },
+    copy: 'Másolás',
+    copied: 'Másolva',
+    npm: 'Csomag az npm-en',
+    toolsHeading: 'Mire képes',
+    tools: {
+      pdfInfo: 'Egy PDF oldalszáma, oldalmérete, metaadatai és űrlapmezői.',
+      pdfMerge: 'PDF-ek összefűzése egybe, mindegyikből kiválasztott oldalakkal.',
+      pdfSplit: 'PDF szétvágása oldaltartományok szerint vagy N oldalanként.',
+      pdfOrganize: 'Oldalak átrendezése, forgatása és törlése.',
+      pdfEdit: 'Vízjel, oldalszámok, metaadatok, jelszavas védelem és feloldás.',
+      pdfForms: 'PDF-űrlapok olvasása és kitöltése, ékezetekkel együtt.',
+      pdfToWord: 'Szerkeszthető Word-dokumentum egy PDF szövegéből.',
+      pdfToExcel: 'Táblázatok PDF-ből Excelbe vagy CSV-be.',
+      officeToPdf: 'Word, Excel és PowerPoint PDF-be, Office nélkül.',
+      efactura: 'e-Factura (XML vagy SPV-zip) olvasása, végösszegek ellenőrzése és mentés PDF-be.',
+      metadata: 'GPS-, fényképezőgép- és egyéb metaadatok törlése fotókból, újrakódolás nélkül.',
+      checksum: 'MD5-, SHA- és BLAKE3-hash, összevetve egy várt értékkel.',
+    },
+    examplesHeading: 'Próbáld ki',
+    examples: [
+      'Fűzd össze a Letöltések mappában lévő PDF-eket egy fájlba, név szerint rendezve.',
+      'Alakítsd a jelentes.docx fájlt PDF-be, és tegyél rá oldalszámokat.',
+      'Ellenőrizd az SPV-ből letöltött e-Factura zipet, és mondd meg, stimmelnek-e a végösszegek.',
+      'Töröld a helyadatokat a mappában lévő fotókból.',
+    ],
+    faq: [
+      {
+        q: 'Feltöltődnek valahova a fájljaim?',
+        a: 'Nem. A szerver a gépeden fut, és a lemezeden lévő fájlokkal dolgozik; semmi nem kerül az app.ionelul.com-ra. Az AI-asszisztens csak azt látja, amit az eszközök visszaadnak, például az oldalszámot vagy egy számla adatait.',
+      },
+      {
+        q: 'Mi az MCP?',
+        a: 'A Model Context Protocol nyílt szabvány, amellyel az AI-asszisztensek külső eszközöket használhatnak. Bármely alkalmazás, amely támogatja az MCP-szervereket, ezt is tudja használni.',
+      },
+      {
+        q: 'Felülírja a fájljaimat?',
+        a: 'Nem. Az eredmények az eredetiek mellé kerülnek, és meglévő fájlt csak akkor cserél le, ha kéred.',
+      },
+      {
+        q: 'Ingyenes?',
+        a: 'Igen, mint az oldal összes eszköze. Fiók és API-kulcs nélkül.',
+      },
+      {
+        q: 'Mi nem érhető el még?',
+        a: 'Az OCR, a PDF-tömörítés, a kitakarás és a képes eszközök egyelőre böngészőt igényelnek. Használd őket itt, az oldalon.',
+      },
+    ],
+  },
   footer: {
     feedback: 'Visszajelzés',
+    mcp: 'MCP-szerver',
   },
   notFound: {
     heading: 'Rendszerhiba',

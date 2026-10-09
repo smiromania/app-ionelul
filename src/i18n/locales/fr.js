@@ -11,6 +11,11 @@ export default {
       description:
         'Un bug ou un outil qui manque ? Envoyez un signalement ou une suggestion pour les outils gratuits d’app.ionelul.com.',
     },
+    mcp: {
+      title: 'Serveur MCP pour assistants IA : PDF, Office, e-Factura',
+      description:
+        'Utilisez les outils gratuits PDF, Office en PDF, e-Factura et métadonnées photo depuis Claude, Cursor et d’autres assistants IA. En local : vos fichiers restent chez vous.',
+    },
     notFound: {
       title: '404 : page introuvable | app.ionelul.com',
       description: 'La page demandée n’existe pas sur app.ionelul.com.',
@@ -21,6 +26,7 @@ export default {
     label: 'Principal',
     home: 'Outils',
     feedback: 'Avis',
+    mcp: 'MCP',
     mainSite: 'ionelul.com',
     mainSiteAria: 'ionelul.com, site principal',
     logoAria: 'app.ionelul.com, accueil',
@@ -2232,8 +2238,65 @@ export default {
     error: 'Un problème est survenu. Réessayez, ou écrivez-moi directement à',
     sendAnother: 'Envoyer un autre message',
   },
+  mcp: {
+    heading: 'Des outils pour votre assistant IA',
+    lead:
+      'Les outils de fichiers de ce site sous forme de serveur MCP pour Claude, Cursor et d’autres assistants IA. Demandez en langage courant, et l’assistant fusionne des PDF, convertit des documents ou vérifie une e-Factura. Il tourne sur votre ordinateur : vos fichiers n’en sortent jamais.',
+    installHeading: 'Installation',
+    requires: 'Nécessite {node} 20 ou plus récent ; npx télécharge le serveur à la première utilisation.',
+    claudeCode: { title: 'Claude Code', text: 'À lancer une fois dans un terminal :' },
+    json: { title: 'Claude Desktop, Cursor et autres', text: 'Ajoutez le serveur à la configuration MCP de l’application, puis redémarrez-la :' },
+    copy: 'Copier',
+    copied: 'Copié',
+    npm: 'Paquet sur npm',
+    toolsHeading: 'Ce qu’il sait faire',
+    tools: {
+      pdfInfo: 'Nombre de pages, format, métadonnées et champs de formulaire d’un PDF.',
+      pdfMerge: 'Fusionner des PDF en un seul, en choisissant les pages de chacun.',
+      pdfSplit: 'Diviser un PDF par plages de pages ou toutes les N pages.',
+      pdfOrganize: 'Réordonner, faire pivoter et supprimer des pages.',
+      pdfEdit: 'Filigrane, numéros de page, métadonnées, protection par mot de passe et déverrouillage.',
+      pdfForms: 'Lire et remplir des formulaires PDF, accents compris.',
+      pdfToWord: 'Un document Word modifiable à partir du texte d’un PDF.',
+      pdfToExcel: 'Les tableaux d’un PDF vers Excel ou CSV.',
+      officeToPdf: 'Word, Excel et PowerPoint en PDF, sans Office.',
+      efactura: 'Lire une e-Factura (XML ou zip SPV), vérifier ses totaux et l’enregistrer en PDF.',
+      metadata: 'Supprimer le GPS, les infos de l’appareil et autres métadonnées des photos, sans réencodage.',
+      checksum: 'Empreintes MD5, SHA et BLAKE3, comparées à une valeur attendue.',
+    },
+    examplesHeading: 'Exemples de demandes',
+    examples: [
+      'Fusionne les PDF de mon dossier Téléchargements en un seul fichier, triés par nom.',
+      'Convertis rapport.docx en PDF et ajoute les numéros de page.',
+      'Vérifie le zip e-Factura téléchargé depuis le SPV et dis-moi si les totaux sont justes.',
+      'Supprime la localisation des photos de ce dossier.',
+    ],
+    faq: [
+      {
+        q: 'Mes fichiers sont-ils envoyés en ligne ?',
+        a: 'Non. Le serveur tourne sur votre ordinateur et travaille sur les fichiers de votre disque ; rien n’est envoyé à app.ionelul.com. Votre assistant IA ne voit que ce que les outils lui renvoient, comme le nombre de pages ou le détail d’une facture.',
+      },
+      {
+        q: 'Qu’est-ce que MCP ?',
+        a: 'Le Model Context Protocol est un standard ouvert qui permet aux assistants IA d’utiliser des outils externes. Toute application compatible avec les serveurs MCP peut utiliser celui-ci.',
+      },
+      {
+        q: 'Va-t-il écraser mes fichiers ?',
+        a: 'Non. Les résultats sont enregistrés à côté des originaux, et un fichier existant n’est remplacé que si vous le demandez.',
+      },
+      {
+        q: 'Est-ce gratuit ?',
+        a: 'Oui, comme tous les outils de ce site. Sans compte et sans clé API.',
+      },
+      {
+        q: 'Qu’est-ce qui n’est pas encore disponible ?',
+        a: 'L’OCR, la compression PDF, le caviardage et les outils d’image ont encore besoin du navigateur. Utilisez-les ici, sur le site.',
+      },
+    ],
+  },
   footer: {
     feedback: 'Avis',
+    mcp: 'Serveur MCP',
   },
   notFound: {
     heading: 'Erreur système',

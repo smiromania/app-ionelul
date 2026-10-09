@@ -11,6 +11,11 @@ export default {
       description:
         'Ai găsit o problemă sau îți lipsește o unealtă? Trimite o cerere de reparație sau o idee nouă pentru uneltele gratuite de pe app.ionelul.com.',
     },
+    mcp: {
+      title: 'Server MCP pentru asistenți AI: PDF, Office, e-Factura',
+      description:
+        'Folosește uneltele gratuite pentru PDF, Office în PDF, e-Factura și metadate foto din Claude, Cursor și alți asistenți AI. Rulează local: fișierele rămân la tine.',
+    },
     notFound: {
       title: '404: Pagina nu există | app.ionelul.com',
       description: 'Pagina cerută nu există pe app.ionelul.com.',
@@ -43,6 +48,7 @@ export default {
     label: 'Principal',
     home: 'Unelte',
     feedback: 'Feedback',
+    mcp: 'MCP',
     mainSite: 'ionelul.com',
     mainSiteAria: 'ionelul.com, site-ul principal',
     logoAria: 'app.ionelul.com, acasă',
@@ -3413,8 +3419,65 @@ export default {
     error: 'Ceva n-a mers. Încearcă din nou sau scrie-mi direct la',
     sendAnother: 'Trimite altul',
   },
+  mcp: {
+    heading: 'Unelte pentru asistentul tău AI',
+    lead:
+      'Uneltele pentru fișiere de pe acest site, ca server MCP pentru Claude, Cursor și alți asistenți AI. Ceri în cuvinte simple, iar asistentul unește PDF-uri, convertește documente sau verifică o e-Factură. Rulează pe calculatorul tău, deci fișierele nu pleacă de acolo.',
+    installHeading: 'Instalare',
+    requires: 'Ai nevoie de {node} 20 sau mai nou; npx descarcă serverul la prima folosire.',
+    claudeCode: { title: 'Claude Code', text: 'Rulează o singură dată într-un terminal:' },
+    json: { title: 'Claude Desktop, Cursor și altele', text: 'Adaugă serverul în configurația MCP a aplicației, apoi repornește aplicația:' },
+    copy: 'Copiază',
+    copied: 'Copiat',
+    npm: 'Pachetul pe npm',
+    toolsHeading: 'Ce poate face',
+    tools: {
+      pdfInfo: 'Numărul de pagini, dimensiunea, metadatele și câmpurile de formular ale unui PDF.',
+      pdfMerge: 'Unește PDF-uri într-unul singur, alegând paginile din fiecare.',
+      pdfSplit: 'Împarte un PDF pe intervale de pagini sau la fiecare N pagini.',
+      pdfOrganize: 'Reordonează, rotește și șterge pagini.',
+      pdfEdit: 'Filigran, numere de pagină, metadate, protecție cu parolă și deblocare.',
+      pdfForms: 'Citește și completează formulare PDF, cu diacritice.',
+      pdfToWord: 'Un document Word editabil din textul unui PDF.',
+      pdfToExcel: 'Tabele din PDF în Excel sau CSV.',
+      officeToPdf: 'Word, Excel și PowerPoint în PDF, fără Office.',
+      efactura: 'Citește o e-Factură (XML sau zip din SPV), verifică totalurile și o salvează ca PDF.',
+      metadata: 'Șterge GPS-ul, datele camerei și alte metadate din poze, fără recomprimare.',
+      checksum: 'Hash-uri MD5, SHA și BLAKE3, verificate cu o valoare așteptată.',
+    },
+    examplesHeading: 'Încearcă să ceri',
+    examples: [
+      'Unește PDF-urile din folderul Downloads într-un singur fișier, în ordinea numelui.',
+      'Convertește raport.docx în PDF și adaugă numere de pagină.',
+      'Verifică arhiva e-Factura descărcată din SPV și spune-mi dacă se potrivesc totalurile.',
+      'Șterge locația din pozele din acest folder.',
+    ],
+    faq: [
+      {
+        q: 'Fișierele mele sunt încărcate undeva?',
+        a: 'Nu. Serverul rulează pe calculatorul tău și lucrează cu fișierele de pe disc; nimic nu ajunge la app.ionelul.com. Asistentul AI vede doar ce raportează uneltele, de exemplu numărul de pagini sau detaliile unei facturi.',
+      },
+      {
+        q: 'Ce este MCP?',
+        a: 'Model Context Protocol este un standard deschis prin care asistenții AI folosesc unelte externe. Orice aplicație care acceptă servere MCP îl poate folosi pe acesta.',
+      },
+      {
+        q: 'Îmi suprascrie fișierele?',
+        a: 'Nu. Rezultatele sunt salvate lângă originale, iar un fișier existent este înlocuit doar dacă ceri asta.',
+      },
+      {
+        q: 'Este gratuit?',
+        a: 'Da, ca toate uneltele de pe acest site. Fără cont și fără cheie API.',
+      },
+      {
+        q: 'Ce nu este disponibil încă?',
+        a: 'OCR-ul, comprimarea PDF, anonimizarea și uneltele pentru imagini au încă nevoie de browser. Folosește-le aici, pe site.',
+      },
+    ],
+  },
   footer: {
     feedback: 'Feedback',
+    mcp: 'Server MCP',
   },
   notFound: {
     heading: 'Eroare de sistem',

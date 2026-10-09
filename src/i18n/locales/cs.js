@@ -11,6 +11,11 @@ export default {
       description:
         'Našli jste chybu nebo vám chybí nástroj? Pošlete opravu nebo návrh na novou funkci pro bezplatné nástroje na app.ionelul.com.',
     },
+    mcp: {
+      title: 'MCP server pro AI asistenty: PDF, Office, e-Factura',
+      description:
+        'Používejte bezplatné nástroje pro PDF, Office do PDF, e-Factura a metadata fotek z Claude, Cursoru a dalších AI asistentů. Běží lokálně: vaše soubory zůstanou u vás.',
+    },
     notFound: {
       title: '404: Stránka nenalezena | app.ionelul.com',
       description: 'Požadovaná stránka na app.ionelul.com neexistuje.',
@@ -21,6 +26,7 @@ export default {
     label: 'Hlavní',
     home: 'Nástroje',
     feedback: 'Zpětná vazba',
+    mcp: 'MCP',
     mainSite: 'ionelul.com',
     mainSiteAria: 'ionelul.com, hlavní web',
     logoAria: 'app.ionelul.com, domů',
@@ -2227,8 +2233,65 @@ export default {
     error: 'Něco se pokazilo. Zkuste to prosím znovu, nebo mi napište přímo na',
     sendAnother: 'Poslat další',
   },
+  mcp: {
+    heading: 'Nástroje pro vašeho AI asistenta',
+    lead:
+      'Nástroje pro soubory z tohoto webu jako MCP server pro Claude, Cursor a další AI asistenty. Řekněte běžnými slovy, co potřebujete, a asistent spojí PDF, převede dokumenty nebo zkontroluje e-Facturu. Běží na vašem počítači, takže vaše soubory ho nikdy neopustí.',
+    installHeading: 'Instalace',
+    requires: 'Vyžaduje {node} 20 nebo novější; npx stáhne server při prvním použití.',
+    claudeCode: { title: 'Claude Code', text: 'Jednou spusťte v terminálu:' },
+    json: { title: 'Claude Desktop, Cursor a další', text: 'Přidejte server do MCP konfigurace aplikace a aplikaci restartujte:' },
+    copy: 'Kopírovat',
+    copied: 'Zkopírováno',
+    npm: 'Balíček na npm',
+    toolsHeading: 'Co umí',
+    tools: {
+      pdfInfo: 'Počet stran, velikost stran, metadata a pole formuláře v PDF.',
+      pdfMerge: 'Spojení PDF do jednoho s výběrem stran z každého.',
+      pdfSplit: 'Rozdělení PDF podle rozsahů stran nebo po N stranách.',
+      pdfOrganize: 'Změna pořadí, otočení a mazání stran.',
+      pdfEdit: 'Vodoznak, čísla stran, metadata, ochrana heslem a odemčení.',
+      pdfForms: 'Čtení a vyplňování PDF formulářů, včetně diakritiky.',
+      pdfToWord: 'Upravitelný dokument Word z textu PDF.',
+      pdfToExcel: 'Tabulky z PDF do Excelu nebo CSV.',
+      officeToPdf: 'Word, Excel a PowerPoint do PDF, bez Office.',
+      efactura: 'Načtení e-Factury (XML nebo zip z SPV), kontrola součtů a uložení do PDF.',
+      metadata: 'Odstranění GPS, údajů o fotoaparátu a dalších metadat z fotek, bez překódování.',
+      checksum: 'Hashe MD5, SHA a BLAKE3, porovnané s očekávanou hodnotou.',
+    },
+    examplesHeading: 'Zkuste požádat',
+    examples: [
+      'Spoj PDF ze složky Stažené do jednoho souboru, seřazené podle názvu.',
+      'Převeď zprava.docx do PDF a přidej čísla stran.',
+      'Zkontroluj zip e-Factury stažený z SPV a řekni mi, jestli sedí součty.',
+      'Odstraň údaje o poloze z fotek v této složce.',
+    ],
+    faq: [
+      {
+        q: 'Nahrávají se moje soubory někam?',
+        a: 'Ne. Server běží na vašem počítači a pracuje se soubory na disku; nic se neposílá na app.ionelul.com. Váš AI asistent vidí jen to, co nástroje vrátí, například počet stran nebo údaje z faktury.',
+      },
+      {
+        q: 'Co je MCP?',
+        a: 'Model Context Protocol je otevřený standard, díky kterému AI asistenti používají externí nástroje. Každá aplikace, která podporuje MCP servery, může použít i tento.',
+      },
+      {
+        q: 'Přepíše moje soubory?',
+        a: 'Ne. Výsledky se ukládají vedle originálů a existující soubor se nahradí jen tehdy, když o to požádáte.',
+      },
+      {
+        q: 'Je to zdarma?',
+        a: 'Ano, jako všechny nástroje na tomto webu. Bez účtu a bez API klíče.',
+      },
+      {
+        q: 'Co zatím není k dispozici?',
+        a: 'OCR, komprese PDF, začernění a nástroje pro obrázky zatím potřebují prohlížeč. Použijte je přímo tady na webu.',
+      },
+    ],
+  },
   footer: {
     feedback: 'Zpětná vazba',
+    mcp: 'MCP server',
   },
   notFound: {
     heading: 'Systémová chyba',

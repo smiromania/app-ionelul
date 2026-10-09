@@ -17,6 +17,10 @@ export default function Footer() {
           GitHub
         </a>{' '}
         &middot;{' '}
+        <Link to={to('/mcp')} className="footer-link">
+          {t.footer.mcp}
+        </Link>{' '}
+        &middot;{' '}
         <Link to={to('/feedback')} className="footer-link">
           {t.footer.feedback}
         </Link>

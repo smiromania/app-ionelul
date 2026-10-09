@@ -1,0 +1,138 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { TbCheck, TbCopy } from 'react-icons/tb';
+import useSeo from '../hooks/useSeo';
+import useI18n from '../i18n/useI18n';
+import { pageMeta } from '../seo/siteMeta';
+
+const PACKAGE = 'app-ionelul-mcp';
+const NPM_URL = `https://www.npmjs.com/package/${PACKAGE}`;
+
+const CLAUDE_CODE = `claude mcp add ionelul -- npx -y ${PACKAGE}`;
+const CONFIG = JSON.stringify({ mcpServers: { ionelul: { command: 'npx', args: ['-y', PACKAGE] } } }, null, 2);
+
+/** Server tools (see mcp/src/tools) and the web tool each one mirrors. */
+const TOOLS = [
+  { key: 'pdfInfo', names: ['pdf_info'], tool: 'pdf-tools' },
+  { key: 'pdfMerge', names: ['pdf_merge'], tool: 'pdf-tools' },
+  { key: 'pdfSplit', names: ['pdf_split'], tool: 'pdf-tools' },
+  { key: 'pdfOrganize', names: ['pdf_organize'], tool: 'pdf-tools' },
+  { key: 'pdfEdit', names: ['pdf_edit'], tool: 'pdf-tools' },
+  { key: 'pdfForms', names: ['pdf_form_read', 'pdf_form_fill'], tool: 'pdf-tools' },
+  { key: 'pdfToWord', names: ['pdf_to_word'], tool: 'pdf-tools' },
+  { key: 'pdfToExcel', names: ['pdf_to_excel'], tool: 'pdf-to-excel' },
+  { key: 'officeToPdf', names: ['office_to_pdf'], tool: 'office-to-pdf' },
+  { key: 'efactura', names: ['efactura_read', 'efactura_to_pdf'], tool: 'e-factura' },
+  { key: 'metadata', names: ['image_strip_metadata'], tool: 'image-metadata' },
+  { key: 'checksum', names: ['file_checksum'], tool: 'file-checksum' },
+];
+
+function CodeBlock({ code, label, copyLabel, copiedLabel }) {
+  const [copied, setCopied] = useState(false);
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard blocked: the text is still selectable.
+    }
+  }
+
+  return (
+    <div className="mcp-code">
+      <pre aria-label={label}>
+        <code>{code}</code>
+      </pre>
+      <button type="button" className="mcp-code__copy" onClick={copy} aria-live="polite">
+        {copied ? <TbCheck aria-hidden="true" /> : <TbCopy aria-hidden="true" />}
+        {copied ? copiedLabel : copyLabel}
+      </button>
+    </div>
+  );
+}
+
+export default function Mcp() {
+  const { locale, t, to } = useI18n();
+  useSeo({ locale, ...pageMeta(locale, 'mcp'), basePath: '/mcp' });
+  const s = t.mcp;
+  const [before, after] = s.requires.split('{node}');
+
+  return (
+    <section className="tab-section">
+      <h1>{s.heading}</h1>
+      <p className="section-lead">{s.lead}</p>
+
+      <section className="tool-info" aria-labelledby="mcp-install">
+        <h2 id="mcp-install" className="section-heading">
+          {s.installHeading}
+        </h2>
+        <p>
+          {before}
+          <a href="https://nodejs.org" target="_blank" rel="noreferrer">
+            Node.js
+          </a>
+          {after}
+        </p>
+        <h3 className="mcp-client">{s.claudeCode.title}</h3>
+        <p>{s.claudeCode.text}</p>
+        <CodeBlock code={CLAUDE_CODE} label={s.claudeCode.title} copyLabel={s.copy} copiedLabel={s.copied} />
+        <h3 className="mcp-client">{s.json.title}</h3>
+        <p>{s.json.text}</p>
+        <CodeBlock code={CONFIG} label={s.json.title} copyLabel={s.copy} copiedLabel={s.copied} />
+        <p className="mcp-npm">
+          <a href={NPM_URL} target="_blank" rel="noreferrer">
+            {s.npm}
+          </a>
+        </p>
+      </section>
+
+      <section className="tool-info" aria-labelledby="mcp-tools">
+        <h2 id="mcp-tools" className="section-heading">
+          {s.toolsHeading}
+        </h2>
+        <ul className="mcp-tools">
+          {TOOLS.map((item) => (
+            <li key={item.key}>
+              <div className="mcp-tools__names">
+                {item.names.map((name) => (
+                  <code key={name}>{name}</code>
+                ))}
+              </div>
+              <p>{s.tools[item.key]}</p>
+              <Link to={to(`/${item.tool}`)} className="mcp-tools__web">
+                {t.tools[item.tool].name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="tool-info" aria-labelledby="mcp-examples">
+        <h2 id="mcp-examples" className="section-heading">
+          {s.examplesHeading}
+        </h2>
+        <ul className="mcp-examples">
+          {s.examples.map((example) => (
+            <li key={example}>{example}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="tool-info" aria-labelledby="mcp-faq">
+        <h2 id="mcp-faq" className="section-heading">
+          {t.tool.faqHeading}
+        </h2>
+        <div className="faq">
+          {s.faq.map((item) => (
+            <details key={item.q}>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </section>
+  );
+}

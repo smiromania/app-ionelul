@@ -1251,6 +1251,144 @@ a.tool-card:focus-visible {
   padding: 0 1.1rem 1rem;
 }
 
+/* --- MCP page --- */
+.tab-section .mcp-client {
+  font-size: 1rem;
+  color: var(--text-color);
+  margin: 1.5rem 0 0.5rem;
+}
+
+.tab-section .mcp-client + p {
+  margin-bottom: 0.75rem;
+}
+
+.mcp-code {
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.mcp-code pre {
+  padding: 1rem 1.1rem;
+  padding-right: 6.5rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--text-color);
+  background: var(--surface-2);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-md);
+}
+
+.mcp-code__copy {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--lime);
+  background: var(--bg-color);
+  border: 1px solid var(--lime-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease);
+}
+
+.mcp-code__copy:hover {
+  background: var(--lime-wash);
+}
+
+/* No room to overlay the button on phones: it sits under the code instead. */
+@media (max-width: 560px) {
+  .mcp-code {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
+  }
+
+  .mcp-code pre {
+    width: 100%;
+    padding-right: 1.1rem;
+  }
+
+  .mcp-code__copy {
+    position: static;
+  }
+}
+
+.tab-section .mcp-npm {
+  font-size: 0.92rem;
+}
+
+.mcp-tools {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 0.75rem;
+}
+
+.mcp-tools li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem 1.1rem;
+  background: var(--surface-2);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-lg);
+}
+
+.mcp-tools__names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.mcp-tools__names code {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--lime);
+  overflow-wrap: anywhere;
+}
+
+.tab-section .mcp-tools p {
+  flex: 1;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.mcp-tools__web {
+  font-size: 0.85rem;
+  color: var(--blue);
+}
+
+.mcp-examples {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.mcp-examples li {
+  padding: 0.75rem 1rem;
+  color: var(--text-muted);
+  background: var(--surface-1);
+  border-left: 2px solid var(--lime-border);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.mcp-examples li::before {
+  content: '> ';
+  font-family: var(--font-mono);
+  color: var(--lime);
+}
+
 @media (max-width: 860px) {
   .bgr-workspace {
     grid-template-columns: 1fr;
