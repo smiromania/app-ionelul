@@ -1,0 +1,340 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { after, before, describe, test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { PDFDocument, StandardFonts } from '@cantoo/pdf-lib';
+import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
+import { unzipSync } from 'fflate';
+import { buildDocx } from '../../src/tools/pdf/docx.js';
+import { buildXlsx } from '../../src/tools/pdf/sheets.js';
+
+const server = fileURLToPath(new URL('../dist/index.js', import.meta.url));
+let client;
+let dir;
+
+const at = (name) => path.join(dir, name);
+const call = async (name, args) => {
+  const result = await client.callTool({ name, arguments: args });
+  return { text: result.content.map((c) => c.text).join('\n'), isError: !!result.isError };
+};
+const pageCount = async (file, password) =>
+  (await PDFDocument.load(await readFile(file), password ? { password } : {})).getPageCount();
+
+async function textPdf(file, pages) {
+  const doc = await PDFDocument.create();
+  const font = await doc.embedFont(StandardFonts.Helvetica);
+  for (const lines of pages) {
+    const page = doc.addPage([595, 842]);
+    lines.forEach((line, i) => {
+      [].concat(line).forEach((cell, c) => page.drawText(String(cell), { x: 60 + c * 150, y: 780 - i * 20, size: 11, font }));
+    });
+  }
+  await writeFile(file, await doc.save());
+}
+
+async function formPdf(file) {
+  const doc = await PDFDocument.create();
+  const page = doc.addPage([595, 842]);
+  const form = doc.getForm();
+  form.createTextField('nume').addToPage(page, { x: 60, y: 700, width: 200, height: 24 });
+  form.createCheckBox('acord').addToPage(page, { x: 60, y: 650, width: 16, height: 16 });
+  await writeFile(file, await doc.save());
+}
+
+const EFACTURA = `<?xml version="1.0" encoding="UTF-8"?>
+<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+  <cbc:ID>FCT 0042</cbc:ID>
+  <cbc:IssueDate>2026-09-30</cbc:IssueDate>
+  <cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>
+  <cbc:DocumentCurrencyCode>RON</cbc:DocumentCurrencyCode>
+  <cac:AccountingSupplierParty><cac:Party><cac:PartyTaxScheme><cbc:CompanyID>RO123456</cbc:CompanyID><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:PartyTaxScheme><cac:PartyLegalEntity><cbc:RegistrationName>Furnizor Ștefănescu SRL</cbc:RegistrationName></cac:PartyLegalEntity></cac:Party></cac:AccountingSupplierParty>
+  <cac:AccountingCustomerParty><cac:Party><cac:PartyLegalEntity><cbc:RegistrationName>Client SA</cbc:RegistrationName></cac:PartyLegalEntity></cac:Party></cac:AccountingCustomerParty>
+  <cac:TaxTotal><cbc:TaxAmount currencyID="RON">21.00</cbc:TaxAmount><cac:TaxSubtotal><cbc:TaxableAmount currencyID="RON">100.00</cbc:TaxableAmount><cbc:TaxAmount currencyID="RON">21.00</cbc:TaxAmount><cac:TaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>21</cbc:Percent></cac:TaxCategory></cac:TaxSubtotal></cac:TaxTotal>
+  <cac:LegalMonetaryTotal><cbc:LineExtensionAmount currencyID="RON">100.00</cbc:LineExtensionAmount><cbc:TaxExclusiveAmount currencyID="RON">100.00</cbc:TaxExclusiveAmount><cbc:TaxInclusiveAmount currencyID="RON">121.00</cbc:TaxInclusiveAmount><cbc:PayableAmount currencyID="RON">PAYABLE</cbc:PayableAmount></cac:LegalMonetaryTotal>
+  <cac:InvoiceLine><cbc:ID>1</cbc:ID><cbc:InvoicedQuantity unitCode="H87">2</cbc:InvoicedQuantity><cbc:LineExtensionAmount currencyID="RON">100.00</cbc:LineExtensionAmount><cac:Item><cbc:Name>Consultanță</cbc:Name><cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>21</cbc:Percent></cac:ClassifiedTaxCategory></cac:Item><cac:Price><cbc:PriceAmount currencyID="RON">50.00</cbc:PriceAmount></cac:Price></cac:InvoiceLine>
+</Invoice>`;
+
+function jpegWithMetadata() {
+  const exif = [0x45, 0x78, 0x69, 0x66, 0, 0, 0x49, 0x49, 0x2a, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+  const app1 = [0xff, 0xe1, 0, exif.length + 2, ...exif];
+  const comment = [...Buffer.from('secret location')];
+  const com = [0xff, 0xfe, 0, comment.length + 2, ...comment];
+  const sos = [0xff, 0xda, 0, 4, 1, 2, 0x11, 0x22, 0x33, 0xff, 0xd9];
+  return new Uint8Array([0xff, 0xd8, ...app1, ...com, ...sos]);
+}
+
+before(async () => {
+  dir = await mkdtemp(path.join(tmpdir(), 'ionelul-mcp-'));
+  client = new Client({ name: 'test', version: '1.0.0' });
+  await client.connect(new StdioClientTransport({ command: process.execPath, args: [server], stderr: 'ignore' }));
+});
+
+after(async () => {
+  await client?.close();
+  await rm(dir, { recursive: true, force: true });
+});
+
+describe('server', () => {
+  test('lists the tools', async () => {
+    // When
+    const { tools } = await client.listTools();
+
+    // Then
+    assert.deepEqual(tools.map((t) => t.name).sort(), [
+      'efactura_read', 'efactura_to_pdf', 'file_checksum', 'image_strip_metadata', 'office_to_pdf',
+      'pdf_edit', 'pdf_form_fill', 'pdf_form_read', 'pdf_info', 'pdf_merge', 'pdf_organize', 'pdf_split',
+      'pdf_to_excel', 'pdf_to_word',
+    ]);
+  });
+});
+
+describe('pdf', () => {
+  test('pdf_merge joins the picked pages in order', async () => {
+    // Given
+    await textPdf(at('a.pdf'), [['A1'], ['A2'], ['A3']]);
+    await textPdf(at('b.pdf'), [['B1'], ['B2']]);
+
+    // When
+    const result = await call('pdf_merge', { files: [{ file: at('a.pdf'), pages: '2-3' }, { file: at('b.pdf') }], output: at('merged.pdf') });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.equal(await pageCount(at('merged.pdf')), 4);
+  });
+
+  test('pdf_merge refuses to overwrite an existing file', async () => {
+    // Given
+    await textPdf(at('exists.pdf'), [['x']]);
+
+    // When
+    const result = await call('pdf_merge', { files: [{ file: at('a.pdf') }], output: at('exists.pdf') });
+
+    // Then
+    assert.equal(result.isError, true);
+    assert.match(result.text, /already exists/);
+    assert.equal(await pageCount(at('exists.pdf')), 1);
+  });
+
+  test('pdf_split writes one file per range', async () => {
+    // Given
+    await textPdf(at('split.pdf'), [['1'], ['2'], ['3'], ['4']]);
+
+    // When
+    const result = await call('pdf_split', { file: at('split.pdf'), ranges: '1-3, 4' });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.equal(await pageCount(at('split-1-3.pdf')), 3);
+    assert.equal(await pageCount(at('split-4.pdf')), 1);
+  });
+
+  test('pdf_split rejects ranges past the last page', async () => {
+    // When
+    const result = await call('pdf_split', { file: at('split.pdf'), ranges: '9-10' });
+
+    // Then
+    assert.equal(result.isError, true);
+    assert.match(result.text, /Invalid page ranges/);
+  });
+
+  test('pdf_organize reorders, deletes and rotates pages', async () => {
+    // Given
+    await textPdf(at('org.pdf'), [['1'], ['2'], ['3']]);
+
+    // When
+    const result = await call('pdf_organize', { file: at('org.pdf'), pages: '3, 1', rotate: 90, rotatePages: '1' });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    const doc = await PDFDocument.load(await readFile(at('org-organized.pdf')));
+    assert.deepEqual(doc.getPages().map((p) => p.getRotation().angle), [0, 90]);
+  });
+
+  test('pdf_edit protects with a password and unlocks again', async () => {
+    // Given
+    await textPdf(at('secret.pdf'), [['confidential']]);
+
+    // When
+    const locked = await call('pdf_edit', { file: at('secret.pdf'), output: at('locked.pdf'), protect: { userPassword: 'parola1' }, pageNumbers: {} });
+    const info = await call('pdf_info', { file: at('locked.pdf'), password: 'parola1' });
+    const unlocked = await call('pdf_edit', { file: at('locked.pdf'), output: at('unlocked.pdf'), password: 'parola1' });
+
+    // Then
+    assert.equal(locked.isError, false, locked.text);
+    assert.equal(JSON.parse(info.text).encrypted, true);
+    assert.equal(unlocked.isError, false, unlocked.text);
+    assert.equal(await pageCount(at('unlocked.pdf')), 1);
+  });
+
+  test('pdf_edit fails with a wrong password', async () => {
+    // When
+    const result = await call('pdf_edit', { file: at('locked.pdf'), output: at('wrong.pdf'), password: 'gresit' });
+
+    // Then
+    assert.equal(result.isError, true);
+  });
+
+  test('pdf_form_read and pdf_form_fill round-trip values with diacritics', async () => {
+    // Given
+    await formPdf(at('form.pdf'));
+
+    // When
+    const fields = JSON.parse((await call('pdf_form_read', { file: at('form.pdf') })).text);
+    const filled = await call('pdf_form_fill', { file: at('form.pdf'), values: { nume: 'Țăran Ștefan', acord: true }, flatten: false });
+    const after = JSON.parse((await call('pdf_form_read', { file: at('form-filled.pdf') })).text);
+
+    // Then
+    assert.deepEqual(fields.map((f) => [f.name, f.type]), [['nume', 'text'], ['acord', 'checkbox']]);
+    assert.equal(filled.isError, false, filled.text);
+    assert.deepEqual(after.map((f) => f.value), ['Țăran Ștefan', true]);
+  });
+
+  test('pdf_to_excel finds a table', async () => {
+    // Given
+    await textPdf(at('prices.pdf'), [[['Product', 'Qty', 'Price'], ['Apples', '3', '4,50'], ['Pears', '10', '12,00'], ['Plums', '2', '1.234,56']]]);
+
+    // When
+    const result = await call('pdf_to_excel', { file: at('prices.pdf'), numbers: 'comma' });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    const sheet = new TextDecoder().decode(unzipSync(await readFile(at('prices.xlsx')))['xl/worksheets/sheet1.xml']);
+    assert.match(sheet, /Apples/);
+    assert.match(sheet, /<v>1234\.56<\/v>/);
+  });
+
+  test('pdf_to_word keeps the text', async () => {
+    // Given
+    await textPdf(at('letter.pdf'), [['Dear reader,', 'This is a letter.']]);
+
+    // When
+    const result = await call('pdf_to_word', { file: at('letter.pdf') });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    const xml = new TextDecoder().decode(unzipSync(await readFile(at('letter.docx')))['word/document.xml']);
+    assert.match(xml, /Dear reader,/);
+  });
+});
+
+describe('office', () => {
+  test('office_to_pdf converts a Word document', async () => {
+    // Given
+    const docx = buildDocx([{ type: 'paragraph', runs: [{ text: 'Bună ziua' }] }], { width: 595, height: 842, margin: 56 });
+    await writeFile(at('doc.docx'), docx);
+
+    // When
+    const result = await call('office_to_pdf', { file: at('doc.docx') });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.equal(await pageCount(at('doc.pdf')), 1);
+  });
+
+  test('office_to_pdf converts a workbook', async () => {
+    // Given
+    await writeFile(at('book.xlsx'), buildXlsx([{ name: 'Date', rows: [['Nume', 'Suma'], ['Ana', 10]] }]));
+
+    // When
+    const result = await call('office_to_pdf', { file: at('book.xlsx') });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.ok((await pageCount(at('book.pdf'))) >= 1);
+  });
+
+  test('office_to_pdf rejects other file types', async () => {
+    // Given
+    await writeFile(at('notes.txt'), 'hello');
+
+    // When
+    const result = await call('office_to_pdf', { file: at('notes.txt') });
+
+    // Then
+    assert.equal(result.isError, true);
+    assert.match(result.text, /Unsupported file type/);
+  });
+});
+
+describe('efactura', () => {
+  test('efactura_read reports correct totals', async () => {
+    // Given
+    await writeFile(at('ok.xml'), EFACTURA.replace('PAYABLE', '121.00'));
+
+    // When
+    const [invoice] = JSON.parse((await call('efactura_read', { file: at('ok.xml') })).text);
+
+    // Then
+    assert.equal(invoice.number, 'FCT 0042');
+    assert.equal(invoice.supplier.name, 'Furnizor Ștefănescu SRL');
+    assert.equal(invoice.totalsOk, true);
+  });
+
+  test('efactura_read flags an amount due that does not add up', async () => {
+    // Given
+    await writeFile(at('bad.xml'), EFACTURA.replace('PAYABLE', '130.00'));
+
+    // When
+    const [invoice] = JSON.parse((await call('efactura_read', { file: at('bad.xml') })).text);
+
+    // Then
+    assert.equal(invoice.totalsOk, false);
+    assert.deepEqual(invoice.issues, [{ rule: 'Amount due', expected: 121, actual: 130 }]);
+  });
+
+  test('efactura_read reports XML that is not an invoice', async () => {
+    // Given
+    await writeFile(at('other.xml'), '<?xml version="1.0"?><Order/>');
+
+    // When
+    const [entry] = JSON.parse((await call('efactura_read', { file: at('other.xml') })).text);
+
+    // Then
+    assert.equal(entry.error, 'Not a UBL Invoice or CreditNote');
+  });
+
+  test('efactura_to_pdf writes a PDF named after the invoice', async () => {
+    // When
+    const result = await call('efactura_to_pdf', { file: at('ok.xml') });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.ok((await pageCount(at('factura-FCT_0042.pdf'))) >= 1);
+  });
+});
+
+describe('files', () => {
+  test('image_strip_metadata removes EXIF and comments but keeps the image data', async () => {
+    // Given
+    const original = jpegWithMetadata();
+    await writeFile(at('photo.jpg'), original);
+
+    // When
+    const result = await call('image_strip_metadata', { files: [at('photo.jpg')] });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    const clean = await readFile(at('photo-clean.jpg'));
+    assert.equal(clean.includes(Buffer.from('Exif')), false);
+    assert.equal(clean.includes(Buffer.from('secret location')), false);
+    assert.deepEqual([...clean.subarray(-11)], [...original.subarray(-11)]);
+  });
+
+  test('file_checksum matches node:crypto and verifies an expected hash', async () => {
+    // Given
+    await writeFile(at('data.bin'), 'checksum me');
+    const sha256 = createHash('sha256').update('checksum me').digest('hex');
+
+    // When
+    const ok = await call('file_checksum', { files: [at('data.bin')], expected: sha256 });
+    const bad = await call('file_checksum', { files: [at('data.bin')], expected: 'a'.repeat(64) });
+
+    // Then
+    assert.match(ok.text, new RegExp(`OK\\n  SHA-256: ${sha256}`));
+    assert.match(bad.text, /MISMATCH/);
+  });
+});
