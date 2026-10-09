@@ -167,6 +167,14 @@ export default {
       name: 'Regex Tester',
       description: 'Test a regular expression live: highlighted matches, groups, replace and ready-made patterns.',
     },
+    'uuid-generator': {
+      name: 'UUID Generator',
+      description: 'Generate random UUIDs (v4, time-ordered v7) in bulk, and check what a UUID is.',
+    },
+    'lorem-ipsum': {
+      name: 'Lorem Ipsum Generator',
+      description: 'Generate placeholder text by paragraphs, sentences or words, as plain text or HTML.',
+    },
     'word-counter': {
       name: 'Word & Character Counter',
       description: 'Count words, characters, sentences and reading time, with keyword density and SEO/SMS limits.',
@@ -2664,6 +2672,101 @@ export default {
       { q: 'Is my text uploaded?', a: 'No. The matching runs in your browser.' },
     ],
   },
+  uuid: {
+    lead: 'Generate random UUIDs (version 4) or time-ordered UUIDs (version 7), up to 100 at a time, in the format you need. You can also paste a UUID to see its version and variant. They are made with your browser’s secure random numbers, and nothing leaves your device.',
+    output: 'UUIDs',
+    generate: 'Generate new',
+    download: 'Download .txt',
+    options: 'Options',
+    versionLabel: 'Version',
+    versions: { v4: 'v4 random', v7: 'v7 by time', nil: 'Nil' },
+    versionHints: {
+      v4: 'Completely random. The most common choice.',
+      v7: 'Starts with the current time, so new ones sort after older ones. Good for database keys.',
+      nil: 'The special all-zero UUID, used as an empty value.',
+    },
+    count: 'How many',
+    upper: 'Uppercase',
+    hyphens: 'With hyphens',
+    braces: 'In braces { }',
+    checkTitle: 'Check a UUID',
+    checkLabel: 'Paste a UUID',
+    invalid: 'This is not a valid UUID.',
+    canonical: 'Standard form',
+    versionResult: 'Version',
+    variantLabel: 'Variant',
+    nil: 'Nil UUID',
+    created: 'Created at',
+    variants: { rfc: 'RFC 9562 (standard)', ncs: 'NCS (old)', microsoft: 'Microsoft (old)', future: 'Reserved' },
+    privacy: 'Nothing is sent anywhere. The UUIDs are made in your browser.',
+    how: [
+      { title: 'Pick a version', text: 'Choose v4 for random IDs, or v7 for IDs that sort by creation time.' },
+      {
+  title: 'Set the format',
+  text: 'Choose how many you need, and whether to use uppercase, hyphens or braces.',
+},
+      { title: 'Copy or download', text: 'Copy the list or save it as a text file, one UUID per line.' },
+    ],
+    faq: [
+      {
+  q: 'What is a UUID?',
+  a: 'A 128-bit identifier written as 32 hexadecimal digits, like 550e8400-e29b-41d4-a716-446655440000. It is made so that two systems can create IDs on their own without clashing.',
+},
+      {
+  q: 'Which version should I use?',
+  a: 'Use v4 when you just need a unique random ID. Use v7 for database keys: it begins with the time, so rows stay in order and indexes stay fast.',
+},
+      {
+  q: 'Can two UUIDs be the same?',
+  a: 'In practice no. A v4 UUID has 122 random bits, so the chance of a repeat is far smaller than most other risks in a system.',
+},
+      {
+  q: 'Are the UUIDs safe to use as secrets?',
+  a: 'They come from a secure random generator, but a UUID is an identifier, not a password. Do not use it as the only protection for private data.',
+},
+      { q: 'Are they made on a server?', a: 'No. They are generated in your browser and never uploaded.' },
+    ],
+  },
+  lorem: {
+    lead: 'Make dummy text for a layout, a mockup or a test. Choose paragraphs, sentences or words, start with the classic “Lorem ipsum dolor sit amet”, and copy it as plain text or as HTML paragraphs. It is generated in your browser.',
+    output: 'Placeholder text',
+    generate: 'Generate new',
+    download: 'Download',
+    options: 'Options',
+    unitLabel: 'Length in',
+    units: { paragraphs: 'Paragraphs', sentences: 'Sentences', words: 'Words' },
+    count: 'How many',
+    classic: 'Start with “Lorem ipsum dolor sit amet”',
+    html: 'Wrap paragraphs in <p> tags',
+    counts: '{words} words · {chars} characters',
+    privacy: 'The text is made in your browser.',
+    how: [
+      { title: 'Choose the length', text: 'Pick paragraphs, sentences or words, and how many.' },
+      {
+  title: 'Set the options',
+  text: 'Keep the classic opening or turn it off, and add <p> tags if you need HTML.',
+},
+      {
+  title: 'Copy or download',
+  text: 'Copy the text into your design or save it as a file. Press Generate for a new version.',
+},
+    ],
+    faq: [
+      {
+  q: 'What is Lorem ipsum?',
+  a: 'Scrambled Latin text used for centuries to show how a layout looks without distracting readers with real words. It is based on a work by Cicero from 45 BC.',
+},
+      {
+  q: 'Why use placeholder text?',
+  a: 'Real text pulls attention to the words. Dummy text lets you judge fonts, spacing and layout on their own.',
+},
+      {
+  q: 'Is the text the same every time?',
+  a: 'No. Each press of Generate mixes the words again. Only the optional classic opening stays fixed.',
+},
+      { q: 'Is anything uploaded?', a: 'No. The text is created in your browser.' },
+    ],
+  },
   seo: {
     home: {
       title: 'Free Online Tools – PDF, Image, OCR, QR & AI, No Upload',
@@ -2779,6 +2882,14 @@ export default {
       'regex-tester': {
         title: 'Regex Tester Online – Test Regular Expressions Live, Free',
         description: 'Test and debug a JavaScript regex live: highlighted matches, capture groups, replace and common patterns. Free, no sign-up, runs in your browser.',
+      },
+      'uuid-generator': {
+        title: 'UUID Generator Online – Random UUID v4 and v7, Free',
+        description: 'Generate UUID v4 and time-sortable v7 in bulk, with uppercase, no-hyphen and braces formats, and check any UUID. Free, no sign-up, runs in your browser.',
+      },
+      'lorem-ipsum': {
+        title: 'Lorem Ipsum Generator – Placeholder Text Online, Free',
+        description: 'Generate Lorem ipsum placeholder text by paragraphs, sentences or words, as plain text or HTML. Free, no sign-up, made in your browser.',
       },
       'word-counter': {
         title: 'Word Counter – Count Words & Characters Online',

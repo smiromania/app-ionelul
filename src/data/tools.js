@@ -38,6 +38,8 @@ export const tools = [
   { id: 'pptx-to-pdf', category: 'document', path: '/pptx-to-pdf', version: '1.0.0', copy: 'pptxToPdf' },
   { id: 'base64-encoder', category: 'text', path: '/base64-encoder', version: '1.0.0', copy: 'base64' },
   { id: 'regex-tester', category: 'text', path: '/regex-tester', version: '1.0.0', copy: 'regex' },
+  { id: 'uuid-generator', category: 'text', path: '/uuid-generator', version: '1.0.0', copy: 'uuid' },
+  { id: 'lorem-ipsum', category: 'text', path: '/lorem-ipsum', version: '1.0.0', copy: 'lorem' },
   { id: 'word-counter', category: 'text', path: '/word-counter', version: '1.0.0', copy: 'wordCounter' },
   { id: 'case-converter', category: 'text', path: '/case-converter', version: '1.0.0', copy: 'caseConverter' },
   { id: 'text-diff', category: 'text', path: '/text-diff', version: '1.0.0', copy: 'textDiff' },

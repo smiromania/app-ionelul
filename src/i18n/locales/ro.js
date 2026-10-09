@@ -165,6 +165,14 @@ export default {
       name: 'Tester de regex',
       description: 'Testează o expresie regulată live: potriviri evidențiate, grupuri, înlocuire și modele gata făcute.',
     },
+    'uuid-generator': {
+      name: 'Generator UUID',
+      description: 'Generează UUID aleatorii (v4, v7 ordonat în timp) în masă și verifică ce este un UUID.',
+    },
+    'lorem-ipsum': {
+      name: 'Generator Lorem Ipsum',
+      description: 'Generează text de umplutură pe paragrafe, propoziții sau cuvinte, ca text simplu sau HTML.',
+    },
     'word-counter': {
       name: 'Numărător de cuvinte și caractere',
       description: 'Numără cuvinte, caractere, propoziții și timpul de citire, cu densitatea cuvintelor cheie și limite SEO/SMS.',
@@ -2665,6 +2673,101 @@ export default {
       { q: 'Textul meu este încărcat pe un server?', a: 'Nu. Căutarea rulează în browserul tău.' },
     ],
   },
+  uuid: {
+    lead: 'Generează UUID aleatorii (versiunea 4) sau ordonate în timp (versiunea 7), până la 100 odată, în formatul de care ai nevoie. Poți lipi și un UUID ca să vezi versiunea și varianta. Sunt făcute cu numerele aleatorii sigure ale browserului, iar nimic nu iese din dispozitivul tău.',
+    output: 'UUID-uri',
+    generate: 'Generează altele',
+    download: 'Descarcă .txt',
+    options: 'Opțiuni',
+    versionLabel: 'Versiune',
+    versions: { v4: 'v4 aleatoriu', v7: 'v7 după timp', nil: 'Nil' },
+    versionHints: {
+      v4: 'Complet aleatoriu. Cea mai des folosită alegere.',
+      v7: 'Începe cu ora curentă, deci cele noi se sortează după cele vechi. Potrivit pentru chei de baze de date.',
+      nil: 'UUID-ul special cu toate zerourile, folosit ca valoare goală.',
+    },
+    count: 'Câte',
+    upper: 'Litere mari',
+    hyphens: 'Cu cratime',
+    braces: 'În acolade { }',
+    checkTitle: 'Verifică un UUID',
+    checkLabel: 'Lipește un UUID',
+    invalid: 'Acesta nu este un UUID valid.',
+    canonical: 'Forma standard',
+    versionResult: 'Versiune',
+    variantLabel: 'Variantă',
+    nil: 'UUID nul',
+    created: 'Creat la',
+    variants: { rfc: 'RFC 9562 (standard)', ncs: 'NCS (veche)', microsoft: 'Microsoft (veche)', future: 'Rezervată' },
+    privacy: 'Nimic nu este trimis nicăieri. UUID-urile se fac în browserul tău.',
+    how: [
+      {
+  title: 'Alege versiunea',
+  text: 'Alege v4 pentru ID-uri aleatorii sau v7 pentru ID-uri sortate după momentul creării.',
+},
+      { title: 'Setează formatul', text: 'Alege câte îți trebuie și dacă vrei litere mari, cratime sau acolade.' },
+      { title: 'Copiază sau descarcă', text: 'Copiază lista sau salveaz-o ca fișier text, un UUID pe rând.' },
+    ],
+    faq: [
+      {
+  q: 'Ce este un UUID?',
+  a: 'Un identificator pe 128 de biți scris ca 32 de cifre hexazecimale, de exemplu 550e8400-e29b-41d4-a716-446655440000. E făcut ca două sisteme să poată crea ID-uri fără să se ciocnească.',
+},
+      {
+  q: 'Ce versiune să folosesc?',
+  a: 'Folosește v4 când ai nevoie doar de un ID unic aleatoriu. Folosește v7 pentru chei de baze de date: începe cu ora, deci rândurile rămân în ordine și indexurile rămân rapide.',
+},
+      {
+  q: 'Pot două UUID să fie la fel?',
+  a: 'În practică nu. Un UUID v4 are 122 de biți aleatorii, deci șansa unei repetări este mult mai mică decât alte riscuri dintr-un sistem.',
+},
+      {
+  q: 'Pot folosi UUID-urile ca secrete?',
+  a: 'Vin dintr-un generator aleatoriu sigur, dar un UUID este un identificator, nu o parolă. Nu-l folosi ca unică protecție pentru date private.',
+},
+      { q: 'Se fac pe un server?', a: 'Nu. Se generează în browserul tău și nu sunt încărcate.' },
+    ],
+  },
+  lorem: {
+    lead: 'Fă text de umplutură pentru un design, o machetă sau un test. Alege paragrafe, propoziții sau cuvinte, începe cu clasicul „Lorem ipsum dolor sit amet” și copiază-l ca text simplu sau ca paragrafe HTML. Se generează în browser.',
+    output: 'Text de umplutură',
+    generate: 'Generează altul',
+    download: 'Descarcă',
+    options: 'Opțiuni',
+    unitLabel: 'Lungime în',
+    units: { paragraphs: 'Paragrafe', sentences: 'Propoziții', words: 'Cuvinte' },
+    count: 'Câte',
+    classic: 'Începe cu „Lorem ipsum dolor sit amet”',
+    html: 'Pune paragrafele în etichete <p>',
+    counts: '{words} cuvinte · {chars} caractere',
+    privacy: 'Textul se face în browserul tău.',
+    how: [
+      { title: 'Alege lungimea', text: 'Alege paragrafe, propoziții sau cuvinte și câte.' },
+      {
+  title: 'Setează opțiunile',
+  text: 'Păstrează începutul clasic sau oprește-l și adaugă etichete <p> dacă ai nevoie de HTML.',
+},
+      {
+  title: 'Copiază sau descarcă',
+  text: 'Copiază textul în design sau salvează-l ca fișier. Apasă Generează pentru o variantă nouă.',
+},
+    ],
+    faq: [
+      {
+  q: 'Ce este Lorem ipsum?',
+  a: 'Text latin amestecat, folosit de secole ca să arate cum arată o machetă fără să distragă cititorii cu cuvinte reale. Se bazează pe o lucrare a lui Cicero din anul 45 î.Hr.',
+},
+      {
+  q: 'De ce folosim text de umplutură?',
+  a: 'Textul real atrage atenția asupra cuvintelor. Textul fals te lasă să judeci fonturile, spațierea și aranjarea separat.',
+},
+      {
+  q: 'Textul este același de fiecare dată?',
+  a: 'Nu. Fiecare apăsare pe Generează amestecă din nou cuvintele. Doar începutul clasic opțional rămâne fix.',
+},
+      { q: 'Se încarcă ceva pe un server?', a: 'Nu. Textul este creat în browserul tău.' },
+    ],
+  },
   seo: {
     home: {
       title: 'Unelte online gratuite – PDF, poze, OCR, QR și AI',
@@ -2780,6 +2883,14 @@ export default {
       'regex-tester': {
         title: 'Tester regex online – testează expresii regulate live, gratuit',
         description: 'Testează și depanează un regex JavaScript live: potriviri evidențiate, grupuri, înlocuire și modele uzuale. Gratuit, fără cont, rulează în browser.',
+      },
+      'uuid-generator': {
+        title: 'Generator UUID online – UUID v4 și v7 aleatoriu, gratuit',
+        description: 'Generează UUID v4 și v7 sortabil în timp, în masă, cu litere mari, fără cratime sau în acolade, și verifică orice UUID. Gratuit, fără cont, în browser.',
+      },
+      'lorem-ipsum': {
+        title: 'Generator Lorem Ipsum – text de umplutură online, gratuit',
+        description: 'Generează text Lorem ipsum pe paragrafe, propoziții sau cuvinte, ca text simplu sau HTML. Gratuit, fără cont, făcut în browserul tău.',
       },
       'word-counter': {
         title: 'Numărare cuvinte și caractere online – gratuit',
