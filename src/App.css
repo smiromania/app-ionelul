@@ -4532,12 +4532,25 @@ del.diff-del {
   padding-top: 2px;
 }
 
-/* Related tools, after a tool's FAQ */
-.tool-related {
-  margin-top: 1.5rem;
-  margin-bottom: 2rem;
-}
+/* Related tools: a column next to the tool on wide screens, under
+   "How it works" on phones and tablets (see RelatedTools.jsx). */
 .tool-related .tool-grid {
   margin-top: 1rem;
+}
+.tool-related--inline {
+  display: none;
+}
+@media (max-width: 1024px) {
+  /* One column: the tool keeps the full width. */
+  .route-view {
+    flex-direction: column;
+    align-items: center;
+  }
+  .tool-related--side {
+    display: none;
+  }
+  .tool-related--inline {
+    display: block;
+  }
 }
 .route-loading { min-height: 60vh; }

@@ -33,17 +33,24 @@ function relatedTo(id) {
 }
 
 /**
- * Links to related tools at the end of every tool page: a path to the next
- * task for visitors, and internal links that help search engines crawl and
- * understand how the tools relate.
+ * Links to related tools on every tool page: a path to the next task for
+ * visitors, and internal links that help search engines crawl and understand
+ * how the tools relate.
+ *
+ * Rendered in two places, and CSS shows one: `side`, a column next to the
+ * tool on wide screens (App.jsx), and `inline`, under "How it works" on
+ * phones and tablets (ToolFooter and the pages with their own footer).
  */
-export default function RelatedTools({ id }) {
+export default function RelatedTools({ id, placement = 'side' }) {
   const { t } = useI18n();
   const items = relatedTo(id);
   if (!items.length) return null;
+  const headingId = `related-heading-${placement}`;
+  const className =
+    placement === 'side' ? 'tab-section tab-section--wide tool-related tool-related--side' : 'tool-info tool-related tool-related--inline';
   return (
-    <section className="tab-section tab-section--wide tool-related" aria-labelledby="related-heading">
-      <h2 id="related-heading" className="section-heading">
+    <section className={className} aria-labelledby={headingId}>
+      <h2 id={headingId} className="section-heading">
         {t.seo.related}
       </h2>
       <ul className="tool-grid">

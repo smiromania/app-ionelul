@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import useI18n from '../../i18n/useI18n';
+import RelatedTools from '../RelatedTools';
 
 /** Open-source credits per tool; LGPL libheif is listed wherever HEIC input is accepted. */
 const CREDITS = {
@@ -101,6 +102,8 @@ export default function ToolFooter({ tool, credits, how, faq }) {
           ))}
         </ol>
       </section>
+
+      <RelatedTools id={tool.id} placement="inline" />
 
       <section className="tool-info" aria-labelledby="faq-heading">
         <h2 id="faq-heading" className="section-heading">

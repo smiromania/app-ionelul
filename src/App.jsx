@@ -54,7 +54,7 @@ function AnimatedRoutes() {
     >
       <RouteScroll />
       <Suspense fallback={<div className="route-loading" aria-hidden="true" />}>{page}</Suspense>
-      {tools.some((tool) => tool.id === key) && <RelatedTools id={key} />}
+      {tools.some((tool) => tool.id === key) && <RelatedTools id={key} placement="side" />}
     </MotionSection>
   );
 

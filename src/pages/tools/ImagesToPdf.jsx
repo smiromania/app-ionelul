@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { TbArrowLeft, TbArrowRight, TbDownload, TbFilePlus, TbPhotoUp, TbRotate2, TbRotateClockwise2, TbTrash } from 'react-icons/tb';
 import FileDrop from '../../components/tool/FileDrop';
 import ToolHeader from '../../components/tool/ToolHeader';
+import RelatedTools from '../../components/RelatedTools';
 import { isHeicFile, toBrowserImage } from '../../components/tool/heic';
 import { IMAGE_ACCEPT } from '../../components/tool/useImageFiles';
 import { tools } from '../../data/tools';
@@ -318,6 +319,8 @@ export default function ImagesToPdf() {
           ))}
         </ol>
       </section>
+
+      <RelatedTools id={TOOL.id} placement="inline" />
 
       <section className="tool-info" aria-labelledby="faq-heading">
         <h2 id="faq-heading" className="section-heading">
