@@ -30,6 +30,7 @@ const ALSO = {
   'video-to-gif': ['gif-maker', 'screen-recorder'],
   'text-to-speech': ['speech-to-text', 'word-counter', 'voice-recorder'],
   'logo-maker': ['text-on-image', 'image-resizer', 'background-remover'],
+  'pptx-to-pdf': ['pdf-tools', 'images-to-pdf', 'ocr'],
 };
 const MAX = 4;
 

@@ -4793,3 +4793,30 @@ del.diff-del {
 .tool-search:focus-within {
   border-color: var(--accent, #77c800);
 }
+
+.pptx-previews {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 0.75rem;
+}
+.pptx-previews img {
+  width: 100%;
+  display: block;
+  border: 1px solid var(--border, rgba(127, 127, 127, 0.3));
+  border-radius: 6px;
+  background: #fff;
+}
+.callout-note {
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--accent, #77c800);
+  background: rgba(127, 127, 127, 0.1);
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+.callout-note ul {
+  margin: 0.4rem 0 0;
+  padding-left: 1.1rem;
+}

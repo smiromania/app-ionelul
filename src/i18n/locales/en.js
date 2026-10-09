@@ -155,6 +155,10 @@ export default {
       name: 'Logo Maker',
       description: 'Design a simple logo from your name, a shape and colours, and download it as PNG or SVG.',
     },
+    'pptx-to-pdf': {
+      name: 'PowerPoint to PDF',
+      description: 'Convert a PPTX or ODP presentation to PDF in your browser: text, pictures, shapes and tables.',
+    },
     'word-counter': {
       name: 'Word & Character Counter',
       description: 'Count words, characters, sentences and reading time, with keyword density and SEO/SMS limits.',
@@ -2472,6 +2476,47 @@ export default {
       { q: 'Is my work uploaded?', a: 'No. Everything is made in your browser.' },
     ],
   },
+  pptxToPdf: {
+    lead: 'Turn a PowerPoint (.pptx) or OpenDocument (.odp) presentation into a PDF with one page per slide. It keeps text, pictures, shapes and tables, and your file never leaves your device. Complex slides are approximated, and the page tells you what could not be kept.',
+    drop: 'Drop a .pptx or .odp file here',
+    formats: 'PPTX (PowerPoint 2007 or newer) or ODP (LibreOffice, OpenOffice)',
+    notPresentation: 'This is not a presentation. This tool converts .pptx and .odp files.',
+    oldFormat: 'Old .ppt files are not supported. In PowerPoint, choose Save As and pick .pptx, then try again.',
+    tooLarge: 'This file is larger than {max} MB.',
+    error: 'This file could not be converted. Check that it is a valid .pptx file.',
+    reading: 'Reading the presentation...',
+    converting: 'Drawing slide {done} of {total}...',
+    result: 'Result',
+    hidden: 'Include hidden slides',
+    summary: '{pages} page(s), {size}',
+    download: 'Download PDF',
+    another: 'Convert another file',
+    slideAlt: 'Slide {n}',
+    morePages: '...and {n} more page(s) in the PDF.',
+    warningsTitle: 'Approximated in this conversion',
+    warnings: {
+      chart: 'Charts are replaced by an empty box.',
+      smartart: 'SmartArt diagrams are replaced by an empty box.',
+      object: 'Embedded objects are replaced by an empty box.',
+      shapes: 'Some shapes are drawn as rectangles.',
+      image: 'Some pictures could not be read.',
+      bullets: 'Picture bullets are drawn as plain bullets.',
+      verticalText: 'Vertical text is drawn horizontally.',
+    },
+    privacy: 'Your presentation stays on your device.',
+    how: [
+      { title: 'Open the file', text: 'Drop a .pptx or .odp file. The conversion starts at once.' },
+      { title: 'Check the preview', text: 'Look at the slide thumbnails and at the list of anything that was approximated.' },
+      { title: 'Download the PDF', text: 'Save the PDF, with one page per slide at the slide’s own size.' },
+    ],
+    faq: [
+      { q: 'Will the PDF look exactly like my slides?', a: 'For text, pictures, simple shapes and tables, close. Charts, SmartArt, effects, gradients, animations and special fonts are not reproduced exactly. For a pixel-perfect PDF, use Export as PDF in PowerPoint.' },
+      { q: 'Why do the fonts look different?', a: 'All text is set in IBM Plex Sans, so line breaks can differ a little from PowerPoint. It covers Latin, Romanian and Cyrillic letters.' },
+      { q: 'Does it work with LibreOffice or OpenOffice files?', a: 'Yes, .odp presentations are supported, with the same limits: text, pictures, simple shapes and tables come through; charts and effects do not.' },
+      { q: 'What about old .ppt files?', a: 'They use an older binary format that this tool does not read. Open them in PowerPoint and save as .pptx first.' },
+      { q: 'Is my presentation uploaded?', a: 'No. It is read and converted in your browser.' },
+    ],
+  },
   seo: {
     home: {
       title: 'Free Online Tools – PDF, Image, OCR, QR & AI, No Upload',
@@ -2555,6 +2600,10 @@ export default {
       'logo-maker': {
         title: 'Free Logo Maker – Design a Logo Online, PNG & SVG',
         description: 'Make a simple logo in seconds: type your name, pick a shape, colours and font, and download a transparent PNG or an SVG. Free, no sign-up, no watermark, nothing uploaded.',
+      },
+      'pptx-to-pdf': {
+        title: 'PowerPoint to PDF Converter – PPTX to PDF Free, No Upload',
+        description: 'Convert a PowerPoint (.pptx) or LibreOffice (.odp) presentation to PDF in your browser: one page per slide, with text, pictures, shapes and tables. Free, no sign-up, your file is never uploaded.',
       },
       'ocr': {
         title: 'Image to Text Converter (OCR) – Free Online',
