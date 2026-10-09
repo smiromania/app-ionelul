@@ -40,5 +40,5 @@ export const tools = [
   { id: 'file-checksum', category: 'utility', path: '/file-checksum', version: '1.0.0', copy: 'checksum' },
   { id: 'color-converter', category: 'utility', path: '/color-converter', version: '1.0.1', copy: 'colorConverter' },
   { id: 'contrast-checker', category: 'utility', path: '/contrast-checker', version: '1.0.1', copy: 'contrastChecker' },
-  { id: 'color-palette', category: 'utility', path: '/color-palette', version: '1.0.0', copy: 'colorPalette' },
+  { id: 'color-palette', category: 'utility', path: '/color-palette', version: '1.1.0', copy: 'colorPalette' },
 ];
