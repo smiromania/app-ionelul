@@ -1,0 +1,106 @@
+import { Link } from 'react-router-dom';
+import useI18n from '../../i18n/useI18n';
+
+/** Open-source credits per tool; LGPL libheif is listed wherever HEIC input is accepted. */
+const CREDITS = {
+  jsquash: [
+    { name: 'Squoosh codecs via jSquash', url: 'https://github.com/jamsinclair/jSquash', license: 'Apache-2.0' },
+    { name: 'libheif via heic-to', url: 'https://github.com/strukturag/libheif', license: 'LGPL-3.0' },
+  ],
+  efactura: [
+    { name: 'pdf-lib', url: 'https://github.com/cantoo-scribe/pdf-lib', license: 'MIT' },
+    { name: 'IBM Plex Sans', url: 'https://github.com/IBM/plex', license: 'OFL-1.1' },
+  ],
+  mediapipe: [
+    { name: 'MediaPipe', url: 'https://github.com/google-ai-edge/mediapipe', license: 'Apache-2.0' },
+    { name: 'ormbg', url: 'https://huggingface.co/schirrmacher/ormbg', license: 'Apache-2.0' },
+    { name: 'libheif via heic-to', url: 'https://github.com/strukturag/libheif', license: 'LGPL-3.0' },
+  ],
+  exifr: [
+    { name: 'exifr', url: 'https://github.com/MikeKovarik/exifr', license: 'MIT' },
+    { name: 'libheif via heic-to', url: 'https://github.com/strukturag/libheif', license: 'LGPL-3.0' },
+  ],
+  zxing: [
+    { name: 'zxing-cpp', url: 'https://github.com/zxing-cpp/zxing-cpp', license: 'Apache-2.0' },
+    { name: 'zxing-wasm', url: 'https://github.com/Sec-ant/zxing-wasm', license: 'MIT' },
+    { name: 'libheif via heic-to', url: 'https://github.com/strukturag/libheif', license: 'LGPL-3.0' },
+  ],
+  bwip: [
+    { name: 'bwip-js', url: 'https://github.com/metafloor/bwip-js', license: 'MIT' },
+    { name: 'zxing-cpp', url: 'https://github.com/zxing-cpp/zxing-cpp', license: 'Apache-2.0' },
+    { name: 'pdf-lib', url: 'https://github.com/cantoo-scribe/pdf-lib', license: 'MIT' },
+  ],
+  diff: [{ name: 'jsdiff', url: 'https://github.com/kpdecker/jsdiff', license: 'BSD-3-Clause' }],
+  diacritics: [
+    { name: 'FrequencyWords', url: 'https://github.com/hermitdave/FrequencyWords', license: 'CC BY-SA 4.0' },
+    { name: 'hunspell ro (dictionary-ro)', url: 'https://github.com/wooorm/dictionaries', license: 'MPL-1.1' },
+  ],
+  eff: [{ name: 'EFF large wordlist', url: 'https://www.eff.org/dice', license: 'CC BY 3.0 US' }],
+  hashwasm: [{ name: 'hash-wasm', url: 'https://github.com/Daninet/hash-wasm', license: 'MIT' }],
+  heic: [{ name: 'libheif via heic-to', url: 'https://github.com/strukturag/libheif', license: 'LGPL-3.0' }],
+  tesseract: [
+    { name: 'Tesseract.js', url: 'https://github.com/naptha/tesseract.js', license: 'Apache-2.0' },
+    { name: 'libheif via heic-to', url: 'https://github.com/strukturag/libheif', license: 'LGPL-3.0' },
+  ],
+};
+
+/**
+ * Feedback link, open-source credits, "How it works" and FAQ: the same block
+ * at the bottom of every tool page.
+ */
+export default function ToolFooter({ tool, credits, how, faq }) {
+  const { t, to } = useI18n();
+  const list = CREDITS[credits] ?? [];
+
+  return (
+    <>
+      <p className="tool-feedback">
+        <Link to={`${to('/feedback')}?tool=${tool.id}`} className="link-normal">
+          {t.tool.feedbackLink}
+        </Link>
+      </p>
+      {list.length > 0 && (
+        <p className="tool-credits">
+          {t.tool.credits}{' '}
+          {list.map((credit, i) => (
+            <span key={credit.name}>
+              {i > 0 && ' · '}
+              <a href={credit.url} target="_blank" rel="noreferrer">
+                {credit.name}
+              </a>{' '}
+              ({credit.license})
+            </span>
+          ))}
+        </p>
+      )}
+
+      <section className="tool-info" aria-labelledby="how-heading">
+        <h2 id="how-heading" className="section-heading">
+          {t.tool.howHeading}
+        </h2>
+        <ol className="how-steps">
+          {how.map((step) => (
+            <li key={step.title}>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="tool-info" aria-labelledby="faq-heading">
+        <h2 id="faq-heading" className="section-heading">
+          {t.tool.faqHeading}
+        </h2>
+        <div className="faq">
+          {faq.map((item) => (
+            <details key={item.q}>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </>
+  );
+}
