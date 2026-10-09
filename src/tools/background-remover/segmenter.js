@@ -2,14 +2,17 @@
  * Promise wrapper around the segmentation worker. Imported dynamically by the page
  * so neither the worker nor transformers.js is touched during prerendering.
  */
-export function createSegmenter({ onProgress, onReady }) {
+export function createSegmenter({ onBackend, onProgress, onReady }) {
   const worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
   const pending = new Map();
   const files = new Map(); // file -> { loaded, total }
   let nextId = 0;
 
   worker.addEventListener('message', ({ data }) => {
-    if (data.type === 'ready') {
+    if (data.type === 'backend') {
+      files.clear(); // a WebGPU fallback starts a different download
+      onBackend?.(data);
+    } else if (data.type === 'ready') {
       onReady?.();
     } else if (data.type === 'progress') {
       files.set(data.file, { loaded: data.loaded, total: data.total });
@@ -34,12 +37,15 @@ export function createSegmenter({ onProgress, onReady }) {
   });
 
   return {
-    /** @returns {Promise<{width: number, height: number, mask: Uint8Array}>} */
-    segment(blob) {
+    /**
+     * @param {ImageData} image  Transferred: unusable by the caller afterwards.
+     * @returns {Promise<{width: number, height: number, mask: Uint8Array}>}
+     */
+    segment(image) {
       const id = nextId++;
       return new Promise((resolve, reject) => {
         pending.set(id, { resolve, reject });
-        worker.postMessage({ type: 'segment', id, blob });
+        worker.postMessage({ type: 'segment', id, image }, [image.data.buffer]);
       });
     },
     terminate() {

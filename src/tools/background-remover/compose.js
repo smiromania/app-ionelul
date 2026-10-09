@@ -18,6 +18,17 @@ function createCanvas(width, height) {
   return canvas;
 }
 
+/**
+ * Frees canvas backing stores now. WebKit otherwise holds them until GC, and on
+ * iOS that pushes the tab over its memory limit (the page silently reloads).
+ */
+export function release(...canvases) {
+  for (const canvas of canvases) {
+    canvas.width = 0;
+    canvas.height = 0;
+  }
+}
+
 /** Draws any image source at the given size onto a fresh canvas. */
 export function rasterize(source, width, height) {
   const canvas = createCanvas(width, height);
@@ -39,6 +50,7 @@ export function resizeMask(mask, width, height, toWidth, toHeight) {
 
   const dst = rasterize(src, toWidth, toHeight);
   const pixels = dst.getContext('2d').getImageData(0, 0, toWidth, toHeight).data;
+  release(src, dst);
   const out = new Uint8Array(toWidth * toHeight);
   for (let i = 0; i < out.length; i++) out[i] = pixels[i * 4];
   return out;
@@ -108,7 +120,9 @@ function blurAlpha(alpha, width, height, radius) {
   const src = createCanvas(width, height);
   src.getContext('2d').putImageData(image, 0, 0);
 
-  const pixels = blurCanvas(src, radius).getContext('2d').getImageData(0, 0, width, height).data;
+  const dst = blurCanvas(src, radius);
+  const pixels = dst.getContext('2d').getImageData(0, 0, width, height).data;
+  release(src, dst);
   const out = new Uint8ClampedArray(alpha.length);
   for (let i = 0; i < out.length; i++) out[i] = pixels[i * 4 + 3];
   return out;
@@ -123,6 +137,30 @@ export function refineAlpha(mask, width, height, edges, scale = 1) {
   const radius = Math.round(Math.abs(edges.grow) * scale);
   alpha = morph(alpha, width, height, radius, edges.grow > 0);
   return blurAlpha(alpha, width, height, edges.feather * scale);
+}
+
+/** Alpha channel of `canvas`, scaled to width x height. */
+function canvasAlpha(canvas, width, height) {
+  const scaled = rasterize(canvas, width, height);
+  const pixels = scaled.getContext('2d').getImageData(0, 0, width, height).data;
+  release(scaled);
+  const out = new Uint8ClampedArray(width * height);
+  for (let i = 0; i < out.length; i++) out[i] = pixels[i * 4 + 3];
+  return out;
+}
+
+/**
+ * Brush touch-ups on top of the refined alpha. `paint.keep` and `paint.drop`
+ * are canvases (any size) whose alpha marks restored and erased areas.
+ */
+export function applyPaint(alpha, width, height, paint) {
+  if (!paint) return alpha;
+  const keep = canvasAlpha(paint.keep, width, height);
+  const drop = canvasAlpha(paint.drop, width, height);
+  for (let i = 0; i < alpha.length; i++) {
+    alpha[i] = Math.min(Math.max(alpha[i], keep[i]), 255 - drop[i]);
+  }
+  return alpha;
 }
 
 /** Tight bounding box of the visible subject, or null if nothing is left. */
@@ -173,9 +211,12 @@ export function compose(source, alpha, width, height, background, scale = 1) {
   } else {
     const sized = createCanvas(width, height);
     sized.getContext('2d').drawImage(source, 0, 0, width, height);
-    ctx.drawImage(blurCanvas(sized, background.blur * scale), 0, 0);
+    const blurred = blurCanvas(sized, background.blur * scale);
+    ctx.drawImage(blurred, 0, 0);
+    release(sized, blurred);
   }
   ctx.drawImage(cutout, 0, 0);
+  release(cutout);
   return out;
 }
 
@@ -210,6 +251,7 @@ export async function supportedFormats() {
  * @param {HTMLCanvasElement} job.source  Original image at full size.
  * @param {Uint8Array} job.mask           Raw model mask at full size.
  * @param {object} job.edges
+ * @param {{ keep: HTMLCanvasElement, drop: HTMLCanvasElement } | null} job.paint  Brush touch-ups.
  * @param {object} job.background
  * @param {keyof FORMATS} job.format
  * @param {number} job.quality            0-100, lossy formats only.
@@ -217,9 +259,9 @@ export async function supportedFormats() {
  * @param {boolean} job.crop
  * @returns {Promise<Blob>}
  */
-export async function exportImage({ source, mask, edges, background, format, quality, size, crop }) {
+export async function exportImage({ source, mask, edges, paint, background, format, quality, size, crop }) {
   const { width, height } = source;
-  const alpha = refineAlpha(mask, width, height, edges);
+  const alpha = applyPaint(refineAlpha(mask, width, height, edges), width, height, paint);
   const { mime, alpha: keepsAlpha } = FORMATS[format];
   // Formats without transparency get white rather than black behind the subject.
   const bg =
@@ -237,12 +279,17 @@ export async function exportImage({ source, mask, edges, background, format, qua
     const ctx = resized.getContext('2d');
     ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(canvas, region.x, region.y, region.width, region.height, 0, 0, outWidth, outHeight);
+    release(canvas);
     canvas = resized;
   }
 
   return new Promise((resolve, reject) => {
     canvas.toBlob(
-      (blob) => (blob ? resolve(blob) : reject(new Error('Encoding failed'))),
+      (blob) => {
+        release(canvas);
+        if (blob) resolve(blob);
+        else reject(new Error('Encoding failed'));
+      },
       mime,
       FORMATS[format].lossy ? quality / 100 : undefined,
     );

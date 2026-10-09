@@ -204,6 +204,16 @@ export default {
       featherHint: 'Blur the edge for a smoother blend.',
       reset: 'Reset edges',
     },
+    paint: {
+      heading: 'Touch up',
+      compare: 'Compare',
+      restore: 'Restore',
+      erase: 'Erase',
+      hint: 'Paint on the image: Restore brings back parts the AI removed, Erase removes what it missed.',
+      size: 'Brush size',
+      undo: 'Undo',
+      reset: 'Clear touch-ups',
+    },
     background: {
       heading: 'Background',
       transparent: 'Transparent',
@@ -233,7 +243,7 @@ export default {
       },
       {
         title: 'Tweak and download',
-        text: 'Adjust the edges and the background, then save in full resolution as PNG, WebP or JPG.',
+        text: 'Adjust the edges and the background, fix any missed spots with the brush, then save in full resolution as PNG, WebP or JPG.',
       },
     ],
     faq: [
@@ -247,7 +257,7 @@ export default {
       },
       {
         q: 'Why is the first image slow?',
-        a: 'The first time, your browser downloads the AI model (about 45 MB). After that it is cached and starts in seconds.',
+        a: 'The first time, your browser downloads the AI model (45 to 90 MB, depending on your device). After that it is cached and starts in seconds.',
       },
       {
         q: 'Which format should I download?',
