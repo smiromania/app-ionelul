@@ -31,6 +31,8 @@ const ALSO = {
   'text-to-speech': ['speech-to-text', 'word-counter', 'voice-recorder'],
   'logo-maker': ['text-on-image', 'image-resizer', 'background-remover'],
   'pptx-to-pdf': ['pdf-tools', 'images-to-pdf', 'ocr'],
+  'pdf-to-excel': ['pdf-tools', 'ocr', 'office-to-pdf'],
+  'office-to-pdf': ['pdf-tools', 'pptx-to-pdf', 'images-to-pdf'],
 };
 const MAX = 4;
 
