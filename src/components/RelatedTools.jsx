@@ -29,6 +29,7 @@ const ALSO = {
   'screen-recorder': ['voice-recorder', 'speech-to-text', 'image-metadata'],
   'video-to-gif': ['gif-maker', 'screen-recorder'],
   'text-to-speech': ['speech-to-text', 'word-counter', 'voice-recorder'],
+  'logo-maker': ['text-on-image', 'image-resizer', 'background-remover'],
 };
 const MAX = 4;
 
