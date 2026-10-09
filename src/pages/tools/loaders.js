@@ -24,6 +24,7 @@ export const TOOL_PAGES = {
   'qr-scanner': () => import('./QrScanner.jsx'),
   'barcode-generator': () => import('./BarcodeGenerator.jsx'),
   'base64-encoder': () => import('./Base64Encoder.jsx'),
+  'regex-tester': () => import('./RegexTester.jsx'),
   'word-counter': () => import('./WordCounter.jsx'),
   'case-converter': () => import('./CaseConverter.jsx'),
   'text-diff': () => import('./TextDiff.jsx'),
