@@ -159,6 +159,10 @@ export default {
       name: 'PowerPoint to PDF',
       description: 'Convert a PPTX or ODP presentation to PDF in your browser: text, pictures, shapes and tables.',
     },
+    'base64-encoder': {
+      name: 'Base64 & URL Encoder',
+      description: 'Encode and decode Base64 and URL-encoded text, or turn a file into Base64, in your browser.',
+    },
     'word-counter': {
       name: 'Word & Character Counter',
       description: 'Count words, characters, sentences and reading time, with keyword density and SEO/SMS limits.',
@@ -2517,6 +2521,66 @@ export default {
       { q: 'Is my presentation uploaded?', a: 'No. It is read and converted in your browser.' },
     ],
   },
+  base64: {
+    lead: 'Encode text or a file to Base64, decode Base64 back to text or a file, and encode or decode URLs. It handles accents and emoji correctly (UTF-8), offers the URL-safe alphabet, and runs entirely in your browser.',
+    modeLabel: 'Format',
+    directionLabel: 'Direction',
+    modes: { base64: 'Base64', url: 'URL' },
+    directions: { encode: 'Encode', decode: 'Decode' },
+    input: 'Input',
+    output: 'Result',
+    placeholderEncode: 'Type or paste the text to encode.',
+    placeholderDecode: 'Paste the text to decode.',
+    swap: 'Use result as input',
+    options: 'Options',
+    urlSafe: 'URL-safe Base64 (- and _, no padding)',
+    wrap: 'Wrap lines at 76 characters',
+    dataUri: 'Add a data: URI prefix to files',
+    fullUrl: 'Whole address (keep : / ? & = #)',
+    fromFile: 'Encode a file…',
+    fileHint: 'Any file up to 20 MB becomes a Base64 text.',
+    fileTooLarge: 'The file is larger than 20 MB.',
+    decodeHint: 'If the result is not text, for example an image, use “Download as file”.',
+    downloadText: 'Download .txt',
+    downloadFile: 'Download as file',
+    size: '{in} characters in · {out} characters out',
+    errors: {
+      base64: 'This is not valid Base64.',
+      url: 'This is not a valid percent-encoded text.',
+      binary: 'The data is not text (it is probably a file). Use “Download as file”.',
+    },
+    privacy: 'Your text and files stay in your browser.',
+    how: [
+      { title: 'Pick a format and a direction', text: 'Choose Base64 or URL, then Encode or Decode.' },
+      {
+  title: 'Paste, type or open a file',
+  text: 'The result updates as you type. For Base64 you can also encode a whole file.',
+},
+      {
+  title: 'Copy or download',
+  text: 'Copy the result, download it as a .txt, or download decoded Base64 as a file.',
+},
+    ],
+    faq: [
+      {
+  q: 'What is Base64?',
+  a: 'A way to write any data, such as an image or a file, using only 64 safe text characters. It is used in emails, data: URIs, JSON and tokens. It is not encryption: anyone can decode it.',
+},
+      {
+  q: 'Does it work with accents and emoji?',
+  a: 'Yes. Text is converted as UTF-8 before encoding, so ă, é, ß and emoji decode back exactly.',
+},
+      {
+  q: 'What is URL-safe Base64?',
+  a: 'A variant that uses - and _ instead of + and /, and drops the = padding, so it can sit in a web address or a JWT. The decoder accepts both kinds.',
+},
+      {
+  q: 'What is the difference between the two URL modes?',
+  a: 'The default encodes every special character, which is right for a single value such as a query parameter. “Whole address” keeps the characters that give an address its structure, like : / ? & = and #.',
+},
+      { q: 'Is my data uploaded?', a: 'No. Everything is converted in your browser.' },
+    ],
+  },
   seo: {
     home: {
       title: 'Free Online Tools – PDF, Image, OCR, QR & AI, No Upload',
@@ -2624,6 +2688,10 @@ export default {
       'images-to-pdf': {
         title: 'JPG to PDF Converter – Images to PDF Free Online',
         description: 'Convert JPG, PNG, HEIC and other images to one PDF. Reorder pages, choose A4 or Letter, margins and orientation. Free, no watermark, files never uploaded.',
+      },
+      'base64-encoder': {
+        title: 'Base64 Encode & Decode Online – Base64 and URL Encoder, Free',
+        description: 'Encode or decode Base64 and URL text instantly: UTF-8, URL-safe Base64, file to Base64 or data URI. Free, no sign-up, nothing is uploaded.',
       },
       'word-counter': {
         title: 'Word Counter – Count Words & Characters Online',

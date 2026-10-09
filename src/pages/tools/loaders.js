@@ -23,6 +23,7 @@ export const TOOL_PAGES = {
   'qr-generator': () => import('./QrGenerator.jsx'),
   'qr-scanner': () => import('./QrScanner.jsx'),
   'barcode-generator': () => import('./BarcodeGenerator.jsx'),
+  'base64-encoder': () => import('./Base64Encoder.jsx'),
   'word-counter': () => import('./WordCounter.jsx'),
   'case-converter': () => import('./CaseConverter.jsx'),
   'text-diff': () => import('./TextDiff.jsx'),

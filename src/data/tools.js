@@ -36,6 +36,7 @@ export const tools = [
   { id: 'pdf-tools', category: 'document', path: '/pdf-tools', version: '1.2.0', copy: 'pdf' },
   { id: 'images-to-pdf', category: 'document', path: '/images-to-pdf', version: '1.0.0', copy: 'img2pdf' },
   { id: 'pptx-to-pdf', category: 'document', path: '/pptx-to-pdf', version: '1.0.0', copy: 'pptxToPdf' },
+  { id: 'base64-encoder', category: 'text', path: '/base64-encoder', version: '1.0.0', copy: 'base64' },
   { id: 'word-counter', category: 'text', path: '/word-counter', version: '1.0.0', copy: 'wordCounter' },
   { id: 'case-converter', category: 'text', path: '/case-converter', version: '1.0.0', copy: 'caseConverter' },
   { id: 'text-diff', category: 'text', path: '/text-diff', version: '1.0.0', copy: 'textDiff' },

@@ -157,6 +157,10 @@ export default {
       name: 'PowerPoint în PDF',
       description: 'Convertește o prezentare PPTX sau ODP în PDF, în browser: text, imagini, forme și tabele.',
     },
+    'base64-encoder': {
+      name: 'Codificator Base64 și URL',
+      description: 'Codifică și decodifică text Base64 și URL, sau transformă un fișier în Base64, în browser.',
+    },
     'word-counter': {
       name: 'Numărător de cuvinte și caractere',
       description: 'Numără cuvinte, caractere, propoziții și timpul de citire, cu densitatea cuvintelor cheie și limite SEO/SMS.',
@@ -2515,6 +2519,66 @@ export default {
       { q: 'Prezentarea mea este încărcată pe un server?', a: 'Nu. Este citită și convertită în browserul tău.' },
     ],
   },
+  base64: {
+    lead: 'Codifică text sau un fișier în Base64, decodifică Base64 înapoi în text sau fișier și codifică sau decodifică adrese URL. Tratează corect diacriticele și emoji (UTF-8), are alfabetul sigur pentru adrese și rulează complet în browser.',
+    modeLabel: 'Format',
+    directionLabel: 'Sens',
+    modes: { base64: 'Base64', url: 'URL' },
+    directions: { encode: 'Codifică', decode: 'Decodifică' },
+    input: 'Intrare',
+    output: 'Rezultat',
+    placeholderEncode: 'Scrie sau lipește textul de codificat.',
+    placeholderDecode: 'Lipește textul de decodificat.',
+    swap: 'Folosește rezultatul ca intrare',
+    options: 'Opțiuni',
+    urlSafe: 'Base64 sigur pentru adrese (- și _, fără completare)',
+    wrap: 'Rupe rândurile la 76 de caractere',
+    dataUri: 'Adaugă prefixul data: URI la fișiere',
+    fullUrl: 'Adresă întreagă (păstrează : / ? & = #)',
+    fromFile: 'Codifică un fișier…',
+    fileHint: 'Orice fișier de până la 20 MB devine text Base64.',
+    fileTooLarge: 'Fișierul are mai mult de 20 MB.',
+    decodeHint: 'Dacă rezultatul nu este text, de exemplu o imagine, folosește „Descarcă ca fișier”.',
+    downloadText: 'Descarcă .txt',
+    downloadFile: 'Descarcă ca fișier',
+    size: '{in} caractere la intrare · {out} caractere la ieșire',
+    errors: {
+      base64: 'Acesta nu este Base64 valid.',
+      url: 'Acesta nu este un text codificat cu procente valid.',
+      binary: 'Datele nu sunt text (probabil este un fișier). Folosește „Descarcă ca fișier”.',
+    },
+    privacy: 'Textul și fișierele tale rămân în browser.',
+    how: [
+      { title: 'Alege formatul și sensul', text: 'Alege Base64 sau URL, apoi Codifică sau Decodifică.' },
+      {
+  title: 'Lipește, scrie sau deschide un fișier',
+  text: 'Rezultatul se actualizează pe măsură ce scrii. La Base64 poți codifica și un fișier întreg.',
+},
+      {
+  title: 'Copiază sau descarcă',
+  text: 'Copiază rezultatul, descarcă-l ca .txt sau descarcă Base64 decodificat ca fișier.',
+},
+    ],
+    faq: [
+      {
+  q: 'Ce este Base64?',
+  a: 'O metodă de a scrie orice date, de exemplu o imagine sau un fișier, folosind doar 64 de caractere text sigure. Se folosește în e-mailuri, data: URI, JSON și token-uri. Nu este criptare: oricine îl poate decodifica.',
+},
+      {
+  q: 'Funcționează cu diacritice și emoji?',
+  a: 'Da. Textul este convertit în UTF-8 înainte de codificare, deci ă, ș, ț, é și emoji revin exact.',
+},
+      {
+  q: 'Ce este Base64 sigur pentru adrese?',
+  a: 'O variantă care folosește - și _ în loc de + și /, fără completarea cu =, ca să poată sta într-o adresă web sau într-un JWT. Decodificatorul le acceptă pe amândouă.',
+},
+      {
+  q: 'Care e diferența dintre cele două moduri URL?',
+  a: 'Implicit se codifică fiecare caracter special, potrivit pentru o singură valoare, cum e un parametru. „Adresă întreagă” păstrează caracterele care dau structura unei adrese: : / ? & = și #.',
+},
+      { q: 'Datele mele sunt încărcate pe un server?', a: 'Nu. Totul se convertește în browserul tău.' },
+    ],
+  },
   seo: {
     home: {
       title: 'Unelte online gratuite – PDF, poze, OCR, QR și AI',
@@ -2622,6 +2686,10 @@ export default {
       'images-to-pdf': {
         title: 'JPG în PDF – transformă poze în PDF online gratis',
         description: 'Transformă poze JPG, PNG, HEIC și alte imagini într-un singur PDF. Reordonează paginile, alege A4, margini și orientare. Gratuit, fără watermark, fără upload.',
+      },
+      'base64-encoder': {
+        title: 'Base64 online – codifică și decodifică Base64 și URL, gratuit',
+        description: 'Codifică sau decodifică instant text Base64 și URL: UTF-8, Base64 pentru adrese, fișier în Base64 sau data URI. Gratuit, fără cont, nu se încarcă nimic.',
       },
       'word-counter': {
         title: 'Numărare cuvinte și caractere online – gratuit',
