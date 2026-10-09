@@ -184,13 +184,70 @@ export function subjectBounds(alpha, width, height) {
   return { x: left, y: top, width: right - left + 1, height: bottom - top + 1 };
 }
 
+export const DEFAULT_EFFECTS = {
+  shadow: { on: false, blur: 20, x: 0, y: 12, opacity: 40, color: '#000000' },
+  outline: { on: false, width: 12, color: '#ffffff' },
+};
+
+/** A canvas holding `color` wherever `alpha` is set. */
+function silhouette(alpha, width, height, color) {
+  const image = new ImageData(width, height);
+  for (let i = 0; i < alpha.length; i++) image.data[i * 4 + 3] = alpha[i];
+  const canvas = createCanvas(width, height);
+  const ctx = canvas.getContext('2d');
+  ctx.putImageData(image, 0, 0);
+  ctx.globalCompositeOperation = 'source-in';
+  ctx.fillStyle = color;
+  ctx.fillRect(0, 0, width, height);
+  return canvas;
+}
+
+/** Draws `image` over the whole canvas, cropped to fill it. */
+function drawCover(ctx, image, width, height) {
+  const k = Math.max(width / image.width, height / image.height);
+  const w = image.width * k;
+  const h = image.height * k;
+  ctx.drawImage(image, (width - w) / 2, (height - h) / 2, w, h);
+}
+
+function paintBackground(ctx, source, width, height, background, scale) {
+  if (background.type === 'color') {
+    ctx.fillStyle = background.color;
+    ctx.fillRect(0, 0, width, height);
+  } else if (background.type === 'gradient') {
+    const angle = (background.angle * Math.PI) / 180;
+    const dx = Math.sin(angle);
+    const dy = -Math.cos(angle);
+    const half = (Math.abs(dx) * width + Math.abs(dy) * height) / 2;
+    const gradient = ctx.createLinearGradient(
+      width / 2 - dx * half,
+      height / 2 - dy * half,
+      width / 2 + dx * half,
+      height / 2 + dy * half,
+    );
+    gradient.addColorStop(0, background.color);
+    gradient.addColorStop(1, background.color2);
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, width, height);
+  } else if (background.type === 'image' && background.image) {
+    drawCover(ctx, background.image, width, height);
+  } else if (background.type === 'blur') {
+    const sized = createCanvas(width, height);
+    sized.getContext('2d').drawImage(source, 0, 0, width, height);
+    const blurred = blurCanvas(sized, background.blur * scale);
+    ctx.drawImage(blurred, 0, 0);
+    release(sized, blurred);
+  }
+}
+
 /**
  * Subject cut out of `source` (a canvas at width x height) and drawn over the
- * chosen background.
+ * chosen background, with an optional sticker outline and drop shadow.
  *
- * @param {{ type: 'transparent' | 'color' | 'blur', color: string, blur: number }} background
+ * @param {{ type: 'transparent' | 'color' | 'gradient' | 'image' | 'blur', color: string, color2: string, angle: number, image: CanvasImageSource | null, blur: number }} background
+ * @param {typeof DEFAULT_EFFECTS} [effects]
  */
-export function compose(source, alpha, width, height, background, scale = 1) {
+export function compose(source, alpha, width, height, background, scale = 1, effects = DEFAULT_EFFECTS) {
   const cutout = createCanvas(width, height);
   const cutCtx = cutout.getContext('2d');
   cutCtx.drawImage(source, 0, 0);
@@ -201,19 +258,32 @@ export function compose(source, alpha, width, height, background, scale = 1) {
   }
   cutCtx.putImageData(image, 0, 0);
 
-  if (background.type === 'transparent') return cutout;
+  const { shadow, outline } = effects;
+  const plain = background.type === 'transparent' || (background.type === 'image' && !background.image);
+  if (plain && !shadow.on && !outline.on) return cutout;
 
   const out = createCanvas(width, height);
   const ctx = out.getContext('2d');
-  if (background.type === 'color') {
-    ctx.fillStyle = background.color;
-    ctx.fillRect(0, 0, width, height);
-  } else {
-    const sized = createCanvas(width, height);
-    sized.getContext('2d').drawImage(source, 0, 0, width, height);
-    const blurred = blurCanvas(sized, background.blur * scale);
-    ctx.drawImage(blurred, 0, 0);
-    release(sized, blurred);
+  paintBackground(ctx, source, width, height, background, scale);
+
+  // The shadow follows the outline when there is one, so a sticker casts its whole shape.
+  let shape = alpha;
+  let ring = null;
+  if (outline.on) {
+    shape = morph(alpha, width, height, Math.max(1, Math.round(outline.width * scale)), true);
+    ring = silhouette(shape, width, height, outline.color);
+  }
+  if (shadow.on) {
+    const dark = silhouette(shape, width, height, shadow.color);
+    const soft = blurCanvas(dark, shadow.blur * scale);
+    ctx.globalAlpha = shadow.opacity / 100;
+    ctx.drawImage(soft, shadow.x * scale, shadow.y * scale);
+    ctx.globalAlpha = 1;
+    release(dark, soft);
+  }
+  if (ring) {
+    ctx.drawImage(ring, 0, 0);
+    release(ring);
   }
   ctx.drawImage(cutout, 0, 0);
   release(cutout);
@@ -253,22 +323,35 @@ export async function supportedFormats() {
  * @param {object} job.edges
  * @param {{ keep: HTMLCanvasElement, drop: HTMLCanvasElement } | null} job.paint  Brush touch-ups.
  * @param {object} job.background
+ * @param {typeof DEFAULT_EFFECTS} job.effects
  * @param {keyof FORMATS} job.format
  * @param {number} job.quality            0-100, lossy formats only.
  * @param {number} job.size               Output scale in percent.
  * @param {boolean} job.crop
  * @returns {Promise<Blob>}
  */
-export async function exportImage({ source, mask, edges, paint, background, format, quality, size, crop }) {
+export async function exportImage({ source, mask, edges, paint, background, effects, format, quality, size, crop }) {
   const { width, height } = source;
   const alpha = applyPaint(refineAlpha(mask, width, height, edges), width, height, paint);
   const { mime, alpha: keepsAlpha } = FORMATS[format];
   // Formats without transparency get white rather than black behind the subject.
   const bg =
-    !keepsAlpha && background.type === 'transparent' ? { type: 'color', color: '#ffffff' } : background;
-  let canvas = compose(source, alpha, width, height, bg);
+    !keepsAlpha && (background.type === 'transparent' || (background.type === 'image' && !background.image))
+      ? { type: 'color', color: '#ffffff' }
+      : background;
+  let canvas = compose(source, alpha, width, height, bg, 1, effects);
 
   const bounds = crop ? subjectBounds(alpha, width, height) : null;
+  if (bounds && effects.outline.on) {
+    // Keep the outline inside the crop.
+    const pad = effects.outline.width;
+    const x = Math.max(0, bounds.x - pad);
+    const y = Math.max(0, bounds.y - pad);
+    bounds.width = Math.min(width - x, bounds.width + bounds.x - x + pad);
+    bounds.height = Math.min(height - y, bounds.height + bounds.y - y + pad);
+    bounds.x = x;
+    bounds.y = y;
+  }
   const region = bounds ?? { x: 0, y: 0, width, height };
   const scale = size / 100;
   const outWidth = Math.max(1, Math.round(region.width * scale));

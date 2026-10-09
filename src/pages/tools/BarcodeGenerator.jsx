@@ -7,7 +7,8 @@ import { tools } from '../../data/tools';
 import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
-import { TYPES, errorKey, errorText, hasGuards, hasText, loadBwip, renderCanvas, renderSvg, withDpi } from '../../tools/barcode';
+import { TYPES, errorKey, errorText, firstColumn, hasGuards, hasText, loadBwip, renderCanvas, renderSvg, withDpi } from '../../tools/barcode';
+import { readTextFile } from '../../tools/files';
 import { contrastRatio, luminance } from '../../tools/qr/render';
 
 const TOOL = tools.find((tool) => tool.id === 'barcode-generator');
@@ -92,6 +93,7 @@ export default function BarcodeGenerator() {
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState(null);
   const [ready, setReady] = useState(false);
+  const [skipHeader, setSkipHeader] = useState(false);
 
   useEffect(() => {
     loadBwip().then(() => setReady(true));
@@ -210,6 +212,12 @@ export default function BarcodeGenerator() {
     setTimeout(() => setNotice(null), 3000);
   }
 
+  async function loadList(file) {
+    if (!file) return;
+    const values = firstColumn(await readTextFile(file), skipHeader);
+    setValue(values.join('\n'));
+  }
+
   const good = lines.filter((_, i) => !batchErrors.some((e) => e.line === i + 1));
 
   async function downloadZip() {
@@ -308,6 +316,25 @@ export default function BarcodeGenerator() {
               <input type="checkbox" checked={batch} onChange={(e) => setBatch(e.target.checked)} />
               {s.content.batch}
             </label>
+            {batch && (
+              <div className="field">
+                <label htmlFor="bc-file">{s.content.file}</label>
+                <input
+                  id="bc-file"
+                  type="file"
+                  accept=".csv,.tsv,.txt,text/*"
+                  onChange={(event) => {
+                    loadList(event.target.files?.[0]);
+                    event.target.value = '';
+                  }}
+                />
+                <label className="check-field">
+                  <input type="checkbox" checked={skipHeader} onChange={(e) => setSkipHeader(e.target.checked)} />
+                  {s.content.skipHeader}
+                </label>
+                <small className="field-hint">{s.content.fileHint}</small>
+              </div>
+            )}
             {batch && (
               <p className="field-hint">
                 {s.content.batchCount.replace('{n}', lines.length).replace('{max}', MAX_BATCH)}

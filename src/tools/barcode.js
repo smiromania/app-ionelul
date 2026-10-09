@@ -162,3 +162,23 @@ export async function withDpi(blob, dpi) {
   }
   return blob;
 }
+
+/**
+ * First column of a CSV / TSV / text file, one value per line. Quoted cells
+ * (with "" escapes) are unwrapped; `skipHeader` drops the first row.
+ */
+export function firstColumn(text, skipHeader) {
+  const rows = [];
+  for (const line of text.split(/\r?\n/)) {
+    if (!line.trim()) continue;
+    let cell;
+    if (line.startsWith('"')) {
+      const match = line.match(/^"((?:[^"]|"")*)"/);
+      cell = match ? match[1].replace(/""/g, '"') : line;
+    } else {
+      cell = line.split(/[,;\t]/)[0];
+    }
+    rows.push(cell.trim());
+  }
+  return (skipHeader ? rows.slice(1) : rows).filter(Boolean);
+}

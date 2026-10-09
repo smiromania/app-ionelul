@@ -4342,6 +4342,11 @@ del.diff-del {
 .cp-code {
   max-height: 14rem;
 }
+.cp-gradient {
+  height: 8rem;
+  border-radius: 12px;
+  border: 1px solid var(--border, rgba(127, 127, 127, 0.3));
+}
 
 @media (max-width: 860px) {
   .diff-inputs {

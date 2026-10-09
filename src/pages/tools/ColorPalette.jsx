@@ -20,6 +20,28 @@ const WHITE = { r: 255, g: 255, b: 255, a: 1 };
 const BLACK = { r: 0, g: 0, b: 0, a: 1 };
 const EXPORTS = ['css', 'scss', 'tailwind', 'json', 'hex'];
 
+function gradientCss({ type, angle }, hexes) {
+  const stops = hexes.join(', ');
+  return type === 'radial' ? `radial-gradient(circle, ${stops})` : `linear-gradient(${angle}deg, ${stops})`;
+}
+
+/** The same gradient the CSS describes, painted on a canvas for the PNG download. */
+function paintGradient(ctx, { type, angle }, hexes, width, height) {
+  let fill;
+  if (type === 'radial') {
+    fill = ctx.createRadialGradient(width / 2, height / 2, 0, width / 2, height / 2, Math.hypot(width, height) / 2);
+  } else {
+    const a = (angle * Math.PI) / 180;
+    const dx = Math.sin(a);
+    const dy = -Math.cos(a);
+    const half = (Math.abs(dx) * width + Math.abs(dy) * height) / 2;
+    fill = ctx.createLinearGradient(width / 2 - dx * half, height / 2 - dy * half, width / 2 + dx * half, height / 2 + dy * half);
+  }
+  hexes.forEach((hex, i) => fill.addColorStop(hexes.length === 1 ? 0 : i / (hexes.length - 1), hex));
+  ctx.fillStyle = fill;
+  ctx.fillRect(0, 0, width, height);
+}
+
 function exportText(kind, colors) {
   const hexes = colors.map((c) => toHex(c.color));
   if (kind === 'css') return `:root {\n${hexes.map((h, i) => `  --color-${i + 1}: ${h};`).join('\n')}\n}\n`;
@@ -38,6 +60,7 @@ export default function ColorPalette() {
   const [count, setCount] = useState(6);
   const [sort, setSort] = useState('share');
   const [kind, setKind] = useState('css');
+  const [gradient, setGradient] = useState({ type: 'linear', angle: 135 });
   const [picked, setPicked] = useState(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
@@ -108,7 +131,16 @@ export default function ColorPalette() {
     canvas.toBlob((blob) => blob && saveBlob(blob, 'palette.png'), 'image/png');
   }
 
+  function downloadGradient() {
+    const canvas = document.createElement('canvas');
+    canvas.width = 1920;
+    canvas.height = 1080;
+    paintGradient(canvas.getContext('2d'), gradient, sorted.map((entry) => toHex(entry.color)), canvas.width, canvas.height);
+    canvas.toBlob((blob) => blob && saveBlob(blob, 'gradient.png'), 'image/png');
+  }
+
   const code = exportText(kind, sorted);
+  const gradientValue = gradientCss(gradient, sorted.map((entry) => toHex(entry.color)));
 
   return (
     <section className="tab-section tab-section--wide tool-page">
@@ -187,6 +219,46 @@ export default function ColorPalette() {
                 </button>
                 <button type="button" className="social-btn" onClick={downloadPng}>
                   <TbDownload aria-hidden="true" /> {s.downloadPng}
+                </button>
+              </div>
+            </div>
+            <div className="panel-group">
+              <h2 className="panel-group__title">{s.gradient.heading}</h2>
+              <div className="cp-gradient" style={{ background: gradientValue }} role="img" aria-label={s.gradient.heading} />
+              <div className="field-row field-row--tight">
+                <div className="field">
+                  <label htmlFor="cp-gradient-type">{s.gradient.type}</label>
+                  <select
+                    id="cp-gradient-type"
+                    value={gradient.type}
+                    onChange={(e) => setGradient((current) => ({ ...current, type: e.target.value }))}
+                  >
+                    {['linear', 'radial'].map((id) => (
+                      <option key={id} value={id}>
+                        {s.gradient[id]}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                {gradient.type === 'linear' && (
+                  <RangeField
+                    label={s.gradient.angle}
+                    value={gradient.angle}
+                    min={0}
+                    max={360}
+                    step={15}
+                    unit="°"
+                    onChange={(angle) => setGradient((current) => ({ ...current, angle }))}
+                  />
+                )}
+              </div>
+              <pre className="scan-raw cp-code">{`background: ${gradientValue};`}</pre>
+              <div className="tool-actions">
+                <button type="button" className="social-btn" onClick={() => copy(`background: ${gradientValue};`)}>
+                  <TbClipboardCopy aria-hidden="true" /> {t.textCommon.copy}
+                </button>
+                <button type="button" className="social-btn" onClick={downloadGradient}>
+                  <TbDownload aria-hidden="true" /> {s.gradient.download}
                 </button>
               </div>
             </div>
