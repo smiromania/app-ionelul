@@ -8,7 +8,7 @@ import { OEM, createWorker } from 'tesseract.js';
 const BASE = '/tesseract';
 
 /** Languages shipped in public/tesseract/lang (see scripts/copy-vendor-assets.js). */
-export const OCR_LANGUAGES = ['eng', 'ron', 'deu', 'fra', 'spa', 'ita', 'hun', 'por'];
+export const OCR_LANGUAGES = ['eng', 'ron', 'deu', 'fra', 'spa', 'ita', 'hun', 'por', 'nld', 'pol', 'ces', 'bul', 'ukr', 'tur'];
 
 /** Tesseract renders best at about 300 DPI; also the size words are mapped from. */
 export const OCR_DPI = 300;

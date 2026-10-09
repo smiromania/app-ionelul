@@ -31,7 +31,7 @@ const MODULES = join(ROOT, 'node_modules');
 const PUBLIC = join(ROOT, 'public');
 
 /** Keep in step with src/tools/pdf/ocr.js (OCR_LANGUAGES). */
-const OCR_LANGUAGES = ['eng', 'ron', 'deu', 'fra', 'spa', 'ita', 'hun', 'por'];
+const OCR_LANGUAGES = ['eng', 'ron', 'deu', 'fra', 'spa', 'ita', 'hun', 'por', 'nld', 'pol', 'ces', 'bul', 'ukr', 'tur'];
 
 async function copyPdfjs() {
   const src = join(MODULES, 'pdfjs-dist');

@@ -8,6 +8,8 @@
  * `scale`, so the small preview and the full-size export look the same.
  */
 
+import { blurCanvas } from '../image/blur';
+
 /** Width of an A4 page at 200 DPI: the reference size for `scale`. */
 export const REFERENCE_WIDTH = 1654;
 
@@ -105,10 +107,7 @@ function backgroundMap(canvas) {
   }
   sctx.putImageData(img, 0, 0);
 
-  const blurred = createCanvas(sw, sh);
-  const bctx = blurred.getContext('2d');
-  bctx.filter = 'blur(2px)';
-  bctx.drawImage(small, 0, 0);
+  const blurred = blurCanvas(small, 2);
 
   const full = createCanvas(width, height);
   const fctx = full.getContext('2d', { willReadFrequently: true });
@@ -181,11 +180,7 @@ export function renderScan(page, s, scale = page.width / REFERENCE_WIDTH) {
 
   // 3. Sharpening (unsharp mask).
   if (s.sharpen > 0) {
-    const blurred = createCanvas(width, height);
-    const bctx = blurred.getContext('2d', { willReadFrequently: true });
-    bctx.filter = `blur(${Math.max(0.6, 1.2 * scale)}px)`;
-    bctx.drawImage(work, 0, 0);
-    const b = bctx.getImageData(0, 0, width, height).data;
+    const b = blurCanvas(work, Math.max(0.6, 1.2 * scale)).getContext('2d').getImageData(0, 0, width, height).data;
     const amount = (s.sharpen / 100) * 1.6;
     for (let i = 0; i < d.length; i += 4) {
       for (let c = 0; c < 3; c++) d[i + c] += (d[i + c] - b[i + c]) * amount;
@@ -216,7 +211,7 @@ export function renderScan(page, s, scale = page.width / REFERENCE_WIDTH) {
   octx.fillStyle = s.tilt ? BED_COLOR : `rgb(${tint.join(',')})`;
   octx.fillRect(0, 0, width, height);
   octx.save();
-  if (s.softness > 0) octx.filter = `blur(${(s.softness / 100) * 1.4 * scale}px)`;
+  const soft = s.softness > 0 ? blurCanvas(work, (s.softness / 100) * 1.4 * scale) : work;
   if (s.tilt) {
     // Shrink just enough that the rotated page still fits, like a page lying
     // slightly askew on the glass with the bed visible around it.
@@ -227,9 +222,9 @@ export function renderScan(page, s, scale = page.width / REFERENCE_WIDTH) {
     octx.translate(width / 2, height / 2);
     octx.rotate(angle);
     octx.scale(fit * 0.985, fit * 0.985);
-    octx.drawImage(work, -width / 2, -height / 2);
+    octx.drawImage(soft, -width / 2, -height / 2);
   } else {
-    octx.drawImage(work, 0, 0);
+    octx.drawImage(soft, 0, 0);
   }
   octx.restore();
 

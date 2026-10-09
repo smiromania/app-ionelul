@@ -4,6 +4,8 @@
  * thread; the preview runs it at reduced size, the download at full size.
  */
 
+import { blurCanvas } from '../image/blur';
+
 export const DEFAULT_EDGES = { threshold: 50, softness: 100, grow: 0, feather: 0 };
 
 /** Alpha levels at or below this count as "background" for crop-to-subject. */
@@ -106,11 +108,7 @@ function blurAlpha(alpha, width, height, radius) {
   const src = createCanvas(width, height);
   src.getContext('2d').putImageData(image, 0, 0);
 
-  const dst = createCanvas(width, height);
-  const ctx = dst.getContext('2d');
-  ctx.filter = `blur(${radius}px)`;
-  ctx.drawImage(src, 0, 0);
-  const pixels = ctx.getImageData(0, 0, width, height).data;
+  const pixels = blurCanvas(src, radius).getContext('2d').getImageData(0, 0, width, height).data;
   const out = new Uint8ClampedArray(alpha.length);
   for (let i = 0; i < out.length; i++) out[i] = pixels[i * 4 + 3];
   return out;
@@ -173,11 +171,9 @@ export function compose(source, alpha, width, height, background, scale = 1) {
     ctx.fillStyle = background.color;
     ctx.fillRect(0, 0, width, height);
   } else {
-    // Overscan slightly so the blur doesn't pull transparent edges inwards.
-    const radius = background.blur * scale;
-    ctx.filter = `blur(${radius}px)`;
-    ctx.drawImage(source, -radius, -radius, width + 2 * radius, height + 2 * radius);
-    ctx.filter = 'none';
+    const sized = createCanvas(width, height);
+    sized.getContext('2d').drawImage(source, 0, 0, width, height);
+    ctx.drawImage(blurCanvas(sized, background.blur * scale), 0, 0);
   }
   ctx.drawImage(cutout, 0, 0);
   return out;

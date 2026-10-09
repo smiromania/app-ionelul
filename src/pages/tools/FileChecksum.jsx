@@ -5,6 +5,7 @@ import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
 import { tools } from '../../data/tools';
 import useSeo from '../../hooks/useSeo';
+import { intlLocale } from '../../i18n/locales';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
 import { ALGORITHMS, LENGTH_HINT, hashBlob, isChecksumFile, parseChecksumFile } from '../../tools/checksum';
@@ -17,7 +18,7 @@ const SUM_NAMES = { md5: 'MD5SUMS', sha1: 'SHA1SUMS', sha256: 'SHA256SUMS', sha3
 let nextId = 1;
 
 function formatBytes(bytes, locale) {
-  const nf = new Intl.NumberFormat(locale === 'ro' ? 'ro-RO' : 'en-GB', { maximumFractionDigits: 1 });
+  const nf = new Intl.NumberFormat(intlLocale(locale), { maximumFractionDigits: 1 });
   const units = ['B', 'KB', 'MB', 'GB', 'TB'];
   let i = 0;
   let v = bytes;

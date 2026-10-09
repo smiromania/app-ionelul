@@ -29,11 +29,22 @@ export const pages = {
   ...Object.fromEntries(tools.filter((tool) => tool.version).map((tool) => [tool.path, tool.id])),
 };
 
-/** Title + description for a page in one locale. */
+const liveTools = tools.filter((tool) => tool.version);
+
+/**
+ * Title + description for a page in one locale. The home page and tools use
+ * the search-focused copy in `messages.seo` (phrased like what people type
+ * into Google, ~60-char titles, ~155-char descriptions); the brand is left out
+ * of tool titles because Google shows the site name above every result.
+ */
 export function pageMeta(locale, key) {
   const t = messages[locale];
+  if (key === 'home') {
+    const { title, description } = t.seo.home;
+    return { title, description: description.replace('{n}', liveTools.length) };
+  }
+  if (t.seo.tools[key]) return t.seo.tools[key];
   if (t.meta[key]) return t.meta[key];
-  // Tool pages reuse their catalogue copy rather than a second set of strings.
   const tool = t.tools[key];
   return { title: `${tool.name} | ${SITE_NAME}`, description: tool.description };
 }
@@ -63,32 +74,110 @@ export const prerenderedRoutes = LOCALES.flatMap((locale) =>
   })),
 );
 
+export const OG_IMAGE = 'https://ionelul.com/og-image.png';
+
+/** schema.org application category per catalogue category. */
+const APP_CATEGORY = {
+  image: 'MultimediaApplication',
+  document: 'BusinessApplication',
+  text: 'UtilitiesApplication',
+  audio: 'MultimediaApplication',
+  utility: 'UtilitiesApplication',
+};
+const DESIGN_TOOLS = ['color-converter', 'contrast-checker', 'color-palette'];
+const SECURITY_TOOLS = ['password-generator', 'file-checksum'];
+
 /**
- * Per-page structured data. Tool pages declare themselves as a free
- * WebApplication so search results can show them as an app, not an article.
+ * Per-page structured data:
+ *  - tools: a free WebApplication, its FAQ (the questions shown on the page)
+ *    and a breadcrumb back to the home page;
+ *  - home: the list of every tool.
  */
 export function pageJsonLd(locale, key) {
-  const tool = tools.find((item) => item.id === key);
+  const t = messages[locale];
+  const homeUrl = canonicalUrl(localizePath(locale, '/'));
+
+  if (key === 'home') {
+    const { title, description } = pageMeta(locale, 'home');
+    return {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'CollectionPage',
+          '@id': `${homeUrl}#page`,
+          url: homeUrl,
+          name: title,
+          description,
+          inLanguage: LOCALE_INFO[locale].htmlLang,
+          isPartOf: { '@id': `${SITE_URL}/#website` },
+          mainEntity: { '@id': `${homeUrl}#tools` },
+        },
+        {
+          '@type': 'ItemList',
+          '@id': `${homeUrl}#tools`,
+          numberOfItems: liveTools.length,
+          itemListElement: liveTools.map((tool, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            url: canonicalUrl(localizePath(locale, tool.path)),
+            name: t.tools[tool.id].name,
+          })),
+        },
+      ],
+    };
+  }
+
+  const tool = liveTools.find((item) => item.id === key);
   if (!tool) return undefined;
-  const { name, description } = messages[locale].tools[key];
+  const { name } = t.tools[key];
+  const { description } = pageMeta(locale, key);
+  const copy = t[tool.copy] ?? {};
   const url = canonicalUrl(localizePath(locale, tool.path));
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'WebApplication',
-    '@id': `${url}#app`,
-    name,
-    description,
-    url,
-    applicationCategory: 'MultimediaApplication',
-    operatingSystem: 'Any',
-    browserRequirements: 'Requires a modern browser with JavaScript enabled',
-    softwareVersion: tool.version,
-    inLanguage: LOCALE_INFO[locale].htmlLang,
-    isAccessibleForFree: true,
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
-    author: { '@id': `${MAIN_SITE_URL}/#person` },
-    isPartOf: { '@id': `${SITE_URL}/#website` },
-  };
+  const graph = [
+    {
+      '@type': 'WebApplication',
+      '@id': `${url}#app`,
+      name,
+      description,
+      url,
+      image: OG_IMAGE,
+      applicationCategory: DESIGN_TOOLS.includes(key)
+        ? 'DesignApplication'
+        : SECURITY_TOOLS.includes(key)
+          ? 'SecurityApplication'
+          : APP_CATEGORY[tool.category],
+      operatingSystem: 'Any',
+      browserRequirements: 'Requires a modern browser with JavaScript enabled',
+      softwareVersion: tool.version,
+      inLanguage: LOCALE_INFO[locale].htmlLang,
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+      ...(copy.how ? { featureList: copy.how.map((step) => `${step.title}: ${step.text}`) } : {}),
+      author: { '@id': `${MAIN_SITE_URL}/#person` },
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${url}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: t.seo.breadcrumbHome, item: homeUrl },
+        { '@type': 'ListItem', position: 2, name, item: url },
+      ],
+    },
+  ];
+  if (copy.faq?.length) {
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${url}#faq`,
+      inLanguage: LOCALE_INFO[locale].htmlLang,
+      mainEntity: copy.faq.map(({ q, a }) => ({
+        '@type': 'Question',
+        name: q,
+        acceptedAnswer: { '@type': 'Answer', text: a },
+      })),
+    });
+  }
+  return { '@context': 'https://schema.org', '@graph': graph };
 }
 
 /**
@@ -104,7 +193,7 @@ export function siteJsonLd(locale) {
         '@id': `${SITE_URL}/#website`,
         url: canonicalUrl(localizePath(locale, '/')),
         name: SITE_NAME,
-        description: messages[locale].meta.home.description,
+        description: pageMeta(locale, 'home').description,
         inLanguage: LOCALE_INFO[locale].htmlLang,
         publisher: { '@id': `${MAIN_SITE_URL}/#person` },
       },

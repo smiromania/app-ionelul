@@ -8,6 +8,8 @@ import {
   TbFingerprint,
   TbLanguage,
   TbLetterCase,
+  TbMicrophone2,
+  TbZoomInArea,
   TbPalette,
   TbPassword,
   TbTallymarks,
@@ -51,6 +53,8 @@ const ICONS = {
   'color-converter': TbColorSwatch,
   'contrast-checker': TbContrast2,
   'color-palette': TbPalette,
+  'image-upscaler': TbZoomInArea,
+  'speech-to-text': TbMicrophone2,
 };
 
 export default function ToolIcon({ id, ...props }) {

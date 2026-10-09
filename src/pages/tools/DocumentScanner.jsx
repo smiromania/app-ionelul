@@ -16,6 +16,7 @@ import {
 import Dropzone from '../../components/tool/Dropzone';
 import RangeField from '../../components/tool/RangeField';
 import ToolHeader from '../../components/tool/ToolHeader';
+import RelatedTools from '../../components/RelatedTools';
 import useImageFiles, { IMAGE_ACCEPT } from '../../components/tool/useImageFiles';
 import { tools } from '../../data/tools';
 import useSeo from '../../hooks/useSeo';
@@ -681,6 +682,8 @@ export default function DocumentScanner() {
           ))}
         </ol>
       </section>
+
+      <RelatedTools id={TOOL.id} placement="inline" />
 
       <section className="tool-info" aria-labelledby="faq-heading">
         <h2 id="faq-heading" className="section-heading">

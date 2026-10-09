@@ -4,6 +4,7 @@ import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
 import { tools } from '../../data/tools';
 import useSeo from '../../hooks/useSeo';
+import { intlLocale } from '../../i18n/locales';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
 import { LIMITS, smsInfo, textStats } from '../../tools/text/stats';
@@ -27,7 +28,7 @@ export default function WordCounter() {
   const deferred = useDeferredValue(text);
   const stats = useMemo(() => textStats(deferred), [deferred]);
   const sms = useMemo(() => smsInfo(deferred), [deferred]);
-  const nf = new Intl.NumberFormat(locale === 'ro' ? 'ro-RO' : 'en-GB', { maximumFractionDigits: 1 });
+  const nf = new Intl.NumberFormat(intlLocale(locale), { maximumFractionDigits: 1 });
 
   const main = [
     ['words', stats.words],

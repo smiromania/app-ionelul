@@ -4,11 +4,11 @@ import ToolCard from '../components/ToolCard';
 import { CATEGORIES, tools } from '../data/tools';
 import useSeo from '../hooks/useSeo';
 import useI18n from '../i18n/useI18n';
-import { pageMeta } from '../seo/siteMeta';
+import { pageJsonLd, pageMeta } from '../seo/siteMeta';
 
 export default function Home() {
   const { locale, t, to } = useI18n();
-  useSeo({ locale, ...pageMeta(locale, 'home'), basePath: '/' });
+  useSeo({ locale, ...pageMeta(locale, 'home'), basePath: '/', jsonLd: pageJsonLd(locale, 'home') });
 
   return (
     <section className="tab-section tab-section--wide">
