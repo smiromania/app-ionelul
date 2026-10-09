@@ -34,6 +34,7 @@ export const TOOL_PAGES = {
   'video-compressor': () => import('./VideoCompressor.jsx'),
   'video-to-audio': () => import('./VideoToAudio.jsx'),
   'office-to-pdf': () => import('./OfficeToPdf.jsx'),
+  'pdf-to-excel': () => import('./PdfToExcel.jsx'),
   'word-counter': () => import('./WordCounter.jsx'),
   'case-converter': () => import('./CaseConverter.jsx'),
   'text-diff': () => import('./TextDiff.jsx'),
