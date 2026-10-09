@@ -131,6 +131,10 @@ export default {
       name: 'Invoice Maker',
       description: 'Make a clean PDF invoice, proforma or quote with VAT, your logo and bank details.',
     },
+    'voice-recorder': {
+      name: 'Voice Recorder',
+      description: 'Record your voice from the microphone and download it as audio or WAV. Runs in your browser.',
+    },
     'word-counter': {
       name: 'Word & Character Counter',
       description: 'Count words, characters, sentences and reading time, with keyword density and SEO/SMS limits.',
@@ -2276,6 +2280,39 @@ export default {
       { q: 'Are the amounts rounded correctly?', a: 'Each line is rounded to two decimals, and VAT is calculated once per rate on the total of its lines.' },
     ],
   },
+  voiceRecorder: {
+    lead: 'Record your voice with your microphone, with pause, a live level meter and noise suppression. Play the recording back and download it. The audio never leaves your device.',
+    start: 'Start recording',
+    again: 'Record again',
+    stop: 'Stop',
+    pause: 'Pause',
+    resume: 'Resume',
+    paused: 'Paused',
+    discard: 'Discard',
+    options: 'Microphone',
+    filters: { echoCancellation: 'Echo cancellation', noiseSuppression: 'Noise suppression', autoGainControl: 'Automatic volume' },
+    unsupported: 'This browser cannot record audio.',
+    errors: {
+      denied: 'Microphone access was blocked. Allow it in the browser’s address bar and try again.',
+      missing: 'No microphone was found.',
+      recorder: 'Recording failed. Try again.',
+      convert: 'The recording could not be converted to WAV.',
+    },
+    download: 'Download {format}',
+    downloadWav: 'Download WAV',
+    converting: 'Converting...',
+    privacy: 'The recording stays on your device.',
+    how: [
+      { title: 'Allow the microphone', text: 'Press Start recording and allow microphone access when the browser asks.' },
+      { title: 'Record', text: 'Watch the level bar to check your volume. Pause and resume as you need, then press Stop.' },
+      { title: 'Listen and download', text: 'Play the recording back and download it as it was recorded, or as a WAV file.' },
+    ],
+    faq: [
+      { q: 'Which format is the recording?', a: 'The browser chooses: WebM or Ogg with Opus on Chrome, Edge and Firefox, and MP4 audio on Safari. WAV works everywhere and is larger.' },
+      { q: 'Is there a time limit?', a: 'No fixed limit. The recording is kept in memory, so very long recordings need a lot of it.' },
+      { q: 'Is my voice uploaded?', a: 'No. Recording and conversion happen in your browser.' },
+    ],
+  },
   seo: {
     home: {
       title: 'Free Online Tools – PDF, Image, OCR, QR & AI, No Upload',
@@ -2339,6 +2376,10 @@ export default {
       'invoice-maker': {
         title: 'Free Invoice Generator – Make a PDF Invoice Online',
         description: 'Create a professional PDF invoice, proforma or quote with VAT breakdown, logo and IBAN. Free, no sign-up, no watermark. Your data never leaves your browser.',
+      },
+      'voice-recorder': {
+        title: 'Online Voice Recorder – Record Audio Free, No Upload',
+        description: 'Record your voice with your microphone, play it back and download it as WebM, MP4 audio or WAV. Free online voice recorder with noise suppression. No sign-up, nothing uploaded.',
       },
       'ocr': {
         title: 'Image to Text Converter (OCR) – Free Online',

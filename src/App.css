@@ -4715,3 +4715,34 @@ del.diff-del {
   border-radius: 10px;
   background: #fff;
 }
+
+.vr-card {
+  display: grid;
+  gap: 1rem;
+  max-width: 34rem;
+}
+.vr-clock {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 3rem;
+  font-variant-numeric: tabular-nums;
+}
+.vr-meter {
+  height: 0.6rem;
+  border-radius: 999px;
+  background: rgba(127, 127, 127, 0.25);
+  overflow: hidden;
+}
+.vr-meter span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--accent, #77c800);
+  transition: width 60ms linear;
+}
+.vr-audio {
+  width: 100%;
+}
+.vr-result {
+  display: grid;
+  gap: 0.75rem;
+}

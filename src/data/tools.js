@@ -39,6 +39,7 @@ export const tools = [
   { id: 'text-diff', category: 'text', path: '/text-diff', version: '1.0.0', copy: 'textDiff' },
   { id: 'romanian-diacritics', category: 'text', path: '/romanian-diacritics', version: '1.0.0', copy: 'diacritics' },
   { id: 'speech-to-text', category: 'audio', path: '/speech-to-text', version: '1.0.0', copy: 'speech' },
+  { id: 'voice-recorder', category: 'audio', path: '/voice-recorder', version: '1.0.0', copy: 'voiceRecorder' },
   { id: 'qr-generator', category: 'utility', path: '/qr-generator', version: '1.0.0', copy: 'qr' },
   { id: 'qr-scanner', category: 'utility', path: '/qr-scanner', version: '1.0.0', copy: 'codeScanner' },
   { id: 'barcode-generator', category: 'utility', path: '/barcode-generator', version: '1.1.0', copy: 'barcode' },

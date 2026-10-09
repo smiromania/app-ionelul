@@ -129,6 +129,10 @@ export default {
       name: 'Generator de facturi',
       description: 'Fă o factură, proformă sau ofertă PDF curată, cu TVA, logo și date bancare.',
     },
+    'voice-recorder': {
+      name: 'Înregistrare voce',
+      description: 'Înregistrează-ți vocea cu microfonul și descarcă-o ca audio sau WAV. Rulează în browser.',
+    },
     'word-counter': {
       name: 'Numărător de cuvinte și caractere',
       description: 'Numără cuvinte, caractere, propoziții și timpul de citire, cu densitatea cuvintelor cheie și limite SEO/SMS.',
@@ -2274,6 +2278,39 @@ export default {
       { q: 'Sumele sunt rotunjite corect?', a: 'Fiecare rând se rotunjește la două zecimale, iar TVA se calculează o singură dată pe cotă, pe totalul rândurilor ei.' },
     ],
   },
+  voiceRecorder: {
+    lead: 'Înregistrează-ți vocea cu microfonul, cu pauză, indicator de nivel în timp real și reducere de zgomot. Ascultă înregistrarea și descarcă fișierul. Sunetul nu părăsește dispozitivul tău.',
+    start: 'Începe înregistrarea',
+    again: 'Înregistrează din nou',
+    stop: 'Oprește',
+    pause: 'Pauză',
+    resume: 'Continuă',
+    paused: 'În pauză',
+    discard: 'Renunță',
+    options: 'Microfon',
+    filters: { echoCancellation: 'Anulare ecou', noiseSuppression: 'Reducere de zgomot', autoGainControl: 'Volum automat' },
+    unsupported: 'Acest browser nu poate înregistra sunet.',
+    errors: {
+      denied: 'Accesul la microfon a fost blocat. Permite-l din bara de adrese a browserului și încearcă din nou.',
+      missing: 'Nu a fost găsit niciun microfon.',
+      recorder: 'Înregistrarea a eșuat. Încearcă din nou.',
+      convert: 'Înregistrarea nu a putut fi convertită în WAV.',
+    },
+    download: 'Descarcă {format}',
+    downloadWav: 'Descarcă WAV',
+    converting: 'Se convertește...',
+    privacy: 'Înregistrarea rămâne pe dispozitivul tău.',
+    how: [
+      { title: 'Permite microfonul', text: 'Apasă Începe înregistrarea și permite accesul la microfon când browserul întreabă.' },
+      { title: 'Înregistrează', text: 'Urmărește bara de nivel ca să verifici volumul. Pune pauză și continuă cum ai nevoie, apoi apasă Oprește.' },
+      { title: 'Ascultă și descarcă', text: 'Ascultă înregistrarea și descarcă fișierul așa cum a fost înregistrat sau ca WAV.' },
+    ],
+    faq: [
+      { q: 'În ce format este înregistrarea?', a: 'Alege browserul: WebM sau Ogg cu Opus în Chrome, Edge și Firefox, și audio MP4 în Safari. WAV merge peste tot și este mai mare.' },
+      { q: 'Există o limită de timp?', a: 'Nu există o limită fixă. Înregistrarea se ține în memorie, deci cele foarte lungi cer multă memorie.' },
+      { q: 'Vocea mea este încărcată pe un server?', a: 'Nu. Înregistrarea și conversia se fac în browserul tău.' },
+    ],
+  },
   seo: {
     home: {
       title: 'Unelte online gratuite – PDF, poze, OCR, QR și AI',
@@ -2337,6 +2374,10 @@ export default {
       'invoice-maker': {
         title: 'Generator de facturi gratuit – factură PDF online',
         description: 'Creează o factură, proformă sau ofertă PDF profesională, cu detaliere TVA, logo și IBAN. Gratuit, fără cont, fără filigran. Datele tale nu părăsesc browserul.',
+      },
+      'voice-recorder': {
+        title: 'Reportofon online – înregistrează voce gratuit, fără încărcare',
+        description: 'Înregistrează-ți vocea cu microfonul, ascultă-o și descarcă-o ca WebM, audio MP4 sau WAV. Reportofon online gratuit, cu reducere de zgomot. Fără cont, nimic nu se încarcă pe server.',
       },
       'ocr': {
         title: 'OCR online gratis – extrage text din poză',

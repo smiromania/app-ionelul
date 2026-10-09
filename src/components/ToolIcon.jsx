@@ -61,6 +61,7 @@ const ICONS = {
   'color-palette': TbPalette,
   'image-upscaler': TbZoomInArea,
   'speech-to-text': TbMicrophone2,
+  'voice-recorder': TbMicrophone2,
   'invoice-maker': TbReceipt2,
   'gif-maker': TbMovie,
   'collage-maker': TbLayoutGrid,
