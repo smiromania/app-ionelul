@@ -24,6 +24,7 @@ const ALSO = {
   'text-on-image': ['photo-editor', 'image-watermark', 'image-resizer'],
   'collage-maker': ['photo-editor', 'image-resizer', 'image-compressor'],
   'gif-maker': ['image-resizer', 'image-compressor', 'collage-maker'],
+  'invoice-maker': ['e-factura', 'pdf-tools', 'qr-generator'],
 };
 const MAX = 4;
 

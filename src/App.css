@@ -4663,3 +4663,55 @@ del.diff-del {
   max-width: 100%;
   border-radius: 10px;
 }
+
+.inv-item {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border, rgba(127, 127, 127, 0.25));
+}
+.inv-item__sum {
+  display: grid;
+  align-content: end;
+  min-width: 5rem;
+  text-align: right;
+}
+.inv-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+.inv-logo img {
+  max-height: 3rem;
+  max-width: 9rem;
+}
+.inv-totals {
+  margin: 0 0 0.75rem;
+  display: grid;
+  gap: 0.35rem;
+}
+.inv-totals div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.inv-totals dt {
+  opacity: 0.75;
+}
+.inv-totals dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.inv-totals__grand {
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border, rgba(127, 127, 127, 0.35));
+  font-weight: 700;
+}
+.inv-preview {
+  width: 100%;
+  height: 28rem;
+  border: 1px solid var(--border, rgba(127, 127, 127, 0.3));
+  border-radius: 10px;
+  background: #fff;
+}
