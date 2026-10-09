@@ -2580,32 +2580,14 @@ export default {
     privacy: 'Your text and files stay in your browser.',
     how: [
       { title: 'Pick a format and a direction', text: 'Choose Base64 or URL, then Encode or Decode.' },
-      {
-  title: 'Paste, type or open a file',
-  text: 'The result updates as you type. For Base64 you can also encode a whole file.',
-},
-      {
-  title: 'Copy or download',
-  text: 'Copy the result, download it as a .txt, or download decoded Base64 as a file.',
-},
+      { title: 'Paste, type or open a file', text: 'The result updates as you type. For Base64 you can also encode a whole file.' },
+      { title: 'Copy or download', text: 'Copy the result, download it as a .txt, or download decoded Base64 as a file.' },
     ],
     faq: [
-      {
-  q: 'What is Base64?',
-  a: 'A way to write any data, such as an image or a file, using only 64 safe text characters. It is used in emails, data: URIs, JSON and tokens. It is not encryption: anyone can decode it.',
-},
-      {
-  q: 'Does it work with accents and emoji?',
-  a: 'Yes. Text is converted as UTF-8 before encoding, so ă, é, ß and emoji decode back exactly.',
-},
-      {
-  q: 'What is URL-safe Base64?',
-  a: 'A variant that uses - and _ instead of + and /, and drops the = padding, so it can sit in a web address or a JWT. The decoder accepts both kinds.',
-},
-      {
-  q: 'What is the difference between the two URL modes?',
-  a: 'The default encodes every special character, which is right for a single value such as a query parameter. “Whole address” keeps the characters that give an address its structure, like : / ? & = and #.',
-},
+      { q: 'What is Base64?', a: 'A way to write any data, such as an image or a file, using only 64 safe text characters. It is used in emails, data: URIs, JSON and tokens. It is not encryption: anyone can decode it.' },
+      { q: 'Does it work with accents and emoji?', a: 'Yes. Text is converted as UTF-8 before encoding, so ă, é, ß and emoji decode back exactly.' },
+      { q: 'What is URL-safe Base64?', a: 'A variant that uses - and _ instead of + and /, and drops the = padding, so it can sit in a web address or a JWT. The decoder accepts both kinds.' },
+      { q: 'What is the difference between the two URL modes?', a: 'The default encodes every special character, which is right for a single value such as a query parameter. “Whole address” keeps the characters that give an address its structure, like : / ? & = and #.' },
       { q: 'Is my data uploaded?', a: 'No. Everything is converted in your browser.' },
     ],
   },
@@ -2666,25 +2648,13 @@ export default {
     privacy: 'Your text stays in your browser.',
     how: [
       { title: 'Write the expression', text: 'Type a pattern and pick the flags, or start from a common pattern.' },
-      {
-  title: 'Paste your text',
-  text: 'Every match is highlighted at once, and the list below shows each group.',
-},
+      { title: 'Paste your text', text: 'Every match is highlighted at once, and the list below shows each group.' },
       { title: 'Replace if you need to', text: 'Turn on Replace and use $1 or $<name> to rearrange the matches.' },
     ],
     faq: [
-      {
-  q: 'Which regex flavour is this?',
-  a: 'JavaScript (ECMAScript), the same engine your browser and Node.js use. Most syntax matches other languages, but some features differ, for example lookbehind in older engines or PCRE-only tokens.',
-},
-      {
-  q: 'What do the flags mean?',
-  a: 'g finds every match, i ignores case, m makes ^ and $ match at each line, s lets the dot match a new line, u turns on full Unicode, y matches only at the current position, and d adds the position of each group.',
-},
-      {
-  q: 'Why does it say a pattern takes too long?',
-  a: 'Some patterns, such as nested repeats like (a+)+, can take exponential time on certain text. The tester stops after a moment so the page stays responsive. Make the pattern more specific.',
-},
+      { q: 'Which regex flavour is this?', a: 'JavaScript (ECMAScript), the same engine your browser and Node.js use. Most syntax matches other languages, but some features differ, for example lookbehind in older engines or PCRE-only tokens.' },
+      { q: 'What do the flags mean?', a: 'g finds every match, i ignores case, m makes ^ and $ match at each line, s lets the dot match a new line, u turns on full Unicode, y matches only at the current position, and d adds the position of each group.' },
+      { q: 'Why does it say a pattern takes too long?', a: 'Some patterns, such as nested repeats like (a+)+, can take exponential time on certain text. The tester stops after a moment so the page stays responsive. Make the pattern more specific.' },
       { q: 'Is my text uploaded?', a: 'No. The matching runs in your browser.' },
     ],
   },
@@ -2717,29 +2687,14 @@ export default {
     privacy: 'Nothing is sent anywhere. The UUIDs are made in your browser.',
     how: [
       { title: 'Pick a version', text: 'Choose v4 for random IDs, or v7 for IDs that sort by creation time.' },
-      {
-  title: 'Set the format',
-  text: 'Choose how many you need, and whether to use uppercase, hyphens or braces.',
-},
+      { title: 'Set the format', text: 'Choose how many you need, and whether to use uppercase, hyphens or braces.' },
       { title: 'Copy or download', text: 'Copy the list or save it as a text file, one UUID per line.' },
     ],
     faq: [
-      {
-  q: 'What is a UUID?',
-  a: 'A 128-bit identifier written as 32 hexadecimal digits, like 550e8400-e29b-41d4-a716-446655440000. It is made so that two systems can create IDs on their own without clashing.',
-},
-      {
-  q: 'Which version should I use?',
-  a: 'Use v4 when you just need a unique random ID. Use v7 for database keys: it begins with the time, so rows stay in order and indexes stay fast.',
-},
-      {
-  q: 'Can two UUIDs be the same?',
-  a: 'In practice no. A v4 UUID has 122 random bits, so the chance of a repeat is far smaller than most other risks in a system.',
-},
-      {
-  q: 'Are the UUIDs safe to use as secrets?',
-  a: 'They come from a secure random generator, but a UUID is an identifier, not a password. Do not use it as the only protection for private data.',
-},
+      { q: 'What is a UUID?', a: 'A 128-bit identifier written as 32 hexadecimal digits, like 550e8400-e29b-41d4-a716-446655440000. It is made so that two systems can create IDs on their own without clashing.' },
+      { q: 'Which version should I use?', a: 'Use v4 when you just need a unique random ID. Use v7 for database keys: it begins with the time, so rows stay in order and indexes stay fast.' },
+      { q: 'Can two UUIDs be the same?', a: 'In practice no. A v4 UUID has 122 random bits, so the chance of a repeat is far smaller than most other risks in a system.' },
+      { q: 'Are the UUIDs safe to use as secrets?', a: 'They come from a secure random generator, but a UUID is an identifier, not a password. Do not use it as the only protection for private data.' },
       { q: 'Are they made on a server?', a: 'No. They are generated in your browser and never uploaded.' },
     ],
   },
@@ -2758,28 +2713,13 @@ export default {
     privacy: 'The text is made in your browser.',
     how: [
       { title: 'Choose the length', text: 'Pick paragraphs, sentences or words, and how many.' },
-      {
-  title: 'Set the options',
-  text: 'Keep the classic opening or turn it off, and add <p> tags if you need HTML.',
-},
-      {
-  title: 'Copy or download',
-  text: 'Copy the text into your design or save it as a file. Press Generate for a new version.',
-},
+      { title: 'Set the options', text: 'Keep the classic opening or turn it off, and add <p> tags if you need HTML.' },
+      { title: 'Copy or download', text: 'Copy the text into your design or save it as a file. Press Generate for a new version.' },
     ],
     faq: [
-      {
-  q: 'What is Lorem ipsum?',
-  a: 'Scrambled Latin text used for centuries to show how a layout looks without distracting readers with real words. It is based on a work by Cicero from 45 BC.',
-},
-      {
-  q: 'Why use placeholder text?',
-  a: 'Real text pulls attention to the words. Dummy text lets you judge fonts, spacing and layout on their own.',
-},
-      {
-  q: 'Is the text the same every time?',
-  a: 'No. Each press of Generate mixes the words again. Only the optional classic opening stays fixed.',
-},
+      { q: 'What is Lorem ipsum?', a: 'Scrambled Latin text used for centuries to show how a layout looks without distracting readers with real words. It is based on a work by Cicero from 45 BC.' },
+      { q: 'Why use placeholder text?', a: 'Real text pulls attention to the words. Dummy text lets you judge fonts, spacing and layout on their own.' },
+      { q: 'Is the text the same every time?', a: 'No. Each press of Generate mixes the words again. Only the optional classic opening stays fixed.' },
       { q: 'Is anything uploaded?', a: 'No. The text is created in your browser.' },
     ],
   },
@@ -2821,32 +2761,14 @@ export default {
     sample: '# Hello, Markdown\n\nWrite on the left, read on the right. You can use **bold**, _italic_, ~~strikethrough~~ and `inline code`.\n\n## A list\n\n- First item\n- Second item\n- [x] A finished task\n\n## A table\n\n| Name | Role |\n| --- | --- |\n| Ana | Writer |\n| Ion | Editor |\n\n> A quote looks like this.\n\n[A link](https://example.com)\n',
     how: [
       { title: 'Write or open a file', text: 'Type Markdown in the left pane, or open a .md or .txt file.' },
-      {
-  title: 'Format with the toolbar',
-  text: 'Select text and use the buttons, or type the Markdown yourself. The preview updates at once.',
-},
-      {
-  title: 'Copy or download',
-  text: 'Copy the Markdown or the HTML, or download a .md file or a ready HTML page.',
-},
+      { title: 'Format with the toolbar', text: 'Select text and use the buttons, or type the Markdown yourself. The preview updates at once.' },
+      { title: 'Copy or download', text: 'Copy the Markdown or the HTML, or download a .md file or a ready HTML page.' },
     ],
     faq: [
-      {
-  q: 'What is Markdown?',
-  a: 'A simple way to format text using plain characters, such as # for a heading and ** for bold. It is used in README files, documentation, notes and many websites.',
-},
-      {
-  q: 'Which Markdown does it support?',
-  a: 'CommonMark plus the GitHub extras: tables, task lists, strikethrough and fenced code blocks.',
-},
-      {
-  q: 'Is the preview safe?',
-  a: 'Yes. The HTML is cleaned before it is shown, so scripts and unsafe attributes are removed. Links open in a new tab.',
-},
-      {
-  q: 'Is my text saved?',
-  a: 'Your draft is kept in this browser so a refresh does not lose it. It is never sent to a server, and clearing the browser data removes it.',
-},
+      { q: 'What is Markdown?', a: 'A simple way to format text using plain characters, such as # for a heading and ** for bold. It is used in README files, documentation, notes and many websites.' },
+      { q: 'Which Markdown does it support?', a: 'CommonMark plus the GitHub extras: tables, task lists, strikethrough and fenced code blocks.' },
+      { q: 'Is the preview safe?', a: 'Yes. The HTML is cleaned before it is shown, so scripts and unsafe attributes are removed. Links open in a new tab.' },
+      { q: 'Is my text saved?', a: 'Your draft is kept in this browser so a refresh does not lose it. It is never sent to a server, and clearing the browser data removes it.' },
     ],
   },
   timestamp: {
@@ -2882,36 +2804,15 @@ export default {
     copied: 'Copied.',
     privacy: 'Everything is worked out in your browser.',
     how: [
-      {
-  title: 'Paste a timestamp',
-  text: 'Paste a Unix timestamp. Seconds, milliseconds, microseconds and nanoseconds are detected by their length.',
-},
-      {
-  title: 'Pick a time zone',
-  text: 'Choose the zone to read the date in, or the zone of the time you are converting.',
-},
-      {
-  title: 'Copy what you need',
-  text: 'Copy any value, or use the Time zones tab to see one moment in many cities.',
-},
+      { title: 'Paste a timestamp', text: 'Paste a Unix timestamp. Seconds, milliseconds, microseconds and nanoseconds are detected by their length.' },
+      { title: 'Pick a time zone', text: 'Choose the zone to read the date in, or the zone of the time you are converting.' },
+      { title: 'Copy what you need', text: 'Copy any value, or use the Time zones tab to see one moment in many cities.' },
     ],
     faq: [
-      {
-  q: 'What is a Unix timestamp?',
-  a: 'The number of seconds since 1 January 1970 00:00:00 UTC. It is the same everywhere, which is why programs and databases use it to store moments in time.',
-},
-      {
-  q: 'How does it tell seconds from milliseconds?',
-  a: 'By length. Up to 11 digits is treated as seconds, 12 to 14 as milliseconds, 15 to 17 as microseconds and more as nanoseconds. You can also pick the unit yourself.',
-},
-      {
-  q: 'Is daylight saving time handled?',
-  a: 'Yes. Offsets come from your browser’s time zone database, so a date in summer and a date in winter get the right offset for each zone.',
-},
-      {
-  q: 'What happens at the hour that is skipped or repeated?',
-  a: 'When clocks change, one hour in spring does not exist and one in autumn happens twice. The tool picks the standard reading for such a time. Check the offset shown next to it.',
-},
+      { q: 'What is a Unix timestamp?', a: 'The number of seconds since 1 January 1970 00:00:00 UTC. It is the same everywhere, which is why programs and databases use it to store moments in time.' },
+      { q: 'How does it tell seconds from milliseconds?', a: 'By length. Up to 11 digits is treated as seconds, 12 to 14 as milliseconds, 15 to 17 as microseconds and more as nanoseconds. You can also pick the unit yourself.' },
+      { q: 'Is daylight saving time handled?', a: 'Yes. Offsets come from your browser’s time zone database, so a date in summer and a date in winter get the right offset for each zone.' },
+      { q: 'What happens at the hour that is skipped or repeated?', a: 'When clocks change, one hour in spring does not exist and one in autumn happens twice. The tool picks the standard reading for such a time. Check the offset shown next to it.' },
       { q: 'Is anything sent to a server?', a: 'No. All the maths runs in your browser.' },
     ],
   },
@@ -2943,32 +2844,14 @@ export default {
     privacy: 'Your image stays on your device.',
     how: [
       { title: 'Choose the source', text: 'Drop a logo, or type a letter or an emoji.' },
-      {
-  title: 'Adjust the look',
-  text: 'Pick a shape, colours and the space around it. The previews update at once.',
-},
-      {
-  title: 'Download and add it to your site',
-  text: 'Download the .zip, upload the files to your site’s root, and paste the HTML lines in your <head>.',
-},
+      { title: 'Adjust the look', text: 'Pick a shape, colours and the space around it. The previews update at once.' },
+      { title: 'Download and add it to your site', text: 'Download the .zip, upload the files to your site’s root, and paste the HTML lines in your <head>.' },
     ],
     faq: [
-      {
-  q: 'Which files do I get?',
-  a: 'favicon.ico (16, 32 and 48 px), PNG icons at 16, 32, 180 (Apple touch icon), 192 and 512 px (Android and PWA), a site.webmanifest and a snippet.html with the link tags.',
-},
-      {
-  q: 'What size should my source image be?',
-  a: 'Square and at least 512 × 512 px gives the sharpest result. A simple logo with few details stays readable at 16 px.',
-},
-      {
-  q: 'Why is my icon blurry in the browser tab?',
-  a: 'The tab shows it at 16 px. Fine details disappear at that size, so a bold shape or one letter works better than a detailed logo.',
-},
-      {
-  q: 'Do I still need favicon.ico?',
-  a: 'Modern browsers also read the PNG, but some tools and older software still request /favicon.ico, so it is good to include.',
-},
+      { q: 'Which files do I get?', a: 'favicon.ico (16, 32 and 48 px), PNG icons at 16, 32, 180 (Apple touch icon), 192 and 512 px (Android and PWA), a site.webmanifest and a snippet.html with the link tags.' },
+      { q: 'What size should my source image be?', a: 'Square and at least 512 × 512 px gives the sharpest result. A simple logo with few details stays readable at 16 px.' },
+      { q: 'Why is my icon blurry in the browser tab?', a: 'The tab shows it at 16 px. Fine details disappear at that size, so a bold shape or one letter works better than a detailed logo.' },
+      { q: 'Do I still need favicon.ico?', a: 'Modern browsers also read the PNG, but some tools and older software still request /favicon.ico, so it is good to include.' },
       { q: 'Is my image uploaded?', a: 'No. Every icon is drawn in your browser.' },
     ],
   },
@@ -3005,36 +2888,15 @@ export default {
     maxSide: 'Working size',
     maxSideHint: 'The picture is shrunk to this size before tracing. Larger takes longer.',
     how: [
-      {
-  title: 'Open an image',
-  text: 'Drop a PNG, JPG or WebP file. A logo or drawing with flat colours works best.',
-},
-      {
-  title: 'Tune the result',
-  text: 'Pick a preset, then change the colours, precision and specks until the vector looks right.',
-},
-      {
-  title: 'Download the SVG',
-  text: 'Download the file, or copy the code to paste into a page or a design tool.',
-},
+      { title: 'Open an image', text: 'Drop a PNG, JPG or WebP file. A logo or drawing with flat colours works best.' },
+      { title: 'Tune the result', text: 'Pick a preset, then change the colours, precision and specks until the vector looks right.' },
+      { title: 'Download the SVG', text: 'Download the file, or copy the code to paste into a page or a design tool.' },
     ],
     faq: [
-      {
-  q: 'What is an SVG?',
-  a: 'A vector image made of shapes and curves instead of pixels, so it stays sharp at any size and is often much smaller than a big PNG. Browsers and design tools such as Figma and Illustrator open it.',
-},
-      {
-  q: 'Does it work for photos?',
-  a: 'It can, but a photo has millions of subtle colours, so the result looks like a poster or painting and the file can get large. Logos, icons, signatures and drawings give the best results.',
-},
-      {
-  q: 'How do I get fewer or cleaner shapes?',
-  a: 'Lower the number of colours, raise the tracing precision value, ignore more small specks, or add a little blur.',
-},
-      {
-  q: 'Can I make the background transparent?',
-  a: 'Yes, if your image already has a transparent background (a PNG), the transparent area stays empty in the SVG.',
-},
+      { q: 'What is an SVG?', a: 'A vector image made of shapes and curves instead of pixels, so it stays sharp at any size and is often much smaller than a big PNG. Browsers and design tools such as Figma and Illustrator open it.' },
+      { q: 'Does it work for photos?', a: 'It can, but a photo has millions of subtle colours, so the result looks like a poster or painting and the file can get large. Logos, icons, signatures and drawings give the best results.' },
+      { q: 'How do I get fewer or cleaner shapes?', a: 'Lower the number of colours, raise the tracing precision value, ignore more small specks, or add a little blur.' },
+      { q: 'Can I make the background transparent?', a: 'Yes, if your image already has a transparent background (a PNG), the transparent area stays empty in the SVG.' },
       { q: 'Is my image uploaded?', a: 'No. The tracing runs in your browser.' },
     ],
   },

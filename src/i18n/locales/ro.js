@@ -2578,32 +2578,14 @@ export default {
     privacy: 'Textul și fișierele tale rămân în browser.',
     how: [
       { title: 'Alege formatul și sensul', text: 'Alege Base64 sau URL, apoi Codifică sau Decodifică.' },
-      {
-  title: 'Lipește, scrie sau deschide un fișier',
-  text: 'Rezultatul se actualizează pe măsură ce scrii. La Base64 poți codifica și un fișier întreg.',
-},
-      {
-  title: 'Copiază sau descarcă',
-  text: 'Copiază rezultatul, descarcă-l ca .txt sau descarcă Base64 decodificat ca fișier.',
-},
+      { title: 'Lipește, scrie sau deschide un fișier', text: 'Rezultatul se actualizează pe măsură ce scrii. La Base64 poți codifica și un fișier întreg.' },
+      { title: 'Copiază sau descarcă', text: 'Copiază rezultatul, descarcă-l ca .txt sau descarcă Base64 decodificat ca fișier.' },
     ],
     faq: [
-      {
-  q: 'Ce este Base64?',
-  a: 'O metodă de a scrie orice date, de exemplu o imagine sau un fișier, folosind doar 64 de caractere text sigure. Se folosește în e-mailuri, data: URI, JSON și token-uri. Nu este criptare: oricine îl poate decodifica.',
-},
-      {
-  q: 'Funcționează cu diacritice și emoji?',
-  a: 'Da. Textul este convertit în UTF-8 înainte de codificare, deci ă, ș, ț, é și emoji revin exact.',
-},
-      {
-  q: 'Ce este Base64 sigur pentru adrese?',
-  a: 'O variantă care folosește - și _ în loc de + și /, fără completarea cu =, ca să poată sta într-o adresă web sau într-un JWT. Decodificatorul le acceptă pe amândouă.',
-},
-      {
-  q: 'Care e diferența dintre cele două moduri URL?',
-  a: 'Implicit se codifică fiecare caracter special, potrivit pentru o singură valoare, cum e un parametru. „Adresă întreagă” păstrează caracterele care dau structura unei adrese: : / ? & = și #.',
-},
+      { q: 'Ce este Base64?', a: 'O metodă de a scrie orice date, de exemplu o imagine sau un fișier, folosind doar 64 de caractere text sigure. Se folosește în e-mailuri, data: URI, JSON și token-uri. Nu este criptare: oricine îl poate decodifica.' },
+      { q: 'Funcționează cu diacritice și emoji?', a: 'Da. Textul este convertit în UTF-8 înainte de codificare, deci ă, ș, ț, é și emoji revin exact.' },
+      { q: 'Ce este Base64 sigur pentru adrese?', a: 'O variantă care folosește - și _ în loc de + și /, fără completarea cu =, ca să poată sta într-o adresă web sau într-un JWT. Decodificatorul le acceptă pe amândouă.' },
+      { q: 'Care e diferența dintre cele două moduri URL?', a: 'Implicit se codifică fiecare caracter special, potrivit pentru o singură valoare, cum e un parametru. „Adresă întreagă” păstrează caracterele care dau structura unei adrese: : / ? & = și #.' },
       { q: 'Datele mele sunt încărcate pe un server?', a: 'Nu. Totul se convertește în browserul tău.' },
     ],
   },
@@ -2664,28 +2646,13 @@ export default {
     privacy: 'Textul tău rămâne în browser.',
     how: [
       { title: 'Scrie expresia', text: 'Scrie un model și alege opțiunile sau pornește de la un model uzual.' },
-      {
-  title: 'Lipește textul',
-  text: 'Fiecare potrivire este evidențiată pe loc, iar lista de mai jos arată fiecare grup.',
-},
-      {
-  title: 'Înlocuiește dacă ai nevoie',
-  text: 'Activează Înlocuire și folosește $1 sau $<nume> ca să rearanjezi potrivirile.',
-},
+      { title: 'Lipește textul', text: 'Fiecare potrivire este evidențiată pe loc, iar lista de mai jos arată fiecare grup.' },
+      { title: 'Înlocuiește dacă ai nevoie', text: 'Activează Înlocuire și folosește $1 sau $<nume> ca să rearanjezi potrivirile.' },
     ],
     faq: [
-      {
-  q: 'Ce variantă de regex este?',
-  a: 'JavaScript (ECMAScript), același motor ca în browser și în Node.js. Sintaxa seamănă cu a altor limbaje, dar unele funcții diferă, de exemplu lookbehind în motoare vechi sau simboluri doar din PCRE.',
-},
-      {
-  q: 'Ce înseamnă opțiunile?',
-  a: 'g găsește toate potrivirile, i ignoră literele mari, m face ^ și $ să lucreze pe fiecare rând, s lasă punctul să includă rândul nou, u activează Unicode complet, y potrivește doar la poziția curentă, iar d adaugă poziția fiecărui grup.',
-},
-      {
-  q: 'De ce spune că un model durează prea mult?',
-  a: 'Unele modele, cum sunt repetările imbricate (a+)+, pot dura exponențial pe anumite texte. Testerul se oprește după puțin timp ca pagina să rămână fluidă. Fă modelul mai precis.',
-},
+      { q: 'Ce variantă de regex este?', a: 'JavaScript (ECMAScript), același motor ca în browser și în Node.js. Sintaxa seamănă cu a altor limbaje, dar unele funcții diferă, de exemplu lookbehind în motoare vechi sau simboluri doar din PCRE.' },
+      { q: 'Ce înseamnă opțiunile?', a: 'g găsește toate potrivirile, i ignoră literele mari, m face ^ și $ să lucreze pe fiecare rând, s lasă punctul să includă rândul nou, u activează Unicode complet, y potrivește doar la poziția curentă, iar d adaugă poziția fiecărui grup.' },
+      { q: 'De ce spune că un model durează prea mult?', a: 'Unele modele, cum sunt repetările imbricate (a+)+, pot dura exponențial pe anumite texte. Testerul se oprește după puțin timp ca pagina să rămână fluidă. Fă modelul mai precis.' },
       { q: 'Textul meu este încărcat pe un server?', a: 'Nu. Căutarea rulează în browserul tău.' },
     ],
   },
@@ -2717,30 +2684,15 @@ export default {
     variants: { rfc: 'RFC 9562 (standard)', ncs: 'NCS (veche)', microsoft: 'Microsoft (veche)', future: 'Rezervată' },
     privacy: 'Nimic nu este trimis nicăieri. UUID-urile se fac în browserul tău.',
     how: [
-      {
-  title: 'Alege versiunea',
-  text: 'Alege v4 pentru ID-uri aleatorii sau v7 pentru ID-uri sortate după momentul creării.',
-},
+      { title: 'Alege versiunea', text: 'Alege v4 pentru ID-uri aleatorii sau v7 pentru ID-uri sortate după momentul creării.' },
       { title: 'Setează formatul', text: 'Alege câte îți trebuie și dacă vrei litere mari, cratime sau acolade.' },
       { title: 'Copiază sau descarcă', text: 'Copiază lista sau salveaz-o ca fișier text, un UUID pe rând.' },
     ],
     faq: [
-      {
-  q: 'Ce este un UUID?',
-  a: 'Un identificator pe 128 de biți scris ca 32 de cifre hexazecimale, de exemplu 550e8400-e29b-41d4-a716-446655440000. E făcut ca două sisteme să poată crea ID-uri fără să se ciocnească.',
-},
-      {
-  q: 'Ce versiune să folosesc?',
-  a: 'Folosește v4 când ai nevoie doar de un ID unic aleatoriu. Folosește v7 pentru chei de baze de date: începe cu ora, deci rândurile rămân în ordine și indexurile rămân rapide.',
-},
-      {
-  q: 'Pot două UUID să fie la fel?',
-  a: 'În practică nu. Un UUID v4 are 122 de biți aleatorii, deci șansa unei repetări este mult mai mică decât alte riscuri dintr-un sistem.',
-},
-      {
-  q: 'Pot folosi UUID-urile ca secrete?',
-  a: 'Vin dintr-un generator aleatoriu sigur, dar un UUID este un identificator, nu o parolă. Nu-l folosi ca unică protecție pentru date private.',
-},
+      { q: 'Ce este un UUID?', a: 'Un identificator pe 128 de biți scris ca 32 de cifre hexazecimale, de exemplu 550e8400-e29b-41d4-a716-446655440000. E făcut ca două sisteme să poată crea ID-uri fără să se ciocnească.' },
+      { q: 'Ce versiune să folosesc?', a: 'Folosește v4 când ai nevoie doar de un ID unic aleatoriu. Folosește v7 pentru chei de baze de date: începe cu ora, deci rândurile rămân în ordine și indexurile rămân rapide.' },
+      { q: 'Pot două UUID să fie la fel?', a: 'În practică nu. Un UUID v4 are 122 de biți aleatorii, deci șansa unei repetări este mult mai mică decât alte riscuri dintr-un sistem.' },
+      { q: 'Pot folosi UUID-urile ca secrete?', a: 'Vin dintr-un generator aleatoriu sigur, dar un UUID este un identificator, nu o parolă. Nu-l folosi ca unică protecție pentru date private.' },
       { q: 'Se fac pe un server?', a: 'Nu. Se generează în browserul tău și nu sunt încărcate.' },
     ],
   },
@@ -2759,28 +2711,13 @@ export default {
     privacy: 'Textul se face în browserul tău.',
     how: [
       { title: 'Alege lungimea', text: 'Alege paragrafe, propoziții sau cuvinte și câte.' },
-      {
-  title: 'Setează opțiunile',
-  text: 'Păstrează începutul clasic sau oprește-l și adaugă etichete <p> dacă ai nevoie de HTML.',
-},
-      {
-  title: 'Copiază sau descarcă',
-  text: 'Copiază textul în design sau salvează-l ca fișier. Apasă Generează pentru o variantă nouă.',
-},
+      { title: 'Setează opțiunile', text: 'Păstrează începutul clasic sau oprește-l și adaugă etichete <p> dacă ai nevoie de HTML.' },
+      { title: 'Copiază sau descarcă', text: 'Copiază textul în design sau salvează-l ca fișier. Apasă Generează pentru o variantă nouă.' },
     ],
     faq: [
-      {
-  q: 'Ce este Lorem ipsum?',
-  a: 'Text latin amestecat, folosit de secole ca să arate cum arată o machetă fără să distragă cititorii cu cuvinte reale. Se bazează pe o lucrare a lui Cicero din anul 45 î.Hr.',
-},
-      {
-  q: 'De ce folosim text de umplutură?',
-  a: 'Textul real atrage atenția asupra cuvintelor. Textul fals te lasă să judeci fonturile, spațierea și aranjarea separat.',
-},
-      {
-  q: 'Textul este același de fiecare dată?',
-  a: 'Nu. Fiecare apăsare pe Generează amestecă din nou cuvintele. Doar începutul clasic opțional rămâne fix.',
-},
+      { q: 'Ce este Lorem ipsum?', a: 'Text latin amestecat, folosit de secole ca să arate cum arată o machetă fără să distragă cititorii cu cuvinte reale. Se bazează pe o lucrare a lui Cicero din anul 45 î.Hr.' },
+      { q: 'De ce folosim text de umplutură?', a: 'Textul real atrage atenția asupra cuvintelor. Textul fals te lasă să judeci fonturile, spațierea și aranjarea separat.' },
+      { q: 'Textul este același de fiecare dată?', a: 'Nu. Fiecare apăsare pe Generează amestecă din nou cuvintele. Doar începutul clasic opțional rămâne fix.' },
       { q: 'Se încarcă ceva pe un server?', a: 'Nu. Textul este creat în browserul tău.' },
     ],
   },
@@ -2821,36 +2758,15 @@ export default {
     privacy: 'Textul tău rămâne în browser. Ciorna se salvează doar pe acest dispozitiv.',
     sample: '# Salut, Markdown\n\nScrie în stânga, citește în dreapta. Poți folosi **bold**, _cursiv_, ~~tăiat~~ și `cod în rând`.\n\n## O listă\n\n- Primul element\n- Al doilea element\n- [x] O sarcină terminată\n\n## Un tabel\n\n| Nume | Rol |\n| --- | --- |\n| Ana | Redactor |\n| Ion | Editor |\n\n> Un citat arată așa.\n\n[Un link](https://example.com)\n',
     how: [
-      {
-  title: 'Scrie sau deschide un fișier',
-  text: 'Scrie Markdown în panoul din stânga sau deschide un fișier .md sau .txt.',
-},
-      {
-  title: 'Formatează cu bara de unelte',
-  text: 'Selectează textul și folosește butoanele sau scrie tu Markdown. Previzualizarea se actualizează pe loc.',
-},
-      {
-  title: 'Copiază sau descarcă',
-  text: 'Copiază Markdown sau HTML ori descarcă un fișier .md sau o pagină HTML gata făcută.',
-},
+      { title: 'Scrie sau deschide un fișier', text: 'Scrie Markdown în panoul din stânga sau deschide un fișier .md sau .txt.' },
+      { title: 'Formatează cu bara de unelte', text: 'Selectează textul și folosește butoanele sau scrie tu Markdown. Previzualizarea se actualizează pe loc.' },
+      { title: 'Copiază sau descarcă', text: 'Copiază Markdown sau HTML ori descarcă un fișier .md sau o pagină HTML gata făcută.' },
     ],
     faq: [
-      {
-  q: 'Ce este Markdown?',
-  a: 'O metodă simplă de a formata text cu caractere obișnuite, de exemplu # pentru titlu și ** pentru bold. Se folosește în fișiere README, documentație, notițe și multe site-uri.',
-},
-      {
-  q: 'Ce variantă de Markdown suportă?',
-  a: 'CommonMark plus extra din GitHub: tabele, liste de sarcini, text tăiat și blocuri de cod.',
-},
-      {
-  q: 'Previzualizarea este sigură?',
-  a: 'Da. HTML-ul este curățat înainte să fie afișat, deci scripturile și atributele nesigure sunt eliminate. Linkurile se deschid într-o filă nouă.',
-},
-      {
-  q: 'Textul meu este salvat?',
-  a: 'Ciorna ta este păstrată în acest browser, ca o reîncărcare să nu o piardă. Nu este trimisă pe un server, iar ștergerea datelor browserului o elimină.',
-},
+      { q: 'Ce este Markdown?', a: 'O metodă simplă de a formata text cu caractere obișnuite, de exemplu # pentru titlu și ** pentru bold. Se folosește în fișiere README, documentație, notițe și multe site-uri.' },
+      { q: 'Ce variantă de Markdown suportă?', a: 'CommonMark plus extra din GitHub: tabele, liste de sarcini, text tăiat și blocuri de cod.' },
+      { q: 'Previzualizarea este sigură?', a: 'Da. HTML-ul este curățat înainte să fie afișat, deci scripturile și atributele nesigure sunt eliminate. Linkurile se deschid într-o filă nouă.' },
+      { q: 'Textul meu este salvat?', a: 'Ciorna ta este păstrată în acest browser, ca o reîncărcare să nu o piardă. Nu este trimisă pe un server, iar ștergerea datelor browserului o elimină.' },
     ],
   },
   timestamp: {
@@ -2886,36 +2802,15 @@ export default {
     copied: 'Copiat.',
     privacy: 'Totul se calculează în browserul tău.',
     how: [
-      {
-  title: 'Lipește un timestamp',
-  text: 'Lipește un timestamp Unix. Secundele, milisecundele, microsecundele și nanosecundele se detectează după lungime.',
-},
-      {
-  title: 'Alege un fus orar',
-  text: 'Alege fusul în care citești data sau fusul orei pe care o convertești.',
-},
-      {
-  title: 'Copiază ce îți trebuie',
-  text: 'Copiază orice valoare sau folosește fila Fusuri orare ca să vezi un moment în mai multe orașe.',
-},
+      { title: 'Lipește un timestamp', text: 'Lipește un timestamp Unix. Secundele, milisecundele, microsecundele și nanosecundele se detectează după lungime.' },
+      { title: 'Alege un fus orar', text: 'Alege fusul în care citești data sau fusul orei pe care o convertești.' },
+      { title: 'Copiază ce îți trebuie', text: 'Copiază orice valoare sau folosește fila Fusuri orare ca să vezi un moment în mai multe orașe.' },
     ],
     faq: [
-      {
-  q: 'Ce este un timestamp Unix?',
-  a: 'Numărul de secunde de la 1 ianuarie 1970 00:00:00 UTC. Este același peste tot, de aceea programele și bazele de date îl folosesc ca să rețină momente în timp.',
-},
-      {
-  q: 'Cum deosebește secundele de milisecunde?',
-  a: 'După lungime. Până la 11 cifre sunt secunde, de la 12 la 14 milisecunde, de la 15 la 17 microsecunde, iar mai mult nanosecunde. Poți alege și tu unitatea.',
-},
-      {
-  q: 'Se ține cont de ora de vară?',
-  a: 'Da. Decalajele vin din baza de date de fusuri orare a browserului, deci o dată din vară și una din iarnă primesc decalajul corect pentru fiecare fus.',
-},
-      {
-  q: 'Ce se întâmplă la ora care lipsește sau se repetă?',
-  a: 'La schimbarea orei, o oră din primăvară nu există, iar una din toamnă apare de două ori. Unealta alege citirea standard pentru o asemenea oră. Verifică decalajul afișat lângă ea.',
-},
+      { q: 'Ce este un timestamp Unix?', a: 'Numărul de secunde de la 1 ianuarie 1970 00:00:00 UTC. Este același peste tot, de aceea programele și bazele de date îl folosesc ca să rețină momente în timp.' },
+      { q: 'Cum deosebește secundele de milisecunde?', a: 'După lungime. Până la 11 cifre sunt secunde, de la 12 la 14 milisecunde, de la 15 la 17 microsecunde, iar mai mult nanosecunde. Poți alege și tu unitatea.' },
+      { q: 'Se ține cont de ora de vară?', a: 'Da. Decalajele vin din baza de date de fusuri orare a browserului, deci o dată din vară și una din iarnă primesc decalajul corect pentru fiecare fus.' },
+      { q: 'Ce se întâmplă la ora care lipsește sau se repetă?', a: 'La schimbarea orei, o oră din primăvară nu există, iar una din toamnă apare de două ori. Unealta alege citirea standard pentru o asemenea oră. Verifică decalajul afișat lângă ea.' },
       { q: 'Se trimite ceva pe un server?', a: 'Nu. Toate calculele rulează în browserul tău.' },
     ],
   },
@@ -2947,32 +2842,14 @@ export default {
     privacy: 'Imaginea ta rămâne pe dispozitiv.',
     how: [
       { title: 'Alege sursa', text: 'Trage un logo sau scrie o literă ori un emoji.' },
-      {
-  title: 'Ajustează aspectul',
-  text: 'Alege forma, culorile și spațiul din jur. Previzualizările se actualizează pe loc.',
-},
-      {
-  title: 'Descarcă și adaugă pe site',
-  text: 'Descarcă .zip-ul, încarcă fișierele în rădăcina site-ului și lipește liniile HTML în <head>.',
-},
+      { title: 'Ajustează aspectul', text: 'Alege forma, culorile și spațiul din jur. Previzualizările se actualizează pe loc.' },
+      { title: 'Descarcă și adaugă pe site', text: 'Descarcă .zip-ul, încarcă fișierele în rădăcina site-ului și lipește liniile HTML în <head>.' },
     ],
     faq: [
-      {
-  q: 'Ce fișiere primesc?',
-  a: 'favicon.ico (16, 32 și 48 px), iconuri PNG de 16, 32, 180 (Apple touch icon), 192 și 512 px (Android și PWA), un site.webmanifest și un snippet.html cu etichetele link.',
-},
-      {
-  q: 'Ce dimensiune să aibă imaginea sursă?',
-  a: 'Pătrată și de cel puțin 512 × 512 px dă cel mai clar rezultat. Un logo simplu, cu puține detalii, rămâne lizibil la 16 px.',
-},
-      {
-  q: 'De ce e iconul meu neclar în fila browserului?',
-  a: 'Fila îl arată la 16 px. Detaliile fine dispar la această mărime, deci o formă îndrăzneață sau o singură literă merg mai bine decât un logo detaliat.',
-},
-      {
-  q: 'Mai am nevoie de favicon.ico?',
-  a: 'Browserele moderne citesc și PNG-ul, dar unele unelte și programe vechi cer în continuare /favicon.ico, deci e bine să-l incluzi.',
-},
+      { q: 'Ce fișiere primesc?', a: 'favicon.ico (16, 32 și 48 px), iconuri PNG de 16, 32, 180 (Apple touch icon), 192 și 512 px (Android și PWA), un site.webmanifest și un snippet.html cu etichetele link.' },
+      { q: 'Ce dimensiune să aibă imaginea sursă?', a: 'Pătrată și de cel puțin 512 × 512 px dă cel mai clar rezultat. Un logo simplu, cu puține detalii, rămâne lizibil la 16 px.' },
+      { q: 'De ce e iconul meu neclar în fila browserului?', a: 'Fila îl arată la 16 px. Detaliile fine dispar la această mărime, deci o formă îndrăzneață sau o singură literă merg mai bine decât un logo detaliat.' },
+      { q: 'Mai am nevoie de favicon.ico?', a: 'Browserele moderne citesc și PNG-ul, dar unele unelte și programe vechi cer în continuare /favicon.ico, deci e bine să-l incluzi.' },
       { q: 'Imaginea mea este încărcată pe un server?', a: 'Nu. Fiecare icon este desenat în browserul tău.' },
     ],
   },
@@ -3012,36 +2889,15 @@ export default {
     maxSide: 'Dimensiunea de lucru',
     maxSideHint: 'Poza este micșorată la această dimensiune înainte de vectorizare. Mai mare durează mai mult.',
     how: [
-      {
-  title: 'Deschide o imagine',
-  text: 'Trage un fișier PNG, JPG sau WebP. Un logo sau un desen cu culori plate merge cel mai bine.',
-},
-      {
-  title: 'Ajustează rezultatul',
-  text: 'Alege un preset, apoi schimbă culorile, precizia și petele până când vectorul arată bine.',
-},
-      {
-  title: 'Descarcă SVG-ul',
-  text: 'Descarcă fișierul sau copiază codul ca să-l lipești într-o pagină sau într-o unealtă de design.',
-},
+      { title: 'Deschide o imagine', text: 'Trage un fișier PNG, JPG sau WebP. Un logo sau un desen cu culori plate merge cel mai bine.' },
+      { title: 'Ajustează rezultatul', text: 'Alege un preset, apoi schimbă culorile, precizia și petele până când vectorul arată bine.' },
+      { title: 'Descarcă SVG-ul', text: 'Descarcă fișierul sau copiază codul ca să-l lipești într-o pagină sau într-o unealtă de design.' },
     ],
     faq: [
-      {
-  q: 'Ce este un SVG?',
-  a: 'O imagine vectorială făcută din forme și curbe în loc de pixeli, deci rămâne clară la orice dimensiune și e adesea mult mai mică decât un PNG mare. Browserele și uneltele de design, cum sunt Figma și Illustrator, o deschid.',
-},
-      {
-  q: 'Merge și pentru fotografii?',
-  a: 'Se poate, dar o fotografie are milioane de culori fine, deci rezultatul arată ca un poster sau o pictură, iar fișierul poate ajunge mare. Logo-urile, iconurile, semnăturile și desenele dau cele mai bune rezultate.',
-},
-      {
-  q: 'Cum obțin mai puține forme sau mai curate?',
-  a: 'Scade numărul de culori, mărește valoarea preciziei, ignoră mai multe pete mici sau adaugă puțină estompare.',
-},
-      {
-  q: 'Pot avea fundal transparent?',
-  a: 'Da, dacă imaginea ta are deja fundal transparent (un PNG), zona transparentă rămâne goală în SVG.',
-},
+      { q: 'Ce este un SVG?', a: 'O imagine vectorială făcută din forme și curbe în loc de pixeli, deci rămâne clară la orice dimensiune și e adesea mult mai mică decât un PNG mare. Browserele și uneltele de design, cum sunt Figma și Illustrator, o deschid.' },
+      { q: 'Merge și pentru fotografii?', a: 'Se poate, dar o fotografie are milioane de culori fine, deci rezultatul arată ca un poster sau o pictură, iar fișierul poate ajunge mare. Logo-urile, iconurile, semnăturile și desenele dau cele mai bune rezultate.' },
+      { q: 'Cum obțin mai puține forme sau mai curate?', a: 'Scade numărul de culori, mărește valoarea preciziei, ignoră mai multe pete mici sau adaugă puțină estompare.' },
+      { q: 'Pot avea fundal transparent?', a: 'Da, dacă imaginea ta are deja fundal transparent (un PNG), zona transparentă rămâne goală în SVG.' },
       { q: 'Imaginea mea este încărcată pe un server?', a: 'Nu. Vectorizarea rulează în browserul tău.' },
     ],
   },
