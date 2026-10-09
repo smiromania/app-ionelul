@@ -35,7 +35,7 @@ export const tools = [
   { id: 'speech-to-text', category: 'audio', path: '/speech-to-text', version: '1.0.0', copy: 'speech' },
   { id: 'qr-generator', category: 'utility', path: '/qr-generator', version: '1.0.0', copy: 'qr' },
   { id: 'qr-scanner', category: 'utility', path: '/qr-scanner', version: '1.0.0', copy: 'codeScanner' },
-  { id: 'barcode-generator', category: 'utility', path: '/barcode-generator', version: '1.0.0', copy: 'barcode' },
+  { id: 'barcode-generator', category: 'utility', path: '/barcode-generator', version: '1.1.0', copy: 'barcode' },
   { id: 'password-generator', category: 'utility', path: '/password-generator', version: '1.0.0', copy: 'password' },
   { id: 'file-checksum', category: 'utility', path: '/file-checksum', version: '1.0.0', copy: 'checksum' },
   { id: 'color-converter', category: 'utility', path: '/color-converter', version: '1.0.1', copy: 'colorConverter' },
