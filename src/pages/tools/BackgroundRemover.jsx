@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { TbArrowBackUp, TbDownload, TbPhotoPlus, TbRefresh } from 'react-icons/tb';
-import ColorField from '../../components/tool/ColorField';
+import HexColorField from '../../components/tool/HexColorField';
 import Dropzone from '../../components/tool/Dropzone';
 import { toBrowserImage } from '../../components/tool/heic';
 import RangeField from '../../components/tool/RangeField';
@@ -484,7 +484,7 @@ export default function BackgroundRemover() {
                 ))}
               </div>
               {(background.type === 'color' || background.type === 'gradient') && (
-                <ColorField
+                <HexColorField
                   id="bgr-color"
                   label={s.background.colorLabel}
                   value={background.color}
@@ -493,7 +493,7 @@ export default function BackgroundRemover() {
               )}
               {background.type === 'gradient' && (
                 <>
-                  <ColorField
+                  <HexColorField
                     id="bgr-color2"
                     label={s.background.color2Label}
                     value={background.color2}
@@ -561,7 +561,7 @@ export default function BackgroundRemover() {
                       setEffects((current) => ({ ...current, outline: { ...current.outline, width } }))
                     }
                   />
-                  <ColorField
+                  <HexColorField
                     id="bgr-outline-color"
                     label={s.effects.outlineColor}
                     value={effects.outline.color}
