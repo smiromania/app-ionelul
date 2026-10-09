@@ -43,6 +43,7 @@ export const tools = [
   { id: 'markdown-editor', category: 'text', path: '/markdown-editor', version: '1.0.0', copy: 'markdown' },
   { id: 'timestamp-converter', category: 'utility', path: '/timestamp-converter', version: '1.0.0', copy: 'timestamp' },
   { id: 'favicon-generator', category: 'image', path: '/favicon-generator', version: '1.0.0', copy: 'favicon' },
+  { id: 'image-to-svg', category: 'image', path: '/image-to-svg', version: '1.0.0', copy: 'svg' },
   { id: 'word-counter', category: 'text', path: '/word-counter', version: '1.0.0', copy: 'wordCounter' },
   { id: 'case-converter', category: 'text', path: '/case-converter', version: '1.0.0', copy: 'caseConverter' },
   { id: 'text-diff', category: 'text', path: '/text-diff', version: '1.0.0', copy: 'textDiff' },

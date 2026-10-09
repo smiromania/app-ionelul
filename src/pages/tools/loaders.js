@@ -30,6 +30,7 @@ export const TOOL_PAGES = {
   'markdown-editor': () => import('./MarkdownEditor.jsx'),
   'timestamp-converter': () => import('./TimestampConverter.jsx'),
   'favicon-generator': () => import('./FaviconGenerator.jsx'),
+  'image-to-svg': () => import('./ImageToSvg.jsx'),
   'word-counter': () => import('./WordCounter.jsx'),
   'case-converter': () => import('./CaseConverter.jsx'),
   'text-diff': () => import('./TextDiff.jsx'),

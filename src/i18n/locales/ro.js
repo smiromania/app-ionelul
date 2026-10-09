@@ -185,6 +185,10 @@ export default {
       name: 'Generator de favicon',
       description: 'Fă un pachet complet de favicon dintr-o imagine, o literă sau un emoji: ICO, PNG, iconuri Apple și Android.',
     },
+    'image-to-svg': {
+      name: 'Convertor imagine în SVG',
+      description: 'Transformă un PNG sau JPG într-un vector SVG scalabil, în browser.',
+    },
     'word-counter': {
       name: 'Numărător de cuvinte și caractere',
       description: 'Numără cuvinte, caractere, propoziții și timpul de citire, cu densitatea cuvintelor cheie și limite SEO/SMS.',
@@ -2972,6 +2976,75 @@ export default {
       { q: 'Imaginea mea este încărcată pe un server?', a: 'Nu. Fiecare icon este desenat în browserul tău.' },
     ],
   },
+  svg: {
+    lead: 'Transformă o poză PNG, JPG sau WebP într-un SVG care rămâne clar la orice dimensiune. Alege un preset, setează numărul de culori și detaliul și descarcă vectorul sau copiază-i codul. Merge cel mai bine pe logo-uri, iconuri și desene și rulează complet în browser.',
+    privacy: 'Imaginea ta rămâne pe dispozitiv.',
+    errors: {
+      unreadable: 'Imaginea nu a putut fi citită.',
+      failed: 'Imaginea nu a putut fi vectorizată. Încearcă o dimensiune mai mică.',
+    },
+    originalAlt: 'Imaginea ta originală',
+    original: 'Original',
+    vectorAlt: 'SVG-ul vectorizat',
+    vector: 'Vector SVG',
+    working: 'Se vectorizează…',
+    info: '{size} · {paths} forme',
+    download: 'Descarcă SVG',
+    copy: 'Copiază codul SVG',
+    copied: 'Codul SVG a fost copiat.',
+    another: 'Altă imagine',
+    settings: 'Setări',
+    preset: 'Preset',
+    presets: {
+      logo: 'Logo sau icon',
+      detailed: 'Imagine detaliată',
+      mono: 'Alb-negru',
+      gray: 'Nuanțe de gri',
+      smooth: 'Neted și moale',
+      custom: 'Personalizat',
+    },
+    colors: 'Culori',
+    precision: 'Precizia vectorizării',
+    precisionHint: 'Mai mică urmărește îndeaproape poza. Mai mare dă forme mai simple și mai netede.',
+    specks: 'Ignoră petele mici',
+    specksHint: 'Elimină formele mai mici decât atâtea puncte.',
+    blur: 'Estompare înainte de vectorizare',
+    maxSide: 'Dimensiunea de lucru',
+    maxSideHint: 'Poza este micșorată la această dimensiune înainte de vectorizare. Mai mare durează mai mult.',
+    how: [
+      {
+  title: 'Deschide o imagine',
+  text: 'Trage un fișier PNG, JPG sau WebP. Un logo sau un desen cu culori plate merge cel mai bine.',
+},
+      {
+  title: 'Ajustează rezultatul',
+  text: 'Alege un preset, apoi schimbă culorile, precizia și petele până când vectorul arată bine.',
+},
+      {
+  title: 'Descarcă SVG-ul',
+  text: 'Descarcă fișierul sau copiază codul ca să-l lipești într-o pagină sau într-o unealtă de design.',
+},
+    ],
+    faq: [
+      {
+  q: 'Ce este un SVG?',
+  a: 'O imagine vectorială făcută din forme și curbe în loc de pixeli, deci rămâne clară la orice dimensiune și e adesea mult mai mică decât un PNG mare. Browserele și uneltele de design, cum sunt Figma și Illustrator, o deschid.',
+},
+      {
+  q: 'Merge și pentru fotografii?',
+  a: 'Se poate, dar o fotografie are milioane de culori fine, deci rezultatul arată ca un poster sau o pictură, iar fișierul poate ajunge mare. Logo-urile, iconurile, semnăturile și desenele dau cele mai bune rezultate.',
+},
+      {
+  q: 'Cum obțin mai puține forme sau mai curate?',
+  a: 'Scade numărul de culori, mărește valoarea preciziei, ignoră mai multe pete mici sau adaugă puțină estompare.',
+},
+      {
+  q: 'Pot avea fundal transparent?',
+  a: 'Da, dacă imaginea ta are deja fundal transparent (un PNG), zona transparentă rămâne goală în SVG.',
+},
+      { q: 'Imaginea mea este încărcată pe un server?', a: 'Nu. Vectorizarea rulează în browserul tău.' },
+    ],
+  },
   seo: {
     home: {
       title: 'Unelte online gratuite – PDF, poze, OCR, QR și AI',
@@ -3107,6 +3180,10 @@ export default {
       'favicon-generator': {
         title: 'Generator favicon – fă favicon.ico și iconuri PNG gratuit',
         description: 'Creează un pachet de favicon dintr-o imagine, literă sau emoji: favicon.ico, PNG-uri, Apple touch icon, iconuri Android și manifest. Gratuit, fără încărcare, în browser.',
+      },
+      'image-to-svg': {
+        title: 'Convertor imagine în SVG – PNG, JPG în vector gratuit',
+        description: 'Convertește un PNG sau JPG într-un vector SVG scalabil: alege culorile, detaliul și netezimea, apoi descarcă sau copiază SVG-ul. Gratuit, fără cont, nu se încarcă nimic.',
       },
       'word-counter': {
         title: 'Numărare cuvinte și caractere online – gratuit',

@@ -5104,3 +5104,44 @@ del.diff-del {
 .fav-preview canvas {
   image-rendering: auto;
 }
+
+/* Image to SVG */
+.svg-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.svg-compare figure {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+.svg-compare img,
+.svg-wait {
+  width: 100%;
+  height: 22rem;
+  object-fit: contain;
+  box-sizing: border-box;
+  background-color: #f4f5f7;
+  background-image: conic-gradient(#e3e6ea 25%, transparent 0 50%, #e3e6ea 0 75%, transparent 0);
+  background-size: 16px 16px;
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-sm);
+}
+.svg-wait {
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  color: #3b4349;
+  text-align: center;
+}
+.svg-compare figcaption {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+@media (max-width: 640px) {
+  .svg-compare {
+    grid-template-columns: 1fr;
+  }
+}

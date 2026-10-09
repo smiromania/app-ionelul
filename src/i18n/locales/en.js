@@ -187,6 +187,10 @@ export default {
       name: 'Favicon Generator',
       description: 'Make a full favicon pack from an image, a letter or an emoji: ICO, PNG, Apple and Android icons.',
     },
+    'image-to-svg': {
+      name: 'Image to SVG Converter',
+      description: 'Turn a PNG or JPG into a scalable SVG vector, in your browser.',
+    },
     'word-counter': {
       name: 'Word & Character Counter',
       description: 'Count words, characters, sentences and reading time, with keyword density and SEO/SMS limits.',
@@ -2968,6 +2972,72 @@ export default {
       { q: 'Is my image uploaded?', a: 'No. Every icon is drawn in your browser.' },
     ],
   },
+  svg: {
+    lead: 'Trace a PNG, JPG or WebP picture into an SVG that stays sharp at any size. Pick a preset, set the number of colours and the detail, and download the vector or copy its code. It works best on logos, icons and drawings, and it all runs in your browser.',
+    privacy: 'Your image stays on your device.',
+    errors: { unreadable: 'This image could not be read.', failed: 'The image could not be traced. Try a smaller size.' },
+    originalAlt: 'Your original image',
+    original: 'Original',
+    vectorAlt: 'The traced SVG',
+    vector: 'SVG vector',
+    working: 'Tracing…',
+    info: '{size} · {paths} shapes',
+    download: 'Download SVG',
+    copy: 'Copy SVG code',
+    copied: 'SVG code copied.',
+    another: 'Another image',
+    settings: 'Settings',
+    preset: 'Preset',
+    presets: {
+      logo: 'Logo or icon',
+      detailed: 'Detailed picture',
+      mono: 'Black and white',
+      gray: 'Greys',
+      smooth: 'Smooth and soft',
+      custom: 'Custom',
+    },
+    colors: 'Colours',
+    precision: 'Tracing precision',
+    precisionHint: 'Lower follows the picture closely. Higher gives simpler, smoother shapes.',
+    specks: 'Ignore small specks',
+    specksHint: 'Removes shapes smaller than this many points.',
+    blur: 'Blur before tracing',
+    maxSide: 'Working size',
+    maxSideHint: 'The picture is shrunk to this size before tracing. Larger takes longer.',
+    how: [
+      {
+  title: 'Open an image',
+  text: 'Drop a PNG, JPG or WebP file. A logo or drawing with flat colours works best.',
+},
+      {
+  title: 'Tune the result',
+  text: 'Pick a preset, then change the colours, precision and specks until the vector looks right.',
+},
+      {
+  title: 'Download the SVG',
+  text: 'Download the file, or copy the code to paste into a page or a design tool.',
+},
+    ],
+    faq: [
+      {
+  q: 'What is an SVG?',
+  a: 'A vector image made of shapes and curves instead of pixels, so it stays sharp at any size and is often much smaller than a big PNG. Browsers and design tools such as Figma and Illustrator open it.',
+},
+      {
+  q: 'Does it work for photos?',
+  a: 'It can, but a photo has millions of subtle colours, so the result looks like a poster or painting and the file can get large. Logos, icons, signatures and drawings give the best results.',
+},
+      {
+  q: 'How do I get fewer or cleaner shapes?',
+  a: 'Lower the number of colours, raise the tracing precision value, ignore more small specks, or add a little blur.',
+},
+      {
+  q: 'Can I make the background transparent?',
+  a: 'Yes, if your image already has a transparent background (a PNG), the transparent area stays empty in the SVG.',
+},
+      { q: 'Is my image uploaded?', a: 'No. The tracing runs in your browser.' },
+    ],
+  },
   seo: {
     home: {
       title: 'Free Online Tools – PDF, Image, OCR, QR & AI, No Upload',
@@ -3103,6 +3173,10 @@ export default {
       'favicon-generator': {
         title: 'Favicon Generator – Make favicon.ico and PNG Icons Free',
         description: 'Create a favicon pack from an image, letter or emoji: favicon.ico, PNG sizes, Apple touch icon, Android icons and a manifest. Free, no upload, in your browser.',
+      },
+      'image-to-svg': {
+        title: 'Image to SVG Converter – PNG, JPG to Vector Free, No Upload',
+        description: 'Convert a PNG or JPG to a scalable SVG vector: choose the colours, detail and smoothness, then download or copy the SVG. Free, no sign-up, nothing is uploaded.',
       },
       'word-counter': {
         title: 'Word Counter – Count Words & Characters Online',
