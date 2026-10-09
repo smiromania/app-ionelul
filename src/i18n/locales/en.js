@@ -143,6 +143,10 @@ export default {
       name: 'Video to GIF',
       description: 'Turn a part of a video into an animated GIF. Pick the start, end, speed and size. Runs in your browser.',
     },
+    'text-to-speech': {
+      name: 'Text to Speech',
+      description: 'Read any text aloud with your device’s voices. Choose the voice, speed and pitch.',
+    },
     'word-counter': {
       name: 'Word & Character Counter',
       description: 'Count words, characters, sentences and reading time, with keyword density and SEO/SMS limits.',
@@ -2392,6 +2396,32 @@ export default {
       { q: 'Is my video uploaded?', a: 'No. The GIF is made in your browser.' },
     ],
   },
+  textToSpeech: {
+    lead: 'Paste or type text and hear it read aloud with the voices installed on your device. Choose the voice, speed and pitch. The text never leaves your device.',
+    label: 'Text to read',
+    placeholder: 'Type or paste your text here.',
+    play: 'Read aloud',
+    pause: 'Pause',
+    resume: 'Resume',
+    stop: 'Stop',
+    voice: 'Voice',
+    noVoices: 'No voices were found on this device.',
+    rate: 'Speed',
+    pitch: 'Pitch',
+    changeNote: 'A change of voice, speed or pitch applies from the next time you press Read aloud.',
+    noFile: 'Browsers can play speech but cannot save it as an audio file.',
+    unsupported: 'This browser cannot read text aloud.',
+    how: [
+      { title: 'Add your text', text: 'Type, paste or open a text file.' },
+      { title: 'Choose a voice', text: 'Voices for the page language are listed first. Set the speed and pitch.' },
+      { title: 'Listen', text: 'Press Read aloud. You can pause, resume or stop at any time.' },
+    ],
+    faq: [
+      { q: 'Why are there so few voices?', a: 'The voices come from your device and browser. Install more in your system settings (for example Romanian on Windows, macOS, iOS or Android) and they appear here.' },
+      { q: 'Can I download the audio?', a: 'No. Browsers can speak text but cannot save the speech as a file. To keep it, record your device’s sound with the Screen Recorder tool.' },
+      { q: 'Is my text uploaded?', a: 'No. The speech is made by your device.' },
+    ],
+  },
   seo: {
     home: {
       title: 'Free Online Tools – PDF, Image, OCR, QR & AI, No Upload',
@@ -2467,6 +2497,10 @@ export default {
       'video-to-gif': {
         title: 'Video to GIF Converter – Free, No Upload, No Watermark',
         description: 'Convert a video clip to an animated GIF: choose the start and end, frame rate and width, preview and download. Works with MP4, MOV and WebM. Free, no watermark, nothing uploaded.',
+      },
+      'text-to-speech': {
+        title: 'Text to Speech – Read Text Aloud Online, Free',
+        description: 'Turn text into speech with the voices on your device, including Romanian: choose the voice, speed and pitch, then play, pause and stop. Free, no sign-up, nothing uploaded.',
       },
       'ocr': {
         title: 'Image to Text Converter (OCR) – Free Online',

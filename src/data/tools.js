@@ -40,6 +40,7 @@ export const tools = [
   { id: 'romanian-diacritics', category: 'text', path: '/romanian-diacritics', version: '1.0.0', copy: 'diacritics' },
   { id: 'speech-to-text', category: 'audio', path: '/speech-to-text', version: '1.0.0', copy: 'speech' },
   { id: 'voice-recorder', category: 'audio', path: '/voice-recorder', version: '1.0.0', copy: 'voiceRecorder' },
+  { id: 'text-to-speech', category: 'audio', path: '/text-to-speech', version: '1.0.0', copy: 'textToSpeech' },
   { id: 'qr-generator', category: 'utility', path: '/qr-generator', version: '1.0.0', copy: 'qr' },
   { id: 'qr-scanner', category: 'utility', path: '/qr-scanner', version: '1.0.0', copy: 'codeScanner' },
   { id: 'barcode-generator', category: 'utility', path: '/barcode-generator', version: '1.1.0', copy: 'barcode' },

@@ -141,6 +141,10 @@ export default {
       name: 'Video în GIF',
       description: 'Transformă o parte dintr-un videoclip într-un GIF animat. Alege începutul, sfârșitul, viteza și mărimea. Rulează în browser.',
     },
+    'text-to-speech': {
+      name: 'Text în voce',
+      description: 'Citește orice text cu voce tare, cu vocile dispozitivului tău. Alege vocea, viteza și tonul.',
+    },
     'word-counter': {
       name: 'Numărător de cuvinte și caractere',
       description: 'Numără cuvinte, caractere, propoziții și timpul de citire, cu densitatea cuvintelor cheie și limite SEO/SMS.',
@@ -2390,6 +2394,32 @@ export default {
       { q: 'Videoclipul este încărcat pe un server?', a: 'Nu. GIF-ul se face în browserul tău.' },
     ],
   },
+  textToSpeech: {
+    lead: 'Lipește sau scrie un text și ascultă-l citit cu voce tare de vocile instalate pe dispozitivul tău. Alege vocea, viteza și tonul. Textul nu părăsește dispozitivul tău.',
+    label: 'Textul de citit',
+    placeholder: 'Scrie sau lipește textul aici.',
+    play: 'Citește cu voce tare',
+    pause: 'Pauză',
+    resume: 'Continuă',
+    stop: 'Oprește',
+    voice: 'Voce',
+    noVoices: 'Nu au fost găsite voci pe acest dispozitiv.',
+    rate: 'Viteză',
+    pitch: 'Ton',
+    changeNote: 'O schimbare de voce, viteză sau ton se aplică de data viitoare când apeși Citește cu voce tare.',
+    noFile: 'Browserele pot reda vocea, dar nu o pot salva ca fișier audio.',
+    unsupported: 'Acest browser nu poate citi text cu voce tare.',
+    how: [
+      { title: 'Adaugă textul', text: 'Scrie, lipește sau deschide un fișier text.' },
+      { title: 'Alege o voce', text: 'Vocile pentru limba paginii apar primele. Setează viteza și tonul.' },
+      { title: 'Ascultă', text: 'Apasă Citește cu voce tare. Poți pune pauză, continua sau opri oricând.' },
+    ],
+    faq: [
+      { q: 'De ce sunt atât de puține voci?', a: 'Vocile vin de la dispozitivul și browserul tău. Instalează altele din setările sistemului (de exemplu româna pe Windows, macOS, iOS sau Android) și apar aici.' },
+      { q: 'Pot descărca sunetul?', a: 'Nu. Browserele pot citi textul, dar nu pot salva vocea ca fișier. Ca s-o păstrezi, înregistrează sunetul dispozitivului cu instrumentul Înregistrare ecran.' },
+      { q: 'Textul meu este încărcat pe un server?', a: 'Nu. Vocea este generată de dispozitivul tău.' },
+    ],
+  },
   seo: {
     home: {
       title: 'Unelte online gratuite – PDF, poze, OCR, QR și AI',
@@ -2465,6 +2495,10 @@ export default {
       'video-to-gif': {
         title: 'Convertor video în GIF – gratuit, fără încărcare, fără filigran',
         description: 'Convertește o secvență video într-un GIF animat: alege începutul și sfârșitul, cadrele pe secundă și lățimea, previzualizează și descarcă. Merge cu MP4, MOV și WebM. Gratuit, fără filigran, nimic nu se încarcă.',
+      },
+      'text-to-speech': {
+        title: 'Text în voce – citește text cu voce tare online, gratuit',
+        description: 'Transformă textul în voce cu vocile de pe dispozitivul tău, inclusiv în română: alege vocea, viteza și tonul, apoi pornește, pune pauză și oprește. Gratuit, fără cont, nimic nu se încarcă.',
       },
       'ocr': {
         title: 'OCR online gratis – extrage text din poză',

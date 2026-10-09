@@ -28,6 +28,7 @@ const ALSO = {
   'voice-recorder': ['speech-to-text', 'word-counter'],
   'screen-recorder': ['voice-recorder', 'speech-to-text', 'image-metadata'],
   'video-to-gif': ['gif-maker', 'screen-recorder'],
+  'text-to-speech': ['speech-to-text', 'word-counter', 'voice-recorder'],
 };
 const MAX = 4;
 
