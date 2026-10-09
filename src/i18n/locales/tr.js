@@ -11,6 +11,11 @@ export default {
       description:
         'Bir hata mı buldunuz, bir araç mı eksik? app.ionelul.com’daki ücretsiz araçlar için hata bildirin veya özellik isteyin.',
     },
+    mcp: {
+      title: 'Yapay zekâ asistanları için MCP sunucusu: PDF, Office',
+      description:
+        'Ücretsiz PDF, Office’ten PDF’e, e-Factura ve fotoğraf meta verisi araçlarını Claude, Cursor ve diğer yapay zekâ asistanlarından kullanın. Yerel çalışır: dosyalarınız sizde kalır.',
+    },
     notFound: {
       title: '404: Sayfa Bulunamadı | app.ionelul.com',
       description: 'İstenen sayfa app.ionelul.com’da bulunmuyor.',
@@ -21,6 +26,7 @@ export default {
     label: 'Ana menü',
     home: 'Araçlar',
     feedback: 'Geri bildirim',
+    mcp: 'MCP',
     mainSite: 'ionelul.com',
     mainSiteAria: 'ionelul.com, ana site',
     logoAria: 'app.ionelul.com, ana sayfa',
@@ -2227,8 +2233,65 @@ export default {
     error: 'Bir sorun oluştu. Lütfen tekrar deneyin veya bana doğrudan e-posta gönderin:',
     sendAnother: 'Bir tane daha gönder',
   },
+  mcp: {
+    heading: 'Yapay zekâ asistanınız için araçlar',
+    lead:
+      'Bu sitedeki dosya araçları, Claude, Cursor ve diğer yapay zekâ asistanları için bir MCP sunucusu olarak. Ne istediğinizi sade bir dille söyleyin; asistan PDF’leri birleştirsin, belgeleri dönüştürsün veya bir e-Factura’yı kontrol etsin. Bilgisayarınızda çalışır, dosyalarınız oradan hiç çıkmaz.',
+    installHeading: 'Kurulum',
+    requires: '{node} 20 veya daha yenisi gerekir; npx sunucuyu ilk kullanımda indirir.',
+    claudeCode: { title: 'Claude Code', text: 'Bir terminalde bir kez çalıştırın:' },
+    json: { title: 'Claude Desktop, Cursor ve diğerleri', text: 'Sunucuyu uygulamanın MCP yapılandırmasına ekleyin, ardından uygulamayı yeniden başlatın:' },
+    copy: 'Kopyala',
+    copied: 'Kopyalandı',
+    npm: 'npm’deki paket',
+    toolsHeading: 'Neler yapabilir',
+    tools: {
+      pdfInfo: 'Bir PDF’in sayfa sayısı, sayfa boyutu, meta verileri ve form alanları.',
+      pdfMerge: 'PDF’leri her birinden sayfa seçerek tek dosyada birleştirme.',
+      pdfSplit: 'PDF’i sayfa aralıklarına veya her N sayfaya göre bölme.',
+      pdfOrganize: 'Sayfaları yeniden sıralama, döndürme ve silme.',
+      pdfEdit: 'Filigran, sayfa numaraları, meta veriler, parola koruması ve kilit açma.',
+      pdfForms: 'PDF formlarını okuma ve doldurma, Türkçe karakterler dahil.',
+      pdfToWord: 'Bir PDF’in metninden düzenlenebilir Word belgesi.',
+      pdfToExcel: 'PDF’teki tabloları Excel’e veya CSV’ye aktarma.',
+      officeToPdf: 'Office olmadan Word, Excel ve PowerPoint’ten PDF’e.',
+      efactura: 'e-Factura’yı (XML veya SPV zip) okuma, toplamları kontrol etme ve PDF olarak kaydetme.',
+      metadata: 'Fotoğraflardan GPS, kamera ve diğer meta verileri yeniden kodlamadan silme.',
+      checksum: 'Beklenen değerle karşılaştırılan MD5, SHA ve BLAKE3 özetleri.',
+    },
+    examplesHeading: 'Şunu isteyin',
+    examples: [
+      'İndirilenler klasörümdeki PDF’leri ada göre sıralayıp tek dosyada birleştir.',
+      'rapor.docx dosyasını PDF’e dönüştür ve sayfa numarası ekle.',
+      'SPV’den indirdiğim e-Factura zip’ini kontrol et ve toplamlar tutuyor mu söyle.',
+      'Bu klasördeki fotoğraflardan konum bilgisini sil.',
+    ],
+    faq: [
+      {
+        q: 'Dosyalarım bir yere yükleniyor mu?',
+        a: 'Hayır. Sunucu bilgisayarınızda çalışır ve diskinizdeki dosyalarla işlem yapar; app.ionelul.com’a hiçbir şey gönderilmez. Yapay zekâ asistanınız yalnızca araçların döndürdüğünü görür, örneğin sayfa sayısını veya fatura bilgilerini.',
+      },
+      {
+        q: 'MCP nedir?',
+        a: 'Model Context Protocol, yapay zekâ asistanlarının dış araçları kullanmasını sağlayan açık bir standarttır. MCP sunucularını destekleyen her uygulama bunu da kullanabilir.',
+      },
+      {
+        q: 'Dosyalarımın üzerine yazar mı?',
+        a: 'Hayır. Sonuçlar orijinallerin yanına kaydedilir; var olan bir dosya yalnızca siz isterseniz değiştirilir.',
+      },
+      {
+        q: 'Ücretsiz mi?',
+        a: 'Evet, bu sitedeki tüm araçlar gibi. Hesap ve API anahtarı gerekmez.',
+      },
+      {
+        q: 'Henüz neler yok?',
+        a: 'OCR, PDF sıkıştırma, karartma ve görsel araçları hâlâ tarayıcı gerektirir. Bunları burada, sitede kullanın.',
+      },
+    ],
+  },
   footer: {
     feedback: 'Geri bildirim',
+    mcp: 'MCP sunucusu',
   },
   notFound: {
     heading: 'Sistem Hatası',

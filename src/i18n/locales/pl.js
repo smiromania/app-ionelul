@@ -11,6 +11,11 @@ export default {
       description:
         'Znalazłeś błąd albo brakuje Ci narzędzia? Wyślij zgłoszenie lub propozycję dla darmowych narzędzi na app.ionelul.com.',
     },
+    mcp: {
+      title: 'Serwer MCP dla asystentów AI: PDF, Office, e-Factura',
+      description:
+        'Używaj darmowych narzędzi do PDF, Office do PDF, e-Factura i metadanych zdjęć w Claude, Cursor i innych asystentach AI. Działa lokalnie: pliki zostają u Ciebie.',
+    },
     notFound: {
       title: '404: Nie znaleziono strony | app.ionelul.com',
       description: 'Ta strona nie istnieje na app.ionelul.com.',
@@ -21,6 +26,7 @@ export default {
     label: 'Główna',
     home: 'Narzędzia',
     feedback: 'Opinie',
+    mcp: 'MCP',
     mainSite: 'ionelul.com',
     mainSiteAria: 'ionelul.com, strona główna',
     logoAria: 'app.ionelul.com, strona startowa',
@@ -2224,8 +2230,65 @@ export default {
     error: 'Coś poszło nie tak. Spróbuj ponownie lub napisz do mnie bezpośrednio na',
     sendAnother: 'Wyślij kolejną',
   },
+  mcp: {
+    heading: 'Narzędzia dla Twojego asystenta AI',
+    lead:
+      'Narzędzia do plików z tej strony jako serwer MCP dla Claude, Cursor i innych asystentów AI. Poproś zwykłymi słowami, a asystent połączy PDF-y, przekonwertuje dokumenty albo sprawdzi e-Fakturę. Działa na Twoim komputerze, więc pliki nigdy go nie opuszczają.',
+    installHeading: 'Instalacja',
+    requires: 'Wymaga {node} 20 lub nowszego; npx pobiera serwer przy pierwszym użyciu.',
+    claudeCode: { title: 'Claude Code', text: 'Uruchom raz w terminalu:' },
+    json: { title: 'Claude Desktop, Cursor i inne', text: 'Dodaj serwer do konfiguracji MCP aplikacji, a potem ją uruchom ponownie:' },
+    copy: 'Kopiuj',
+    copied: 'Skopiowano',
+    npm: 'Pakiet w npm',
+    toolsHeading: 'Co potrafi',
+    tools: {
+      pdfInfo: 'Liczba stron, rozmiar, metadane i pola formularza pliku PDF.',
+      pdfMerge: 'Łączenie PDF-ów w jeden, z wyborem stron z każdego.',
+      pdfSplit: 'Dzielenie PDF według zakresów stron lub co N stron.',
+      pdfOrganize: 'Zmiana kolejności, obracanie i usuwanie stron.',
+      pdfEdit: 'Znak wodny, numery stron, metadane, ochrona hasłem i odblokowanie.',
+      pdfForms: 'Odczyt i wypełnianie formularzy PDF, także z polskimi znakami.',
+      pdfToWord: 'Edytowalny dokument Word z tekstu pliku PDF.',
+      pdfToExcel: 'Tabele z PDF do Excela lub CSV.',
+      officeToPdf: 'Word, Excel i PowerPoint do PDF, bez Office.',
+      efactura: 'Odczyt e-Faktury (XML lub zip z SPV), sprawdzenie sum i zapis jako PDF.',
+      metadata: 'Usuwanie GPS, danych aparatu i innych metadanych ze zdjęć, bez ponownej kompresji.',
+      checksum: 'Skróty MD5, SHA i BLAKE3, porównane z oczekiwaną wartością.',
+    },
+    examplesHeading: 'Spróbuj poprosić',
+    examples: [
+      'Połącz PDF-y z folderu Pobrane w jeden plik, posortowane według nazwy.',
+      'Przekonwertuj raport.docx do PDF i dodaj numery stron.',
+      'Sprawdź zip e-Faktury pobrany z SPV i powiedz, czy sumy się zgadzają.',
+      'Usuń dane lokalizacji ze zdjęć w tym folderze.',
+    ],
+    faq: [
+      {
+        q: 'Czy moje pliki są gdzieś wysyłane?',
+        a: 'Nie. Serwer działa na Twoim komputerze i pracuje na plikach z dysku; nic nie trafia do app.ionelul.com. Asystent AI widzi tylko to, co zwracają narzędzia, np. liczbę stron albo dane faktury.',
+      },
+      {
+        q: 'Co to jest MCP?',
+        a: 'Model Context Protocol to otwarty standard, dzięki któremu asystenci AI korzystają z zewnętrznych narzędzi. Każda aplikacja obsługująca serwery MCP może używać tego serwera.',
+      },
+      {
+        q: 'Czy nadpisze moje pliki?',
+        a: 'Nie. Wyniki zapisują się obok oryginałów, a istniejący plik jest zastępowany tylko wtedy, gdy o to poprosisz.',
+      },
+      {
+        q: 'Czy to jest darmowe?',
+        a: 'Tak, jak wszystkie narzędzia na tej stronie. Bez konta i bez klucza API.',
+      },
+      {
+        q: 'Czego jeszcze nie ma?',
+        a: 'OCR, kompresja PDF, zaczernianie i narzędzia do obrazów wciąż wymagają przeglądarki. Korzystaj z nich tutaj, na stronie.',
+      },
+    ],
+  },
   footer: {
     feedback: 'Opinie',
+    mcp: 'Serwer MCP',
   },
   notFound: {
     heading: 'Błąd systemu',

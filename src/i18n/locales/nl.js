@@ -11,6 +11,11 @@ export default {
       description:
         'Een fout gevonden of mis je een tool? Stuur een melding of een idee voor de gratis tools op app.ionelul.com.',
     },
+    mcp: {
+      title: 'MCP-server voor AI-assistenten: PDF, Office, e-Factura',
+      description:
+        'Gebruik de gratis tools voor PDF, Office naar PDF, e-Factura en fotometadata vanuit Claude, Cursor en andere AI-assistenten. Draait lokaal: je bestanden blijven bij jou.',
+    },
     notFound: {
       title: '404: pagina niet gevonden | app.ionelul.com',
       description: 'De opgevraagde pagina bestaat niet op app.ionelul.com.',
@@ -21,6 +26,7 @@ export default {
     label: 'Hoofdmenu',
     home: 'Tools',
     feedback: 'Feedback',
+    mcp: 'MCP',
     mainSite: 'ionelul.com',
     mainSiteAria: 'ionelul.com, hoofdsite',
     logoAria: 'app.ionelul.com, home',
@@ -2227,8 +2233,65 @@ export default {
     error: 'Er ging iets mis. Probeer het opnieuw, of mail me rechtstreeks op',
     sendAnother: 'Nog een sturen',
   },
+  mcp: {
+    heading: 'Tools voor je AI-assistent',
+    lead:
+      'De bestandstools van deze site als MCP-server voor Claude, Cursor en andere AI-assistenten. Vraag het in gewone woorden en de assistent voegt pdf’s samen, zet documenten om of controleert een e-Factura. Hij draait op je eigen computer, dus je bestanden verlaten die nooit.',
+    installHeading: 'Installeren',
+    requires: 'Vereist {node} 20 of nieuwer; npx downloadt de server de eerste keer.',
+    claudeCode: { title: 'Claude Code', text: 'Eén keer uitvoeren in een terminal:' },
+    json: { title: 'Claude Desktop, Cursor en andere', text: 'Voeg de server toe aan de MCP-configuratie van de app en start de app opnieuw:' },
+    copy: 'Kopiëren',
+    copied: 'Gekopieerd',
+    npm: 'Pakket op npm',
+    toolsHeading: 'Wat hij kan',
+    tools: {
+      pdfInfo: 'Aantal pagina’s, paginaformaat, metadata en formuliervelden van een pdf.',
+      pdfMerge: 'Pdf’s samenvoegen tot één, met een paginakeuze per bestand.',
+      pdfSplit: 'Een pdf splitsen per paginabereik of elke N pagina’s.',
+      pdfOrganize: 'Pagina’s herschikken, draaien en verwijderen.',
+      pdfEdit: 'Watermerk, paginanummers, metadata, wachtwoordbeveiliging en ontgrendelen.',
+      pdfForms: 'Pdf-formulieren lezen en invullen, ook met accenten.',
+      pdfToWord: 'Een bewerkbaar Word-document uit de tekst van een pdf.',
+      pdfToExcel: 'Tabellen uit een pdf naar Excel of CSV.',
+      officeToPdf: 'Word, Excel en PowerPoint naar pdf, zonder Office.',
+      efactura: 'Een e-Factura (XML of SPV-zip) lezen, de totalen controleren en als pdf opslaan.',
+      metadata: 'Gps-, camera- en andere metadata uit foto’s verwijderen, zonder hercodering.',
+      checksum: 'MD5-, SHA- en BLAKE3-hashes, vergeleken met een verwachte waarde.',
+    },
+    examplesHeading: 'Probeer eens',
+    examples: [
+      'Voeg de pdf’s in mijn map Downloads samen tot één bestand, gesorteerd op naam.',
+      'Zet rapport.docx om naar pdf en voeg paginanummers toe.',
+      'Controleer de e-Factura-zip die ik uit SPV heb gedownload en zeg of de totalen kloppen.',
+      'Verwijder de locatiegegevens uit de foto’s in deze map.',
+    ],
+    faq: [
+      {
+        q: 'Worden mijn bestanden geüpload?',
+        a: 'Nee. De server draait op je computer en werkt met de bestanden op je schijf; er gaat niets naar app.ionelul.com. Je AI-assistent ziet alleen wat de tools terugmelden, zoals het aantal pagina’s of factuurgegevens.',
+      },
+      {
+        q: 'Wat is MCP?',
+        a: 'Het Model Context Protocol is een open standaard waarmee AI-assistenten externe tools gebruiken. Elke app die MCP-servers ondersteunt, kan deze gebruiken.',
+      },
+      {
+        q: 'Overschrijft hij mijn bestanden?',
+        a: 'Nee. Resultaten worden naast de originelen opgeslagen, en een bestaand bestand wordt alleen vervangen als je daarom vraagt.',
+      },
+      {
+        q: 'Is het gratis?',
+        a: 'Ja, net als alle tools op deze site. Geen account en geen API-sleutel.',
+      },
+      {
+        q: 'Wat is nog niet beschikbaar?',
+        a: 'OCR, pdf-compressie, zwartlakken en de beeldtools hebben nog de browser nodig. Gebruik ze hier op de site.',
+      },
+    ],
+  },
   footer: {
     feedback: 'Feedback',
+    mcp: 'MCP-server',
   },
   notFound: {
     heading: 'Systeemfout',

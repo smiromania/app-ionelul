@@ -26,6 +26,7 @@ export const GITHUB_URL = 'https://github.com/smiromania';
 export const pages = {
   '/': 'home',
   '/feedback': 'feedback',
+  '/mcp': 'mcp',
   ...Object.fromEntries(tools.filter((tool) => tool.version).map((tool) => [tool.path, tool.id])),
 };
 

@@ -11,6 +11,11 @@ export default {
       description:
         'Einen Fehler gefunden oder fehlt ein Tool? Senden Sie eine Fehlermeldung oder einen Funktionswunsch für die kostenlosen Tools auf app.ionelul.com.',
     },
+    mcp: {
+      title: 'MCP-Server für KI-Assistenten: PDF, Office, e-Factura',
+      description:
+        'Nutzen Sie die kostenlosen Tools für PDF, Office zu PDF, e-Factura und Foto-Metadaten in Claude, Cursor und anderen KI-Assistenten. Lokal: Ihre Dateien bleiben bei Ihnen.',
+    },
     notFound: {
       title: '404: Seite nicht gefunden | app.ionelul.com',
       description: 'Die angeforderte Seite existiert auf app.ionelul.com nicht.',
@@ -21,6 +26,7 @@ export default {
     label: 'Hauptmenü',
     home: 'Tools',
     feedback: 'Feedback',
+    mcp: 'MCP',
     mainSite: 'ionelul.com',
     mainSiteAria: 'ionelul.com, Hauptseite',
     logoAria: 'app.ionelul.com, Startseite',
@@ -2227,8 +2233,65 @@ export default {
     error: 'Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut oder schreiben Sie mir direkt an',
     sendAnother: 'Weitere senden',
   },
+  mcp: {
+    heading: 'Tools für Ihren KI-Assistenten',
+    lead:
+      'Die Datei-Tools dieser Website als MCP-Server für Claude, Cursor und andere KI-Assistenten. Sagen Sie in einfachen Worten, was Sie brauchen, und der Assistent führt PDFs zusammen, konvertiert Dokumente oder prüft eine e-Factura. Er läuft auf Ihrem Computer, Ihre Dateien verlassen ihn nie.',
+    installHeading: 'Installation',
+    requires: 'Benötigt {node} 20 oder neuer; npx lädt den Server beim ersten Start herunter.',
+    claudeCode: { title: 'Claude Code', text: 'Einmal im Terminal ausführen:' },
+    json: { title: 'Claude Desktop, Cursor und andere', text: 'Fügen Sie den Server in die MCP-Konfiguration der App ein und starten Sie die App neu:' },
+    copy: 'Kopieren',
+    copied: 'Kopiert',
+    npm: 'Paket auf npm',
+    toolsHeading: 'Was er kann',
+    tools: {
+      pdfInfo: 'Seitenzahl, Seitengröße, Metadaten und Formularfelder einer PDF.',
+      pdfMerge: 'PDFs zu einer zusammenführen, mit Seitenauswahl je Datei.',
+      pdfSplit: 'Eine PDF nach Seitenbereichen oder alle N Seiten teilen.',
+      pdfOrganize: 'Seiten neu ordnen, drehen und löschen.',
+      pdfEdit: 'Wasserzeichen, Seitenzahlen, Metadaten, Passwortschutz und Entsperren.',
+      pdfForms: 'PDF-Formulare lesen und ausfüllen, auch mit Sonderzeichen.',
+      pdfToWord: 'Ein bearbeitbares Word-Dokument aus dem Text einer PDF.',
+      pdfToExcel: 'Tabellen aus einer PDF nach Excel oder CSV.',
+      officeToPdf: 'Word, Excel und PowerPoint zu PDF, ohne Office.',
+      efactura: 'Eine e-Factura (XML oder SPV-ZIP) lesen, die Summen prüfen und als PDF speichern.',
+      metadata: 'GPS-, Kamera- und andere Metadaten aus Fotos entfernen, ohne Neukodierung.',
+      checksum: 'MD5-, SHA- und BLAKE3-Hashes, mit einem erwarteten Wert abgeglichen.',
+    },
+    examplesHeading: 'Beispiele',
+    examples: [
+      'Füge die PDFs in meinem Download-Ordner zu einer Datei zusammen, nach Namen sortiert.',
+      'Konvertiere bericht.docx in PDF und füge Seitenzahlen hinzu.',
+      'Prüfe das e-Factura-ZIP aus dem SPV und sag mir, ob die Summen stimmen.',
+      'Entferne die Standortdaten aus den Fotos in diesem Ordner.',
+    ],
+    faq: [
+      {
+        q: 'Werden meine Dateien hochgeladen?',
+        a: 'Nein. Der Server läuft auf Ihrem Computer und arbeitet mit den Dateien auf Ihrer Festplatte; nichts wird an app.ionelul.com gesendet. Ihr KI-Assistent sieht nur, was die Tools zurückmelden, etwa Seitenzahlen oder Rechnungsdetails.',
+      },
+      {
+        q: 'Was ist MCP?',
+        a: 'Das Model Context Protocol ist ein offener Standard, mit dem KI-Assistenten externe Tools nutzen. Jede App, die MCP-Server unterstützt, kann diesen verwenden.',
+      },
+      {
+        q: 'Werden meine Dateien überschrieben?',
+        a: 'Nein. Ergebnisse werden neben den Originalen gespeichert, und eine vorhandene Datei wird nur ersetzt, wenn Sie das ausdrücklich verlangen.',
+      },
+      {
+        q: 'Ist es kostenlos?',
+        a: 'Ja, wie alle Tools auf dieser Website. Ohne Konto und ohne API-Schlüssel.',
+      },
+      {
+        q: 'Was ist noch nicht verfügbar?',
+        a: 'OCR, PDF-Komprimierung, Schwärzen und die Bild-Tools brauchen noch den Browser. Nutzen Sie sie hier auf der Website.',
+      },
+    ],
+  },
   footer: {
     feedback: 'Feedback',
+    mcp: 'MCP-Server',
   },
   notFound: {
     heading: 'Systemfehler',

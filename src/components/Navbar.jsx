@@ -19,6 +19,9 @@ export default function Navbar() {
         <NavLink to={to('/')} end className={({ isActive }) => (isActive ? 'active' : '')}>
           {t.nav.home}
         </NavLink>
+        <NavLink to={to('/mcp')} className={({ isActive }) => (isActive ? 'active' : '')}>
+          {t.nav.mcp}
+        </NavLink>
         <NavLink to={to('/feedback')} className={({ isActive }) => (isActive ? 'active' : '')}>
           {t.nav.feedback}
         </NavLink>

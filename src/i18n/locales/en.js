@@ -17,6 +17,11 @@ export default {
       description:
         'Found a bug or missing a tool? Send a fix or feature request for the free tools on app.ionelul.com.',
     },
+    mcp: {
+      title: 'MCP Server for AI Assistants: PDF, Office, e-Factura',
+      description:
+        'Use the free PDF, Office to PDF, e-Factura and photo metadata tools from Claude, Cursor and other AI assistants. Runs locally: your files never leave your computer.',
+    },
     notFound: {
       title: '404: Page Not Found | app.ionelul.com',
       description: 'The requested page does not exist on app.ionelul.com.',
@@ -49,6 +54,7 @@ export default {
     label: 'Main',
     home: 'Tools',
     feedback: 'Feedback',
+    mcp: 'MCP',
     mainSite: 'ionelul.com',
     mainSiteAria: 'ionelul.com, main site',
     logoAria: 'app.ionelul.com, home',
@@ -3407,8 +3413,65 @@ export default {
     error: 'Something went wrong. Please try again, or email me directly at',
     sendAnother: 'Send another',
   },
+  mcp: {
+    heading: 'Tools for your AI assistant',
+    lead:
+      'The file tools from this site as an MCP server for Claude, Cursor and other AI assistants. Ask in plain words and the assistant merges PDFs, converts documents or checks an e-Factura for you. It runs on your computer, so your files never leave it.',
+    installHeading: 'Install',
+    requires: 'Needs {node} 20 or newer; npx downloads the server the first time.',
+    claudeCode: { title: 'Claude Code', text: 'Run once in a terminal:' },
+    json: { title: 'Claude Desktop, Cursor and others', text: "Add the server to the app's MCP config, then restart the app:" },
+    copy: 'Copy',
+    copied: 'Copied',
+    npm: 'Package on npm',
+    toolsHeading: 'What it can do',
+    tools: {
+      pdfInfo: 'Page count, page size, metadata and form fields of a PDF.',
+      pdfMerge: 'Join PDFs into one, picking pages from each.',
+      pdfSplit: 'Split a PDF by page ranges or every N pages.',
+      pdfOrganize: 'Reorder, rotate and delete pages.',
+      pdfEdit: 'Watermark, page numbers, metadata, password protection and unlocking.',
+      pdfForms: 'Read and fill PDF forms, diacritics included.',
+      pdfToWord: 'An editable Word document from the text of a PDF.',
+      pdfToExcel: 'Tables from a PDF to Excel or CSV.',
+      officeToPdf: 'Word, Excel and PowerPoint to PDF, without Office.',
+      efactura: 'Read an e-Factura (XML or SPV zip), check its totals and save it as PDF.',
+      metadata: 'Remove GPS, camera and other metadata from photos, without re-encoding.',
+      checksum: 'MD5, SHA and BLAKE3 hashes, checked against an expected value.',
+    },
+    examplesHeading: 'Try asking',
+    examples: [
+      'Merge the PDFs in my Downloads folder into one file, sorted by name.',
+      'Convert report.docx to PDF and add page numbers.',
+      'Check the e-Factura zip I downloaded from SPV and tell me if the totals add up.',
+      'Remove the location data from the photos in this folder.',
+    ],
+    faq: [
+      {
+        q: 'Are my files uploaded?',
+        a: 'No. The server runs on your computer and works on files on your disk; nothing is sent to app.ionelul.com. Your AI assistant sees only what the tools report back, such as page counts or invoice details.',
+      },
+      {
+        q: 'What is MCP?',
+        a: 'The Model Context Protocol is an open standard that lets AI assistants use outside tools. Any app that supports MCP servers can use this one.',
+      },
+      {
+        q: 'Will it overwrite my files?',
+        a: 'No. Results are saved next to the originals, and an existing file is replaced only when you ask for it.',
+      },
+      {
+        q: 'Is it free?',
+        a: 'Yes, like every tool on this site. No account and no API key.',
+      },
+      {
+        q: 'What is not available yet?',
+        a: 'OCR, PDF compression, redaction and the image tools still need the browser. Use them here on the site.',
+      },
+    ],
+  },
   footer: {
     feedback: 'Feedback',
+    mcp: 'MCP server',
   },
   notFound: {
     heading: 'System Error',
