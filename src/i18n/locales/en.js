@@ -139,6 +139,10 @@ export default {
       name: 'Screen Recorder',
       description: 'Record your screen, a window or a tab, with sound if you want, and download the video.',
     },
+    'video-to-gif': {
+      name: 'Video to GIF',
+      description: 'Turn a part of a video into an animated GIF. Pick the start, end, speed and size. Runs in your browser.',
+    },
     'word-counter': {
       name: 'Word & Character Counter',
       description: 'Count words, characters, sentences and reading time, with keyword density and SEO/SMS limits.',
@@ -2352,6 +2356,42 @@ export default {
       { q: 'Is the video uploaded?', a: 'No. It is recorded and kept in your browser until you download it.' },
     ],
   },
+  videoToGif: {
+    lead: 'Cut a short clip out of a video and turn it into an animated GIF. Choose where it starts and ends, how many frames per second and how wide it is. The video stays on your device.',
+    drop: 'Drop a video here',
+    dropHint: 'or click to choose a file',
+    formats: 'MP4, MOV, WebM, or any video your browser can play',
+    unreadable: 'This browser cannot read that video. Try an MP4 (H.264) or WebM file.',
+    startHere: 'Start here',
+    endHere: 'End here',
+    clip: 'Clip',
+    start: 'Start',
+    end: 'End',
+    length: 'Clip length: {length}',
+    tooLong: 'The clip is longer than {max} seconds. Shorten it to make a GIF.',
+    settings: 'GIF settings',
+    fps: 'Frames per second',
+    width: 'Width',
+    estimate: '{frames} frames at {size} px.',
+    create: 'Create GIF',
+    reading: 'Reading frame {done} of {total}...',
+    encoding: 'Encoding frame {done} of {total}...',
+    error: 'The GIF could not be created. Try a shorter clip or a smaller width.',
+    resultAlt: 'The finished GIF',
+    download: 'Download GIF',
+    another: 'Choose another video',
+    privacy: 'Your video stays on your device.',
+    how: [
+      { title: 'Open a video', text: 'Drop an MP4, MOV or WebM file.' },
+      { title: 'Choose the clip', text: 'Play the video and press “Start here” and “End here”, or move the sliders. Keep it short: a few seconds make the best GIFs.' },
+      { title: 'Create and download', text: 'Set the frame rate and width, press Create GIF and download the result.' },
+    ],
+    faq: [
+      { q: 'Why is my GIF so big?', a: 'GIF stores every frame as a picture. Lower the width or the frame rate, or pick a shorter clip, and the file gets much smaller.' },
+      { q: 'Why can’t it open my video?', a: 'Your browser decodes the video, so it must be a format the browser plays. MP4 (H.264) and WebM work almost everywhere.' },
+      { q: 'Is my video uploaded?', a: 'No. The GIF is made in your browser.' },
+    ],
+  },
   seo: {
     home: {
       title: 'Free Online Tools – PDF, Image, OCR, QR & AI, No Upload',
@@ -2423,6 +2463,10 @@ export default {
       'screen-recorder': {
         title: 'Free Online Screen Recorder – No Install, No Watermark',
         description: 'Record your screen, a window or a browser tab with system sound and microphone, and download the video as WebM or MP4. Free, no watermark, no install, nothing uploaded.',
+      },
+      'video-to-gif': {
+        title: 'Video to GIF Converter – Free, No Upload, No Watermark',
+        description: 'Convert a video clip to an animated GIF: choose the start and end, frame rate and width, preview and download. Works with MP4, MOV and WebM. Free, no watermark, nothing uploaded.',
       },
       'ocr': {
         title: 'Image to Text Converter (OCR) – Free Online',

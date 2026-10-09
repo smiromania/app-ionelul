@@ -137,6 +137,10 @@ export default {
       name: 'Înregistrare ecran',
       description: 'Înregistrează ecranul, o fereastră sau un tab, cu sunet dacă vrei, și descarcă videoclipul.',
     },
+    'video-to-gif': {
+      name: 'Video în GIF',
+      description: 'Transformă o parte dintr-un videoclip într-un GIF animat. Alege începutul, sfârșitul, viteza și mărimea. Rulează în browser.',
+    },
     'word-counter': {
       name: 'Numărător de cuvinte și caractere',
       description: 'Numără cuvinte, caractere, propoziții și timpul de citire, cu densitatea cuvintelor cheie și limite SEO/SMS.',
@@ -2350,6 +2354,42 @@ export default {
       { q: 'Videoclipul este încărcat pe un server?', a: 'Nu. Se înregistrează și rămâne în browserul tău până îl descarci.' },
     ],
   },
+  videoToGif: {
+    lead: 'Taie o secvență scurtă dintr-un videoclip și transformă-o într-un GIF animat. Alege unde începe și unde se termină, câte cadre pe secundă are și cât de lat e. Videoclipul rămâne pe dispozitivul tău.',
+    drop: 'Trage un videoclip aici',
+    dropHint: 'sau apasă ca să alegi un fișier',
+    formats: 'MP4, MOV, WebM sau orice video pe care îl poate reda browserul',
+    unreadable: 'Browserul nu poate citi acest videoclip. Încearcă un fișier MP4 (H.264) sau WebM.',
+    startHere: 'Începe de aici',
+    endHere: 'Termină aici',
+    clip: 'Secvență',
+    start: 'Început',
+    end: 'Sfârșit',
+    length: 'Durata secvenței: {length}',
+    tooLong: 'Secvența are mai mult de {max} de secunde. Scurtează-o ca să faci un GIF.',
+    settings: 'Setări GIF',
+    fps: 'Cadre pe secundă',
+    width: 'Lățime',
+    estimate: '{frames} cadre la {size} px.',
+    create: 'Creează GIF',
+    reading: 'Se citește cadrul {done} din {total}...',
+    encoding: 'Se codifică cadrul {done} din {total}...',
+    error: 'GIF-ul nu a putut fi creat. Încearcă o secvență mai scurtă sau o lățime mai mică.',
+    resultAlt: 'GIF-ul gata făcut',
+    download: 'Descarcă GIF',
+    another: 'Alege alt videoclip',
+    privacy: 'Videoclipul tău rămâne pe dispozitivul tău.',
+    how: [
+      { title: 'Deschide un videoclip', text: 'Trage un fișier MP4, MOV sau WebM.' },
+      { title: 'Alege secvența', text: 'Redă videoclipul și apasă „Începe de aici” și „Termină aici” sau mută cursoarele. Ține-o scurtă: câteva secunde fac cele mai bune GIF-uri.' },
+      { title: 'Creează și descarcă', text: 'Setează cadrele pe secundă și lățimea, apasă Creează GIF și descarcă rezultatul.' },
+    ],
+    faq: [
+      { q: 'De ce e GIF-ul meu atât de mare?', a: 'Un GIF păstrează fiecare cadru ca o imagine. Micșorează lățimea sau cadrele pe secundă ori alege o secvență mai scurtă și fișierul devine mult mai mic.' },
+      { q: 'De ce nu poate deschide videoclipul meu?', a: 'Browserul tău decodează videoclipul, deci trebuie să fie un format pe care browserul îl redă. MP4 (H.264) și WebM merg aproape peste tot.' },
+      { q: 'Videoclipul este încărcat pe un server?', a: 'Nu. GIF-ul se face în browserul tău.' },
+    ],
+  },
   seo: {
     home: {
       title: 'Unelte online gratuite – PDF, poze, OCR, QR și AI',
@@ -2421,6 +2461,10 @@ export default {
       'screen-recorder': {
         title: 'Înregistrare ecran online gratuită – fără instalare, fără filigran',
         description: 'Înregistrează ecranul, o fereastră sau un tab al browserului, cu sunetul sistemului și microfon, și descarcă videoclipul ca WebM sau MP4. Gratuit, fără filigran, fără instalare, nimic nu se încarcă pe server.',
+      },
+      'video-to-gif': {
+        title: 'Convertor video în GIF – gratuit, fără încărcare, fără filigran',
+        description: 'Convertește o secvență video într-un GIF animat: alege începutul și sfârșitul, cadrele pe secundă și lățimea, previzualizează și descarcă. Merge cu MP4, MOV și WebM. Gratuit, fără filigran, nimic nu se încarcă.',
       },
       'ocr': {
         title: 'OCR online gratis – extrage text din poză',

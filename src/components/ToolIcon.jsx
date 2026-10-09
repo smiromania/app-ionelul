@@ -34,6 +34,7 @@ import {
   TbReceipt2,
   TbDeviceDesktop,
   TbPlayerRecord,
+  TbVideo,
 } from 'react-icons/tb';
 
 const ICONS = {
@@ -63,6 +64,7 @@ const ICONS = {
   'color-palette': TbPalette,
   'image-upscaler': TbZoomInArea,
   'speech-to-text': TbMicrophone2,
+  'video-to-gif': TbVideo,
   'screen-recorder': TbDeviceDesktop,
   'voice-recorder': TbPlayerRecord,
   'invoice-maker': TbReceipt2,

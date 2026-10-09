@@ -304,7 +304,7 @@ export default function GifMaker() {
         </div>
       )}
 
-      <ToolFooter tool={TOOL} credits="gifenc" how={s.how} faq={s.faq} />
+      <ToolFooter tool={TOOL} credits="gifencHeic" how={s.how} faq={s.faq} />
     </section>
   );
 }

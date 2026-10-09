@@ -49,4 +49,5 @@ export const tools = [
   { id: 'contrast-checker', category: 'utility', path: '/contrast-checker', version: '1.0.1', copy: 'contrastChecker' },
   { id: 'color-palette', category: 'utility', path: '/color-palette', version: '1.1.0', copy: 'colorPalette' },
   { id: 'screen-recorder', category: 'utility', path: '/screen-recorder', version: '1.0.0', copy: 'screenRecorder' },
+  { id: 'video-to-gif', category: 'utility', path: '/video-to-gif', version: '1.0.0', copy: 'videoToGif' },
 ];
