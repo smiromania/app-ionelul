@@ -355,6 +355,9 @@ export default {
       quality: 'Quality',
       download: 'Download',
       preparing: 'Preparing page {n} of {total}...',
+      layout: 'Layout',
+      layouts: { single: 'One scan per page', idcard: 'ID card, front and back on one page' },
+      idcardHint: 'Scan the front and back as pages 1 and 2. Each is printed at real card size (85.6 × 54 mm). More pairs make more sheets.',
       startOver: 'Start over',
     },
     how: [

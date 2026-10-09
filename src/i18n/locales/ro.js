@@ -353,6 +353,9 @@ export default {
       quality: 'Calitate',
       download: 'Descarcă',
       preparing: 'Se pregătește pagina {n} din {total}...',
+      layout: 'Aranjare',
+      layouts: { single: 'Un document pe pagină', idcard: 'Buletin, față și verso pe aceeași pagină' },
+      idcardHint: 'Scanează fața și versoul ca paginile 1 și 2. Fiecare se tipărește la dimensiunea reală a cardului (85,6 × 54 mm). Mai multe perechi dau mai multe foi.',
       startOver: 'Ia-o de la capăt',
     },
     how: [
