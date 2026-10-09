@@ -4825,8 +4825,8 @@ del.diff-del {
 .a11y-fab {
   position: fixed;
   left: 1rem;
-  /* Above the sticky footer bar (z-index 100), clear of its text. */
-  bottom: 4.75rem;
+  /* Above the sticky footer bar (z-index 100), clear of its text and of the phone's home bar. */
+  bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
   z-index: 150;
   display: grid;
   place-items: center;
@@ -4860,7 +4860,9 @@ del.diff-del {
 }
 .a11y-dialog {
   width: min(30rem, calc(100vw - 2rem));
+  /* 100vh is the tallest the screen gets: with the browser's top and bottom bars showing, the dialog would run off it. */
   max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
   margin: auto;
   padding: 0;
   border: 1px solid var(--lime-border);
@@ -4868,6 +4870,7 @@ del.diff-del {
   background: var(--surface-1);
   color: var(--text-color);
   overflow: auto;
+  overscroll-behavior: contain;
 }
 .a11y-dialog::backdrop {
   background: rgba(0, 0, 0, 0.65);
@@ -4878,10 +4881,28 @@ del.diff-del {
   padding: 1.25rem;
 }
 .a11y-dialog__head {
+  /* Stays in view while the options scroll, so the close button is always reachable. */
+  position: sticky;
+  top: -1.25rem;
+  z-index: 1;
+  margin: -1.25rem -1.25rem 0;
+  padding: 1.25rem 1.25rem 0.5rem;
+  background: var(--surface-1);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+}
+@media (max-height: 700px) {
+  .a11y-dialog__body {
+    gap: 0.6rem;
+    padding: 0.9rem;
+  }
+  .a11y-dialog__head {
+    top: -0.9rem;
+    margin: -0.9rem -0.9rem 0;
+    padding: 0.9rem 0.9rem 0.4rem;
+  }
 }
 .a11y-dialog__head h2 {
   margin: 0;
