@@ -37,6 +37,7 @@ import {
   TbVideo,
   TbVolume,
   TbHexagonLetterL,
+  TbPresentation,
 } from 'react-icons/tb';
 
 const ICONS = {
@@ -66,6 +67,7 @@ const ICONS = {
   'color-palette': TbPalette,
   'image-upscaler': TbZoomInArea,
   'speech-to-text': TbMicrophone2,
+  'pptx-to-pdf': TbPresentation,
   'logo-maker': TbHexagonLetterL,
   'text-to-speech': TbVolume,
   'video-to-gif': TbVideo,

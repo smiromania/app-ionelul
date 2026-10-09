@@ -153,6 +153,10 @@ export default {
       name: 'Creator de logo',
       description: 'Creează un logo simplu din numele tău, o formă și culori și descarcă-l ca PNG sau SVG.',
     },
+    'pptx-to-pdf': {
+      name: 'PowerPoint în PDF',
+      description: 'Convertește o prezentare PPTX în PDF, în browser: text, imagini, forme și tabele.',
+    },
     'word-counter': {
       name: 'Numărător de cuvinte și caractere',
       description: 'Numără cuvinte, caractere, propoziții și timpul de citire, cu densitatea cuvintelor cheie și limite SEO/SMS.',
@@ -2470,6 +2474,45 @@ export default {
       { q: 'Munca mea este încărcată pe un server?', a: 'Nu. Totul se face în browserul tău.' },
     ],
   },
+  pptxToPdf: {
+    lead: 'Transformă o prezentare PowerPoint (.pptx) într-un PDF cu o pagină pe slide. Păstrează textul, imaginile, formele și tabelele, iar fișierul nu părăsește dispozitivul tău. Slide-urile complexe sunt aproximate, iar pagina îți spune ce nu s-a putut păstra.',
+    drop: 'Trage aici un fișier .pptx',
+    formats: 'PPTX (PowerPoint 2007 sau mai nou)',
+    oldFormat: 'Fișierele vechi .ppt nu sunt acceptate. În PowerPoint alege Salvare ca și selectează .pptx, apoi încearcă din nou.',
+    tooLarge: 'Fișierul are mai mult de {max} MB.',
+    error: 'Fișierul nu a putut fi convertit. Verifică dacă este un fișier .pptx valid.',
+    reading: 'Se citește prezentarea...',
+    converting: 'Se desenează slide-ul {done} din {total}...',
+    result: 'Rezultat',
+    hidden: 'Include slide-urile ascunse',
+    summary: '{pages} pagini, {size}',
+    download: 'Descarcă PDF',
+    another: 'Convertește alt fișier',
+    slideAlt: 'Slide-ul {n}',
+    morePages: '...și încă {n} pagini în PDF.',
+    warningsTitle: 'Aproximate la această conversie',
+    warnings: {
+      chart: 'Graficele sunt înlocuite cu o casetă goală.',
+      smartart: 'Diagramele SmartArt sunt înlocuite cu o casetă goală.',
+      object: 'Obiectele încorporate sunt înlocuite cu o casetă goală.',
+      shapes: 'Unele forme sunt desenate ca dreptunghiuri.',
+      image: 'Unele imagini nu au putut fi citite.',
+      bullets: 'Buline din imagini sunt desenate ca buline simple.',
+      verticalText: 'Textul vertical este desenat orizontal.',
+    },
+    privacy: 'Prezentarea ta rămâne pe dispozitivul tău.',
+    how: [
+      { title: 'Deschide fișierul', text: 'Trage un fișier .pptx. Conversia pornește imediat.' },
+      { title: 'Verifică previzualizarea', text: 'Uită-te la miniaturile slide-urilor și la lista cu ce a fost aproximat.' },
+      { title: 'Descarcă PDF-ul', text: 'Salvează PDF-ul, cu o pagină pe slide, la dimensiunea slide-ului.' },
+    ],
+    faq: [
+      { q: 'PDF-ul va arăta exact ca slide-urile mele?', a: 'Pentru text, imagini, forme simple și tabele, aproape. Graficele, SmartArt, efectele, gradientele, animațiile și fonturile speciale nu sunt reproduse exact. Pentru un PDF perfect, folosește Export ca PDF din PowerPoint.' },
+      { q: 'De ce arată fonturile altfel?', a: 'Tot textul este scris cu IBM Plex Sans, deci rupturile de rând pot diferi puțin față de PowerPoint. Acoperă litere latine, românești și chirilice.' },
+      { q: 'Dar fișierele vechi .ppt?', a: 'Folosesc un format binar mai vechi pe care acest instrument nu îl citește. Deschide-le în PowerPoint și salvează-le întâi ca .pptx.' },
+      { q: 'Prezentarea mea este încărcată pe un server?', a: 'Nu. Este citită și convertită în browserul tău.' },
+    ],
+  },
   seo: {
     home: {
       title: 'Unelte online gratuite – PDF, poze, OCR, QR și AI',
@@ -2553,6 +2596,10 @@ export default {
       'logo-maker': {
         title: 'Creator de logo gratuit – fă un logo online, PNG și SVG',
         description: 'Fă un logo simplu în câteva secunde: scrie numele, alege forma, culorile și fontul și descarcă un PNG transparent sau un SVG. Gratuit, fără cont, fără filigran, nimic nu se încarcă.',
+      },
+      'pptx-to-pdf': {
+        title: 'Convertor PowerPoint în PDF – PPTX în PDF gratuit, fără încărcare',
+        description: 'Convertește o prezentare PowerPoint (.pptx) în PDF, în browser: o pagină pe slide, cu text, imagini, forme și tabele. Gratuit, fără cont, fișierul tău nu este încărcat pe un server.',
       },
       'ocr': {
         title: 'OCR online gratis – extrage text din poză',

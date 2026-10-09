@@ -47,6 +47,11 @@ const CREDITS = {
     { name: 'gifenc', url: 'https://github.com/mattdesl/gifenc', license: 'MIT' },
     { name: 'libheif via heic-to', url: 'https://github.com/strukturag/libheif', license: 'LGPL-3.0' },
   ],
+  pptx: [
+    { name: 'fflate', url: 'https://github.com/101arrowz/fflate', license: 'MIT' },
+    { name: 'pdf-lib', url: 'https://github.com/cantoo-scribe/pdf-lib', license: 'MIT' },
+    { name: 'IBM Plex Sans', url: 'https://github.com/IBM/plex', license: 'OFL-1.1' },
+  ],
   hashwasm: [{ name: 'hash-wasm', url: 'https://github.com/Daninet/hash-wasm', license: 'MIT' }],
   heic: [{ name: 'libheif via heic-to', url: 'https://github.com/strukturag/libheif', license: 'LGPL-3.0' }],
   swin2sr: [
