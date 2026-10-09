@@ -1,5 +1,6 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route, StaticRouter, useLocation } from 'react-router-dom';
+import { stripLocale } from './i18n/locales';
 import { AnimatePresence, LazyMotion, m, useReducedMotion } from 'framer-motion';
 import Loading from './components/Loading';
 import Navbar from './components/Navbar';
@@ -60,7 +61,9 @@ function AnimatedRoutes() {
   return (
     <LazyMotion features={loadMotionFeatures} strict>
       <AnimatePresence mode="wait" initial={false}>
-        <Routes location={location} key={location.pathname}>
+        {/* Keyed by the path without its locale: switching language keeps the
+            same page mounted, with whatever the user was working on. */}
+        <Routes location={location} key={stripLocale(location.pathname)}>
           {/* Derived from siteMeta.js so a path can't exist here without also
               getting a prerendered HTML file in every locale, or vice versa. */}
           {prerenderedRoutes.map(({ path, key }) => {

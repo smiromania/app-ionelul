@@ -27,6 +27,7 @@ import ToolHeader from '../../components/tool/ToolHeader';
 import { HEIC_ACCEPT, toBrowserImage } from '../../components/tool/heic';
 import { tools } from '../../data/tools';
 import useSeo from '../../hooks/useSeo';
+import { intlLocale } from '../../i18n/locales';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
 import { formatLabel, historyCsv, parseContent } from '../../tools/scan/parse';
@@ -315,7 +316,7 @@ export default function QrScanner() {
 
   const selected = history.find((item) => item.id === selectedId) ?? history[0] ?? null;
   const dateFmt = (date) =>
-    date?.toLocaleString(locale === 'ro' ? 'ro-RO' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' }) ?? '';
+    date?.toLocaleString(intlLocale(locale), { dateStyle: 'medium', timeStyle: 'short' }) ?? '';
 
   function details(item) {
     const c = item.content;
@@ -402,7 +403,7 @@ export default function QrScanner() {
       case 'payment':
         rows.push([s.fields.beneficiary, c.name], [s.fields.iban, <code key="i">{c.iban}</code>]);
         if (c.bic) rows.push([s.fields.bic, c.bic]);
-        if (c.amount != null) rows.push([s.fields.amount, `${c.amount.toLocaleString(locale === 'ro' ? 'ro-RO' : 'en-GB', { minimumFractionDigits: 2 })} ${c.currency}`]);
+        if (c.amount != null) rows.push([s.fields.amount, `${c.amount.toLocaleString(intlLocale(locale), { minimumFractionDigits: 2 })} ${c.currency}`]);
         if (c.reference || c.remittance) rows.push([s.fields.reference, c.reference || c.remittance]);
         actions.push(button(() => copy(c.iban.replace(/\s/g, ''), s.ibanCopied), TbClipboardCopy, s.actions.copyIban));
         break;
@@ -603,7 +604,7 @@ export default function QrScanner() {
                     >
                       <span className="scan-history__text">{item.text}</span>
                       <span className="scan-history__meta">
-                        {item.formatLabel} · {item.time.toLocaleTimeString(locale === 'ro' ? 'ro-RO' : 'en-GB')}
+                        {item.formatLabel} · {item.time.toLocaleTimeString(intlLocale(locale))}
                         {item.source !== 'camera' && ` · ${item.source}`}
                       </span>
                     </button>

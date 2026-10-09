@@ -6,13 +6,14 @@ import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
 import { tools } from '../../data/tools';
 import useSeo from '../../hooks/useSeo';
+import { LOCALE_INFO } from '../../i18n/locales';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
 import { INPUT_ACCEPT, decodeFile, isSupportedInput, saveBlob } from '../../tools/image/codecs';
 
 const TOOL = tools.find((tool) => tool.id === 'ocr');
 
-const LANGUAGES = ['eng', 'ron', 'deu', 'fra', 'spa', 'ita', 'hun', 'por'];
+const LANGUAGES = ['eng', 'ron', 'deu', 'fra', 'spa', 'ita', 'hun', 'por', 'nld', 'pol', 'ces', 'bul', 'ukr', 'tur'];
 /** Tesseract reads best when text is ~20-40 px tall: scale small images up, huge ones down. */
 const MIN_SIDE = 1800;
 const MAX_SIDE = 4000;
@@ -79,7 +80,7 @@ export default function OcrTool() {
 
   const [items, setItems] = useState([]); // { id, name, rotation, status, result, preview, edited, progress }
   const [selectedId, setSelectedId] = useState(null);
-  const [languages, setLanguages] = useState(() => (locale === 'ro' ? ['ron', 'eng'] : ['eng']));
+  const [languages, setLanguages] = useState(() => LOCALE_INFO[locale].ocr.filter((code) => LANGUAGES.includes(code)));
   const [enhance, setEnhance] = useState(true);
   const [layout, setLayout] = useState('paragraphs'); // paragraphs | lines
   const [showBoxes, setShowBoxes] = useState(true);

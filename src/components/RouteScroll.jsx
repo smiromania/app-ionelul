@@ -1,5 +1,6 @@
 import { useLayoutEffect } from 'react';
-import { useLocation, useNavigationType } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import { stripLocale } from '../i18n/locales';
 
 /**
  * Scroll position per history entry, so Back/Forward return to where you
@@ -15,6 +16,7 @@ const MAX_ENTRIES = 50;
 
 let positions = null;
 let activeKey = null;
+let activeBase = null;
 let listening = false;
 let saveFrame = 0;
 
@@ -62,23 +64,28 @@ function scrollToY(top) {
 }
 
 /**
- * Rendered inside every page. When the page appears, it scrolls to the top
- * for a new navigation (link click), or back to the saved position for
- * Back/Forward and reloads.
+ * Rendered inside every page. A history entry seen before (Back/Forward,
+ * reload) gets its saved position back; switching language on the same page
+ * leaves the scroll alone; any other navigation starts at the top.
+ *
+ * Keyed by history entry rather than by navigation type: inside
+ * <Routes location> React Router always reports "POP".
  */
 export default function RouteScroll() {
   const location = useLocation();
-  const navigationType = useNavigationType();
 
   useLayoutEffect(() => {
     load();
     listen();
     // Positions saved from now on belong to this entry, not the one we came from.
+    const previousBase = activeBase;
     activeKey = location.key;
+    activeBase = stripLocale(location.pathname);
     if (location.hash) return;
-    const saved = navigationType === 'POP' ? positions.get(location.key) : undefined;
+    const saved = positions.get(location.key);
     if (saved == null) {
-      scrollToY(0);
+      // Switching language shows the same page: stay where the reader is.
+      if (previousBase !== activeBase) scrollToY(0);
       return;
     }
     scrollToY(saved);
@@ -87,7 +94,7 @@ export default function RouteScroll() {
       if (Math.abs(window.scrollY - saved) > 2) scrollToY(saved);
     });
     return () => cancelAnimationFrame(frame);
-  }, [location.key, location.hash, navigationType]);
+  }, [location.key, location.pathname, location.hash]);
 
   return null;
 }

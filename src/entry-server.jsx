@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { prerenderToNodeStream } from 'react-dom/static';
 import App from './App.jsx';
+import { loadAllLocales } from './i18n/messages.js';
 
 /**
  * Renders one route to an HTML string, for scripts/prerender.js.
@@ -9,6 +10,7 @@ import App from './App.jsx';
  * @returns {Promise<string>}
  */
 export async function render(url) {
+  await loadAllLocales();
   const { prelude } = await prerenderToNodeStream(
     <StrictMode>
       <App location={url} />

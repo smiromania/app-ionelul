@@ -22,6 +22,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { DEFAULT_LOCALE, LOCALES, LOCALE_INFO, localizePath } from '../src/i18n/locales.js';
+import { loadAllLocales } from '../src/i18n/messages.js';
 import {
   alternates,
   canonicalUrl,
@@ -141,6 +142,7 @@ ${urls.join('\n')}
 }
 
 async function run() {
+  await loadAllLocales();
   const template = await readFile(join(DIST, 'index.html'), 'utf8');
   const { render } = await import(SSR_ENTRY);
 

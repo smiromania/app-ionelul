@@ -5,6 +5,7 @@ import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
 import { tools } from '../../data/tools';
 import useSeo from '../../hooks/useSeo';
+import { intlLocale } from '../../i18n/locales';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
 import { copyText, saveText } from '../../tools/files';
@@ -101,7 +102,7 @@ export default function SpeechToText() {
       recorder.onstop = () => {
         stream.getTracks().forEach((track) => track.stop());
         const blob = new Blob(parts, { type: recorder.mimeType || 'audio/webm' });
-        loadBlob(blob, `${s.recordingName} ${new Date().toLocaleTimeString(locale === 'ro' ? 'ro-RO' : 'en-GB')}`);
+        loadBlob(blob, `${s.recordingName} ${new Date().toLocaleTimeString(intlLocale(locale))}`);
       };
       recorder.start(1000);
       recorderRef.current = recorder;
