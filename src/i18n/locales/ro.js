@@ -117,6 +117,10 @@ export default {
       name: 'Text pe imagine',
       description: 'Scrie text pe o poză sau fă un meme: fonturi, culori, contur, rotire. Rulează în browser.',
     },
+    'collage-maker': {
+      name: 'Creator de colaje',
+      description: 'Combină mai multe poze într-un colaj, cu machete gata făcute, spațiere și colțuri rotunjite.',
+    },
     'word-counter': {
       name: 'Numărător de cuvinte și caractere',
       description: 'Numără cuvinte, caractere, propoziții și timpul de citire, cu densitatea cuvintelor cheie și limite SEO/SMS.',
@@ -2136,6 +2140,36 @@ export default {
       { q: 'Pozele sunt încărcate pe un server?', a: 'Nu. Totul se întâmplă în browserul tău.' },
     ],
   },
+  collage: {
+    lead: 'Pune mai multe poze într-o singură imagine. Alege o machetă și o formă pentru Instagram, povești sau tipar, setează spațierea și colțurile rotunjite și descarcă colajul.',
+    dropHint: 'Alege de la 2 la {max} poze',
+    previewLabel: 'Previzualizarea colajului',
+    add: 'Adaugă poze',
+    clear: 'Șterge tot',
+    up: 'Mută mai devreme',
+    down: 'Mută mai târziu',
+    remove: 'Scoate poza',
+    layout: 'Machetă',
+    layouts: { grid: 'Grilă', rows: 'Rânduri', columns: 'Coloane', heroLeft: 'Poză mare în stânga', heroTop: 'Poză mare sus' },
+    shape: 'Formă',
+    shapes: { square: 'Pătrat (1:1)', portrait: 'Portret (4:5)', landscape: 'Peisaj (16:9)', story: 'Poveste (9:16)', a4: 'Pagină A4' },
+    gap: 'Spațiere',
+    radius: 'Colțuri rotunjite',
+    background: 'Culoarea fundalului',
+    save: 'Salvare',
+    download: 'Descarcă',
+    privacy: 'Pozele tale rămân pe dispozitivul tău.',
+    how: [
+      { title: 'Adaugă pozele', text: 'Alege până la 12 imagini. Folosește săgețile ca să le schimbi ordinea.' },
+      { title: 'Alege macheta', text: 'Încearcă machetele și formele, apoi setează spațierea, colțurile și culoarea fundalului.' },
+      { title: 'Descarcă', text: 'Salvează colajul ca JPG, PNG sau WebP la rezoluție mare.' },
+    ],
+    faq: [
+      { q: 'Cum sunt tăiate pozele ca să încapă?', a: 'Fiecare poză umple căsuța și este tăiată în jurul centrului. Schimbă ordinea pozelor ca să alegi ce poză intră în ce căsuță.' },
+      { q: 'Cât de mare e fișierul descărcat?', a: 'Latura lungă are 2400 px (3508 px la pagina A4), suficient pentru postări clare și tipar.' },
+      { q: 'Pozele sunt încărcate pe un server?', a: 'Nu. Colajul se face în browserul tău.' },
+    ],
+  },
   seo: {
     home: {
       title: 'Unelte online gratuite – PDF, poze, OCR, QR și AI',
@@ -2187,6 +2221,10 @@ export default {
       'text-on-image': {
         title: 'Scrie text pe poze și creează meme – gratuit',
         description: 'Scrie text pe orice poză sau fă un meme: trage textele la locul lor și alege fontul, culorile, conturul și unghiul. Gratuit, fără filigran, fără încărcare, fără cont.',
+      },
+      'collage-maker': {
+        title: 'Creator de colaje foto – gratuit, fără încărcare',
+        description: 'Fă un colaj din până la 12 poze: alege machetă, spațiere, colțuri rotunjite și fundal și descarcă-l ca JPG, PNG sau WebP. Gratuit, fără cont, nimic nu se încarcă pe server.',
       },
       'ocr': {
         title: 'OCR online gratis – extrage text din poză',

@@ -119,6 +119,10 @@ export default {
       name: 'Text on Image',
       description: 'Add text to a photo or make a meme: fonts, colours, outline, rotation. Runs in your browser.',
     },
+    'collage-maker': {
+      name: 'Collage Maker',
+      description: 'Combine several photos into one collage with ready layouts, spacing and rounded corners.',
+    },
     'word-counter': {
       name: 'Word & Character Counter',
       description: 'Count words, characters, sentences and reading time, with keyword density and SEO/SMS limits.',
@@ -2138,6 +2142,36 @@ export default {
       { q: 'Are my photos uploaded?', a: 'No. Everything is done in your browser.' },
     ],
   },
+  collage: {
+    lead: 'Put several photos into one picture. Pick a layout and a shape for Instagram, stories or print, set the spacing and rounded corners, and download the collage.',
+    dropHint: 'Choose 2 to {max} photos',
+    previewLabel: 'Collage preview',
+    add: 'Add photos',
+    clear: 'Remove all',
+    up: 'Move earlier',
+    down: 'Move later',
+    remove: 'Remove photo',
+    layout: 'Layout',
+    layouts: { grid: 'Grid', rows: 'Rows', columns: 'Columns', heroLeft: 'Big photo left', heroTop: 'Big photo top' },
+    shape: 'Shape',
+    shapes: { square: 'Square (1:1)', portrait: 'Portrait (4:5)', landscape: 'Landscape (16:9)', story: 'Story (9:16)', a4: 'A4 page' },
+    gap: 'Spacing',
+    radius: 'Rounded corners',
+    background: 'Background colour',
+    save: 'Save',
+    download: 'Download',
+    privacy: 'Your photos stay on your device.',
+    how: [
+      { title: 'Add your photos', text: 'Choose up to 12 pictures. Use the arrows to change their order.' },
+      { title: 'Pick a layout', text: 'Try the layouts and shapes, then set the spacing, corners and background colour.' },
+      { title: 'Download', text: 'Save the collage as JPG, PNG or WebP at high resolution.' },
+    ],
+    faq: [
+      { q: 'How are photos cropped to fit?', a: 'Each photo fills its cell and is cropped around the centre. Reorder the photos to change which one goes in which cell.' },
+      { q: 'How big is the download?', a: 'The long side is 2400 px (3508 px for the A4 page), enough for sharp posts and prints.' },
+      { q: 'Are my photos uploaded?', a: 'No. The collage is made in your browser.' },
+    ],
+  },
   seo: {
     home: {
       title: 'Free Online Tools – PDF, Image, OCR, QR & AI, No Upload',
@@ -2189,6 +2223,10 @@ export default {
       'text-on-image': {
         title: 'Add Text to Photo & Meme Maker – Free Online',
         description: 'Write text on any photo or make a meme: drag captions into place, pick fonts, colours, outline and angle. Free, no watermark, no upload, no sign-up.',
+      },
+      'collage-maker': {
+        title: 'Photo Collage Maker – Free Online, No Upload',
+        description: 'Make a photo collage from up to 12 pictures: pick a layout, set spacing, rounded corners and background, and download it as JPG, PNG or WebP. Free, no sign-up, nothing uploaded.',
       },
       'ocr': {
         title: 'Image to Text Converter (OCR) – Free Online',
