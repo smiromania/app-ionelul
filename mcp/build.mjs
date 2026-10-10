@@ -59,6 +59,8 @@ await build({
   // pdf.js loads its worker and data files from its own package folder.
   external: ['pdfjs-dist', '@modelcontextprotocol/sdk', 'zod'],
   banner: { js: '#!/usr/bin/env node\nimport { createRequire as __createRequire } from "node:module"; const require = __createRequire(import.meta.url);' },
+  // npm_package_version is unset under npx, so the version is baked in.
+  define: { __VERSION__: JSON.stringify(JSON.parse(await readFile(path.join(here, 'package.json'), 'utf8')).version) },
   plugins: [nodeVersions],
   minify: true,
   legalComments: 'none',

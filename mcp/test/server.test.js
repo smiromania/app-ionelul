@@ -81,6 +81,17 @@ after(async () => {
 });
 
 describe('server', () => {
+  test('reports the package version', async () => {
+    // Given
+    const { version } = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
+
+    // When
+    const info = client.getServerVersion();
+
+    // Then
+    assert.equal(info.version, version);
+  });
+
   test('lists the tools', async () => {
     // When
     const { tools } = await client.listTools();
