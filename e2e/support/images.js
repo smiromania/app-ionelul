@@ -10,7 +10,7 @@ const SIGNATURES = [
 /** Bytes of a finished download. */
 export const downloaded = async (download) => readFile(await download.path());
 
-/** Format, size and centre pixel of an image, decoded by the browser itself. */
+/** Format, size, centre and top-left pixels of an image, decoded by the browser itself. */
 export async function imageInfo(page, buffer) {
   const type = SIGNATURES.find(([, magic]) => magic.every((byte, i) => buffer[i] === byte))?.[0] ?? 'unknown';
   const decoded = await page.evaluate(async (base64) => {
@@ -19,8 +19,8 @@ export async function imageInfo(page, buffer) {
     const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
     const ctx = canvas.getContext('2d');
     ctx.drawImage(bitmap, 0, 0);
-    const [r, g, b, a] = ctx.getImageData(bitmap.width >> 1, bitmap.height >> 1, 1, 1).data;
-    return { width: bitmap.width, height: bitmap.height, center: [r, g, b, a] };
+    const pixel = (x, y) => [...ctx.getImageData(x, y, 1, 1).data];
+    return { width: bitmap.width, height: bitmap.height, center: pixel(bitmap.width >> 1, bitmap.height >> 1), corner: pixel(0, 0) };
   }, buffer.toString('base64'));
   return { type, size: buffer.length, ...decoded };
 }
@@ -44,20 +44,21 @@ export async function jpegBytes(page, width, height, color = '#3366cc') {
   return Buffer.from(base64, 'base64');
 }
 
-/** Share of an image's pixels that differ from `color` by more than `tolerance` on any channel. */
-export async function changedShare(page, buffer, color, tolerance = 24) {
+/** Share of an image's pixels (within rows `band`, as fractions of the height) that differ from `color` by more than `tolerance`. */
+export async function changedShare(page, buffer, color, { tolerance = 24, band = [0, 1] } = {}) {
   return page.evaluate(
-    async ([base64, [r, g, b], tol]) => {
+    async ([base64, [r, g, b], tol, [top, bottom]]) => {
       const bitmap = await createImageBitmap(new Blob([Uint8Array.from(atob(base64), (c) => c.charCodeAt(0))]));
       const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
       const ctx = canvas.getContext('2d');
       ctx.drawImage(bitmap, 0, 0);
-      const { data } = ctx.getImageData(0, 0, bitmap.width, bitmap.height);
+      const y0 = Math.floor(bitmap.height * top);
+      const { data } = ctx.getImageData(0, y0, bitmap.width, Math.max(1, Math.floor(bitmap.height * bottom) - y0));
       let changed = 0;
       for (let i = 0; i < data.length; i += 4) if (Math.abs(data[i] - r) > tol || Math.abs(data[i + 1] - g) > tol || Math.abs(data[i + 2] - b) > tol) changed++;
       return changed / (data.length / 4);
     },
-    [buffer.toString('base64'), color, tolerance],
+    [buffer.toString('base64'), color, tolerance, band],
   );
 }
 
@@ -80,4 +81,17 @@ export async function noisePng(page, width, height) {
     [width, height],
   );
   return Buffer.from(base64, 'base64');
+}
+
+/** RGB of the pixel at fractions (fx, fy) of an image's width and height. */
+export async function pixelAt(page, buffer, fx, fy) {
+  return page.evaluate(
+    async ([base64, x, y]) => {
+      const bitmap = await createImageBitmap(new Blob([Uint8Array.from(atob(base64), (c) => c.charCodeAt(0))]));
+      const ctx = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d');
+      ctx.drawImage(bitmap, 0, 0);
+      return [...ctx.getImageData(Math.floor(bitmap.width * x), Math.floor(bitmap.height * y), 1, 1).data].slice(0, 3);
+    },
+    [buffer.toString('base64'), fx, fy],
+  );
 }
