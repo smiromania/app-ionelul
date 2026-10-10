@@ -132,4 +132,22 @@ test.describe('Online IDE', () => {
     await expect(page.getByRole('status')).toHaveText(/Finished in/, { timeout: 60_000 });
     await expect(page.getByRole('log')).toHaveText('3 numbers, sum 42');
   });
+
+  test('stops a program that never ends', async ({ page }) => {
+    // Given a Python program stuck in an endless loop
+    await page.getByRole('combobox', { name: 'Language' }).selectOption('python');
+    await writeCode(page, 'print("start", flush=True)\nwhile True:\n    pass');
+    await page.getByRole('button', { name: 'Run' }).click();
+    await expect(page.getByRole('log')).toHaveText('start', { timeout: 30_000 });
+
+    // When it is stopped
+    await page.getByRole('button', { name: 'Stop' }).click();
+
+    // Then the run ends and the next one works again
+    await expect(page.getByRole('status')).toHaveText('Stopped.');
+    await writeCode(page, 'print("again")');
+    await page.getByRole('button', { name: 'Run' }).click();
+    await expect(page.getByRole('log')).toHaveText('again', { timeout: 30_000 });
+  });
+
 });
