@@ -44,4 +44,23 @@ test.describe('Online IDE', () => {
     await expect(page.getByRole('log')).toHaveText('SyntaxError: Unexpected token (line 2, column 11)');
     await expect(page.getByRole('status')).toHaveText('Exited with code 1.');
   });
+
+  test('runs Python with input and shows the traceback of an error', async ({ page }) => {
+    // Given a Python program that reads a number and divides by it
+    await page.getByRole('combobox', { name: 'Language' }).selectOption('python');
+    await writeCode(page, 'n = int(input())\nprint("got", n)\nprint(10 / n)');
+    await page.getByLabel('Input (stdin)').fill('0');
+
+    // When it runs
+    await page.getByRole('button', { name: 'Run' }).click();
+
+    // Then the output before the error is kept and the traceback points at the user's line
+    await expect(page.getByRole('status')).toHaveText('Exited with code 1.', { timeout: 30_000 });
+    const log = page.getByRole('log');
+    await expect(log).toContainText('got 0');
+    await expect(log).toContainText('File "main.py", line 3, in <module>');
+    await expect(log).toContainText('ZeroDivisionError: division by zero');
+    await expect(log).not.toContainText('_pyodide');
+  });
+
 });
