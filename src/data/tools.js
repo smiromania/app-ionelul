@@ -39,6 +39,7 @@ export const tools = [
   { id: 'pptx-to-pdf', category: 'document', path: '/pptx-to-pdf', version: '1.0.0', copy: 'pptxToPdf' },
   { id: 'base64-encoder', category: 'text', path: '/base64-encoder', version: '1.0.0', copy: 'base64' },
   { id: 'regex-tester', category: 'text', path: '/regex-tester', version: '1.0.0', copy: 'regex' },
+  { id: 'online-ide', category: 'text', path: '/online-ide', version: '1.0.0', copy: 'ide' },
   { id: 'uuid-generator', category: 'text', path: '/uuid-generator', version: '1.0.0', copy: 'uuid' },
   { id: 'lorem-ipsum', category: 'text', path: '/lorem-ipsum', version: '1.0.0', copy: 'lorem' },
   { id: 'markdown-editor', category: 'text', path: '/markdown-editor', version: '1.0.0', copy: 'markdown' },

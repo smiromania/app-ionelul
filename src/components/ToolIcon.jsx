@@ -1,4 +1,5 @@
 import {
+  TbTerminal2,
   TbArrowsMinimize,
   TbBackground,
   TbBarcode,
@@ -72,6 +73,7 @@ const ICONS = {
   'barcode-generator': TbBarcode,
   'base64-encoder': TbBinary,
   'regex-tester': TbRegex,
+  'online-ide': TbTerminal2,
   'uuid-generator': TbHash,
   'lorem-ipsum': TbTextCaption,
   'markdown-editor': TbMarkdown,

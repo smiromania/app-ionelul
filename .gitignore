@@ -157,6 +157,8 @@ vite.config.ts.timestamp-*
 public/pdfjs/
 public/tesseract/
 public/mediapipe/
+public/pyodide/
+public/clang/
 
 # Playwright
 test-results/

@@ -19,10 +19,22 @@
  * public/mediapipe/  MediaPipe Tasks Vision (face detection and landmarks)
  *   wasm/            SIMD and non-SIMD builds; the models live in public/models/
  *
+ * public/pyodide/    Pyodide, the Python runtime of the online IDE (packages
+ *                    such as numpy come from jsDelivr, only when imported)
+ *
+ * public/clang/      YoWASP Clang/LLD, the C and C++ compiler of the online IDE.
+ *                    The compiler and its sysroot are gzipped (*.gz) to fit
+ *                    Cloudflare's 25 MiB per-file limit; src/tools/ide/worker.js
+ *                    unpacks them. Gzipping takes a while, so it is skipped
+ *                    when public/clang/ already matches the installed version.
+ *
  * Runs before `dev` and `build` (see package.json). These folders are
  * gitignored, so they always match the installed package versions.
  */
-import { cp, mkdir, readdir, rm } from 'node:fs/promises';
+import { createReadStream, createWriteStream } from 'node:fs';
+import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { pipeline } from 'node:stream/promises';
+import { createGzip } from 'node:zlib';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -74,7 +86,32 @@ async function copyMediapipe() {
   }
 }
 
+async function copyPyodide() {
+  const src = join(MODULES, 'pyodide');
+  const dest = join(PUBLIC, 'pyodide');
+  await rm(dest, { recursive: true, force: true });
+  await mkdir(dest, { recursive: true });
+  for (const file of ['pyodide.mjs', 'pyodide.asm.mjs', 'pyodide.asm.wasm', 'python_stdlib.zip', 'pyodide-lock.json']) await cp(join(src, file), join(dest, file));
+}
+
+async function copyClang() {
+  const src = join(MODULES, '@yowasp', 'clang');
+  const dest = join(PUBLIC, 'clang');
+  const { version } = JSON.parse(await readFile(join(src, 'package.json'), 'utf8'));
+  const stamp = join(dest, 'VERSION');
+  if ((await readFile(stamp, 'utf8').catch(() => '')) === version) return;
+  await rm(dest, { recursive: true, force: true });
+  await mkdir(dest, { recursive: true });
+  for (const file of await readdir(join(src, 'gen'))) {
+    if (file === 'llvm.core.wasm' || file.endsWith('.tar')) await pipeline(createReadStream(join(src, 'gen', file)), createGzip({ level: 9 }), createWriteStream(join(dest, `${file}.gz`)));
+    else if (/\.(js|wasm)$/.test(file)) await cp(join(src, 'gen', file), join(dest, file));
+  }
+  await writeFile(stamp, version);
+}
+
 await copyPdfjs();
 await copyTesseract();
 await copyMediapipe();
-console.log('copied vendor assets to public/pdfjs/, public/tesseract/ and public/mediapipe/');
+await copyPyodide();
+await copyClang();
+console.log('copied vendor assets to public/pdfjs/, public/tesseract/, public/mediapipe/, public/pyodide/ and public/clang/');

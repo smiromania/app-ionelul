@@ -13,6 +13,7 @@ const ALSO = {
   'pdf-tools': ['images-to-pdf', 'ocr', 'document-scanner'],
   ocr: ['document-scanner', 'pdf-tools', 'speech-to-text'],
   'e-factura': ['pdf-tools', 'ocr'],
+  'online-ide': ['regex-tester', 'text-diff', 'base64-encoder'],
   'qr-generator': ['qr-scanner', 'barcode-generator'],
   'qr-scanner': ['qr-generator', 'barcode-generator'],
   'barcode-generator': ['qr-scanner', 'qr-generator'],
