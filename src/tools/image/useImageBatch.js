@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { decodeFile, isSupportedInput, saveBlob } from './codecs';
+import { isHeicFile, toBrowserImage } from '../../components/tool/heic';
+import { decodeFile, isSupportedInput, releaseCanvas, saveBlob } from './codecs';
 
 const THUMB_SIZE = 160;
 /** Settings changes re-process after this pause, so sliders stay smooth. */
@@ -13,13 +14,18 @@ function thumbnail(bitmap) {
   canvas.width = Math.max(1, Math.round(bitmap.width * scale));
   canvas.height = Math.max(1, Math.round(bitmap.height * scale));
   canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-  return canvas.toDataURL('image/png');
+  const url = canvas.toDataURL('image/png');
+  releaseCanvas(canvas);
+  return url;
 }
 
 /**
  * A list of images processed one at a time with the current settings.
  * Whenever `settingsKey` changes, every image is re-processed; a newer run
  * abandons an older one between images.
+ *
+ * Only the compressed files are kept; each image is decoded for its job and
+ * released right after, so a batch of phone photos fits in a phone's memory.
  *
  * @param {object} o
  * @param {(job: { item, bitmap, file }) => Promise<{ bytes: Uint8Array, mime: string, ext: string, width: number, height: number }>} o.process
@@ -34,8 +40,9 @@ export default function useImageBatch({ process, settingsKey, itemKey = () => ''
   const [selectedId, setSelectedId] = useState(null);
   const [errors, setErrors] = useState([]);
   const [loading, setLoading] = useState(false);
-  const bitmaps = useRef(new Map());
+  // Original files, and what the browser can decode (HEIC converted once).
   const files = useRef(new Map());
+  const sources = useRef(new Map());
   const processRef = useRef(process);
   const itemsRef = useRef(items);
   const generation = useRef(0);
@@ -61,10 +68,11 @@ export default function useImageBatch({ process, settingsKey, itemKey = () => ''
           continue;
         }
         try {
-          const bitmap = await decodeFile(file);
+          const source = isHeicFile(file) ? await toBrowserImage(file) : file;
+          const bitmap = await decodeFile(source);
           const id = nextId++;
-          bitmaps.current.set(id, bitmap);
           files.current.set(id, file);
+          sources.current.set(id, source);
           added.push({
             id,
             name: file.name,
@@ -77,6 +85,7 @@ export default function useImageBatch({ process, settingsKey, itemKey = () => ''
             result: null,
             resultKey: null,
           });
+          bitmap.close();
         } catch (error) {
           console.error(error);
           failed.push(invalidMessage(file.name));
@@ -91,17 +100,15 @@ export default function useImageBatch({ process, settingsKey, itemKey = () => ''
   );
 
   const remove = (id) => {
-    bitmaps.current.get(id)?.close();
-    bitmaps.current.delete(id);
     files.current.delete(id);
+    sources.current.delete(id);
     setItems((current) => current.filter((item) => item.id !== id));
     setSelectedId((current) => (current === id ? null : current));
   };
 
   const clear = () => {
-    for (const bitmap of bitmaps.current.values()) bitmap.close();
-    bitmaps.current.clear();
     files.current.clear();
+    sources.current.clear();
     setItems([]);
     setSelectedId(null);
   };
@@ -117,13 +124,15 @@ export default function useImageBatch({ process, settingsKey, itemKey = () => ''
     const timer = setTimeout(async () => {
       for (const id of pendingIds.split(',').map(Number)) {
         if (run !== generation.current) return;
-        const bitmap = bitmaps.current.get(id);
-        if (!bitmap) continue;
+        const source = sources.current.get(id);
+        if (!source) continue;
         update(id, { status: 'working' });
+        let bitmap = null;
         try {
           const item = itemsRef.current.find((i) => i.id === id);
           if (!item) continue;
           const key = keyOf(item);
+          bitmap = await decodeFile(source);
           const result = await processRef.current({ item, bitmap, file: files.current.get(id) });
           if (run !== generation.current) return;
           update(id, { status: 'done', result, resultKey: key, error: null });
@@ -131,6 +140,8 @@ export default function useImageBatch({ process, settingsKey, itemKey = () => ''
           console.error(error);
           if (run !== generation.current) return;
           update(id, { status: 'error', result: null, resultKey: keyOf(itemsRef.current.find((i) => i.id === id) ?? {}), error: String(error?.message ?? error) });
+        } finally {
+          bitmap?.close();
         }
       }
     }, DEBOUNCE);
@@ -175,7 +186,6 @@ export default function useImageBatch({ process, settingsKey, itemKey = () => ''
     clear,
     selected: items.find((item) => item.id === selectedId) ?? null,
     setSelectedId,
-    bitmapFor: (id) => bitmaps.current.get(id),
     fileFor: (id) => files.current.get(id),
     errors,
     loading,

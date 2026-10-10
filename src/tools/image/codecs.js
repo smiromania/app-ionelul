@@ -54,7 +54,9 @@ async function svgBitmap(file) {
     canvas.width = width;
     canvas.height = height;
     canvas.getContext('2d').drawImage(image, 0, 0, width, height);
-    return createImageBitmap(canvas);
+    const bitmap = await createImageBitmap(canvas);
+    releaseCanvas(canvas);
+    return bitmap;
   } finally {
     URL.revokeObjectURL(url);
   }
@@ -68,6 +70,12 @@ export async function decodeFile(file) {
   if (isHeicFile(file)) return createImageBitmap(await toBrowserImage(file));
   if (file.type === 'image/svg+xml' || /\.svg$/i.test(file.name)) return svgBitmap(file);
   return createImageBitmap(file);
+}
+
+/** Frees a canvas's pixel memory now; WebKit otherwise holds it until GC and kills the tab on iPhones. */
+export function releaseCanvas(canvas) {
+  canvas.width = 0;
+  canvas.height = 0;
 }
 
 /** Bitmap (optionally cropped/rotated) -> RGBA pixels. */
@@ -85,7 +93,9 @@ export function bitmapToImageData(bitmap, { crop, background } = {}) {
     ctx.fillRect(0, 0, sw, sh);
   }
   ctx.drawImage(bitmap, sx, sy, sw, sh, 0, 0, sw, sh);
-  return ctx.getImageData(0, 0, sw, sh);
+  const imageData = ctx.getImageData(0, 0, sw, sh);
+  releaseCanvas(canvas);
+  return imageData;
 }
 
 /** Paints `background` behind transparent pixels (for JPG and BMP). */
@@ -107,9 +117,20 @@ export function flatten(imageData, background) {
 
 let worker = null;
 let nextId = 0;
+let idleTimer = null;
 const pending = new Map();
+/** WebAssembly memory never shrinks and each codec has its own, so an idle worker is dropped to give it back. */
+const IDLE_MS = 2000;
+
+function stopWorker(reason) {
+  worker?.terminate();
+  worker = null;
+  for (const request of pending.values()) request.reject(reason);
+  pending.clear();
+}
 
 function call(message, transfer) {
+  clearTimeout(idleTimer);
   worker ??= (() => {
     const w = new Worker(new URL('./codec.worker.js', import.meta.url), { type: 'module' });
     w.addEventListener('message', ({ data }) => {
@@ -117,7 +138,10 @@ function call(message, transfer) {
       pending.delete(data.id);
       if (data.error) request?.reject(new Error(data.error));
       else request?.resolve(data.result);
+      if (!pending.size) idleTimer = setTimeout(() => stopWorker(), IDLE_MS);
     });
+    // A worker killed for memory would otherwise leave its jobs waiting forever.
+    w.addEventListener('error', () => stopWorker(new Error('The image codec stopped.')));
     return w;
   })();
   const id = nextId++;
@@ -206,6 +230,7 @@ async function encodeIco(imageData, sizes) {
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
   ctx.putImageData(imageData, Math.round((square - imageData.width) / 2), Math.round((square - imageData.height) / 2));
   const base = ctx.getImageData(0, 0, square, square);
+  releaseCanvas(canvas);
 
   const images = [];
   for (const size of [...sizes].sort((a, b) => a - b)) {
