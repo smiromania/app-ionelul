@@ -119,4 +119,17 @@ test.describe('Online IDE', () => {
     await expect(page.getByRole('log')).toContainText("main.c:3:20: error: use of undeclared identifier 'total'");
   });
 
+  test('compiles and runs C++ that reads from std::cin', async ({ page }) => {
+    // Given a C++ program that sums the numbers on its input
+    await page.getByRole('combobox', { name: 'Language' }).selectOption('cpp');
+    await writeCode(page, '#include <iostream>\n#include <vector>\n#include <numeric>\nint main() {\n    std::vector<int> v;\n    for (int x; std::cin >> x;) v.push_back(x);\n    std::cout << v.size() << " numbers, sum " << std::accumulate(v.begin(), v.end(), 0) << "\\n";\n    return v.size() == 3 ? 0 : 2;\n}');
+    await page.getByLabel('Input (stdin)').fill('5\n10\n27');
+
+    // When it runs
+    await page.getByRole('button', { name: 'Run' }).click();
+
+    // Then it prints the count and the sum
+    await expect(page.getByRole('status')).toHaveText(/Finished in/, { timeout: 60_000 });
+    await expect(page.getByRole('log')).toHaveText('3 numbers, sum 42');
+  });
 });
