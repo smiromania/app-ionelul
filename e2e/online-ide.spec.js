@@ -24,4 +24,24 @@ test.describe('Online IDE', () => {
     await expect(page.getByRole('status')).toHaveText(/Finished in/);
     await expect(page.getByRole('log')).toHaveText('sum 42 { a: 2, b: 40 }');
   });
+
+  test('strips TypeScript types and reports a syntax error with its line', async ({ page }) => {
+    // Given a TypeScript program with an interface and an enum
+    await page.getByRole('combobox', { name: 'Language' }).selectOption('typescript');
+    await writeCode(page, 'interface P { x: number }\nenum Dir { Up, Down }\nconst p: P = { x: 3 };\nconsole.log(p.x * 2, Dir.Down);');
+
+    // When it runs
+    await page.getByRole('button', { name: 'Run' }).click();
+
+    // Then it runs like JavaScript
+    await expect(page.getByRole('log')).toHaveText('6 1');
+
+    // When the program has a syntax error on line 2
+    await writeCode(page, 'const a: number = 1;\nconst b = ;');
+    await page.getByRole('button', { name: 'Run' }).click();
+
+    // Then the error names the line and the run fails
+    await expect(page.getByRole('log')).toHaveText('SyntaxError: Unexpected token (line 2, column 11)');
+    await expect(page.getByRole('status')).toHaveText('Exited with code 1.');
+  });
 });
