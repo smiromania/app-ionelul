@@ -157,3 +157,8 @@ vite.config.ts.timestamp-*
 public/pdfjs/
 public/tesseract/
 public/mediapipe/
+
+# Playwright
+test-results/
+playwright-report/
+blob-report/
