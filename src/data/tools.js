@@ -11,6 +11,9 @@
  * version in place of "Soon". Bump it (semver) whenever the tool changes.
  * Tools without one render as "coming soon" with no link and stay out of the
  * routes and the sitemap, so search engines never index an empty placeholder.
+ *
+ * `wide` gives the tool the whole row on desktop: its related tools go below
+ * it instead of in a column beside it.
  */
 export const CATEGORIES = ['image', 'document', 'text', 'audio', 'utility'];
 
@@ -39,7 +42,7 @@ export const tools = [
   { id: 'pptx-to-pdf', category: 'document', path: '/pptx-to-pdf', version: '1.0.0', copy: 'pptxToPdf' },
   { id: 'base64-encoder', category: 'text', path: '/base64-encoder', version: '1.0.0', copy: 'base64' },
   { id: 'regex-tester', category: 'text', path: '/regex-tester', version: '1.0.0', copy: 'regex' },
-  { id: 'online-ide', category: 'text', path: '/online-ide', version: '1.0.0', copy: 'ide' },
+  { id: 'online-ide', category: 'text', path: '/online-ide', version: '1.0.1', copy: 'ide', wide: true },
   { id: 'uuid-generator', category: 'text', path: '/uuid-generator', version: '1.0.0', copy: 'uuid' },
   { id: 'lorem-ipsum', category: 'text', path: '/lorem-ipsum', version: '1.0.0', copy: 'lorem' },
   { id: 'markdown-editor', category: 'text', path: '/markdown-editor', version: '1.0.0', copy: 'markdown' },
