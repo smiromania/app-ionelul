@@ -38,7 +38,7 @@ async function toJavaScript(lang, code) {
     try {
       source = sucrase.transform(code, { transforms: ['typescript'], disableESTransforms: true, keepUnusedImports: true }).code;
     } catch (error) {
-      throw syntaxError(error);
+      throw syntaxError(error, 1);
     }
   }
   acorn ??= await import('acorn');
@@ -50,7 +50,8 @@ async function toJavaScript(lang, code) {
   return source;
 }
 
-const syntaxError = (error) => new SyntaxError(error.message.replace(/\((\d+):(\d+)\)$/, (_, line, column) => `(line ${line}, column ${Number(column) + 1})`));
+/** Acorn counts columns from 0, Sucrase from 1. */
+const syntaxError = (error, base = 0) => new SyntaxError(error.message.replace(/\((\d+):(\d+)\)$/, (_, line, column) => `(line ${line}, column ${Number(column) + 1 - base})`));
 
 /**
  * Runs programs and reports what they write through `emit(event)`:
