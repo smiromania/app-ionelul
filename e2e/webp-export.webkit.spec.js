@@ -73,4 +73,20 @@ test.describe('WebP export in Safari', () => {
     expect(file.suggestedFilename()).toBe('collage.webp');
     expect(isWebp(await downloaded(file))).toBe(true);
   });
+
+  test('text on image saves real WebP', async ({ page }) => {
+    // Given a photo with the meme captions
+    await page.goto('/text-on-image');
+    await page.locator('input[type="file"]').first().setInputFiles(pngFile(400, 300, [20, 20, 20], 'poza.png'));
+
+    // When it is downloaded as WebP
+    await page.getByLabel('Format', { exact: true }).selectOption('webp');
+    const download = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Download', exact: true }).click();
+    const file = await download;
+
+    // Then the file is WebP inside as well as by name
+    expect(file.suggestedFilename()).toBe('poza-text.webp');
+    expect(isWebp(await downloaded(file))).toBe(true);
+  });
 });
