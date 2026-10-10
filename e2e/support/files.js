@@ -43,14 +43,14 @@ function chunk(type, data) {
   return out;
 }
 
-/** A solid-colour RGB PNG, as a file payload for setInputFiles. */
-export function pngFile(width, height, [r, g, b] = [200, 40, 40], name = 'image.png') {
+/** An RGB PNG, solid or with a second colour on its right half, as a file payload for setInputFiles. */
+export function pngFile(width, height, [r, g, b] = [200, 40, 40], name = 'image.png', right = [r, g, b]) {
   const header = Buffer.alloc(13);
   header.writeUInt32BE(width, 0);
   header.writeUInt32BE(height, 4);
   header.set([8, 2, 0, 0, 0], 8);
   const row = Buffer.alloc(1 + width * 3);
-  for (let x = 0; x < width; x++) row.set([r, g, b], 1 + x * 3);
+  for (let x = 0; x < width; x++) row.set(x < width / 2 ? [r, g, b] : right, 1 + x * 3);
   const raw = Buffer.concat(Array.from({ length: height }, () => row));
   const png = Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', header), chunk('IDAT', deflateSync(raw)), chunk('IEND', Buffer.alloc(0))]);
   return { name, mimeType: 'image/png', buffer: png };
