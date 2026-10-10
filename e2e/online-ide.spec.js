@@ -75,4 +75,18 @@ test.describe('Online IDE', () => {
     await expect(page.getByRole('status')).toHaveText('Exited with code 3.', { timeout: 30_000 });
     await expect(page.getByRole('log')).toHaveText('bye');
   });
+
+  test('runs Lua that reads a number', async ({ page }) => {
+    // Given a Lua program that reads a number and prints a table of squares
+    await page.getByRole('combobox', { name: 'Language' }).selectOption('lua');
+    await writeCode(page, 'local n = io.read("n")\nfor i = 1, n do io.write(i * i, " ") end\nprint()\nprint(_VERSION)');
+    await page.getByLabel('Input (stdin)').fill('4');
+
+    // When it runs
+    await page.getByRole('button', { name: 'Run' }).click();
+
+    // Then it prints the squares and the Lua version
+    await expect(page.getByRole('status')).toHaveText(/Finished in/);
+    await expect(page.getByRole('log')).toHaveText('1 4 9 16 \nLua 5.4');
+  });
 });
