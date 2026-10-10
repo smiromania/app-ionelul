@@ -105,4 +105,18 @@ test.describe('Online IDE', () => {
     await expect(table.getByRole('row')).toHaveText(['nameqty', 'mereNULL', 'pere3']);
     await expect(page.getByRole('log')).toContainText('no such table: missing');
   });
+
+  test('shows the Clang diagnostics when C does not compile', async ({ page }) => {
+    // Given a C program that uses an undeclared variable
+    await page.getByRole('combobox', { name: 'Language' }).selectOption('c');
+    await writeCode(page, '#include <stdio.h>\nint main(void) {\n    printf("%d\\n", total);\n}');
+
+    // When it runs
+    await page.getByRole('button', { name: 'Run' }).click();
+
+    // Then compilation fails with the line and the reason
+    await expect(page.getByRole('status')).toHaveText('Compilation failed.', { timeout: 60_000 });
+    await expect(page.getByRole('log')).toContainText("main.c:3:20: error: use of undeclared identifier 'total'");
+  });
+
 });
