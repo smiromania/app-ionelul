@@ -41,4 +41,20 @@ test.describe('WebP export in Safari', () => {
     // Then the file is WebP inside as well as by name
     expect(isWebp(await downloaded(file))).toBe(true);
   });
+
+  test('photo editor saves real WebP', async ({ page }) => {
+    // Given a photo in the editor
+    await page.goto('/photo-editor');
+    await page.locator('input[type="file"]').first().setInputFiles(pngFile(400, 300, [200, 120, 40], 'poza.png'));
+
+    // When it is downloaded as WebP
+    await page.getByLabel('Format', { exact: true }).selectOption('webp');
+    const download = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Download', exact: true }).click();
+    const file = await download;
+
+    // Then the file is WebP inside as well as by name
+    expect(file.suggestedFilename()).toBe('poza-edited.webp');
+    expect(isWebp(await downloaded(file))).toBe(true);
+  });
 });
