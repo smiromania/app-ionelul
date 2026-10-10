@@ -5,10 +5,10 @@ import { IN_BROWSER } from './languages';
  * stay one off. The page's CSP forbids eval, so the program runs as a blob:
  * module worker; console and readline() report back to the page.
  */
-const PRELUDE = `{let __sent=0,__buf='',__type=null,__timer=0;\
+const PRELUDE = `{let __sent=0,__buf='',__type=null,__timer=0,__start=0,__count=0;\
 const __flush=()=>{clearTimeout(__timer);__timer=0;if(__buf)postMessage({type:__type,text:__buf});__buf='';__type=null};\
 const __post=(type,text)=>{if(__sent>=200000)return;text=text.slice(0,200000-__sent);__sent+=text.length;if(__type!==type)__flush();__type=type;__buf+=text;\
-if(__sent>=200000){__flush();postMessage({type:'truncated'})}else if(__buf.length>=8192)__flush();else __timer||=setTimeout(__flush,30)};\
+if(__sent>=200000){__flush();postMessage({type:'truncated'})}else{const n=performance.now();if(n-__start>30){__start=n;__count=0}if(__buf.length>=8192||__count++<20)__flush();else __timer||=setTimeout(__flush,30)}};\
 globalThis.__ideFlush=__flush;addEventListener('error',__flush);\
 const __fmt=(v,d=0)=>{if(typeof v==='string')return d?JSON.stringify(v):v;if(v instanceof Error)return (v.stack||String(v)).replace(/blob:[^\\s)]+:(\\d+):(\\d+)/g,(_,l,c)=>'main.js:'+(l-1)+':'+c);\
 if(typeof v==='function')return '[Function '+(v.name||'anonymous')+']';if(typeof v==='bigint')return v+'n';if(typeof v==='symbol')return v.toString();\

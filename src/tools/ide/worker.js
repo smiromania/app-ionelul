@@ -22,11 +22,14 @@ const CLANG = new URL('/clang/', location.origin).href;
 const CLANG_GZIPPED = ['llvm.core.wasm', 'llvm-resources.tar'];
 
 // Output is batched and capped here: a print loop can't flood the page with messages.
+// Writes go out at once up to a rate, since a busy program never lets a timer fire;
+// past that rate they are batched.
 const LIMIT = 200_000;
 let job = 0;
 let sent = 0;
 let buffer = { type: null, text: '' };
 let timer = 0;
+let burst = { start: 0, count: 0 };
 
 function flush() {
   clearTimeout(timer);
@@ -45,7 +48,11 @@ function write(type, text) {
   if (sent >= LIMIT) {
     flush();
     postMessage({ id: job, type: 'truncated' });
-  } else if (buffer.text.length >= 8192) flush();
+    return;
+  }
+  const now = performance.now();
+  if (now - burst.start > 30) burst = { start: now, count: 0 };
+  if (buffer.text.length >= 8192 || burst.count++ < 20) flush();
   else timer ||= setTimeout(flush, 30);
 }
 
