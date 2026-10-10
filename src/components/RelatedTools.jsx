@@ -25,6 +25,7 @@ const ALSO = {
   'collage-maker': ['photo-editor', 'image-resizer', 'image-compressor'],
   'gif-maker': ['video-to-gif', 'image-resizer', 'image-compressor', 'collage-maker'],
   'invoice-maker': ['e-factura', 'pdf-tools', 'qr-generator'],
+  'cv-maker': ['passport-photo', 'pdf-tools', 'markdown-editor'],
   'voice-recorder': ['speech-to-text', 'word-counter'],
   'screen-recorder': ['voice-recorder', 'speech-to-text', 'image-metadata'],
   'video-to-gif': ['gif-maker', 'screen-recorder'],

@@ -56,6 +56,13 @@ const CREDITS = {
     { name: 'marked', url: 'https://github.com/markedjs/marked', license: 'MIT' },
     { name: 'DOMPurify', url: 'https://github.com/cure53/DOMPurify', license: 'MPL-2.0 OR Apache-2.0' },
   ],
+  latex: [
+    { name: 'TeX Live (XeTeX, xdvipdfmx, LaTeX packages)', url: '/latex/LICENSES.json', license: 'free licenses, per package' },
+    { name: 'BusyTeX', url: 'https://github.com/busytex/busytex', license: 'MIT' },
+    { name: 'WasmTeX', url: 'https://github.com/bofeizhu/wasmtex', license: 'MIT' },
+    { name: 'Linux Libertine / Biolinum', url: 'https://sourceforge.net/projects/linuxlibertine/', license: 'OFL-1.1 / GPL-2.0' },
+    { name: 'PDF.js', url: 'https://github.com/mozilla/pdf.js', license: 'Apache-2.0' },
+  ],
   tracer: [{ name: 'imagetracerjs', url: 'https://github.com/jankovicsandras/imagetracerjs', license: 'Unlicense' }],
   mediabunny: [{ name: 'Mediabunny', url: 'https://github.com/Vanilagy/mediabunny', license: 'MPL-2.0' }],
   office: [

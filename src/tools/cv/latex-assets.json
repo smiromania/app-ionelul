@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 2,
+  "version": "0.1.1",
+  "texliveSnapshot": {
+    "release": "2026",
+    "tlpdbRevision": 78233,
+    "sourceDateEpoch": 1772323200,
+    "freeze": "2026-03-01"
+  },
+  "engines": [
+    "bibtex8",
+    "kpsewhich",
+    "makeindex",
+    "pdftex",
+    "xdvipdfmx",
+    "xetex"
+  ],
+  "bundles": [
+    {
+      "name": "cv",
+      "files": [
+        "cv.data",
+        "cv.js"
+      ],
+      "bytes": 11806276
+    }
+  ],
+  "worker": "worker-5b0b03d695.js",
+  "assets": [
+    {
+      "path": "busytex.js",
+      "file": "busytex-81aa161c71.js",
+      "bytes": 273991,
+      "download": 273991,
+      "sha256": "81aa161c71d8cca6586c11b7dbd76ddedd48d7523300ff75fa9ba49703885678",
+      "role": "engine-js"
+    },
+    {
+      "path": "busytex.wasm",
+      "file": "busytex-cbbbf1799b.wasm.gz",
+      "bytes": 27501925,
+      "download": 11694538,
+      "sha256": "cbbbf1799b460218a089504a70f323190cab44695a766f1acdf991eb19ad037c",
+      "role": "engine-wasm",
+      "gzip": true
+    },
+    {
+      "path": "cv.js",
+      "file": "cv-3b317cdcd6.js",
+      "bytes": 157334,
+      "download": 157334,
+      "sha256": "3b317cdcd64dc26d6ab3cbf1b6ba05555a709593d077738e926c0f77e59fa7a8",
+      "role": "bundle-js"
+    },
+    {
+      "path": "cv.data",
+      "file": "cv-63a1f556d8.data.gz",
+      "bytes": 11806276,
+      "download": 9068178,
+      "sha256": "63a1f556d84bf502c291d799f9389b5e73a81184bf0b5e5036a8b7147063756b",
+      "role": "bundle-data",
+      "gzip": true
+    }
+  ]
+}

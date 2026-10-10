@@ -32,6 +32,7 @@ export const tools = [
   { id: 'ocr', category: 'document', path: '/ocr', version: '1.0.0', copy: 'ocrTool' },
   { id: 'e-factura', category: 'document', path: '/e-factura', version: '1.0.0', copy: 'efactura' },
   { id: 'invoice-maker', category: 'document', path: '/invoice-maker', version: '1.0.0', copy: 'invoiceMaker' },
+  { id: 'cv-maker', category: 'document', path: '/cv-maker', version: '1.0.0', copy: 'cvMaker' },
   { id: 'document-scanner', category: 'document', path: '/document-scanner', version: '1.1.0', copy: 'scanner' },
   { id: 'pdf-tools', category: 'document', path: '/pdf-tools', version: '1.2.0', copy: 'pdf' },
   { id: 'images-to-pdf', category: 'document', path: '/images-to-pdf', version: '1.0.0', copy: 'img2pdf' },
