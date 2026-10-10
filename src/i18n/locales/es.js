@@ -2264,6 +2264,7 @@ export default {
       pdfToExcel: 'Tablas de un PDF a Excel o CSV.',
       officeToPdf: 'Word, Excel y PowerPoint a PDF, sin Office.',
       efactura: 'Leer una e-Factura (XML o zip del SPV), comprobar sus totales y guardarla como PDF.',
+      cv: 'Un CV compuesto con LaTeX a partir de tus datos o de tu propio .tex, en PDF.',
       metadata: 'Quitar el GPS, los datos de la cámara y otros metadatos de las fotos, sin recomprimir.',
       checksum: 'Hashes MD5, SHA y BLAKE3, comprobados con un valor esperado.',
     },

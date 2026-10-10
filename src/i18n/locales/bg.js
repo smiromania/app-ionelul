@@ -2258,6 +2258,7 @@ export default {
       pdfToExcel: 'Таблици от PDF към Excel или CSV.',
       officeToPdf: 'Word, Excel и PowerPoint към PDF, без Office.',
       efactura: 'Четене на e-Factura (XML или zip от SPV), проверка на сумите и запис като PDF.',
+      cv: 'CV, набрано с LaTeX от вашите данни или от собствен .tex, като PDF.',
       metadata: 'Премахване на GPS, данни за камерата и други метаданни от снимки, без прекодиране.',
       checksum: 'Хешове MD5, SHA и BLAKE3, сравнени с очаквана стойност.',
     },

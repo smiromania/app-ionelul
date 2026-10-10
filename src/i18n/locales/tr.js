@@ -2264,6 +2264,7 @@ export default {
       pdfToExcel: 'PDF’teki tabloları Excel’e veya CSV’ye aktarma.',
       officeToPdf: 'Office olmadan Word, Excel ve PowerPoint’ten PDF’e.',
       efactura: 'e-Factura’yı (XML veya SPV zip) okuma, toplamları kontrol etme ve PDF olarak kaydetme.',
+      cv: 'Bilgilerinizden ya da kendi .tex dosyanızdan LaTeX ile dizilmiş CV, PDF olarak.',
       metadata: 'Fotoğraflardan GPS, kamera ve diğer meta verileri yeniden kodlamadan silme.',
       checksum: 'Beklenen değerle karşılaştırılan MD5, SHA ve BLAKE3 özetleri.',
     },

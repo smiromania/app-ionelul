@@ -5,6 +5,7 @@
 import './shims/dom.js';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
+import { register as cv } from './tools/cv.js';
 import { register as efactura } from './tools/efactura.js';
 import { register as files } from './tools/files.js';
 import { register as office } from './tools/office.js';
@@ -14,6 +15,6 @@ import { register as pdf } from './tools/pdf.js';
 console.log = console.info = console.warn = console.debug = console.error;
 
 const server = new McpServer({ name: 'app-ionelul', version: process.env.npm_package_version ?? '0.1.0' });
-for (const register of [pdf, office, efactura, files]) register(server);
+for (const register of [pdf, office, efactura, cv, files]) register(server);
 
 await server.connect(new StdioServerTransport());

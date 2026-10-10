@@ -3580,6 +3580,7 @@ export default {
       pdfToExcel: 'Tabele din PDF în Excel sau CSV.',
       officeToPdf: 'Word, Excel și PowerPoint în PDF, fără Office.',
       efactura: 'Citește o e-Factură (XML sau zip din SPV), verifică totalurile și o salvează ca PDF.',
+      cv: 'Un CV tipărit cu LaTeX din datele tale sau din propriul .tex, ca PDF.',
       metadata: 'Șterge GPS-ul, datele camerei și alte metadate din poze, fără recomprimare.',
       checksum: 'Hash-uri MD5, SHA și BLAKE3, verificate cu o valoare așteptată.',
     },

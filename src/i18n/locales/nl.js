@@ -2264,6 +2264,7 @@ export default {
       pdfToExcel: 'Tabellen uit een pdf naar Excel of CSV.',
       officeToPdf: 'Word, Excel en PowerPoint naar pdf, zonder Office.',
       efactura: 'Een e-Factura (XML of SPV-zip) lezen, de totalen controleren en als pdf opslaan.',
+      cv: 'Een met LaTeX gezet cv uit je gegevens of je eigen .tex, als pdf.',
       metadata: 'Gps-, camera- en andere metadata uit foto’s verwijderen, zonder hercodering.',
       checksum: 'MD5-, SHA- en BLAKE3-hashes, vergeleken met een verwachte waarde.',
     },

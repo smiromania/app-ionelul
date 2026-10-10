@@ -2264,6 +2264,7 @@ export default {
       pdfToExcel: 'Tabulky z PDF do Excelu nebo CSV.',
       officeToPdf: 'Word, Excel a PowerPoint do PDF, bez Office.',
       efactura: 'Načtení e-Factury (XML nebo zip z SPV), kontrola součtů a uložení do PDF.',
+      cv: 'Životopis vysázený v LaTeXu z vašich údajů nebo z vlastního .tex, jako PDF.',
       metadata: 'Odstranění GPS, údajů o fotoaparátu a dalších metadat z fotek, bez překódování.',
       checksum: 'Hashe MD5, SHA a BLAKE3, porovnané s očekávanou hodnotou.',
     },

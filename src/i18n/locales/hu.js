@@ -2261,6 +2261,7 @@ export default {
       pdfToExcel: 'Táblázatok PDF-ből Excelbe vagy CSV-be.',
       officeToPdf: 'Word, Excel és PowerPoint PDF-be, Office nélkül.',
       efactura: 'e-Factura (XML vagy SPV-zip) olvasása, végösszegek ellenőrzése és mentés PDF-be.',
+      cv: 'LaTeX-szel szedett önéletrajz az adataidból vagy a saját .tex fájlodból, PDF-ben.',
       metadata: 'GPS-, fényképezőgép- és egyéb metaadatok törlése fotókból, újrakódolás nélkül.',
       checksum: 'MD5-, SHA- és BLAKE3-hash, összevetve egy várt értékkel.',
     },
