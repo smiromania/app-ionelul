@@ -180,7 +180,7 @@ export default function OnlineIde() {
   }[status.key];
 
   return (
-    <section className="tab-section tab-section--wide tab-section--xwide tool-page">
+    <section className="tab-section tab-section--wide tab-section--xwide tab-section--full tool-page">
       <ToolHeader tool={TOOL} lead={s.lead} />
 
       <div className="ide">

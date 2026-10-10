@@ -4722,6 +4722,9 @@ del.diff-del {
 .tool-related--inline {
   display: none;
 }
+.tool-related--inline.tool-related--always {
+  display: block;
+}
 @media (max-width: 1024px) {
   /* One column: the tool keeps the full width. */
   .route-view {
@@ -5659,7 +5662,10 @@ html.a11y-focus :focus-visible {
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
 }
 
-/* Online IDE */
+/* Online IDE: the page takes the whole row; related tools go below it. */
+.tab-section--full {
+  max-width: 1680px;
+}
 .ide {
   display: grid;
   gap: 14px;
@@ -5691,7 +5697,7 @@ html.a11y-focus :focus-visible {
 }
 .ide-grid {
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 420px);
   gap: 14px;
   align-items: start;
 }
@@ -5705,7 +5711,7 @@ html.a11y-focus :focus-visible {
   border-color: var(--lime-border);
 }
 .ide-editor .cm-editor {
-  height: clamp(320px, 60vh, 640px);
+  height: clamp(420px, 78vh, 960px);
 }
 .ide-editor .cm-editor.cm-focused {
   outline: none;
@@ -5713,7 +5719,7 @@ html.a11y-focus :focus-visible {
 .ide-fallback {
   margin: 0;
   padding: 8px 12px 8px 44px;
-  height: clamp(320px, 60vh, 640px);
+  height: clamp(420px, 78vh, 960px);
   overflow: auto;
   font-family: var(--font-mono, ui-monospace, monospace);
   font-size: 0.92rem;
@@ -5746,7 +5752,7 @@ html.a11y-focus :focus-visible {
   margin: 0;
   padding: 10px 12px;
   min-height: 12rem;
-  max-height: 26rem;
+  max-height: 34rem;
   overflow: auto;
   white-space: pre-wrap;
   overflow-wrap: anywhere;

@@ -60,10 +60,12 @@ function relatedTo(id) {
 export default function RelatedTools({ id, placement = 'side' }) {
   const { t } = useI18n();
   const items = relatedTo(id);
-  if (!items.length) return null;
+  // A wide tool needs the whole row, so its related tools always sit below it.
+  const wide = tools.some((tool) => tool.id === id && tool.wide);
+  if (!items.length || (wide && placement === 'side')) return null;
   const headingId = `related-heading-${placement}`;
   const className =
-    placement === 'side' ? 'tab-section tab-section--wide tool-related tool-related--side' : 'tool-info tool-related tool-related--inline';
+    placement === 'side' ? 'tab-section tab-section--wide tool-related tool-related--side' : `tool-info tool-related tool-related--inline${wide ? ' tool-related--always' : ''}`;
   return (
     <section className={className} aria-labelledby={headingId}>
       <h2 id={headingId} className="section-heading">
