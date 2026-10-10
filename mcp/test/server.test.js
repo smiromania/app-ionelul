@@ -364,4 +364,20 @@ describe('cv', () => {
     assert.match(tex, /Testare 100\\% \\& dezvoltare/);
     assert.match(tex, /\\item Teste e2e/);
   });
+
+  test('cv_to_pdf compiles a .tex file and reports a missing package with its line', async () => {
+    // Given
+    await writeFile(at('ok.tex'), '\\documentclass{article}\n\\usepackage{fontspec}\n\\begin{document}\nОлена Ș\n\\end{document}\n');
+    await writeFile(at('broken.tex'), '\\documentclass{article}\n\\usepackage{nosuchpackage}\n\\begin{document}x\\end{document}\n');
+
+    // When
+    const ok = await call('cv_to_pdf', { texFile: at('ok.tex') });
+    const broken = await call('cv_to_pdf', { texFile: at('broken.tex') });
+
+    // Then
+    assert.equal(ok.isError, false, ok.text);
+    assert.equal(await pageCount(at('ok.pdf')), 1);
+    assert.equal(broken.isError, true);
+    assert.match(broken.text, /File `nosuchpackage\.sty' not found\. \(line \d+\)/);
+  });
 });
