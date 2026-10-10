@@ -16,6 +16,7 @@
   # - huggingface.co / *.hf.co: AI model downloads (cached by the browser).
   # - cdn.jsdelivr.net: ONNX Runtime's WASM files, too big for Cloudflare's
   #   25 MiB per-file limit to self-host.
+  #   Also the Python packages (numpy, pandas...) the online IDE imports.
   # - api.frankfurter.dev: ECB exchange rates for the currency converter (a GET, nothing is sent).
   # - media-src blob:: playing back audio the user picked or recorded.
   # - 'wasm-unsafe-eval' + blob:: compiling WebAssembly, and the runtime
