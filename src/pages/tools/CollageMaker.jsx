@@ -9,7 +9,7 @@ import { tools } from '../../data/tools';
 import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
-import { INPUT_ACCEPT, decodeFile, isSupportedInput, saveBlob } from '../../tools/image/codecs';
+import { INPUT_ACCEPT, canvasToBlob, decodeFile, isSupportedInput, saveBlob } from '../../tools/image/codecs';
 import { DEFAULT_COLLAGE, LAYOUTS, SHAPES, renderCollage } from '../../tools/image/collage';
 
 const TOOL = tools.find((tool) => tool.id === 'collage-maker');
@@ -105,9 +105,7 @@ export default function CollageMaker() {
         settings,
         SHAPES[settings.shape].long,
       );
-      const blob = await new Promise((resolve, reject) =>
-        canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('Encoding failed'))), format.mime, output.quality / 100),
-      );
+      const blob = await canvasToBlob(canvas, format.mime, output.quality / 100);
       saveBlob(blob, `collage.${format.ext}`);
     } finally {
       setBusy(false);

@@ -18,7 +18,7 @@ import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
 import CropEditor from '../../tools/image/CropEditor';
-import { INPUT_ACCEPT, decodeFile, isSupportedInput, saveBlob } from '../../tools/image/codecs';
+import { INPUT_ACCEPT, canvasToBlob, decodeFile, isSupportedInput, saveBlob } from '../../tools/image/codecs';
 import { centeredRect } from '../../tools/image/crop';
 import { DEFAULT_EDIT, FILTERS, isUnchanged, renderEdit, renderUncropped, rotatedSize } from '../../tools/image/edit';
 
@@ -35,8 +35,6 @@ const FORMATS = {
   webp: { mime: 'image/webp', ext: 'webp', lossy: true },
 };
 
-const canvasBlob = (canvas, mime, quality) =>
-  new Promise((resolve, reject) => canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('Encoding failed'))), mime, quality));
 
 export default function PhotoEditor() {
   const { locale, t } = useI18n();
@@ -134,9 +132,9 @@ export default function PhotoEditor() {
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(0, 0, flat.width, flat.height);
         ctx.drawImage(canvas, 0, 0);
-        saveBlob(await canvasBlob(flat, format.mime, output.quality / 100), `${image.name.replace(/\.[^.]+$/, '')}-edited.${format.ext}`);
+        saveBlob(await canvasToBlob(flat, format.mime, output.quality / 100), `${image.name.replace(/\.[^.]+$/, '')}-edited.${format.ext}`);
       } else {
-        saveBlob(await canvasBlob(canvas, format.mime, output.quality / 100), `${image.name.replace(/\.[^.]+$/, '')}-edited.${format.ext}`);
+        saveBlob(await canvasToBlob(canvas, format.mime, output.quality / 100), `${image.name.replace(/\.[^.]+$/, '')}-edited.${format.ext}`);
       }
     } finally {
       setBusy(false);

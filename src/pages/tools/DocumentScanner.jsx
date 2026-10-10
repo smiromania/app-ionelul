@@ -26,6 +26,7 @@ import CornerEditor from '../../tools/document-scanner/CornerEditor';
 import { PRESETS, renderScan } from '../../tools/document-scanner/filters';
 import { DEFAULT_QUAD, FULL_QUAD, detectDocument, measureQuad, warpQuad } from '../../tools/document-scanner/geometry';
 import { PAGE_SIZES, buildPdf } from '../../tools/document-scanner/pdf';
+import { canvasToBlob } from '../../tools/image/codecs';
 
 const TOOL = tools.find((tool) => tool.id === 'document-scanner');
 
@@ -155,11 +156,6 @@ function cardSheet(pair, output, settings) {
   return { sheet, paper };
 }
 
-function canvasToBlob(canvas, type, quality) {
-  return new Promise((resolve, reject) => {
-    canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('Encoding failed'))), type, quality);
-  });
-}
 
 function saveBlob(blob, name) {
   const url = URL.createObjectURL(blob);

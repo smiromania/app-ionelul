@@ -178,6 +178,24 @@ export async function encodeImage(imageData, format, options = {}) {
   return new Uint8Array(await call({ op: 'encode', image: message, format, options }, transfer));
 }
 
+let webpProbe = null;
+/** Whether canvas.toBlob really makes WebP here; Safari quietly returns PNG instead. */
+const canvasMakesWebp = () =>
+  (webpProbe ??= new Promise((resolve) => {
+    const probe = document.createElement('canvas');
+    probe.width = probe.height = 1;
+    probe.toBlob((blob) => resolve(blob?.type === 'image/webp'), 'image/webp');
+  }));
+
+/** canvas.toBlob that always returns the asked type: WebP falls back to libwebp in the worker. */
+export async function canvasToBlob(canvas, mime, quality) {
+  if (mime === 'image/webp' && !(await canvasMakesWebp())) {
+    const imageData = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height);
+    return new Blob([await encodeImage(imageData, 'webp', { quality: Math.round((quality ?? 0.8) * 100) })], { type: mime });
+  }
+  return new Promise((resolve, reject) => canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('Encoding failed'))), mime, quality));
+}
+
 // --- Formats written here --------------------------------------------------------
 
 /** 32-bit BMP (BITMAPV4 header with an alpha mask), bottom-up rows. */

@@ -9,7 +9,7 @@ import { tools } from '../../data/tools';
 import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
-import { INPUT_ACCEPT, decodeFile, isSupportedInput, saveBlob } from '../../tools/image/codecs';
+import { INPUT_ACCEPT, canvasToBlob, decodeFile, isSupportedInput, saveBlob } from '../../tools/image/codecs';
 import { FONTS, drawLayers, hitLayer, memeLayers, newLayer } from '../../tools/image/text';
 import { loadScriptFont } from '../../tools/pdf/signature';
 
@@ -143,9 +143,7 @@ export default function TextOnImage() {
         ctx.fillRect(0, 0, target.width, target.height);
         ctx.drawImage(canvas, 0, 0);
       }
-      const blob = await new Promise((resolve, reject) =>
-        target.toBlob((b) => (b ? resolve(b) : reject(new Error('Encoding failed'))), format.mime, output.quality / 100),
-      );
+      const blob = await canvasToBlob(target, format.mime, output.quality / 100);
       saveBlob(blob, `${image.name.replace(/\.[^.]+$/, '')}-text.${format.ext}`);
     } finally {
       setBusy(false);

@@ -27,6 +27,7 @@ import { tools } from '../../data/tools';
 import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
+import { canvasToBlob } from '../../tools/image/codecs';
 import { CONTENT_TYPES, DEFAULT_FIELDS, buildPayload } from '../../tools/qr/payload';
 import {
   DOT_STYLES,
@@ -134,11 +135,6 @@ function readLogo(file) {
   });
 }
 
-function canvasToBlob(canvas, mime, quality) {
-  return new Promise((resolve, reject) => {
-    canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('Encoding failed'))), mime, quality);
-  });
-}
 
 function saveBlob(blob, name) {
   const url = URL.createObjectURL(blob);
