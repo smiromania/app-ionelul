@@ -380,4 +380,16 @@ describe('cv', () => {
     assert.equal(broken.isError, true);
     assert.match(broken.text, /File `nosuchpackage\.sty' not found\. \(line \d+\)/);
   });
+
+  test('cv_to_pdf needs exactly one of cv, tex or texFile', async () => {
+    // When
+    const none = await call('cv_to_pdf', { output: at('none.pdf') });
+    const both = await call('cv_to_pdf', { cv: { name: 'A' }, tex: '\\documentclass{article}', output: at('both.pdf') });
+
+    // Then
+    assert.equal(none.isError, true);
+    assert.match(none.text, /exactly one of cv, tex or texFile/);
+    assert.equal(both.isError, true);
+    assert.match(both.text, /exactly one of cv, tex or texFile/);
+  });
 });
