@@ -1,3 +1,4 @@
+import { pngFile } from './support/files.js';
 import { downloaded } from './support/images.js';
 import { expect, test } from './fixtures.js';
 
@@ -18,6 +19,26 @@ test.describe('WebP export in Safari', () => {
 
     // Then the file is WebP inside as well as by name
     expect(file.suggestedFilename()).toBe('qr-url.webp');
+    expect(isWebp(await downloaded(file))).toBe(true);
+  });
+
+  test('watermark tool saves real WebP', async ({ page }) => {
+    // Given a photo in the watermark tool
+    await page.goto('/image-watermark');
+    await page.locator('input[type="file"]').first().setInputFiles(pngFile(400, 300, [20, 20, 20], 'poza.png'));
+
+    // When WebP output is chosen and the result is downloaded
+    await page.getByLabel('Format', { exact: true }).selectOption('webp');
+    const row = page.locator('.img-row');
+    let file;
+    await expect(async () => {
+      const download = page.waitForEvent('download');
+      await row.getByRole('button', { name: 'Download' }).click();
+      file = await download;
+      expect(file.suggestedFilename()).toBe('poza-watermark.webp');
+    }).toPass();
+
+    // Then the file is WebP inside as well as by name
     expect(isWebp(await downloaded(file))).toBe(true);
   });
 });
