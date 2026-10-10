@@ -25,3 +25,7 @@
 # Hashed build assets never change under the same name: cache them hard.
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+
+# The CV maker's LaTeX engine and TeX files (~21 MB): content-hashed names, so cache them hard too.
+/latex/*
+  Cache-Control: public, max-age=31536000, immutable

@@ -54,6 +54,7 @@ export const TOOL_PAGES = {
   'screen-recorder': () => import('./ScreenRecorder.jsx'),
   'voice-recorder': () => import('./VoiceRecorder.jsx'),
   'invoice-maker': () => import('./InvoiceMaker.jsx'),
+  'cv-maker': () => import('./CvMaker.jsx'),
   'gif-maker': () => import('./GifMaker.jsx'),
   'collage-maker': () => import('./CollageMaker.jsx'),
   'text-on-image': () => import('./TextOnImage.jsx'),

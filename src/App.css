@@ -5598,3 +5598,63 @@ html.a11y-focus :focus-visible {
   border-radius: 2px;
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18);
 }
+
+.resume-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0 0.75rem;
+}
+.resume-entry__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.resume-accents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+.resume-accent {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  box-shadow: 0 0 0 1px var(--panel-border);
+  cursor: pointer;
+}
+.resume-accent.active {
+  border-color: var(--surface-1);
+  box-shadow: 0 0 0 2px var(--lime);
+}
+.resume-accent:has(:focus-visible) {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+}
+.resume-source {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  white-space: pre;
+  overflow-x: auto;
+}
+.resume-errors {
+  margin: 0.25rem 0 0;
+  padding-left: 1.1rem;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+.resume-preview {
+  display: grid;
+  gap: 0.75rem;
+}
+.resume-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}

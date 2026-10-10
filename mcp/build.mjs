@@ -3,9 +3,9 @@
  * The modules are written for the browser, so the bundle swaps the few
  * browser-only pieces for Node versions (see src/shims).
  */
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { build } from 'esbuild';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -17,9 +17,21 @@ const REPLACED = {
   'pdf/ocr': shim('ocr.js'),
 };
 
+const LOCALES = path.join(here, '../src/i18n/locales');
+
 const nodeVersions = {
   name: 'node-versions',
   setup(b) {
+    // Only the CV section titles of each locale, not the whole message files.
+    b.onResolve({ filter: /^cv-labels$/ }, () => ({ path: 'cv-labels', namespace: 'cv-labels' }));
+    b.onLoad({ filter: /.*/, namespace: 'cv-labels' }, async () => {
+      const labels = {};
+      for (const file of (await readdir(LOCALES)).sort()) {
+        const { default: messages } = await import(pathToFileURL(path.join(LOCALES, file)));
+        labels[path.basename(file, '.js')] = messages.cvMaker.tex;
+      }
+      return { contents: JSON.stringify(labels), loader: 'json' };
+    });
     // Vite's `?url` font imports become data: URLs, which Node's fetch reads.
     b.onResolve({ filter: /\.ttf\?url$/ }, (args) => ({
       path: path.resolve(args.resolveDir, args.path.replace(/\?url$/, '')),

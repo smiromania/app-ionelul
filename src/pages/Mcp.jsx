@@ -23,6 +23,7 @@ const TOOLS = [
   { key: 'pdfToExcel', names: ['pdf_to_excel'], tool: 'pdf-to-excel' },
   { key: 'officeToPdf', names: ['office_to_pdf'], tool: 'office-to-pdf' },
   { key: 'efactura', names: ['efactura_read', 'efactura_to_pdf'], tool: 'e-factura' },
+  { key: 'cv', names: ['cv_to_pdf'], tool: 'cv-maker' },
   { key: 'metadata', names: ['image_strip_metadata'], tool: 'image-metadata' },
   { key: 'checksum', names: ['file_checksum'], tool: 'file-checksum' },
 ];

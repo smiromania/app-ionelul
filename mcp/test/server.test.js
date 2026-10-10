@@ -70,7 +70,9 @@ function jpegWithMetadata() {
 before(async () => {
   dir = await mkdtemp(path.join(tmpdir(), 'ionelul-mcp-'));
   client = new Client({ name: 'test', version: '1.0.0' });
-  await client.connect(new StdioClientTransport({ command: process.execPath, args: [server], stderr: 'ignore' }));
+  // The LaTeX engine comes from the repo (not app.ionelul.com) and is cached in the temp folder.
+  const env = { ...process.env, IONELUL_LATEX_ASSETS: fileURLToPath(new URL('../../public/latex/', import.meta.url)), XDG_CACHE_HOME: dir };
+  await client.connect(new StdioClientTransport({ command: process.execPath, args: [server], env, stderr: 'ignore' }));
 });
 
 after(async () => {
@@ -85,7 +87,7 @@ describe('server', () => {
 
     // Then
     assert.deepEqual(tools.map((t) => t.name).sort(), [
-      'efactura_read', 'efactura_to_pdf', 'file_checksum', 'image_strip_metadata', 'office_to_pdf',
+      'cv_to_pdf', 'efactura_read', 'efactura_to_pdf', 'file_checksum', 'image_strip_metadata', 'office_to_pdf',
       'pdf_edit', 'pdf_form_fill', 'pdf_form_read', 'pdf_info', 'pdf_merge', 'pdf_organize', 'pdf_split',
       'pdf_to_excel', 'pdf_to_word',
     ]);
@@ -336,5 +338,58 @@ describe('files', () => {
     // Then
     assert.match(ok.text, new RegExp(`OK\\n  SHA-256: ${sha256}`));
     assert.match(bad.text, /MISMATCH/);
+  });
+});
+
+describe('cv', () => {
+  test('cv_to_pdf typesets a CV with Romanian section titles and diacritics', async () => {
+    // Given
+    const cv = {
+      name: 'Ștefan Țărănescu',
+      email: 'stefan@example.ro',
+      summary: 'Testare 100% & dezvoltare',
+      experience: [{ role: 'QA Lead', org: 'Firma SRL', start: '2021', details: ['Echipa de 5', 'Teste e2e'] }],
+      languages: [{ language: 'Engleză', level: 'C1' }],
+    };
+
+    // When
+    const result = await call('cv_to_pdf', { cv, template: 'modern', lang: 'ro', output: at('cv.pdf'), saveTex: true });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.equal(await pageCount(at('cv.pdf')), 1);
+    const tex = await readFile(at('cv.tex'), 'utf8');
+    assert.match(tex, /\\cvsection\{Experiență\}/);
+    assert.match(tex, /\\cventry\{QA Lead\}\{2021 -- prezent\}\{Firma SRL\}/);
+    assert.match(tex, /Testare 100\\% \\& dezvoltare/);
+    assert.match(tex, /\\item Teste e2e/);
+  });
+
+  test('cv_to_pdf compiles a .tex file and reports a missing package with its line', async () => {
+    // Given
+    await writeFile(at('ok.tex'), '\\documentclass{article}\n\\usepackage{fontspec}\n\\begin{document}\nОлена Ș\n\\end{document}\n');
+    await writeFile(at('broken.tex'), '\\documentclass{article}\n\\usepackage{nosuchpackage}\n\\begin{document}x\\end{document}\n');
+
+    // When
+    const ok = await call('cv_to_pdf', { texFile: at('ok.tex') });
+    const broken = await call('cv_to_pdf', { texFile: at('broken.tex') });
+
+    // Then
+    assert.equal(ok.isError, false, ok.text);
+    assert.equal(await pageCount(at('ok.pdf')), 1);
+    assert.equal(broken.isError, true);
+    assert.match(broken.text, /File `nosuchpackage\.sty' not found\. \(line \d+\)/);
+  });
+
+  test('cv_to_pdf needs exactly one of cv, tex or texFile', async () => {
+    // When
+    const none = await call('cv_to_pdf', { output: at('none.pdf') });
+    const both = await call('cv_to_pdf', { cv: { name: 'A' }, tex: '\\documentclass{article}', output: at('both.pdf') });
+
+    // Then
+    assert.equal(none.isError, true);
+    assert.match(none.text, /exactly one of cv, tex or texFile/);
+    assert.equal(both.isError, true);
+    assert.match(both.text, /exactly one of cv, tex or texFile/);
   });
 });
