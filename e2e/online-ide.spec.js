@@ -63,4 +63,16 @@ test.describe('Online IDE', () => {
     await expect(log).not.toContainText('_pyodide');
   });
 
+  test('turns sys.exit() in Python into the exit code', async ({ page }) => {
+    // Given a Python program that exits with code 3
+    await page.getByRole('combobox', { name: 'Language' }).selectOption('python');
+    await writeCode(page, 'import sys\nprint("bye")\nsys.exit(3)');
+
+    // When it runs
+    await page.getByRole('button', { name: 'Run' }).click();
+
+    // Then the run ends with that code and no error escapes to the page
+    await expect(page.getByRole('status')).toHaveText('Exited with code 3.', { timeout: 30_000 });
+    await expect(page.getByRole('log')).toHaveText('bye');
+  });
 });
