@@ -9,8 +9,11 @@ import { tools } from '../../data/tools';
 import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
-import { INPUT_ACCEPT, canvasToBlob, decodeFile, isSupportedInput, saveBlob } from '../../tools/image/codecs';
+import { INPUT_ACCEPT, canvasToBlob, decodeFileShrunk, isSupportedInput, releaseCanvas, saveBlob } from '../../tools/image/codecs';
 import { DEFAULT_COLLAGE, LAYOUTS, SHAPES, renderCollage } from '../../tools/image/collage';
+
+/** The largest collage is A4 at 300 dpi (3508 px), so more source pixels only cost memory. */
+const MAX_SHORT_SIDE = 3508;
 
 const TOOL = tools.find((tool) => tool.id === 'collage-maker');
 
@@ -30,7 +33,9 @@ function thumbnail(bitmap) {
   canvas.width = Math.max(1, Math.round(bitmap.width * scale));
   canvas.height = Math.max(1, Math.round(bitmap.height * scale));
   canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-  return canvas.toDataURL('image/jpeg', 0.7);
+  const url = canvas.toDataURL('image/jpeg', 0.7);
+  releaseCanvas(canvas);
+  return url;
 }
 
 export default function CollageMaker() {
@@ -38,7 +43,7 @@ export default function CollageMaker() {
   const s = t.collage;
   useSeo({ locale, ...pageMeta(locale, TOOL.id), basePath: TOOL.path, jsonLd: pageJsonLd(locale, TOOL.id) });
 
-  const [images, setImages] = useState([]); // { id, name, bitmap, thumb }
+  const [images, setImages] = useState([]); // { id, name, file, bitmap (preview size), thumb }
   const [settings, setSettings] = useState(DEFAULT_COLLAGE);
   const [output, setOutput] = useState({ format: 'jpeg', quality: 92 });
   const [error, setError] = useState(null);
@@ -58,8 +63,8 @@ export default function CollageMaker() {
         continue;
       }
       try {
-        const bitmap = await decodeFile(file);
-        added.push({ id: nextId++, name: file.name, bitmap, thumb: thumbnail(bitmap) });
+        const bitmap = await decodeFileShrunk(file, PREVIEW_LONG);
+        added.push({ id: nextId++, name: file.name, file, bitmap, thumb: thumbnail(bitmap) });
       } catch (decodeError) {
         console.error(decodeError);
         failed = true;
@@ -72,19 +77,25 @@ export default function CollageMaker() {
 
   useEffect(() => {
     if (!images.length) return undefined;
-    const frame = requestAnimationFrame(() => {
-      const target = canvasRef.current;
-      if (!target) return;
-      const result = renderCollage(
+    let cancelled = false;
+    const frame = requestAnimationFrame(async () => {
+      const result = await renderCollage(
         images.map((image) => image.bitmap),
         settings,
         PREVIEW_LONG,
       );
-      target.width = result.width;
-      target.height = result.height;
-      target.getContext('2d').drawImage(result, 0, 0);
+      const target = canvasRef.current;
+      if (!cancelled && target) {
+        target.width = result.width;
+        target.height = result.height;
+        target.getContext('2d').drawImage(result, 0, 0);
+      }
+      releaseCanvas(result);
     });
-    return () => cancelAnimationFrame(frame);
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(frame);
+    };
   }, [images, settings]);
 
   function move(index, delta) {
@@ -100,12 +111,15 @@ export default function CollageMaker() {
     setBusy(true);
     try {
       const format = FORMATS[output.format];
-      const canvas = renderCollage(
-        images.map((image) => image.bitmap),
+      // Previews are small: each photo is decoded again from its file, one at a time.
+      const canvas = await renderCollage(
+        images.map((image) => image.file),
         settings,
         SHAPES[settings.shape].long,
+        (file) => decodeFileShrunk(file, MAX_SHORT_SIDE),
       );
       const blob = await canvasToBlob(canvas, format.mime, output.quality / 100);
+      releaseCanvas(canvas);
       saveBlob(blob, `collage.${format.ext}`);
     } finally {
       setBusy(false);

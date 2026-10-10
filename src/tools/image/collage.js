@@ -59,8 +59,12 @@ function drawCover(ctx, image, x, y, w, h) {
   ctx.drawImage(image, (image.width - sw) / 2, (image.height - sh) / 2, sw, sh, x, y, w, h);
 }
 
-/** Draws the collage at `long` px on its long side (or the preview size). */
-export function renderCollage(bitmaps, settings, long) {
+/**
+ * Draws the collage at `long` px on its long side (or the preview size).
+ * `load` turns a source into a drawable image; one it creates is closed after
+ * its cell is drawn, so only one full-size photo is decoded at a time.
+ */
+export async function renderCollage(sources, settings, long, load = (source) => source) {
   const { ratio } = SHAPES[settings.shape];
   const width = Math.round(ratio >= 1 ? long : long * ratio);
   const height = Math.round(ratio >= 1 ? long / ratio : long);
@@ -75,8 +79,8 @@ export function renderCollage(bitmaps, settings, long) {
   const unit = Math.min(width, height) / 100; // 1% of the short side
   const gap = settings.gap * unit;
   const radius = settings.radius * unit;
-  const cells = layoutCells(settings.layout, bitmaps.length, ratio);
-  cells.forEach((cell, i) => {
+  const cells = layoutCells(settings.layout, sources.length, ratio);
+  for (const [i, cell] of cells.entries()) {
     // Outer cells get a full gap at the canvas edge, inner ones half on each side.
     const x = cell.x * width + gap / 2 + (cell.x === 0 ? gap / 2 : 0);
     const y = cell.y * height + gap / 2 + (cell.y === 0 ? gap / 2 : 0);
@@ -84,13 +88,15 @@ export function renderCollage(bitmaps, settings, long) {
     const bottom = (cell.y + cell.h) * height - gap / 2 - (cell.y + cell.h >= 0.999 ? gap / 2 : 0);
     const w = right - x;
     const h = bottom - y;
-    if (w <= 0 || h <= 0) return;
+    if (w <= 0 || h <= 0) continue;
+    const image = await load(sources[i]);
     ctx.save();
     ctx.beginPath();
     ctx.roundRect(x, y, w, h, Math.min(radius, w / 2, h / 2));
     ctx.clip();
-    drawCover(ctx, bitmaps[i], x, y, w, h);
+    drawCover(ctx, image, x, y, w, h);
     ctx.restore();
-  });
+    if (image !== sources[i]) image.close?.();
+  }
   return canvas;
 }

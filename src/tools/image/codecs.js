@@ -78,6 +78,26 @@ export function releaseCanvas(canvas) {
   canvas.height = 0;
 }
 
+/**
+ * decodeFile, shrunk so its shorter side is at most `shortSide`. Tools whose
+ * output is never larger keep a fraction of the memory (a 24 MP photo is ~100 MB decoded).
+ */
+export async function decodeFileShrunk(file, shortSide) {
+  const bitmap = await decodeFile(file);
+  const scale = shortSide / Math.min(bitmap.width, bitmap.height);
+  if (scale >= 1) return bitmap;
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+  canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+  const ctx = canvas.getContext('2d');
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close();
+  const small = await createImageBitmap(canvas);
+  releaseCanvas(canvas);
+  return small;
+}
+
 /** Bitmap (optionally cropped/rotated) -> RGBA pixels. */
 export function bitmapToImageData(bitmap, { crop, background } = {}) {
   const sx = crop ? Math.round(crop.x * bitmap.width) : 0;
