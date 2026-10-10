@@ -89,4 +89,20 @@ test.describe('Online IDE', () => {
     await expect(page.getByRole('status')).toHaveText(/Finished in/);
     await expect(page.getByRole('log')).toHaveText('1 4 9 16 \nLua 5.4');
   });
+
+  test('shows SQL results as tables and keeps them when a later statement fails', async ({ page }) => {
+    // Given SQL that creates a table, queries it and then queries a missing table
+    await page.getByRole('combobox', { name: 'Language' }).selectOption('sql');
+    await writeCode(page, "CREATE TABLE t (name TEXT, qty INTEGER);\nINSERT INTO t VALUES ('pere', 3), ('mere', NULL);\nSELECT name, qty FROM t ORDER BY name;\nSELECT * FROM missing;");
+
+    // When it runs
+    await page.getByRole('button', { name: 'Run' }).click();
+
+    // Then the first query shows as a table, followed by the error
+    await expect(page.getByRole('status')).toHaveText('Exited with code 1.');
+    const table = page.getByRole('log').getByRole('table');
+    await expect(table.getByRole('columnheader')).toHaveText(['name', 'qty']);
+    await expect(table.getByRole('row')).toHaveText(['nameqty', 'mereNULL', 'pere3']);
+    await expect(page.getByRole('log')).toContainText('no such table: missing');
+  });
 });
