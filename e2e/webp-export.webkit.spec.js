@@ -57,4 +57,20 @@ test.describe('WebP export in Safari', () => {
     expect(file.suggestedFilename()).toBe('poza-edited.webp');
     expect(isWebp(await downloaded(file))).toBe(true);
   });
+
+  test('collage maker saves real WebP', async ({ page }) => {
+    // Given two photos in the collage maker
+    await page.goto('/collage-maker');
+    await page.locator('input[type="file"]').first().setInputFiles([pngFile(400, 300, [220, 30, 30], 'a.png'), pngFile(400, 300, [30, 60, 220], 'b.png')]);
+
+    // When the collage is downloaded as WebP
+    await page.getByLabel('Format', { exact: true }).selectOption('webp');
+    const download = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Download', exact: true }).click();
+    const file = await download;
+
+    // Then the file is WebP inside as well as by name
+    expect(file.suggestedFilename()).toBe('collage.webp');
+    expect(isWebp(await downloaded(file))).toBe(true);
+  });
 });
