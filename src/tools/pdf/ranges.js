@@ -8,7 +8,8 @@ export function parseRanges(text, total) {
   const groups = [];
   for (const part of text.split(',').map((p) => p.trim()).filter(Boolean)) {
     const match = /^(\d+)?\s*(-)?\s*(\d+)?$/.exec(part);
-    if (!match || (!match[1] && !match[3])) return null;
+    // "1 3" without a dash is a typo, not page 1.
+    if (!match || (!match[1] && !match[3]) || (match[1] && match[3] && !match[2])) return null;
     const from = match[1] ? Number(match[1]) : 1;
     const to = match[2] ? (match[3] ? Number(match[3]) : total) : from;
     if (from < 1 || to < from || from > total) return null;

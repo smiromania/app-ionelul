@@ -181,6 +181,9 @@ export function parseInput(text) {
     // With both marks, the one that comes last is the decimal mark.
     const [decimal, group] = comma > dot ? [',', '.'] : ['.', ','];
     normalized = clean.split(group).join('').replace(decimal, '.');
+  } else if (clean.indexOf(',') !== comma || clean.indexOf('.') !== dot) {
+    // One mark repeated ("1.000.000", "1,000,000") can only be grouping.
+    normalized = clean.replace(/[.,]/g, '');
   }
   const n = Number(normalized);
   return Number.isFinite(n) ? n : null;

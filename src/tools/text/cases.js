@@ -34,7 +34,7 @@ export const CASES = {
       .toLocaleLowerCase(l)
       .replace(/(^\s*|[.!?…]\s+|\n\s*)(\p{L})/gu, (_, before, letter) => before + letter.toLocaleUpperCase(l))
       // A lone "i" is a word in English.
-      .replace(/\bi\b/g, l === 'en' ? 'I' : 'i'),
+      .replace(/(?<![\p{L}\p{N}])i(?![\p{L}\p{N}])/gu, l === 'en' ? 'I' : 'i'),
   title: (t, l) => {
     const small = SMALL_WORDS[l] ?? SMALL_WORDS.en;
     return t

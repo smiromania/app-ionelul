@@ -86,7 +86,7 @@ export default function FileChecksum() {
     const data = files.filter((f) => !isChecksumFile(f));
     if (sums.length) {
       const merged = new Map(expected);
-      for (const file of sums) for (const [name, hash] of parseChecksumFile(await readTextFile(file))) merged.set(name, hash);
+      for (const file of sums) for (const [name, hash] of parseChecksumFile(await readTextFile(file), { sfv: /\.sfv$/i.test(file.name) })) merged.set(name, hash);
       setExpected(merged);
     }
     if (!data.length) return;

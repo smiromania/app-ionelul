@@ -42,12 +42,17 @@ export async function hashBlob(blob, algorithms, onProgress, signal) {
 
 /**
  * Parses checksum files: "hash  name" / "hash *name" (sha256sum, md5sum) and
- * BSD style "SHA256 (name) = hash".
+ * BSD style "SHA256 (name) = hash", and SFV "name CRC32" when `sfv` is set.
  * @returns {Map<string, string>}  file name -> lowercase hash
  */
-export function parseChecksumFile(text) {
+export function parseChecksumFile(text, { sfv = false } = {}) {
   const map = new Map();
   for (const line of text.split(/\r?\n/)) {
+    if (sfv) {
+      const entry = /^(?!;)(.+?)\s+([a-f\d]{8})\s*$/i.exec(line);
+      if (entry) map.set(entry[1].split(/[\\/]/).pop(), entry[2].toLowerCase());
+      continue;
+    }
     const gnu = /^\\?([a-f\d]{8,128})\s+\*?(.+?)\s*$/i.exec(line);
     const bsd = /^[\w-]+\s*\((.+)\)\s*=\s*([a-f\d]{8,128})\s*$/i.exec(line);
     if (gnu) map.set(gnu[2].split(/[\\/]/).pop(), gnu[1].toLowerCase());

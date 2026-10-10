@@ -46,7 +46,8 @@ export function wrap(text, start, end, before, after, placeholder) {
 
 /** Puts `prefix` at the start of every selected line; a function builds it from the line number (1, 2, 3...). */
 export function prefixLines(text, start, end, prefix) {
-  const from = text.lastIndexOf('\n', start - 1) + 1;
+  // lastIndexOf clamps -1 to 0, so a leading "\n" would be taken as the previous line's end.
+  const from = start > 0 ? text.lastIndexOf('\n', start - 1) + 1 : 0;
   const lineEnd = text.indexOf('\n', end);
   const to = lineEnd === -1 ? text.length : lineEnd;
   const lines = text.slice(from, to).split('\n');
