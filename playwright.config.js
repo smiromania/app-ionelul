@@ -16,7 +16,11 @@ export default defineConfig({
     locale: 'en-GB',
     timezoneId: 'Europe/Bucharest',
   },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+  projects: [
+    { name: 'chromium', use: { ...devices['Desktop Chrome'] }, testIgnore: /\.webkit\.spec\.js$/ },
+    // Safari's engine, as on every iPhone browser: for behaviour only WebKit has.
+    { name: 'webkit', use: { ...devices['Desktop Safari'] }, testMatch: /\.webkit\.spec\.js$/ },
+  ],
   webServer: {
     command: 'npm run preview',
     url: `http://localhost:${PORT}`,

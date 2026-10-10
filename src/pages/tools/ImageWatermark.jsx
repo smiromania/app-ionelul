@@ -11,7 +11,7 @@ import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
 import CompareView from '../../tools/image/CompareView';
 import ImageBatchList from '../../tools/image/ImageBatchList';
-import { INPUT_ACCEPT, releaseCanvas } from '../../tools/image/codecs';
+import { INPUT_ACCEPT, canvasToBlob, releaseCanvas } from '../../tools/image/codecs';
 import useImageBatch from '../../tools/image/useImageBatch';
 import { DEFAULT_WATERMARK, POSITIONS, buildMark, drawWatermark } from '../../tools/image/watermark';
 
@@ -25,8 +25,6 @@ const OUTPUTS = {
 };
 const FONTS = ['sans-serif', 'serif', 'monospace', 'cursive'];
 
-const canvasBlob = (canvas, mime, quality) =>
-  new Promise((resolve, reject) => canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('Encoding failed'))), mime, quality));
 
 async function stamp({ bitmap, file }, s, output, logo) {
   const canvas = document.createElement('canvas');
@@ -40,7 +38,7 @@ async function stamp({ bitmap, file }, s, output, logo) {
   }
   ctx.drawImage(bitmap, 0, 0);
   drawWatermark(ctx, canvas.width, canvas.height, s, buildMark(s, logo, Math.min(canvas.width, canvas.height)));
-  const blob = await canvasBlob(canvas, target.mime, output.quality / 100);
+  const blob = await canvasToBlob(canvas, target.mime, output.quality / 100);
   const { width, height } = canvas;
   releaseCanvas(canvas);
   return { bytes: new Uint8Array(await blob.arrayBuffer()), mime: target.mime, ext: target.ext, width, height };

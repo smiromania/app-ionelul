@@ -29,4 +29,21 @@ test.describe('GIF maker', () => {
     expect(gifSummary(gif)).toEqual({ delays: [200, 200, 200], loops: true });
     expect(await imageInfo(page, gif)).toMatchObject({ width: 240, height: 240 });
   });
+
+  test('makes a full-width GIF from 24 MP phone photos', async ({ page }) => {
+    // Given two 24 MP photos, the size an iPhone 15 takes
+    await page.goto('/gif-maker');
+    await page.locator('input[type="file"]').first().setInputFiles([pngFile(5712, 4284, [220, 30, 30], '1.png'), pngFile(5712, 4284, [30, 60, 220], '2.png')]);
+
+    // When the widest GIF is created
+    await page.getByLabel('Width').fill('1080');
+    await page.getByRole('button', { name: 'Create GIF' }).click();
+    const download = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Download' }).click();
+    const gif = await downloaded(await download);
+
+    // Then the frames keep the full 1080 px width and the photos' proportions
+    expect(gifSummary(gif).delays).toHaveLength(2);
+    expect(await imageInfo(page, gif)).toMatchObject({ width: 1080, height: 810 });
+  });
 });

@@ -10,7 +10,7 @@ import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
 import RedactStage from '../../tools/pdf/RedactStage';
 import { blurCanvas } from '../../tools/image/blur';
-import { INPUT_ACCEPT, decodeFile, isSupportedInput, saveBlob } from '../../tools/image/codecs';
+import { INPUT_ACCEPT, canvasToBlob, decodeFile, isSupportedInput, saveBlob } from '../../tools/image/codecs';
 
 const TOOL = tools.find((tool) => tool.id === 'blur-faces');
 const PREVIEW_MAX = 1400;
@@ -203,7 +203,7 @@ export default function BlurFaces() {
   async function exportItem(item) {
     const out = render(canvasOf(bitmaps.current.get(item.id)), visibleBoxes(item), settings);
     const type = item.type === 'image/png' || item.type === 'image/webp' ? item.type : 'image/jpeg';
-    const blob = await new Promise((resolve) => out.toBlob(resolve, type, 0.92));
+    const blob = await canvasToBlob(out, type, 0.92);
     const ext = { 'image/png': 'png', 'image/webp': 'webp' }[type] ?? 'jpg';
     return { blob, name: `${item.name.replace(/\.[^.]+$/, '')}-blurred.${ext}` };
   }

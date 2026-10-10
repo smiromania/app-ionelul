@@ -78,6 +78,26 @@ export function releaseCanvas(canvas) {
   canvas.height = 0;
 }
 
+/**
+ * decodeFile, shrunk so its shorter side is at most `shortSide`. Tools whose
+ * output is never larger keep a fraction of the memory (a 24 MP photo is ~100 MB decoded).
+ */
+export async function decodeFileShrunk(file, shortSide) {
+  const bitmap = await decodeFile(file);
+  const scale = shortSide / Math.min(bitmap.width, bitmap.height);
+  if (scale >= 1) return bitmap;
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+  canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+  const ctx = canvas.getContext('2d');
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close();
+  const small = await createImageBitmap(canvas);
+  releaseCanvas(canvas);
+  return small;
+}
+
 /** Bitmap (optionally cropped/rotated) -> RGBA pixels. */
 export function bitmapToImageData(bitmap, { crop, background } = {}) {
   const sx = crop ? Math.round(crop.x * bitmap.width) : 0;
@@ -176,6 +196,24 @@ export async function encodeImage(imageData, format, options = {}) {
   if (format === 'ico') return encodeIco(imageData, options.icoSizes ?? [16, 32, 48, 256]);
   const { message, transfer } = pack(imageData);
   return new Uint8Array(await call({ op: 'encode', image: message, format, options }, transfer));
+}
+
+let webpProbe = null;
+/** Whether canvas.toBlob really makes WebP here; Safari quietly returns PNG instead. */
+const canvasMakesWebp = () =>
+  (webpProbe ??= new Promise((resolve) => {
+    const probe = document.createElement('canvas');
+    probe.width = probe.height = 1;
+    probe.toBlob((blob) => resolve(blob?.type === 'image/webp'), 'image/webp');
+  }));
+
+/** canvas.toBlob that always returns the asked type: WebP falls back to libwebp in the worker. */
+export async function canvasToBlob(canvas, mime, quality) {
+  if (mime === 'image/webp' && !(await canvasMakesWebp())) {
+    const imageData = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height);
+    return new Blob([await encodeImage(imageData, 'webp', { quality: Math.round((quality ?? 0.8) * 100) })], { type: mime });
+  }
+  return new Promise((resolve, reject) => canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('Encoding failed'))), mime, quality));
 }
 
 // --- Formats written here --------------------------------------------------------

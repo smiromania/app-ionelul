@@ -9,8 +9,11 @@ import { tools } from '../../data/tools';
 import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
-import { INPUT_ACCEPT, decodeFile, formatBytes, isSupportedInput, saveBlob } from '../../tools/image/codecs';
+import { INPUT_ACCEPT, decodeFileShrunk, formatBytes, isSupportedInput, releaseCanvas, saveBlob } from '../../tools/image/codecs';
 import { encodeGif, makeFrame } from '../../tools/image/gif';
+
+/** Frames are at most 1080 px wide, so more source pixels only cost memory. */
+const MAX_SHORT_SIDE = 1920;
 
 const TOOL = tools.find((tool) => tool.id === 'gif-maker');
 
@@ -25,7 +28,9 @@ function thumbnail(bitmap) {
   canvas.width = Math.max(1, Math.round(bitmap.width * scale));
   canvas.height = Math.max(1, Math.round(bitmap.height * scale));
   canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-  return canvas.toDataURL('image/jpeg', 0.7);
+  const url = canvas.toDataURL('image/jpeg', 0.7);
+  releaseCanvas(canvas);
+  return url;
 }
 
 export default function GifMaker() {
@@ -58,7 +63,7 @@ export default function GifMaker() {
         continue;
       }
       try {
-        const bitmap = await decodeFile(file);
+        const bitmap = await decodeFileShrunk(file, MAX_SHORT_SIDE);
         added.push({ id: nextId++, name: file.name, bitmap, thumb: thumbnail(bitmap) });
       } catch (decodeError) {
         console.error(decodeError);

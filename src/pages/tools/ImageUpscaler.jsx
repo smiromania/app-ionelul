@@ -11,15 +11,13 @@ import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
 import { saveBlob } from '../../tools/files';
 import { MODELS } from '../../tools/upscale/models';
+import { canvasToBlob } from '../../tools/image/codecs';
 
 const TOOL = tools.find((tool) => tool.id === 'image-upscaler');
 const ACCEPT = ['image/png', 'image/jpeg', 'image/webp', 'image/avif', 'image/gif', 'image/bmp', ...HEIC_ACCEPT].join(',');
 const FORMATS = { png: ['image/png', 'png'], jpeg: ['image/jpeg', 'jpg'], webp: ['image/webp', 'webp'] };
 const TILE = 112;
 
-function canvasToBlob(canvas, mime, quality) {
-  return new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('Encoding failed'))), mime, quality));
-}
 
 /** Input size actually processed: the image, shrunk if the result would be too large. */
 function inputSize(source, model) {
