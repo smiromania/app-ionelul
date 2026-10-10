@@ -150,4 +150,19 @@ test.describe('Online IDE', () => {
     await expect(page.getByRole('log')).toHaveText('again', { timeout: 30_000 });
   });
 
+  test('keeps each language’s code after a reload', async ({ page }) => {
+    // Given edited Lua code and a switch back to JavaScript
+    await page.getByRole('combobox', { name: 'Language' }).selectOption('lua');
+    await writeCode(page, 'print("kept")');
+    await page.getByRole('combobox', { name: 'Language' }).selectOption('javascript');
+
+    // When the page is reloaded
+    await page.reload();
+
+    // Then JavaScript is still selected and the Lua code is still there
+    await expect(page.getByRole('combobox', { name: 'Language' })).toHaveValue('javascript');
+    await page.getByRole('combobox', { name: 'Language' }).selectOption('lua');
+    await expect(page.getByRole('textbox', { name: 'Code' })).toHaveText('print("kept")');
+    await expect(page.getByRole('button', { name: 'Reset example' })).toBeEnabled();
+  });
 });
