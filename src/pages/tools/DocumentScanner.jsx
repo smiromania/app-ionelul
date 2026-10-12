@@ -359,12 +359,6 @@ export default function DocumentScanner() {
                 {fill(s.pages.page, { n: selectedIndex + 1, total: pages.length })}
               </span>
               <div className="scan-toolbar__actions">
-                {mode === 'edit' && (
-                  <button type="button" className="icon-btn" onClick={() => setMode('crop')} title={s.pages.crop}>
-                    <TbCrop aria-hidden="true" />
-                    <span className="visually-hidden">{s.pages.crop}</span>
-                  </button>
-                )}
                 <button
                   type="button"
                   className="icon-btn"
@@ -451,6 +445,9 @@ export default function DocumentScanner() {
             ) : (
               <div className="scan-result">
                 <canvas ref={resultRef} aria-label={fill(s.pages.thumb, { n: selectedIndex + 1 })} />
+                <button type="button" className="scan-result__crop" onClick={() => setMode('crop')}>
+                  <TbCrop aria-hidden="true" /> {s.pages.crop}
+                </button>
               </div>
             )}
 
