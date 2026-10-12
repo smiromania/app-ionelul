@@ -4,6 +4,7 @@
  */
 import latinExtUrl from '@fontsource/dancing-script/files/dancing-script-latin-ext-400-normal.woff2?url';
 import latinUrl from '@fontsource/dancing-script/files/dancing-script-latin-400-normal.woff2?url';
+import { backgroundMap } from '../document-scanner/filters';
 
 export const SCRIPT_FONT = 'Signature Script';
 
@@ -52,16 +53,62 @@ export function trimCanvas(canvas, padding = 6) {
   return out;
 }
 
-/** Turns light pixels transparent, for photos or scans of a signature on paper. */
-export function removeLightBackground(canvas, threshold = 200) {
+/**
+ * Turns the paper transparent, for photos or scans of a signature on paper.
+ * The paper's lighting is estimated first (as the document scanner does) and
+ * divided out, so shadows and tinted paper count as paper; what is clearly
+ * darker than its own surroundings is ink. The cut-off adapts to the photo's
+ * noise, and the ink keeps its colour without the paper's tint.
+ */
+export function removeLightBackground(canvas) {
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
   const image = ctx.getImageData(0, 0, canvas.width, canvas.height);
   const d = image.data;
-  for (let i = 0; i < d.length; i += 4) {
-    const lightness = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
-    // Soft edge between threshold-40 (opaque) and threshold (transparent).
-    const alpha = Math.min(1, Math.max(0, (threshold - lightness) / 40));
-    d[i + 3] = Math.round(d[i + 3] * alpha);
+  // Finer than for a page: a signature's strokes are few and thin, and a
+  // phone's shadow edge across the paper must not read as ink.
+  const bg = backgroundMap(canvas, Math.max(6, Math.round(Math.max(canvas.width, canvas.height) / 120)));
+  const n = d.length / 4;
+  const lum = (a, i) => 0.299 * a[i] + 0.587 * a[i + 1] + 0.114 * a[i + 2];
+
+  // How much darker each pixel is than the paper around it, 0 (paper) to 1.
+  const darkness = new Float32Array(n);
+  const histogram = new Uint32Array(101);
+  for (let p = 0; p < n; p++) {
+    const v = Math.max(0, 1 - lum(d, p * 4) / Math.max(1, lum(bg, p * 4)));
+    darkness[p] = v;
+    histogram[Math.min(100, Math.round(v * 100))]++;
+  }
+  // Ink rarely covers a tenth of the photo, so the 90th percentile is paper
+  // grain and noise; the edge starts just above it.
+  let seen = 0;
+  let noise = 0;
+  while (noise < 100 && (seen += histogram[noise]) < n * 0.9) noise++;
+  const start = Math.max(0.06, noise / 100 + 0.04);
+  const end = start + 0.12;
+
+  const { width, height } = canvas;
+  const alpha = new Float32Array(n);
+  for (let p = 0; p < n; p++) alpha[p] = Math.min(1, Math.max(0, (darkness[p] - start) / (end - start)));
+
+  for (let p = 0; p < n; p++) {
+    const i = p * 4;
+    let keep = alpha[p];
+    if (keep > 0) {
+      // Grain left by noise is speckled; a pen stroke has inked neighbours.
+      const x = p % width;
+      const y = (p - x) / width;
+      let around = 0;
+      for (let dy = -1; dy <= 1; dy++) {
+        for (let dx = -1; dx <= 1; dx++) {
+          const xx = Math.min(width - 1, Math.max(0, x + dx));
+          const yy = Math.min(height - 1, Math.max(0, y + dy));
+          around += alpha[yy * width + xx];
+        }
+      }
+      keep *= Math.min(1, around / 4.5);
+    }
+    for (let k = 0; k < 3; k++) d[i + k] = Math.min(255, (d[i + k] / Math.max(1, bg[i + k])) * 255);
+    d[i + 3] = Math.round(d[i + 3] * keep);
   }
   ctx.putImageData(image, 0, 0);
   return canvas;
