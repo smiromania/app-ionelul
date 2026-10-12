@@ -71,8 +71,13 @@ function jpegWithMetadata() {
 before(async () => {
   dir = await mkdtemp(path.join(tmpdir(), 'ionelul-mcp-'));
   client = new Client({ name: 'test', version: '1.0.0' });
-  // The LaTeX engine comes from the repo (not app.ionelul.com) and is cached in the temp folder.
-  const env = { ...process.env, IONELUL_LATEX_ASSETS: fileURLToPath(new URL('../../public/latex/', import.meta.url)), XDG_CACHE_HOME: dir };
+  // The LaTeX engine and OCR models come from the repo (not app.ionelul.com) and are cached in the temp folder.
+  const env = {
+    ...process.env,
+    IONELUL_LATEX_ASSETS: fileURLToPath(new URL('../../public/latex/', import.meta.url)),
+    IONELUL_TESSERACT_LANG: fileURLToPath(new URL('../../public/tesseract/lang', import.meta.url)),
+    XDG_CACHE_HOME: dir,
+  };
   await client.connect(new StdioClientTransport({ command: process.execPath, args: [server], env, stderr: 'ignore' }));
 });
 
@@ -99,7 +104,7 @@ describe('server', () => {
 
     // Then
     assert.deepEqual(tools.map((t) => t.name).sort(), [
-      'barcode_create', 'base64', 'code_read', 'color_convert', 'cv_to_pdf', 'efactura_read', 'efactura_to_pdf', 'file_checksum', 'image_convert', 'image_strip_metadata', 'image_to_svg', 'images_to_pdf', 'invoice_to_pdf',
+      'barcode_create', 'base64', 'code_read', 'color_convert', 'cv_to_pdf', 'efactura_read', 'efactura_to_pdf', 'file_checksum', 'image_convert', 'image_strip_metadata', 'image_to_svg', 'images_to_pdf', 'invoice_to_pdf', 'ocr_image',
       'office_to_pdf', 'password_generate', 'pdf_edit', 'pdf_form_fill', 'pdf_form_read', 'pdf_info', 'pdf_merge',
       'pdf_organize', 'pdf_split', 'pdf_to_excel', 'pdf_to_word', 'qr_create', 'romanian_diacritics', 'text_case', 'text_diff',
       'text_stats', 'timestamp_convert', 'unit_convert', 'uuid',
@@ -717,5 +722,19 @@ describe('invoice', () => {
     // Then
     assert.equal(result.isError, true);
     assert.match(result.text, /Dates are YYYY-MM-DD \(got "12\.10\.2026"\)/);
+  });
+});
+
+describe('ocr', () => {
+  test('ocr_image reads Romanian text with comma-below diacritics', async () => {
+    // Given
+    const image = fileURLToPath(new URL('fixtures/text-ro.png', import.meta.url));
+
+    // When
+    const result = await call('ocr_image', { files: [image], languages: ['ron'], layout: 'lines' });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.equal(result.text, 'Factura numărul 42 din octombrie\nȘtefan plătește 150 de lei până mâine.');
   });
 });
