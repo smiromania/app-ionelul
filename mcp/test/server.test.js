@@ -644,7 +644,7 @@ describe('codes', () => {
 
     // Then
     assert.equal(result.isError, false, result.text);
-    assert.match(result.text, /- QR Code, level M: WIFI:T:WPA;S:Acasă;P:p@ss\\;1;;\n  type: wifi\n  ssid: Acasă\n  password: p@ss;1\n  security: WPA/);
+    assert.match(result.text, /- QR Code, level M: WIFI:T:WPA;S:Acasă;P:p@ss\\;1;;\n {2}type: wifi\n {2}ssid: Acasă\n {2}password: p@ss;1\n {2}security: WPA/);
   });
 
   test('qr_create draws a styled SVG', async () => {
@@ -668,7 +668,7 @@ describe('codes', () => {
     // Then
     assert.match(made.text, /300 DPI/);
     assert.match(svg.text, /\d+\.\d x \d+\.\d mm/);
-    assert.match(read.text, /- EAN-13: 5901234123457\n  type: product/);
+    assert.match(read.text, /- EAN-13: 5901234123457\n {2}type: product/);
     assert.equal(bad.isError, true);
     assert.match(bad.text, /Not a valid ean13 value/);
   });
@@ -832,7 +832,7 @@ describe('more images', () => {
     const result = await call('image_palette', { file: at('square.png'), colors: 2 });
 
     // Then
-    assert.match(result.text, /^#dc1e1e  100%  rgb\(220 30 30\)/);
+    assert.match(result.text, /^#dc1e1e {2}100% {2}rgb\(220 30 30\)/);
   });
 
   test('image_metadata_read shows the GPS position and camera, and says when there is nothing', async () => {

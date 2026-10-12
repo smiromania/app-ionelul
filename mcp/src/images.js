@@ -108,5 +108,5 @@ export function flatten(image, [r, g, b] = [255, 255, 255]) {
     d[i + 2] = d[i + 2] * a + b * (1 - a);
     d[i + 3] = 255;
   }
-  return new ImageData(d, image.width, image.height);
+  return new globalThis.ImageData(d, image.width, image.height);
 }

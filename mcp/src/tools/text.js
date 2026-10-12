@@ -11,7 +11,7 @@ import { lorem } from '../../../src/tools/text/lorem.js';
 import { base64ToBytes, bytesToBase64, decodeUrl, encodeUrl, formatBase64 } from '../../../src/tools/text/encode.js';
 import { textStats } from '../../../src/tools/text/stats.js';
 import { NIL, formatUuid, inspectUuid, uuidV4, uuidV7 } from '../../../src/tools/text/uuid.js';
-import { besides, kb, read, resolve, write } from '../io.js';
+import { besides, kb, read, write } from '../io.js';
 
 const WORDS = wordlist.split(/\r?\n/).filter(Boolean);
 
