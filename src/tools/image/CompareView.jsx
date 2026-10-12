@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import SplitSlider from '../../components/tool/SplitSlider';
 
 /**
  * Before/after view: the result on the left, the original on the right,
@@ -39,15 +40,7 @@ export default function CompareView({ before, after, aspect, labels }) {
       <span className="bgr-stage__tag bgr-stage__tag--right" aria-hidden="true">
         {labels.before}
       </span>
-      <input
-        type="range"
-        className="bgr-stage__slider"
-        min={0}
-        max={100}
-        value={split}
-        aria-label={labels.compare}
-        onChange={(event) => setSplit(Number(event.target.value))}
-      />
+      <SplitSlider className="bgr-stage__slider" value={split} onChange={setSplit} label={labels.compare} />
     </div>
   );
 }

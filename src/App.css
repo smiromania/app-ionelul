@@ -962,15 +962,24 @@ a.tool-card:focus-visible {
   right: 10px;
 }
 
-/* Invisible full-size range input: drag anywhere on the image to compare. */
-.bgr-stage__slider {
+/* Full-size drag surface for before/after splits; pan-y keeps page scroll. */
+.split-slider {
+  position: absolute;
+  inset: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+/* The range input only serves keyboard and screen readers; pointers go to the overlay. */
+.bgr-stage__slider,
+.compare-view__range {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   margin: 0;
   opacity: 0;
-  cursor: ew-resize;
+  pointer-events: none;
 }
 
 /* Brush modes: the full result over a faint original, to see what to restore. */
@@ -4636,15 +4645,6 @@ del.diff-del {
 }
 .compare-view__tag--right {
   right: 10px;
-}
-.compare-view__range {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  opacity: 0;
-  cursor: ew-resize;
 }
 .compare-view:has(.compare-view__range:focus-visible) {
   outline: 2px solid var(--lime);
