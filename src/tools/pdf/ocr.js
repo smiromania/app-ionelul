@@ -63,7 +63,10 @@ export async function recognize(worker, canvas, { romanian = false } = {}) {
   for (const block of data.blocks ?? []) {
     for (const paragraph of block.paragraphs ?? []) {
       const allWords = (paragraph.lines ?? []).flatMap((line) => line.words ?? []);
-      const average = allWords.reduce((sum, word) => sum + word.confidence, 0) / Math.max(1, allWords.length);
+      // Weighted by length: a sliver of a cut-off line reads as a few short
+      // zero-confidence scraps, which must not sink the long words around it.
+      const chars = allWords.reduce((sum, word) => sum + word.text.trim().length, 0);
+      const average = allWords.reduce((sum, word) => sum + word.confidence * word.text.trim().length, 0) / Math.max(1, chars);
       if (average < MIN_PARAGRAPH_CONFIDENCE) continue;
       const paragraphLines = [];
       for (const line of paragraph.lines ?? []) {
