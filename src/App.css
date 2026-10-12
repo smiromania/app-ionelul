@@ -1000,6 +1000,31 @@ a.tool-card:focus-visible {
   pointer-events: none;
 }
 
+/* Watermark remover: the marks over the image, see-through so the
+   watermark under them stays visible while painting. */
+.wmr-stage__marks {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.wmr-stage__busy {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--text-color);
+  background: rgba(10, 15, 12, 0.82);
+  pointer-events: none;
+}
+
 .bgr-stage:has(.bgr-stage__slider:focus-visible) {
   outline: 2px solid var(--lime);
   outline-offset: 3px;
