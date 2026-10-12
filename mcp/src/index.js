@@ -10,12 +10,13 @@ import { register as efactura } from './tools/efactura.js';
 import { register as files } from './tools/files.js';
 import { register as office } from './tools/office.js';
 import { register as pdf } from './tools/pdf.js';
+import { register as text } from './tools/text.js';
 
 // stdout carries the protocol; library logging must not end up there.
 console.log = console.info = console.warn = console.debug = console.error;
 
 /* global __VERSION__ -- set by build.mjs */
 const server = new McpServer({ name: 'app-ionelul', version: __VERSION__ });
-for (const register of [pdf, office, efactura, cv, files]) register(server);
+for (const register of [pdf, office, efactura, cv, files, text]) register(server);
 
 await server.connect(new StdioServerTransport());

@@ -98,9 +98,9 @@ describe('server', () => {
 
     // Then
     assert.deepEqual(tools.map((t) => t.name).sort(), [
-      'cv_to_pdf', 'efactura_read', 'efactura_to_pdf', 'file_checksum', 'image_strip_metadata', 'office_to_pdf',
-      'pdf_edit', 'pdf_form_fill', 'pdf_form_read', 'pdf_info', 'pdf_merge', 'pdf_organize', 'pdf_split',
-      'pdf_to_excel', 'pdf_to_word',
+      'base64', 'cv_to_pdf', 'efactura_read', 'efactura_to_pdf', 'file_checksum', 'image_strip_metadata', 'office_to_pdf',
+      'password_generate', 'pdf_edit', 'pdf_form_fill', 'pdf_form_read', 'pdf_info', 'pdf_merge', 'pdf_organize', 'pdf_split',
+      'pdf_to_excel', 'pdf_to_word', 'romanian_diacritics', 'text_case', 'text_diff', 'text_stats', 'uuid',
     ]);
   });
 });
@@ -430,5 +430,102 @@ describe('cv', () => {
     assert.match(none.text, /exactly one of cv, tex or texFile/);
     assert.equal(both.isError, true);
     assert.match(both.text, /exactly one of cv, tex or texFile/);
+  });
+});
+
+describe('text', () => {
+  test('romanian_diacritics adds diacritics, flags ambiguous words and fixes cedillas', async () => {
+    // Given
+    const text = 'Stefan a mers la scoala si a invatat. Ştiu.';
+
+    // When
+    const added = await call('romanian_diacritics', { text, mode: 'add' });
+    const removed = await call('romanian_diacritics', { text: 'Știință în țară', mode: 'remove' });
+
+    // Then
+    assert.equal(added.isError, false, added.text);
+    assert.match(added.text, /Ștefan a mers la școală și a învățat\. Știu\./);
+    assert.match(added.text, /^4 word\(s\) changed\. Check these.*\nscoala \/ școală \/ școala\n/);
+    assert.match(removed.text, /^6 letter\(s\) changed\nStiinta in tara$/);
+  });
+
+  test('text_stats counts words, sentences and keywords', async () => {
+    // Given
+    await writeFile(at('stats.txt'), 'Playwright tests run fast. Playwright tests are stable!\n\nSecond paragraph here.');
+
+    // When
+    const result = await call('text_stats', { file: at('stats.txt') });
+
+    // Then
+    assert.match(result.text, /^Words: 11 \(9 unique\)/);
+    assert.match(result.text, /Sentences: 3, paragraphs: 2, lines: 3/);
+    assert.match(result.text, /playwright: 2 \(18\.2%\)/);
+  });
+
+  test('text_case cleans up lines, then changes the case', async () => {
+    // When
+    const snake = await call('text_case', { text: 'Hello World\nUser ID', case: 'snake' });
+    const sorted = await call('text_case', { text: 'b\na\nb', cleanup: ['dedupeLines', 'sortLines'], case: 'upper' });
+    const turkish = await call('text_case', { text: 'istanbul', case: 'upper', lang: 'tr' });
+
+    // Then
+    assert.equal(snake.text, 'hello_world\nuser_id');
+    assert.equal(sorted.text, 'A\nB');
+    assert.equal(turkish.text, 'İSTANBUL');
+  });
+
+  test('text_diff gives a unified diff with counts, or says the texts match', async () => {
+    // When
+    const changed = await call('text_diff', { left: 'a\nb\nc\n', right: 'a\nB\nc\nd\n' });
+    const same = await call('text_diff', { left: 'A b\n', right: '  a b', ignoreCase: true, ignoreWhitespace: true });
+
+    // Then
+    assert.match(changed.text, /^2 line\(s\) added, 1 removed/);
+    assert.match(changed.text, /-b\n\+B\n c\n\+d/);
+    assert.equal(same.text, 'The texts are identical');
+  });
+
+  test('base64 round-trips a binary file and encodes URLs', async () => {
+    // Given
+    const bytes = new Uint8Array([0, 255, 16, 128, 7]);
+    await writeFile(at('blob.bin'), bytes);
+
+    // When
+    const encoded = await call('base64', { mode: 'encode', file: at('blob.bin'), urlSafe: true });
+    const decoded = await call('base64', { mode: 'decode', text: encoded.text, output: at('blob-copy.bin') });
+    const asText = await call('base64', { mode: 'decode', text: encoded.text });
+    const url = await call('base64', { mode: 'url-encode', text: 'a b&c=ș' });
+
+    // Then
+    assert.equal(encoded.text, 'AP8QgAc');
+    assert.equal(decoded.isError, false, decoded.text);
+    assert.deepEqual(new Uint8Array(await readFile(at('blob-copy.bin'))), bytes);
+    assert.match(asText.text, /not text: pass output/);
+    assert.equal(url.text, 'a%20b%26c%3D%C8%99');
+  });
+
+  test('password_generate makes passwords, passphrases and PINs with their entropy', async () => {
+    // When
+    const passwords = await call('password_generate', { count: 3, length: 16, symbols: false, noAmbiguous: true });
+    const phrase = await call('password_generate', { kind: 'passphrase', words: 5, separator: ' ' });
+    const pinCode = await call('password_generate', { kind: 'pin', length: 8 });
+
+    // Then
+    const [list] = passwords.text.split('\n\n');
+    assert.equal(list.split('\n').length, 3);
+    for (const value of list.split('\n')) assert.match(value, /^[A-HJ-NP-Za-km-np-z2-9]{16}$/);
+    assert.match(phrase.text, /^[a-z-]+( [a-z-]+){4}\n\nEntropy: 65 bits each \(good\)$/);
+    assert.match(pinCode.text, /^\d{8}\n\nEntropy: 27 bits each \(weak\)$/);
+  });
+
+  test('uuid makes v4 and v7 UUIDs and reads a v7 back', async () => {
+    // When
+    const v4 = await call('uuid', { count: 2 });
+    const v7 = await call('uuid', { version: '7' });
+    const info = await call('uuid', { inspect: v7.text });
+
+    // Then
+    for (const value of v4.text.split('\n')) assert.match(value, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+    assert.match(info.text, /Version: 7\nVariant: rfc\nCreated: \d{4}-/);
   });
 });

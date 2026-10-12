@@ -61,6 +61,7 @@ await build({
   banner: { js: '#!/usr/bin/env node\nimport { createRequire as __createRequire } from "node:module"; const require = __createRequire(import.meta.url);' },
   // npm_package_version is unset under npx, so the version is baked in.
   define: { __VERSION__: JSON.stringify(JSON.parse(await readFile(path.join(here, 'package.json'), 'utf8')).version) },
+  loader: { '.txt': 'text' },
   plugins: [nodeVersions],
   minify: true,
   legalComments: 'none',
