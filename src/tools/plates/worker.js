@@ -18,6 +18,12 @@ const MODEL = 'onnx-community/yolos-small-finetuned-license-plate-detection-ONNX
 /** Lower finds tail lights and signs; a missed plate is worse than an extra box, but not by much. */
 const THRESHOLD = 0.8;
 const CROP = 0.6;
+/**
+ * Plates are wide: about 4.7:1 in Europe, 2:1 in the US, still about 2:1 seen
+ * at an angle, 1.7:1 for square rear plates. Near-square finds are lamps,
+ * indicators and badges.
+ */
+const MIN_ASPECT = 1.3;
 
 env.allowLocalModels = false;
 // See background-remover/worker.js: Hugging Face rejects workers.dev referrers.
@@ -94,6 +100,8 @@ self.addEventListener('message', async ({ data }) => {
     for (const [x, y, w, h] of regions) {
       const part = w === W && h === H ? image : await image.crop([x, y, x + w - 1, y + h - 1]);
       for (const hit of await detector(part, { threshold: THRESHOLD })) {
+        // Checked before merging: two overlapping square boxes merge into a wider one.
+        if (hit.box.xmax - hit.box.xmin < MIN_ASPECT * (hit.box.ymax - hit.box.ymin)) continue;
         found.push({ x0: hit.box.xmin + x, y0: hit.box.ymin + y, x1: hit.box.xmax + x, y1: hit.box.ymax + y, score: hit.score });
       }
     }
