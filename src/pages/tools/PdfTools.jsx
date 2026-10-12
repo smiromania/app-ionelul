@@ -1697,9 +1697,8 @@ export default function PdfTools() {
                         aria-invalid={passwords[source.id]?.wrong || undefined}
                         onChange={(e) => setPasswords((current) => ({ ...current, [source.id]: { value: e.target.value } }))}
                       />
-                      <button type="submit" className="icon-btn" title={p.files.unlock}>
-                        <TbKey aria-hidden="true" />
-                        <span className="visually-hidden">{p.files.unlock}</span>
+                      <button type="submit" className="pdf-file__unlock-btn">
+                        <TbKey aria-hidden="true" /> {p.files.unlock}
                       </button>
                       {passwords[source.id]?.wrong && (
                         <span className="pdf-file__error" role="alert">
