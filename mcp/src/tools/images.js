@@ -1,10 +1,13 @@
 import path from 'node:path';
 import { PDFDocument } from '@cantoo/pdf-lib';
+import exifr from 'exifr';
 import ImageTracer from 'imagetracerjs';
 import { z } from 'zod';
+import { extractPalette, formats } from '../../../src/tools/color.js';
+import { SIZES, SNIPPET, buildIco, manifest } from '../../../src/tools/favicon/favicon.js';
 import { PRESETS, tracerOptions } from '../../../src/tools/vector/presets.js';
 import { DECODABLE, ENCODABLE, decode, encode, flatten, resize, sniff } from '../images.js';
-import { hexToRgba } from '../png.js';
+import { encodePng, hexToRgba } from '../png.js';
 import { besides, kb, read, resolve, write } from '../io.js';
 
 const reply = (text) => ({ content: [{ type: 'text', text }] });
@@ -139,6 +142,158 @@ export function register(server) {
       const pdf = await doc.save();
       const target = await write(output, pdf, { overwrite });
       return reply(`Wrote ${target}, ${files.length} page(s), ${kb(pdf)}`);
+    },
+  );
+
+  server.registerTool(
+    'favicon_create',
+    {
+      title: 'Favicon pack from an image',
+      description:
+        'Makes the usual favicon set from a logo (JPEG, PNG, WebP or AVIF): favicon.ico (16, 32, 48 px), 16/32 px PNGs, apple-touch-icon, the Android 192/512 icons and site.webmanifest, ' +
+        'centred on a square with optional padding and background, plus the <link> tags to paste into <head>.',
+      inputSchema: {
+        file: z.string(),
+        outputDir: z.string().describe('Folder for the files'),
+        background: z.string().optional().describe('Hex fill behind the image (default transparent)'),
+        paddingPercent: z.number().min(0).max(40).optional().describe('Space around the image (default 0)'),
+        name: z.string().optional().describe('App name for the manifest'),
+        themeColor: z.string().optional().describe('Manifest colour (default the background or #ffffff)'),
+        overwrite: z.boolean().optional(),
+      },
+    },
+    async ({ file, outputDir, background, paddingPercent = 0, name = 'App', themeColor, overwrite }) => {
+      const { image } = await decode(await read(file));
+      const fill = background ? hexToRgba(background) : [0, 0, 0, 0];
+      const enc = new TextEncoder();
+      const written = [];
+      const frames = [];
+      const save = async (fileName, bytes) => written.push(await write(path.join(resolve(outputDir), fileName), bytes, { overwrite }));
+      for (const { size, name: fileName } of SIZES) {
+        const inner = Math.max(1, Math.round(size * (1 - (2 * paddingPercent) / 100)));
+        const k = inner / Math.max(image.width, image.height);
+        const [w, h] = [Math.max(1, Math.round(image.width * k)), Math.max(1, Math.round(image.height * k))];
+        const scaled = await resize(image, w, h);
+        const rgba = new Uint8Array(size * size * 4);
+        for (let i = 0; i < size * size; i++) rgba.set(fill, i * 4);
+        const [x0, y0] = [Math.floor((size - w) / 2), Math.floor((size - h) / 2)];
+        for (let y = 0; y < h; y++) {
+          for (let x = 0; x < w; x++) {
+            const from = (y * w + x) * 4;
+            const to = ((y + y0) * size + x + x0) * 4;
+            const a = scaled.data[from + 3] / 255;
+            for (let c = 0; c < 3; c++) rgba[to + c] = scaled.data[from + c] * a + rgba[to + c] * (1 - a);
+            rgba[to + 3] = Math.max(rgba[to + 3], scaled.data[from + 3]);
+          }
+        }
+        const png = encodePng(size, size, rgba);
+        if (size !== 48) await save(fileName, png);
+        if (size <= 48) frames.push({ size, bytes: png });
+      }
+      await save('favicon.ico', buildIco(frames));
+      await save('site.webmanifest', enc.encode(manifest(name, themeColor ?? background ?? '#ffffff')));
+      return reply(`Wrote ${written.length} files to ${resolve(outputDir)}:\n${written.map((f) => `  ${path.basename(f)}`).join('\n')}\n\nAdd to <head>:\n${SNIPPET}`);
+    },
+  );
+
+  server.registerTool(
+    'gif_create',
+    {
+      title: 'Animated GIF from images',
+      description: 'Joins JPEG, PNG, WebP or AVIF images into an animated GIF, in the order given, each fitted (or cropped to fill) on a frame of one size.',
+      inputSchema: {
+        files: z.array(z.string()).min(2),
+        output: z.string().describe('.gif path'),
+        width: z.number().int().min(16).max(2000).optional().describe('Default: the first image, at most 800 px wide'),
+        height: z.number().int().min(16).max(2000).optional(),
+        delayMs: z.number().int().min(20).max(60000).optional().describe('Time per frame (default 500)'),
+        loop: z.boolean().optional().describe('Default true'),
+        fit: z.enum(['contain', 'cover']).optional().describe('Default contain'),
+        background: z.string().optional().describe('Hex, behind contained frames (default #ffffff)'),
+        overwrite: z.boolean().optional(),
+      },
+    },
+    async ({ files, output, width, height, delayMs = 500, loop = true, fit = 'contain', background = '#ffffff', overwrite }) => {
+      const { GIFEncoder, applyPalette, quantize } = await import('gifenc');
+      const images = [];
+      for (const file of files) images.push((await decode(await read(file))).image);
+      const first = images[0];
+      const W = width ?? Math.min(800, first.width);
+      const H = height ?? Math.round((W * first.height) / first.width);
+      const fill = hexToRgba(background);
+      const gif = GIFEncoder();
+      for (const image of images) {
+        const k = fit === 'cover' ? Math.max(W / image.width, H / image.height) : Math.min(W / image.width, H / image.height);
+        const [w, h] = [Math.max(1, Math.round(image.width * k)), Math.max(1, Math.round(image.height * k))];
+        const scaled = await resize(image, w, h);
+        const frame = new Uint8ClampedArray(W * H * 4);
+        for (let i = 0; i < W * H; i++) frame.set(fill, i * 4);
+        const [x0, y0] = [Math.round((W - w) / 2), Math.round((H - h) / 2)];
+        for (let y = Math.max(0, -y0); y < Math.min(h, H - y0); y++) {
+          for (let x = Math.max(0, -x0); x < Math.min(w, W - x0); x++) {
+            const from = (y * w + x) * 4;
+            const to = ((y + y0) * W + x + x0) * 4;
+            const a = scaled.data[from + 3] / 255;
+            for (let c = 0; c < 3; c++) frame[to + c] = scaled.data[from + c] * a + frame[to + c] * (1 - a);
+            frame[to + 3] = 255;
+          }
+        }
+        const palette = quantize(frame, 256);
+        gif.writeFrame(applyPalette(frame, palette), W, H, { palette, delay: delayMs, repeat: loop ? 0 : -1 });
+      }
+      gif.finish();
+      const bytes = gif.bytes();
+      const target = await write(output, bytes, { overwrite });
+      return reply(`Wrote ${target}, ${images.length} frames of ${W}x${H}, ${kb(bytes)}`);
+    },
+  );
+
+  server.registerTool(
+    'image_palette',
+    {
+      title: 'Colour palette of an image',
+      description: 'The main colours of a JPEG, PNG, WebP or AVIF image (k-means in OKLab, transparent pixels ignored), largest share first, as hex, RGB and OKLCH.',
+      inputSchema: {
+        file: z.string(),
+        colors: z.number().int().min(2).max(16).optional().describe('Default 6'),
+      },
+      annotations: { readOnlyHint: true },
+    },
+    async ({ file, colors = 6 }) => {
+      const { image } = await decode(await read(file));
+      const palette = extractPalette(image, colors);
+      if (!palette.length) return reply('The image is fully transparent');
+      return reply(palette.map(({ color, share }) => {
+        const f = formats(color);
+        return `${f.hex}  ${Math.round(share * 100)}%  ${f.rgb}  ${f.oklch}`;
+      }).join('\n'));
+    },
+  );
+
+  server.registerTool(
+    'image_metadata_read',
+    {
+      title: 'Read image metadata',
+      description:
+        'Shows what a photo reveals: GPS position (with a map link), camera and lens, date taken, author and copyright, software and exposure, from EXIF, XMP and IPTC in JPEG, PNG, WebP, HEIC, AVIF and TIFF. ' +
+        'Use image_strip_metadata to remove it.',
+      inputSchema: { file: z.string() },
+      annotations: { readOnlyHint: true },
+    },
+    async ({ file }) => {
+      const bytes = await read(file);
+      const data = await exifr.parse(bytes, { tiff: true, exif: true, gps: true, xmp: true, iptc: true, icc: false, ihdr: false, jfif: false, mergeOutput: true }).catch(() => null);
+      if (!data || !Object.keys(data).length) return reply('No metadata found');
+      const lines = [];
+      if (data.latitude != null && data.longitude != null) {
+        lines.push(`GPS: ${data.latitude.toFixed(6)}, ${data.longitude.toFixed(6)} (https://www.openstreetmap.org/?mlat=${data.latitude}&mlon=${data.longitude}#map=17/${data.latitude}/${data.longitude})`);
+      }
+      const show = (value) => (value instanceof Date ? value.toISOString() : Array.isArray(value) ? value.join(', ') : typeof value === 'object' ? JSON.stringify(value) : String(value));
+      for (const [key, value] of Object.entries(data)) {
+        if (['latitude', 'longitude'].includes(key) || value == null || value instanceof Uint8Array || (typeof value === 'object' && !(value instanceof Date) && !Array.isArray(value))) continue;
+        lines.push(`${key}: ${show(value)}`);
+      }
+      return reply(lines.join('\n'));
     },
   );
 }

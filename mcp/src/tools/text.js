@@ -1,14 +1,17 @@
 import { createTwoFilesPatch, diffLines } from 'diff';
+import { marked } from 'marked';
 import { z } from 'zod';
 import diacriticsTable from '../../../public/data/diacritics-ro.json';
 import wordlist from '../../../public/data/eff-large-wordlist.txt';
 import { passphrase, passphraseBits, password, passwordBits, pin, pinBits, strength } from '../../../src/tools/password.js';
+import { firstHeading, htmlDocument } from '../../../src/tools/markdown/render.js';
 import { CASES, CLEANUPS } from '../../../src/tools/text/cases.js';
 import { addDiacritics, fixCedilla, removeDiacritics } from '../../../src/tools/text/diacritics.js';
+import { lorem } from '../../../src/tools/text/lorem.js';
 import { base64ToBytes, bytesToBase64, decodeUrl, encodeUrl, formatBase64 } from '../../../src/tools/text/encode.js';
 import { textStats } from '../../../src/tools/text/stats.js';
 import { NIL, formatUuid, inspectUuid, uuidV4, uuidV7 } from '../../../src/tools/text/uuid.js';
-import { kb, read, resolve, write } from '../io.js';
+import { besides, kb, read, resolve, write } from '../io.js';
 
 const WORDS = wordlist.split(/\r?\n/).filter(Boolean);
 
@@ -258,5 +261,75 @@ export function register(server) {
       const make = version === '7' ? uuidV7 : version === 'nil' ? () => NIL : uuidV4;
       return reply(Array.from({ length: count }, () => formatUuid(make(), { upper, hyphens, braces })).join('\n'));
     },
+  );
+
+  server.registerTool(
+    'markdown_to_html',
+    {
+      title: 'Markdown to HTML',
+      description: 'Converts Markdown (GitHub flavour: tables, task lists, fenced code) to an HTML fragment, or to a complete styled HTML page titled after the first heading.',
+      inputSchema: {
+        ...textInput,
+        page: z.boolean().optional().describe('A full HTML document with styles (default true)'),
+        output: z.string().optional().describe('Default: <file>.html next to a Markdown file; otherwise returned'),
+        overwrite: z.boolean().optional(),
+      },
+    },
+    async ({ page = true, output, overwrite, ...input }) => {
+      const markdown = await readText(input);
+      const body = marked.parse(markdown, { gfm: true, async: false });
+      const html = page ? htmlDocument(firstHeading(markdown), body) : body;
+      return deliver(html, output ?? (input.file ? besides(input.file, '', '.html') : undefined), overwrite);
+    },
+  );
+
+  server.registerTool(
+    'regex_test',
+    {
+      title: 'Test a regular expression',
+      description: 'Runs a JavaScript regular expression on a text: every match with its position and capture groups (numbered and named), and optionally the text with a replacement applied.',
+      inputSchema: {
+        pattern: z.string().describe('Without slashes, e.g. "(\\d{4})-(\\d{2})"'),
+        flags: z.string().optional().describe('e.g. "gi" (default "g")'),
+        ...textInput,
+        replace: z.string().optional().describe('Replacement, with $1, $<name> and $&'),
+        limit: z.number().int().min(1).max(10000).optional().describe('Matches listed (default 100)'),
+      },
+      annotations: { readOnlyHint: true },
+    },
+    async ({ pattern, flags = 'g', replace, limit = 100, ...input }) => {
+      const text = await readText(input);
+      let regex;
+      try {
+        regex = new RegExp(pattern, flags.includes('g') ? flags : `${flags}g`);
+      } catch (error) {
+        throw new Error(`Invalid regular expression: ${error.message}`);
+      }
+      const matches = [...text.matchAll(regex)];
+      const lines = [`${matches.length} match(es)`];
+      for (const m of matches.slice(0, limit)) {
+        const groups = m.slice(1).map((g, i) => `$${i + 1}=${JSON.stringify(g ?? null)}`);
+        const named = Object.entries(m.groups ?? {}).map(([k, v]) => `${k}=${JSON.stringify(v ?? null)}`);
+        lines.push(`[${m.index}-${m.index + m[0].length}] ${JSON.stringify(m[0])}${groups.length ? `  ${[...groups, ...named].join(' ')}` : ''}`);
+      }
+      if (matches.length > limit) lines.push(`... ${matches.length - limit} more`);
+      if (replace !== undefined) lines.push('', 'Replaced:', text.replace(new RegExp(regex.source, flags), replace));
+      return reply(lines.join('\n'));
+    },
+  );
+
+  server.registerTool(
+    'lorem_ipsum',
+    {
+      title: 'Lorem ipsum',
+      description: 'Placeholder text: paragraphs, sentences or words, optionally starting with the classic "Lorem ipsum dolor sit amet" and wrapped in <p> tags.',
+      inputSchema: {
+        unit: z.enum(['paragraphs', 'sentences', 'words']).optional().describe('Default paragraphs'),
+        count: z.number().int().min(1).max(500).optional().describe('Default 3'),
+        classic: z.boolean().optional().describe('Default true'),
+        html: z.boolean().optional(),
+      },
+    },
+    async ({ unit = 'paragraphs', count = 3, classic = true, html = false }) => reply(lorem(unit, count, { classic, html })),
   );
 }

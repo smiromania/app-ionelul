@@ -68,6 +68,65 @@ function jpegWithMetadata() {
   return new Uint8Array([0xff, 0xd8, ...app1, ...com, ...sos]);
 }
 
+/** A JPEG with EXIF: camera make and model, and a GPS position of 44.5 N, 26 E. */
+function jpegWithGps() {
+  const tiff = (ifd0, gps) => {
+    // Little-endian TIFF: header, IFD0 (Make, Model, GPS pointer), GPS IFD, then values.
+    const buf = Buffer.alloc(200);
+    buf.write('II', 0);
+    buf.writeUInt16LE(42, 2);
+    buf.writeUInt32LE(8, 4);
+    let at = 8;
+    let data = 120;
+    const ifd = (list) => {
+      buf.writeUInt16LE(list.length, at);
+      at += 2;
+      for (const [tag, type, count, value] of list) {
+        buf.writeUInt16LE(tag, at);
+        buf.writeUInt16LE(type, at + 2);
+        buf.writeUInt32LE(count, at + 4);
+        if (typeof value === 'number') buf.writeUInt32LE(value, at + 8);
+        else {
+          buf.writeUInt32LE(data, at + 8);
+          value.copy(buf, data);
+          data += value.length;
+        }
+        at += 12;
+      }
+      buf.writeUInt32LE(0, at);
+      at += 4;
+    };
+    ifd(ifd0(() => at + 2 + 12 * 3 + 4));
+    ifd(gps);
+    return buf.subarray(0, data);
+  };
+  const ascii = (text) => Buffer.from(`${text}\0`);
+  const rationals = (...pairs) => {
+    const b = Buffer.alloc(pairs.length * 8);
+    pairs.forEach(([n, d], i) => {
+      b.writeUInt32LE(n, i * 8);
+      b.writeUInt32LE(d, i * 8 + 4);
+    });
+    return b;
+  };
+  const body = tiff(
+    (gpsOffset) => [
+      [0x010f, 2, 6, ascii('Canon')],
+      [0x0110, 2, 6, ascii('EOS R6')],
+      [0x8825, 4, 1, gpsOffset()],
+    ],
+    [
+      [0x0001, 2, 2, Buffer.from('N\0\0\0').readUInt32LE(0)],
+      [0x0002, 5, 3, rationals([44, 1], [30, 1], [0, 1])],
+      [0x0003, 2, 2, Buffer.from('E\0\0\0').readUInt32LE(0)],
+      [0x0004, 5, 3, rationals([26, 1], [0, 1], [0, 1])],
+    ],
+  );
+  const app1 = Buffer.concat([Buffer.from('Exif\0\0'), body]);
+  const head = Buffer.from([0xff, 0xe1, (app1.length + 2) >> 8, (app1.length + 2) & 0xff]);
+  return Buffer.concat([Buffer.from([0xff, 0xd8]), head, app1, Buffer.from([0xff, 0xda, 0, 4, 1, 2, 0x11, 0x22, 0x33, 0xff, 0xd9])]);
+}
+
 before(async () => {
   dir = await mkdtemp(path.join(tmpdir(), 'ionelul-mcp-'));
   client = new Client({ name: 'test', version: '1.0.0' });
@@ -104,10 +163,12 @@ describe('server', () => {
 
     // Then
     assert.deepEqual(tools.map((t) => t.name).sort(), [
-      'barcode_create', 'base64', 'code_read', 'color_convert', 'cv_to_pdf', 'efactura_read', 'efactura_to_pdf', 'file_checksum', 'image_convert', 'image_strip_metadata', 'image_to_svg', 'images_to_pdf', 'invoice_to_pdf', 'ocr_image',
-      'office_to_pdf', 'password_generate', 'pdf_edit', 'pdf_form_fill', 'pdf_form_read', 'pdf_info', 'pdf_merge',
-      'pdf_organize', 'pdf_split', 'pdf_to_excel', 'pdf_to_word', 'qr_create', 'romanian_diacritics', 'text_case', 'text_diff',
-      'text_stats', 'timestamp_convert', 'unit_convert', 'uuid',
+      'barcode_create', 'base64', 'code_read', 'color_convert', 'cv_to_pdf', 'efactura_read', 'efactura_to_pdf',
+      'favicon_create', 'file_checksum', 'gif_create', 'image_convert', 'image_metadata_read', 'image_palette',
+      'image_strip_metadata', 'image_to_svg', 'images_to_pdf', 'invoice_to_pdf', 'lorem_ipsum', 'markdown_to_html',
+      'ocr_image', 'office_to_pdf', 'password_generate', 'pdf_edit', 'pdf_form_fill', 'pdf_form_read', 'pdf_info',
+      'pdf_merge', 'pdf_organize', 'pdf_sign', 'pdf_split', 'pdf_to_excel', 'pdf_to_word', 'qr_create', 'regex_test',
+      'romanian_diacritics', 'text_case', 'text_diff', 'text_stats', 'timestamp_convert', 'unit_convert', 'uuid',
     ].sort());
   });
 });
@@ -736,5 +797,107 @@ describe('ocr', () => {
     // Then
     assert.equal(result.isError, false, result.text);
     assert.equal(result.text, 'Factura numărul 42 din octombrie\nȘtefan plătește 150 de lei până mâine.');
+  });
+});
+
+describe('more images', () => {
+  test('favicon_create writes the icon set, the .ico and the manifest', async () => {
+    // When
+    const result = await call('favicon_create', { file: at('square.png'), outputDir: at('icons'), paddingPercent: 10, name: 'Demo' });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /Wrote 7 files/);
+    assert.match(result.text, /<link rel="icon" href="\/favicon\.ico"/);
+    assert.deepEqual(pngSize(await readFile(at('icons/apple-touch-icon.png'))), [180, 180]);
+    const ico = await readFile(at('icons/favicon.ico'));
+    assert.deepEqual([ico.readUInt16LE(2), ico.readUInt16LE(4)], [1, 3]);
+    assert.equal(JSON.parse(await readFile(at('icons/site.webmanifest'), 'utf8')).name, 'Demo');
+  });
+
+  test('gif_create joins images into a looping GIF', async () => {
+    // When
+    const result = await call('gif_create', { files: [at('square.png'), at('square-converted.webp')], output: at('anim.gif'), width: 120, delayMs: 300 });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /2 frames of 120x60/);
+    const gif = await readFile(at('anim.gif'));
+    assert.equal(gif.subarray(0, 6).toString(), 'GIF89a');
+    assert.deepEqual([gif.readUInt16LE(6), gif.readUInt16LE(8)], [120, 60]);
+  });
+
+  test('image_palette finds the red square, ignoring the transparent background', async () => {
+    // When
+    const result = await call('image_palette', { file: at('square.png'), colors: 2 });
+
+    // Then
+    assert.match(result.text, /^#dc1e1e  100%  rgb\(220 30 30\)/);
+  });
+
+  test('image_metadata_read shows the GPS position and camera, and says when there is nothing', async () => {
+    // Given
+    await writeFile(at('gps.jpg'), jpegWithGps());
+
+    // When
+    const photo = await call('image_metadata_read', { file: at('gps.jpg') });
+    const none = await call('image_metadata_read', { file: at('square.png') });
+
+    // Then
+    assert.equal(photo.isError, false, photo.text);
+    assert.match(photo.text, /^GPS: 44\.500000, 26\.000000 \(https:\/\/www\.openstreetmap\.org\/\?mlat=44\.5&mlon=26/);
+    assert.match(photo.text, /Make: Canon\nModel: EOS R6/);
+    assert.equal(none.text, 'No metadata found');
+  });
+});
+
+describe('more text', () => {
+  test('markdown_to_html writes a styled page next to the Markdown file', async () => {
+    // Given
+    await writeFile(at('notes.md'), '# Plan\n\n- [x] **done**\n\n| a | b |\n|---|---|\n| 1 | 2 |\n');
+
+    // When
+    const result = await call('markdown_to_html', { file: at('notes.md') });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    const html = await readFile(at('notes.html'), 'utf8');
+    assert.match(html, /<title>Plan<\/title>/);
+    assert.match(html, /<input checked="" disabled="" type="checkbox"> <strong>done<\/strong>/);
+    assert.match(html, /<td>1<\/td>/);
+  });
+
+  test('regex_test lists matches with groups and applies a replacement', async () => {
+    // When
+    const result = await call('regex_test', { pattern: '(?<y>\\d{4})-(\\d{2})', text: 'from 2025-10 to 2026-01', replace: '$2/$<y>' });
+
+    // Then
+    assert.equal(result.text, '2 match(es)\n[5-12] "2025-10"  $1="2025" $2="10" y="2025"\n[16-23] "2026-01"  $1="2026" $2="01" y="2026"\n\nReplaced:\nfrom 10/2025 to 01/2026');
+  });
+
+  test('lorem_ipsum starts with the classic sentence', async () => {
+    // When
+    const result = await call('lorem_ipsum', { unit: 'words', count: 7 });
+
+    // Then
+    assert.match(result.text, /^lorem ipsum dolor sit amet \w+ \w+$/);
+  });
+});
+
+describe('pdf sign', () => {
+  test('pdf_sign stamps the last page at the bottom right, keeping the image proportions', async () => {
+    // Given
+    await textPdf(at('contract.pdf'), [['Page one'], ['Page two']]);
+
+    // When
+    const result = await call('pdf_sign', { file: at('contract.pdf'), image: at('square.png'), widthMM: 40 });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /contract-signed\.pdf: signed page\(s\) 2,/);
+    const doc = await PDFDocument.load(await readFile(at('contract-signed.pdf')));
+    assert.equal(doc.getPageCount(), 2);
+    const content = (n) => doc.getPage(n).node.Contents();
+    assert.notEqual(String(content(1)), String(content(0)));
   });
 });

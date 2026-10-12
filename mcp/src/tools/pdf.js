@@ -9,6 +9,7 @@ import { chunk, parseRanges } from '../../../src/tools/pdf/ranges.js';
 import { buildSheets, buildXlsx, toCsv } from '../../../src/tools/pdf/sheets.js';
 import { extractTables } from '../../../src/tools/pdf/toExcel.js';
 import { pdfToWord } from '../../../src/tools/pdf/toWord.js';
+import { DECODABLE, decode, encode, sniff } from '../images.js';
 import { besides, kb, read, resolve, write } from '../io.js';
 
 const password = z.string().optional().describe('Password of an encrypted PDF');
@@ -315,6 +316,65 @@ export function register(server) {
       const docx = await pdfToWord(bytes, { mode: 'text', ocr: false, languages: 'eng', title: path.parse(file).name });
       const target = await write(output ?? besides(file, '', '.docx'), docx, { overwrite: replace });
       return done(`Wrote ${target}, ${kb(docx)}`);
+    },
+  );
+
+  server.registerTool(
+    'pdf_sign',
+    {
+      title: 'Sign or stamp a PDF',
+      description:
+        'Places a signature, stamp or logo image (a transparent PNG works best; JPEG, WebP and AVIF too) on chosen pages, at a corner or at exact millimetres, keeping its proportions. ' +
+        'This is a visible signature, not a cryptographic (digital certificate) one.',
+      inputSchema: {
+        file: z.string().describe('Path to the PDF'),
+        image: z.string().describe('Signature or stamp image'),
+        pages: z.string().optional().describe('Page ranges, e.g. "1, 3-5"; default the last page'),
+        position: z.enum(['bottom-right', 'bottom-left', 'bottom-center', 'top-right', 'top-left', 'top-center', 'center']).optional().describe('Default bottom-right'),
+        xMM: z.number().optional().describe('Left edge from the page’s left, in mm (instead of position)'),
+        yMM: z.number().optional().describe('Bottom edge from the page’s bottom, in mm'),
+        widthMM: z.number().min(5).max(500).optional().describe('Default 50'),
+        marginMM: z.number().min(0).max(100).optional().describe('Distance from the edges for `position` (default 15)'),
+        password,
+        output: z.string().optional().describe('Default: <name>-signed.pdf'),
+        overwrite,
+      },
+    },
+    async ({ file, image, pages, position = 'bottom-right', xMM, yMM, widthMM = 50, marginMM = 15, password: pass, output, overwrite: replace }) => {
+      const { doc } = await open(file, pass);
+      let bytes = await read(image);
+      let type = sniff(bytes);
+      if (type !== 'png' && type !== 'jpeg') {
+        if (!DECODABLE.includes(type)) throw new Error('The image must be PNG, JPEG, WebP or AVIF');
+        bytes = await encode((await decode(bytes)).image, 'png');
+        type = 'png';
+      }
+      const embedded = type === 'png' ? await doc.embedPng(bytes) : await doc.embedJpg(bytes);
+      const total = doc.getPageCount();
+      const numbers = pages ? parseRanges(pages, total)?.flat() : [total];
+      if (!numbers?.length) throw new Error(`Invalid page ranges "${pages}" (${total} pages)`);
+      const mm = 72 / 25.4;
+      const w = widthMM * mm;
+      const h = (w * embedded.height) / embedded.width;
+      const m = marginMM * mm;
+      for (const n of numbers) {
+        const page = doc.getPage(n - 1);
+        const { width: pw, height: ph } = page.getSize();
+        let x;
+        let y;
+        if (xMM != null || yMM != null) {
+          x = (xMM ?? 0) * mm;
+          y = (yMM ?? 0) * mm;
+        } else {
+          const [v, hz] = position === 'center' ? ['center', 'center'] : position.split('-');
+          x = hz === 'left' ? m : hz === 'right' ? pw - m - w : (pw - w) / 2;
+          y = v === 'bottom' ? m : v === 'top' ? ph - m - h : (ph - h) / 2;
+        }
+        page.drawImage(embedded, { x, y, width: w, height: h });
+      }
+      const pdf = await doc.save();
+      const target = await write(output ?? besides(file, '-signed'), pdf, { overwrite: replace });
+      return done(`Wrote ${target}: signed page(s) ${numbers.join(', ')}, ${kb(pdf)}`);
     },
   );
 }
