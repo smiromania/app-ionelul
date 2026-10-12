@@ -1102,7 +1102,7 @@ export default {
     languages: 'Sprachen im Bild',
     languagesHint: 'Alle vorkommenden Sprachen wählen; beim ersten Mal werden je Sprache 1–3 MB geladen.',
     languageNames: { eng: 'Englisch', ron: 'Rumänisch', deu: 'Deutsch', fra: 'Französisch', spa: 'Spanisch', ita: 'Italienisch', hun: 'Ungarisch', por: 'Portugiesisch', nld: 'Niederländisch', pol: 'Polnisch', ces: 'Tschechisch', bul: 'Bulgarisch', ukr: 'Ukrainisch', tur: 'Türkisch' },
-    enhance: 'Fotos verbessern (Graustufen und Kontrast)',
+    enhance: 'Fotos verbessern (Schatten entfernen, Kontrast, Seite zuschneiden und begradigen)',
     layout: 'Textlayout',
     layouts: { paragraphs: 'Absätze', lines: 'Zeilenumbrüche beibehalten' },
     showBoxes: 'Erkannte Wörter im Bild anzeigen',

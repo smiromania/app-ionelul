@@ -1180,7 +1180,7 @@ export default {
     languages: 'Limbile din imagine',
     languagesHint: 'Alege toate limbile care apar; prima folosire a fiecăreia descarcă 1-3 MB.',
     languageNames: { eng: 'Engleză', ron: 'Română', deu: 'Germană', fra: 'Franceză', spa: 'Spaniolă', ita: 'Italiană', hun: 'Maghiară', por: 'Portugheză', nld: 'Neerlandeză', pol: 'Poloneză', ces: 'Cehă', bul: 'Bulgară', ukr: 'Ucraineană', tur: 'Turcă' },
-    enhance: 'Îmbunătățește pozele (gri și contrast)',
+    enhance: 'Îmbunătățește pozele (fără umbre, contrast, decupare și îndreptare a paginii)',
     layout: 'Aranjarea textului',
     layouts: { paragraphs: 'Paragrafe', lines: 'Păstrează rândurile' },
     showBoxes: 'Arată cuvintele recunoscute pe imagine',

@@ -1829,10 +1829,26 @@ a.tool-card:focus-visible {
   border-color: rgba(255, 107, 107, 0.7);
 }
 
-.pdf-file__unlock .icon-btn {
-  width: 30px;
-  height: 30px;
-  font-size: 1rem;
+/* Labelled, not a bare key icon: unlocking is the only way forward for this file. */
+.pdf-file__unlock-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--lime);
+  background: transparent;
+  border: 1px solid var(--lime);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+.pdf-file__unlock-btn:hover {
+  color: var(--bg-color);
+  background: var(--lime);
 }
 
 .pdf-file__error {

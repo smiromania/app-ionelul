@@ -1099,7 +1099,7 @@ export default {
     languages: 'A kép nyelvei',
     languagesHint: 'Válassz ki minden nyelvet, amely előfordul; mindegyik első használatakor 1-3 MB töltődik le.',
     languageNames: { eng: 'Angol', ron: 'Román', deu: 'Német', fra: 'Francia', spa: 'Spanyol', ita: 'Olasz', hun: 'Magyar', por: 'Portugál', nld: 'Holland', pol: 'Lengyel', ces: 'Cseh', bul: 'Bolgár', ukr: 'Ukrán', tur: 'Török' },
-    enhance: 'Fotók javítása (szürkeárnyalat és kontraszt)',
+    enhance: 'Fotók javítása (árnyékok eltávolítása, kontraszt, oldal levágása és kiegyenesítése)',
     layout: 'Szöveg elrendezése',
     layouts: { paragraphs: 'Bekezdések', lines: 'Sortörések megtartása' },
     showBoxes: 'A felismert szavak megjelenítése a képen',
