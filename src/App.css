@@ -1576,6 +1576,7 @@ a.tool-card:focus-visible {
 }
 
 .scan-result {
+  position: relative;
   display: flex;
   justify-content: center;
   padding: 1rem;
@@ -1590,6 +1591,39 @@ a.tool-card:focus-visible {
   max-height: 72vh;
   height: auto;
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* Over the page itself, where the eye already is, so a wrong crop is one tap
+   from being fixed instead of hiding as an icon in the toolbar. */
+.scan-result__crop {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--lime);
+  background: color-mix(in srgb, var(--bg-color) 82%, transparent);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid var(--lime);
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+.scan-result__crop svg {
+  font-size: 1.1rem;
+}
+
+.scan-result__crop:hover {
+  color: var(--bg-color);
+  background: var(--lime);
 }
 
 .scan-pages {
