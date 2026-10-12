@@ -1,4 +1,5 @@
 import { expect, test } from './fixtures.js';
+import { downloaded, imageInfo, near } from './support/images.js';
 
 /** Corners of the page in the photo, as fractions of its width and height. */
 const PAGE = [
@@ -87,5 +88,26 @@ test.describe('Document scanner', () => {
 
     // Then the corner editor opens again
     await expect(page.getByRole('button', { name: 'Top-left corner' })).toBeVisible();
+  });
+
+  test('fits the scan on an A4 sheet without cropping it', async ({ page }) => {
+    // Given a scanned page, narrower than A4, saved as a 200 DPI PNG
+    await page.goto('/document-scanner');
+    await page.locator('input[type="file"]').first().setInputFiles(await pagePhoto(page));
+    await page.getByRole('button', { name: 'Apply crop' }).click();
+    await page.getByLabel('Format').selectOption('png');
+
+    // When the scan is fitted to A4 and downloaded
+    const fit = page.getByRole('button', { name: 'Fit to A4 (no cropping)' });
+    await fit.click();
+    const download = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Download' }).click();
+    const image = await imageInfo(page, await downloaded(await download));
+
+    // Then the image is a full A4 sheet with blank paper beside the whole page
+    await expect(fit).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByLabel('Page size')).toHaveValue('a4');
+    expect(image).toMatchObject({ type: 'png', width: 1654, height: 2338 });
+    expect(near(image.corner, [255, 255, 255, 255])).toBe(true);
   });
 });

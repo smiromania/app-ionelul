@@ -8,6 +8,7 @@ import {
   TbCrop,
   TbDownload,
   TbPlus,
+  TbResize,
   TbRotate2,
   TbRotateClockwise2,
   TbScan,
@@ -47,7 +48,7 @@ const IMAGE_FORMATS = {
   webp: { mime: 'image/webp', ext: 'webp' },
 };
 
-const DEFAULT_OUTPUT = { format: 'pdf', pageSize: 'auto', dpi: 200, quality: 85, layout: 'single' };
+const DEFAULT_OUTPUT = { format: 'pdf', pageSize: 'auto', fit: false, dpi: 200, quality: 85, layout: 'single' };
 /** ID-1 card (ISO 7810), the size of an ID card or driving licence, in mm. */
 const CARD_MM = { long: 85.6, short: 54 };
 const CARD_MARGIN_MM = 20;
@@ -75,6 +76,8 @@ function scaledCanvas(source, max) {
  * Final page size in pixels (after rotation) and in PDF points. "auto" keeps
  * the page's own proportions, capped at the A4 length for the chosen DPI;
  * A4/Letter stretch the flattened page to that paper, the way scanner apps do.
+ * With `fit`, the page keeps its proportions inside the paper instead
+ * (`content` is its size) and the rest of the sheet is blank paper.
  */
 function pageGeometry(page, output) {
   const measured = measureQuad(page.quad, page.full.width, page.full.height);
@@ -98,19 +101,36 @@ function pageGeometry(page, output) {
   const landscape = width > height;
   const [shortIn, longIn] = PAPER_INCHES[output.pageSize];
   const paper = PAGE_SIZES[output.pageSize];
+  const sheetW = Math.round((landscape ? longIn : shortIn) * output.dpi);
+  const sheetH = Math.round((landscape ? shortIn : longIn) * output.dpi);
+  const k = Math.min(sheetW / width, sheetH / height);
   return {
-    width: Math.round((landscape ? longIn : shortIn) * output.dpi),
-    height: Math.round((landscape ? shortIn : longIn) * output.dpi),
+    width: sheetW,
+    height: sheetH,
     pageWidth: landscape ? paper.height : paper.width,
     pageHeight: landscape ? paper.width : paper.height,
+    content: output.fit ? { width: width * k, height: height * k } : null,
   };
 }
 
 /** Flattens a page from `source` so the final (rotated) size fits `max`. */
 function flatten(page, source, output, max = Infinity) {
-  const { width, height } = pageGeometry(page, output);
+  const { width, height, content } = pageGeometry(page, output);
   const scale = Math.min(1, max / Math.max(width, height));
-  return flattenTo(page, source, Math.max(1, Math.round(width * scale)), Math.max(1, Math.round(height * scale)));
+  const w = Math.max(1, Math.round(width * scale));
+  const h = Math.max(1, Math.round(height * scale));
+  if (!content) return flattenTo(page, source, w, h);
+  // Padded before the filters, so tint and scanner effects cover the whole sheet.
+  const cw = Math.max(1, Math.min(w, Math.round(content.width * scale)));
+  const ch = Math.max(1, Math.min(h, Math.round(content.height * scale)));
+  const sheet = document.createElement('canvas');
+  sheet.width = w;
+  sheet.height = h;
+  const ctx = sheet.getContext('2d');
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, w, h);
+  ctx.drawImage(flattenTo(page, source, cw, ch), Math.round((w - cw) / 2), Math.round((h - ch) / 2));
+  return sheet;
 }
 
 /** Flattens a page to exactly w x h pixels (after rotation). */
@@ -342,6 +362,8 @@ export default function DocumentScanner() {
     setThumbs({});
     setMode('crop');
   }
+
+  const fitA4 = output.pageSize === 'a4' && output.fit;
 
   const fill = (text, values) => text.replace(/\{(\w+)\}/g, (_, key) => values[key]);
 
@@ -650,7 +672,11 @@ export default function DocumentScanner() {
                 </div>
                 <div className="field">
                   <label htmlFor="scan-size">{s.save.pageSize}</label>
-                  <select id="scan-size" value={output.pageSize} onChange={(e) => setOut('pageSize')(e.target.value)}>
+                  <select
+                    id="scan-size"
+                    value={output.pageSize}
+                    onChange={(e) => setOutput((current) => ({ ...current, pageSize: e.target.value, fit: false }))}
+                  >
                     {['auto', 'a4', 'letter'].map((key) => (
                       <option key={key} value={key}>
                         {s.save[key]}
@@ -669,6 +695,18 @@ export default function DocumentScanner() {
                   </select>
                 </div>
               </div>
+              {!(output.format === 'pdf' && output.layout === 'idcard') && (
+                <button
+                  type="button"
+                  className={`preset-btn scan-fit${fitA4 ? ' active' : ''}`}
+                  aria-pressed={fitA4}
+                  onClick={() =>
+                    setOutput((current) => (fitA4 ? { ...current, fit: false } : { ...current, pageSize: 'a4', fit: true }))
+                  }
+                >
+                  <TbResize aria-hidden="true" /> {s.save.fitA4}
+                </button>
+              )}
               {output.format === 'pdf' && (
                 <div className="field">
                   <label htmlFor="scan-layout">{s.save.layout}</label>

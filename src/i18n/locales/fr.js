@@ -420,6 +420,7 @@ export default {
       auto: 'Identique au document',
       a4: 'A4',
       letter: 'US Letter',
+      fitA4: 'Ajuster au format A4 (sans rogner)',
       dpi: 'Résolution',
       quality: 'Qualité',
       download: 'Télécharger',

@@ -415,6 +415,7 @@ export default {
       auto: 'Zelfde als document',
       a4: 'A4',
       letter: 'US Letter',
+      fitA4: 'Passend maken op A4 (zonder bijsnijden)',
       dpi: 'Resolutie',
       quality: 'Kwaliteit',
       download: 'Downloaden',
