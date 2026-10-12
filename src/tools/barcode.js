@@ -41,7 +41,7 @@ export const hasGuards = (type) => ['ean13', 'ean8', 'isbn'].includes(type);
 /** Units per mm at bwip-js scale 1 (it works at 72 dpi). */
 const UNITS_PER_MM = 72 / 25.4;
 
-function bwipOptions(type, text, o, scale, moduleMM) {
+export function bwipOptions(type, text, o, scale, moduleMM) {
   const spec = TYPES[type];
   let bcid = spec.bcid;
   let value = text.trim();

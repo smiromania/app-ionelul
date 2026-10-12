@@ -11,6 +11,7 @@ import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
 import { unzipSync } from 'fflate';
 import { buildDocx } from '../../src/tools/pdf/docx.js';
 import { buildXlsx } from '../../src/tools/pdf/sheets.js';
+import { encodePng } from '../src/png.js';
 
 const server = fileURLToPath(new URL('../dist/index.js', import.meta.url));
 let client;
@@ -98,9 +99,9 @@ describe('server', () => {
 
     // Then
     assert.deepEqual(tools.map((t) => t.name).sort(), [
-      'base64', 'color_convert', 'cv_to_pdf', 'efactura_read', 'efactura_to_pdf', 'file_checksum', 'image_strip_metadata',
+      'barcode_create', 'base64', 'code_read', 'color_convert', 'cv_to_pdf', 'efactura_read', 'efactura_to_pdf', 'file_checksum', 'image_strip_metadata',
       'office_to_pdf', 'password_generate', 'pdf_edit', 'pdf_form_fill', 'pdf_form_read', 'pdf_info', 'pdf_merge',
-      'pdf_organize', 'pdf_split', 'pdf_to_excel', 'pdf_to_word', 'romanian_diacritics', 'text_case', 'text_diff',
+      'pdf_organize', 'pdf_split', 'pdf_to_excel', 'pdf_to_word', 'qr_create', 'romanian_diacritics', 'text_case', 'text_diff',
       'text_stats', 'timestamp_convert', 'unit_convert', 'uuid',
     ].sort());
   });
@@ -564,5 +565,57 @@ describe('utility', () => {
     assert.match(result.text, /^hex: #777777\nrgb: rgb\(119 119 119\)\nhsl: hsl\(0 0% 47%\)/);
     assert.match(result.text, /Contrast on #ffffff: 4\.48:1\nAA normal text \(4\.5\): fail, AA large text \(3\): pass/);
     assert.match(result.text, /Nearest colour reaching 4\.5:1: #747474 \(4\.67:1\)/);
+  });
+});
+
+describe('codes', () => {
+  test('qr_create writes a Wi-Fi QR as PNG that code_read decodes back', async () => {
+    // Given
+    await call('qr_create', { type: 'wifi', fields: { ssid: 'Acasă', password: 'p@ss;1' }, output: at('wifi.png'), size: 600 });
+
+    // When
+    const result = await call('code_read', { files: [at('wifi.png')] });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /- QR Code, level M: WIFI:T:WPA;S:Acasă;P:p@ss\\;1;;\n  type: wifi\n  ssid: Acasă\n  password: p@ss;1\n  security: WPA/);
+  });
+
+  test('qr_create draws a styled SVG', async () => {
+    // When
+    const result = await call('qr_create', { type: 'url', text: 'app.ionelul.com', output: at('qr.svg'), dotStyle: 'dots', color: '#1f4e79' });
+
+    // Then
+    assert.match(result.text, /Content: https:\/\/app\.ionelul\.com/);
+    const svg = await readFile(at('qr.svg'), 'utf8');
+    assert.match(svg, /^<svg[^>]+viewBox/);
+    assert.match(svg, /#1f4e79/);
+  });
+
+  test('barcode_create writes an EAN-13 PNG at 300 DPI, completing the check digit, that code_read reads', async () => {
+    // When
+    const made = await call('barcode_create', { type: 'ean13', text: '590123412345', output: at('ean.png') });
+    const svg = await call('barcode_create', { type: 'code128', text: 'ABC-123', output: at('code.svg') });
+    const read = await call('code_read', { files: [at('ean.png')] });
+    const bad = await call('barcode_create', { type: 'ean13', text: '12AB', output: at('bad.png') });
+
+    // Then
+    assert.match(made.text, /300 DPI/);
+    assert.match(svg.text, /\d+\.\d x \d+\.\d mm/);
+    assert.match(read.text, /- EAN-13: 5901234123457\n  type: product/);
+    assert.equal(bad.isError, true);
+    assert.match(bad.text, /Not a valid ean13 value/);
+  });
+
+  test('code_read says when an image has no code', async () => {
+    // Given
+    await writeFile(at('white.png'), encodePng(64, 64, new Uint8Array(64 * 64 * 4).fill(255)));
+
+    // When
+    const result = await call('code_read', { files: [at('white.png')] });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.equal(result.text, '  No code found');
   });
 });

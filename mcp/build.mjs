@@ -22,6 +22,8 @@ const LOCALES = path.join(here, '../src/i18n/locales');
 const nodeVersions = {
   name: 'node-versions',
   setup(b) {
+    // The app loads bwip-js's browser build; Node gets its own (same API plus PNG buffers).
+    b.onResolve({ filter: /^bwip-js\/browser$/ }, () => ({ path: 'bwip-js/node', external: true }));
     // Only the CV section titles of each locale, not the whole message files.
     b.onResolve({ filter: /^cv-labels$/ }, () => ({ path: 'cv-labels', namespace: 'cv-labels' }));
     b.onLoad({ filter: /.*/, namespace: 'cv-labels' }, async () => {
@@ -57,7 +59,7 @@ await build({
   format: 'esm',
   target: 'node20',
   // pdf.js loads its worker and data files from its own package folder.
-  external: ['pdfjs-dist', '@modelcontextprotocol/sdk', 'zod'],
+  external: ['pdfjs-dist', '@modelcontextprotocol/sdk', 'zod', 'bwip-js', 'zxing-wasm'],
   banner: { js: '#!/usr/bin/env node\nimport { createRequire as __createRequire } from "node:module"; const require = __createRequire(import.meta.url);' },
   // npm_package_version is unset under npx, so the version is baked in.
   define: { __VERSION__: JSON.stringify(JSON.parse(await readFile(path.join(here, 'package.json'), 'utf8')).version) },
