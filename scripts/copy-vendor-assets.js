@@ -19,6 +19,10 @@
  * public/mediapipe/  MediaPipe Tasks Vision (face detection and landmarks)
  *   wasm/            SIMD and non-SIMD builds; the models live in public/models/
  *
+ * public/onnxruntime/  ONNX Runtime Web's WASM-only build (~14 MB), for the
+ *                    watermark remover's inpainting model (the other AI tools
+ *                    run through Transformers.js, whose build is too big to host)
+ *
  * public/pyodide/    Pyodide, the Python runtime of the online IDE (packages
  *                    such as numpy come from jsDelivr, only when imported)
  *
@@ -86,6 +90,14 @@ async function copyMediapipe() {
   }
 }
 
+async function copyOnnxruntime() {
+  const src = join(MODULES, 'onnxruntime-web', 'dist');
+  const dest = join(PUBLIC, 'onnxruntime');
+  await rm(dest, { recursive: true, force: true });
+  await mkdir(dest, { recursive: true });
+  await cp(join(src, 'ort-wasm-simd-threaded.wasm'), join(dest, 'ort-wasm-simd-threaded.wasm'));
+}
+
 async function copyPyodide() {
   const src = join(MODULES, 'pyodide');
   const dest = join(PUBLIC, 'pyodide');
@@ -112,6 +124,7 @@ async function copyClang() {
 await copyPdfjs();
 await copyTesseract();
 await copyMediapipe();
+await copyOnnxruntime();
 await copyPyodide();
 await copyClang();
-console.log('copied vendor assets to public/pdfjs/, public/tesseract/, public/mediapipe/, public/pyodide/ and public/clang/');
+console.log('copied vendor assets to public/pdfjs/, public/tesseract/, public/mediapipe/, public/onnxruntime/, public/pyodide/ and public/clang/');

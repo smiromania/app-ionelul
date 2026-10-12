@@ -7,6 +7,7 @@ const ALSO = {
   'background-remover': ['passport-photo', 'image-upscaler'],
   'passport-photo': ['background-remover', 'image-resizer'],
   'blur-faces': ['image-metadata', 'background-remover'],
+  'watermark-remover': ['photo-editor', 'background-remover', 'image-upscaler'],
   'image-metadata': ['blur-faces', 'image-converter'],
   'document-scanner': ['images-to-pdf', 'ocr', 'pdf-tools'],
   'images-to-pdf': ['pdf-tools', 'document-scanner', 'image-compressor'],

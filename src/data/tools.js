@@ -23,6 +23,7 @@ export const tools = [
   { id: 'image-resizer', category: 'image', path: '/image-resizer', version: '1.0.0', copy: 'imageResizer' },
   { id: 'image-converter', category: 'image', path: '/image-converter', version: '1.0.0', copy: 'imageConverter' },
   { id: 'passport-photo', category: 'image', path: '/passport-photo', version: '1.0.0', copy: 'passport' },
+  { id: 'watermark-remover', category: 'image', path: '/watermark-remover', version: '1.0.0', copy: 'watermarkRemover', wide: true },
   { id: 'blur-faces', category: 'image', path: '/blur-faces', version: '1.1.0', copy: 'blurFaces' },
   { id: 'image-metadata', category: 'image', path: '/image-metadata', version: '1.0.0', copy: 'metadata' },
   { id: 'image-watermark', category: 'image', path: '/image-watermark', version: '1.0.0', copy: 'watermark' },

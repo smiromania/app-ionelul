@@ -1,4 +1,5 @@
 import {
+  TbDropletOff,
   TbTerminal2,
   TbArrowsMinimize,
   TbBackground,
@@ -62,6 +63,7 @@ const ICONS = {
   'image-converter': TbTransform,
   'passport-photo': TbIdBadge2,
   'blur-faces': TbBlur,
+  'watermark-remover': TbDropletOff,
   'image-metadata': TbMapPinOff,
   ocr: TbTextScan2,
   'document-scanner': TbScan,
