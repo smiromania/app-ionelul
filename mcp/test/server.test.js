@@ -98,10 +98,11 @@ describe('server', () => {
 
     // Then
     assert.deepEqual(tools.map((t) => t.name).sort(), [
-      'base64', 'cv_to_pdf', 'efactura_read', 'efactura_to_pdf', 'file_checksum', 'image_strip_metadata', 'office_to_pdf',
-      'password_generate', 'pdf_edit', 'pdf_form_fill', 'pdf_form_read', 'pdf_info', 'pdf_merge', 'pdf_organize', 'pdf_split',
-      'pdf_to_excel', 'pdf_to_word', 'romanian_diacritics', 'text_case', 'text_diff', 'text_stats', 'uuid',
-    ]);
+      'base64', 'color_convert', 'cv_to_pdf', 'efactura_read', 'efactura_to_pdf', 'file_checksum', 'image_strip_metadata',
+      'office_to_pdf', 'password_generate', 'pdf_edit', 'pdf_form_fill', 'pdf_form_read', 'pdf_info', 'pdf_merge',
+      'pdf_organize', 'pdf_split', 'pdf_to_excel', 'pdf_to_word', 'romanian_diacritics', 'text_case', 'text_diff',
+      'text_stats', 'timestamp_convert', 'unit_convert', 'uuid',
+    ].sort());
   });
 });
 
@@ -527,5 +528,41 @@ describe('text', () => {
     // Then
     for (const value of v4.text.split('\n')) assert.match(value, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
     assert.match(info.text, /Version: 7\nVariant: rfc\nCreated: \d{4}-/);
+  });
+});
+
+describe('utility', () => {
+  test('unit_convert converts to one unit or to the whole category', async () => {
+    // When
+    const miles = await call('unit_convert', { value: 26.2, from: 'mi', to: 'km' });
+    const temperature = await call('unit_convert', { value: 100, from: 'c' });
+    const wrong = await call('unit_convert', { value: 1, from: 'kg', to: 'km' });
+
+    // Then
+    assert.equal(miles.text, '26.2 mi = 42.1648128 km');
+    assert.match(temperature.text, /100 °C = 212 °F/);
+    assert.equal(wrong.isError, true);
+    assert.match(wrong.text, /"km" is not a mass unit/);
+  });
+
+  test('timestamp_convert reads seconds and milliseconds and wall time in a zone, across DST', async () => {
+    // When
+    const seconds = await call('timestamp_convert', { timestamp: '1760270400', zones: ['UTC', 'Europe/Bucharest'] });
+    const wall = await call('timestamp_convert', { date: '2026-01-15T09:30', zone: 'Europe/Bucharest', zones: ['America/New_York'] });
+
+    // Then
+    assert.match(seconds.text, /^Read as seconds\nISO 8601: 2025-10-12T12:00:00\.000Z\nUTC: 2025-10-12 12:00:00 \(UTC\+00\)\nEurope\/Bucharest: 2025-10-12 15:00:00 \(UTC\+03\)/);
+    assert.match(seconds.text, /Milliseconds: 1760270400000/);
+    assert.match(wall.text, /ISO 8601: 2026-01-15T07:30:00\.000Z\nAmerica\/New_York: 2026-01-15 02:30:00 \(UTC-05\)/);
+  });
+
+  test('color_convert gives every format, the contrast verdict and a passing colour', async () => {
+    // When
+    const result = await call('color_convert', { color: '#777777', background: '#ffffff' });
+
+    // Then
+    assert.match(result.text, /^hex: #777777\nrgb: rgb\(119 119 119\)\nhsl: hsl\(0 0% 47%\)/);
+    assert.match(result.text, /Contrast on #ffffff: 4\.48:1\nAA normal text \(4\.5\): fail, AA large text \(3\): pass/);
+    assert.match(result.text, /Nearest colour reaching 4\.5:1: #747474 \(4\.67:1\)/);
   });
 });
