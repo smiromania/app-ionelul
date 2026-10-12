@@ -24,6 +24,8 @@ Requires Node.js 20 or newer.
 
 ## Tools
 
+### PDF and documents
+
 | Tool | What it does |
 | --- | --- |
 | `pdf_info` | Pages, page sizes, metadata, encryption, form fields |
@@ -31,18 +33,56 @@ Requires Node.js 20 or newer.
 | `pdf_split` | One file per range, or every N pages |
 | `pdf_organize` | Reorder, delete and rotate pages |
 | `pdf_edit` | Watermark, page numbers, metadata, password protection; unlock with `password` |
+| `pdf_sign` | Place a signature or stamp image on chosen pages (visible, not a certificate signature) |
 | `pdf_form_read` / `pdf_form_fill` | Read and fill AcroForm fields, diacritics included |
 | `pdf_to_excel` | Tables found from the text layout, to `.xlsx` or `.csv` |
 | `pdf_to_word` | Editable `.docx` rebuilt from the text layer |
 | `office_to_pdf` | `.docx`, `.xlsx`, `.pptx`, `.odp` to PDF without Office |
+| `images_to_pdf` | Images to one PDF, A4/Letter or page per image size |
 | `efactura_read` | Read a Romanian e-Factura (XML or ANAF SPV `.zip`) and check its totals |
 | `efactura_to_pdf` | Readable A4 PDF of each invoice |
-| `cv_to_pdf` | CV typeset with XeLaTeX from structured details (Classic or Modern template, section titles in 14 languages) or your own `.tex` |
+| `invoice_to_pdf` | Invoice, proforma or quote PDF with VAT per rate and a logo, in 14 languages |
+| `cv_to_pdf` | CV typeset with XeLaTeX from structured details (Classic, Modern or Academic template, projects and awards, section titles in 14 languages) or your own `.tex` |
+| `ocr_image` | Text from scans, screenshots and photos, in 14 languages |
+
+### Images
+
+| Tool | What it does |
+| --- | --- |
+| `image_convert` | Convert between JPEG, PNG, WebP and AVIF, compress, resize (Squoosh codecs) |
+| `image_to_svg` | Trace a logo or drawing into SVG paths |
+| `image_palette` | Main colours with their share |
+| `image_metadata_read` | GPS position, camera, dates and author from EXIF, XMP and IPTC |
 | `image_strip_metadata` | Lossless removal of EXIF, GPS, XMP and IPTC from JPEG, PNG, WebP |
+| `favicon_create` | `favicon.ico`, PNG icons, `site.webmanifest` and the `<link>` tags |
+| `gif_create` | Animated GIF from images |
+| `qr_create` | QR code (SVG with styles, or PNG) for text, links, Wi-Fi, contacts, events and more |
+| `barcode_create` | EAN, UPC, ISBN, Code 128/39/93, ITF-14, GS1-128, Codabar, Data Matrix, PDF417, Aztec as SVG (mm) or PNG (DPI) |
+| `code_read` | Decode every QR code and barcode in an image and explain its content |
+
+### Text and utilities
+
+| Tool | What it does |
+| --- | --- |
+| `romanian_diacritics` | Add missing ă â î ș ț, fix ş ţ, or remove diacritics |
+| `text_stats` | Words, characters, sentences, reading time, keywords |
+| `text_case` | Upper, title, camel, snake, kebab… and line clean-ups |
+| `text_diff` | Unified diff of two texts or files |
+| `markdown_to_html` | Markdown to a styled HTML page |
+| `regex_test` | Matches, groups and replacement for a regular expression |
+| `base64` | Base64 for text and files, URL encoding |
+| `password_generate` | Passwords, passphrases and PINs from a secure random source, with entropy |
+| `uuid` | UUID v4 / v7, or inspect one |
+| `lorem_ipsum` | Placeholder text |
+| `unit_convert` | Length, mass, volume, temperature, speed, data, energy and more |
+| `timestamp_convert` | Unix timestamps and wall times across time zones |
+| `color_convert` | Colour formats, WCAG contrast and the nearest passing colour |
 | `file_checksum` | MD5, SHA-1/2/3, BLAKE3, CRC32, xxHash64; verify against a hash or `SHA256SUMS` |
 
 Outputs never replace an existing file unless the call passes `overwrite: true`.
 
 `cv_to_pdf` needs a LaTeX engine: the first call downloads it (~21 MB) from app.ionelul.com, checks it against the sha256 in the server, and caches it in `~/.cache/app-ionelul-mcp/latex`. Only the engine is downloaded; your CV stays on your machine. Set `IONELUL_LATEX_ASSETS` to a folder or URL to load it from somewhere else.
 
-Not yet in the server: OCR, PDF compression, redaction, scanned pages in `pdf_to_word`, and GIF/WebP/BMP pictures inside Office files (they show as placeholders).
+`ocr_image` downloads each language's model (2-15 MB) from app.ionelul.com on first use and caches it in `~/.cache/app-ionelul-mcp/tesseract`; set `IONELUL_TESSERACT_LANG` to load them from elsewhere.
+
+Not in the server, because they need a browser canvas, video codecs or large AI models: PDF compression, redaction, OCR of scanned PDFs (and scanned pages in `pdf_to_word`), background removal, upscaling, face blurring, watermark removal, speech, audio and video tools, and GIF/WebP/BMP pictures inside Office files (they show as placeholders).

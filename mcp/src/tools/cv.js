@@ -22,6 +22,8 @@ const cvSchema = z.object({
   education: z.array(z.object({ degree: text, school: text, location: text, start: text, end: text, details })).optional(),
   skills: z.array(z.object({ label: text.describe('Category, e.g. "Testing"'), items: text.describe('e.g. "Playwright, Cypress"') })).optional(),
   languages: z.array(z.object({ language: text, level: text })).optional(),
+  projects: z.array(z.object({ project: text.describe('Project name'), tech: text.describe('e.g. "React, Docker"'), link: text, details })).optional(),
+  awards: z.array(z.object({ award: text.describe('Award or certificate'), issuer: text, date: text, details })).optional(),
 });
 
 export function register(server) {
@@ -30,7 +32,7 @@ export function register(server) {
     {
       title: 'CV to PDF with LaTeX',
       description:
-        'Typesets a CV with XeLaTeX (TeX Live 2026) on this machine and writes the PDF. Give structured `cv` data for the Classic or Modern template, or your own LaTeX in `tex`/`texFile`. ' +
+        'Typesets a CV with XeLaTeX (TeX Live 2026) on this machine and writes the PDF. Give structured `cv` data for the Classic, Modern or Academic template (Academic: Latin Modern with small caps, a skills table, education grouped by school), or your own LaTeX in `tex`/`texFile`. Projects and awards take one line as a paragraph, several as bullets. ' +
         'Only bundled packages are available (fontspec, geometry, xcolor, enumitem, titlesec, hyperref, tabularx, multicol, paracol, fontawesome5 and their dependencies); fonts: Linux Libertine, Biolinum, Latin Modern. ' +
         'The first call downloads the engine (~21 MB) from app.ionelul.com and caches it; the CV is never sent anywhere.',
       inputSchema: {
@@ -51,7 +53,8 @@ export function register(server) {
       if (texFile) source = new TextDecoder().decode(await read(texFile));
       if (cv) {
         const entries = (list) => (cv[list] ?? []).map((item) => ({ ...item, details: joined(item.details) }));
-        source = cvToLatex({ ...cv, template, accent, experience: entries('experience'), education: entries('education') }, labels[lang]);
+        const lists = Object.fromEntries(['experience', 'education', 'projects', 'awards'].map((list) => [list, entries(list)]));
+        source = cvToLatex({ ...cv, template, accent, ...lists }, labels[lang]);
       }
 
       const { ok, pdf, errors } = await compileLatex(source);

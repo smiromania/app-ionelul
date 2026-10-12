@@ -11,6 +11,7 @@ import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
 import { unzipSync } from 'fflate';
 import { buildDocx } from '../../src/tools/pdf/docx.js';
 import { buildXlsx } from '../../src/tools/pdf/sheets.js';
+import { encodePng } from '../src/png.js';
 
 const server = fileURLToPath(new URL('../dist/index.js', import.meta.url));
 let client;
@@ -67,11 +68,75 @@ function jpegWithMetadata() {
   return new Uint8Array([0xff, 0xd8, ...app1, ...com, ...sos]);
 }
 
+/** A JPEG with EXIF: camera make and model, and a GPS position of 44.5 N, 26 E. */
+function jpegWithGps() {
+  const tiff = (ifd0, gps) => {
+    // Little-endian TIFF: header, IFD0 (Make, Model, GPS pointer), GPS IFD, then values.
+    const buf = Buffer.alloc(200);
+    buf.write('II', 0);
+    buf.writeUInt16LE(42, 2);
+    buf.writeUInt32LE(8, 4);
+    let at = 8;
+    let data = 120;
+    const ifd = (list) => {
+      buf.writeUInt16LE(list.length, at);
+      at += 2;
+      for (const [tag, type, count, value] of list) {
+        buf.writeUInt16LE(tag, at);
+        buf.writeUInt16LE(type, at + 2);
+        buf.writeUInt32LE(count, at + 4);
+        if (typeof value === 'number') buf.writeUInt32LE(value, at + 8);
+        else {
+          buf.writeUInt32LE(data, at + 8);
+          value.copy(buf, data);
+          data += value.length;
+        }
+        at += 12;
+      }
+      buf.writeUInt32LE(0, at);
+      at += 4;
+    };
+    ifd(ifd0(() => at + 2 + 12 * 3 + 4));
+    ifd(gps);
+    return buf.subarray(0, data);
+  };
+  const ascii = (text) => Buffer.from(`${text}\0`);
+  const rationals = (...pairs) => {
+    const b = Buffer.alloc(pairs.length * 8);
+    pairs.forEach(([n, d], i) => {
+      b.writeUInt32LE(n, i * 8);
+      b.writeUInt32LE(d, i * 8 + 4);
+    });
+    return b;
+  };
+  const body = tiff(
+    (gpsOffset) => [
+      [0x010f, 2, 6, ascii('Canon')],
+      [0x0110, 2, 6, ascii('EOS R6')],
+      [0x8825, 4, 1, gpsOffset()],
+    ],
+    [
+      [0x0001, 2, 2, Buffer.from('N\0\0\0').readUInt32LE(0)],
+      [0x0002, 5, 3, rationals([44, 1], [30, 1], [0, 1])],
+      [0x0003, 2, 2, Buffer.from('E\0\0\0').readUInt32LE(0)],
+      [0x0004, 5, 3, rationals([26, 1], [0, 1], [0, 1])],
+    ],
+  );
+  const app1 = Buffer.concat([Buffer.from('Exif\0\0'), body]);
+  const head = Buffer.from([0xff, 0xe1, (app1.length + 2) >> 8, (app1.length + 2) & 0xff]);
+  return Buffer.concat([Buffer.from([0xff, 0xd8]), head, app1, Buffer.from([0xff, 0xda, 0, 4, 1, 2, 0x11, 0x22, 0x33, 0xff, 0xd9])]);
+}
+
 before(async () => {
   dir = await mkdtemp(path.join(tmpdir(), 'ionelul-mcp-'));
   client = new Client({ name: 'test', version: '1.0.0' });
-  // The LaTeX engine comes from the repo (not app.ionelul.com) and is cached in the temp folder.
-  const env = { ...process.env, IONELUL_LATEX_ASSETS: fileURLToPath(new URL('../../public/latex/', import.meta.url)), XDG_CACHE_HOME: dir };
+  // The LaTeX engine and OCR models come from the repo (not app.ionelul.com) and are cached in the temp folder.
+  const env = {
+    ...process.env,
+    IONELUL_LATEX_ASSETS: fileURLToPath(new URL('../../public/latex/', import.meta.url)),
+    IONELUL_TESSERACT_LANG: fileURLToPath(new URL('../../public/tesseract/lang', import.meta.url)),
+    XDG_CACHE_HOME: dir,
+  };
   await client.connect(new StdioClientTransport({ command: process.execPath, args: [server], env, stderr: 'ignore' }));
 });
 
@@ -98,10 +163,13 @@ describe('server', () => {
 
     // Then
     assert.deepEqual(tools.map((t) => t.name).sort(), [
-      'cv_to_pdf', 'efactura_read', 'efactura_to_pdf', 'file_checksum', 'image_strip_metadata', 'office_to_pdf',
-      'pdf_edit', 'pdf_form_fill', 'pdf_form_read', 'pdf_info', 'pdf_merge', 'pdf_organize', 'pdf_split',
-      'pdf_to_excel', 'pdf_to_word',
-    ]);
+      'barcode_create', 'base64', 'code_read', 'color_convert', 'cv_to_pdf', 'efactura_read', 'efactura_to_pdf',
+      'favicon_create', 'file_checksum', 'gif_create', 'image_convert', 'image_metadata_read', 'image_palette',
+      'image_strip_metadata', 'image_to_svg', 'images_to_pdf', 'invoice_to_pdf', 'lorem_ipsum', 'markdown_to_html',
+      'ocr_image', 'office_to_pdf', 'password_generate', 'pdf_edit', 'pdf_form_fill', 'pdf_form_read', 'pdf_info',
+      'pdf_merge', 'pdf_organize', 'pdf_sign', 'pdf_split', 'pdf_to_excel', 'pdf_to_word', 'qr_create', 'regex_test',
+      'romanian_diacritics', 'text_case', 'text_diff', 'text_stats', 'timestamp_convert', 'unit_convert', 'uuid',
+    ].sort());
   });
 });
 
@@ -376,6 +444,34 @@ describe('cv', () => {
     assert.match(tex, /\\item Teste e2e/);
   });
 
+  test('cv_to_pdf typesets the Academic template with projects and awards', async () => {
+    // Given
+    const cv = {
+      name: 'Marian-Ionel Stefan',
+      education: [
+        { degree: 'M.Sc. in Computer Vision', school: 'Politehnica Bucharest', start: '2026', end: '2028' },
+        { degree: 'B.Sc. in Applied Electronics', school: 'Politehnica Bucharest', start: '2022', end: '2026' },
+      ],
+      skills: [{ label: 'QA', items: 'Playwright, Detox' }],
+      languages: [{ language: 'English', level: 'advanced' }],
+      projects: [{ project: 'Portfolio', tech: 'React', link: 'github.com/smiromania', details: 'Side projects' }],
+      awards: [{ award: '1st Place: CTF', issuer: 'Electron', date: 'Apr 2025', details: ['FPGA', 'Cryptography'] }],
+    };
+
+    // When
+    const result = await call('cv_to_pdf', { cv, template: 'academic', output: at('academic.pdf'), saveTex: true });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.equal(await pageCount(at('academic.pdf')), 1);
+    const tex = await readFile(at('academic.tex'), 'utf8');
+    assert.match(tex, /SmallCapsFont=lmromancaps10-regular\.otf/);
+    assert.equal(tex.match(/\\cvhead\{Politehnica Bucharest\}/g).length, 1);
+    assert.match(tex, /QA: & Playwright, Detox \\\\\nLanguages: & English \(advanced\)/);
+    assert.match(tex, /\\textbf\{Portfolio\} \{\\itshape React\}\\cvright\{\\href\{https:\/\/github\.com\/smiromania\}/);
+    assert.match(tex, /\\textbf\{1st Place: CTF\}\\cvright\{Electron\}\\par\nFPGA Cryptography\\cvright\{Apr 2025\}/);
+  });
+
   test('cv_to_pdf compiles a .tex file and reports a missing package with its line', async () => {
     // Given
     await writeFile(at('ok.tex'), '\\documentclass{article}\n\\usepackage{fontspec}\n\\begin{document}\nОлена Ș\n\\end{document}\n');
@@ -402,5 +498,406 @@ describe('cv', () => {
     assert.match(none.text, /exactly one of cv, tex or texFile/);
     assert.equal(both.isError, true);
     assert.match(both.text, /exactly one of cv, tex or texFile/);
+  });
+});
+
+describe('text', () => {
+  test('romanian_diacritics adds diacritics, flags ambiguous words and fixes cedillas', async () => {
+    // Given
+    const text = 'Stefan a mers la scoala si a invatat. Ştiu.';
+
+    // When
+    const added = await call('romanian_diacritics', { text, mode: 'add' });
+    const removed = await call('romanian_diacritics', { text: 'Știință în țară', mode: 'remove' });
+
+    // Then
+    assert.equal(added.isError, false, added.text);
+    assert.match(added.text, /Ștefan a mers la școală și a învățat\. Știu\./);
+    assert.match(added.text, /^4 word\(s\) changed\. Check these.*\nscoala \/ școală \/ școala\n/);
+    assert.match(removed.text, /^6 letter\(s\) changed\nStiinta in tara$/);
+  });
+
+  test('text_stats counts words, sentences and keywords', async () => {
+    // Given
+    await writeFile(at('stats.txt'), 'Playwright tests run fast. Playwright tests are stable!\n\nSecond paragraph here.');
+
+    // When
+    const result = await call('text_stats', { file: at('stats.txt') });
+
+    // Then
+    assert.match(result.text, /^Words: 11 \(9 unique\)/);
+    assert.match(result.text, /Sentences: 3, paragraphs: 2, lines: 3/);
+    assert.match(result.text, /playwright: 2 \(18\.2%\)/);
+  });
+
+  test('text_case cleans up lines, then changes the case', async () => {
+    // When
+    const snake = await call('text_case', { text: 'Hello World\nUser ID', case: 'snake' });
+    const sorted = await call('text_case', { text: 'b\na\nb', cleanup: ['dedupeLines', 'sortLines'], case: 'upper' });
+    const turkish = await call('text_case', { text: 'istanbul', case: 'upper', lang: 'tr' });
+
+    // Then
+    assert.equal(snake.text, 'hello_world\nuser_id');
+    assert.equal(sorted.text, 'A\nB');
+    assert.equal(turkish.text, 'İSTANBUL');
+  });
+
+  test('text_diff gives a unified diff with counts, or says the texts match', async () => {
+    // When
+    const changed = await call('text_diff', { left: 'a\nb\nc\n', right: 'a\nB\nc\nd\n' });
+    const same = await call('text_diff', { left: 'A b\n', right: '  a b', ignoreCase: true, ignoreWhitespace: true });
+
+    // Then
+    assert.match(changed.text, /^2 line\(s\) added, 1 removed/);
+    assert.match(changed.text, /-b\n\+B\n c\n\+d/);
+    assert.equal(same.text, 'The texts are identical');
+  });
+
+  test('base64 round-trips a binary file and encodes URLs', async () => {
+    // Given
+    const bytes = new Uint8Array([0, 255, 16, 128, 7]);
+    await writeFile(at('blob.bin'), bytes);
+
+    // When
+    const encoded = await call('base64', { mode: 'encode', file: at('blob.bin'), urlSafe: true });
+    const decoded = await call('base64', { mode: 'decode', text: encoded.text, output: at('blob-copy.bin') });
+    const asText = await call('base64', { mode: 'decode', text: encoded.text });
+    const url = await call('base64', { mode: 'url-encode', text: 'a b&c=ș' });
+
+    // Then
+    assert.equal(encoded.text, 'AP8QgAc');
+    assert.equal(decoded.isError, false, decoded.text);
+    assert.deepEqual(new Uint8Array(await readFile(at('blob-copy.bin'))), bytes);
+    assert.match(asText.text, /not text: pass output/);
+    assert.equal(url.text, 'a%20b%26c%3D%C8%99');
+  });
+
+  test('password_generate makes passwords, passphrases and PINs with their entropy', async () => {
+    // When
+    const passwords = await call('password_generate', { count: 3, length: 16, symbols: false, noAmbiguous: true });
+    const phrase = await call('password_generate', { kind: 'passphrase', words: 5, separator: ' ' });
+    const pinCode = await call('password_generate', { kind: 'pin', length: 8 });
+
+    // Then
+    const [list] = passwords.text.split('\n\n');
+    assert.equal(list.split('\n').length, 3);
+    for (const value of list.split('\n')) assert.match(value, /^[A-HJ-NP-Za-km-np-z2-9]{16}$/);
+    assert.match(phrase.text, /^[a-z-]+( [a-z-]+){4}\n\nEntropy: 65 bits each \(good\)$/);
+    assert.match(pinCode.text, /^\d{8}\n\nEntropy: 27 bits each \(weak\)$/);
+  });
+
+  test('uuid makes v4 and v7 UUIDs and reads a v7 back', async () => {
+    // When
+    const v4 = await call('uuid', { count: 2 });
+    const v7 = await call('uuid', { version: '7' });
+    const info = await call('uuid', { inspect: v7.text });
+
+    // Then
+    for (const value of v4.text.split('\n')) assert.match(value, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+    assert.match(info.text, /Version: 7\nVariant: rfc\nCreated: \d{4}-/);
+  });
+});
+
+describe('utility', () => {
+  test('unit_convert converts to one unit or to the whole category', async () => {
+    // When
+    const miles = await call('unit_convert', { value: 26.2, from: 'mi', to: 'km' });
+    const temperature = await call('unit_convert', { value: 100, from: 'c' });
+    const wrong = await call('unit_convert', { value: 1, from: 'kg', to: 'km' });
+
+    // Then
+    assert.equal(miles.text, '26.2 mi = 42.1648128 km');
+    assert.match(temperature.text, /100 °C = 212 °F/);
+    assert.equal(wrong.isError, true);
+    assert.match(wrong.text, /"km" is not a mass unit/);
+  });
+
+  test('timestamp_convert reads seconds and milliseconds and wall time in a zone, across DST', async () => {
+    // When
+    const seconds = await call('timestamp_convert', { timestamp: '1760270400', zones: ['UTC', 'Europe/Bucharest'] });
+    const wall = await call('timestamp_convert', { date: '2026-01-15T09:30', zone: 'Europe/Bucharest', zones: ['America/New_York'] });
+
+    // Then
+    assert.match(seconds.text, /^Read as seconds\nISO 8601: 2025-10-12T12:00:00\.000Z\nUTC: 2025-10-12 12:00:00 \(UTC\+00\)\nEurope\/Bucharest: 2025-10-12 15:00:00 \(UTC\+03\)/);
+    assert.match(seconds.text, /Milliseconds: 1760270400000/);
+    assert.match(wall.text, /ISO 8601: 2026-01-15T07:30:00\.000Z\nAmerica\/New_York: 2026-01-15 02:30:00 \(UTC-05\)/);
+  });
+
+  test('color_convert gives every format, the contrast verdict and a passing colour', async () => {
+    // When
+    const result = await call('color_convert', { color: '#777777', background: '#ffffff' });
+
+    // Then
+    assert.match(result.text, /^hex: #777777\nrgb: rgb\(119 119 119\)\nhsl: hsl\(0 0% 47%\)/);
+    assert.match(result.text, /Contrast on #ffffff: 4\.48:1\nAA normal text \(4\.5\): fail, AA large text \(3\): pass/);
+    assert.match(result.text, /Nearest colour reaching 4\.5:1: #747474 \(4\.67:1\)/);
+  });
+});
+
+describe('codes', () => {
+  test('qr_create writes a Wi-Fi QR as PNG that code_read decodes back', async () => {
+    // Given
+    await call('qr_create', { type: 'wifi', fields: { ssid: 'Acasă', password: 'p@ss;1' }, output: at('wifi.png'), size: 600 });
+
+    // When
+    const result = await call('code_read', { files: [at('wifi.png')] });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /- QR Code, level M: WIFI:T:WPA;S:Acasă;P:p@ss\\;1;;\n {2}type: wifi\n {2}ssid: Acasă\n {2}password: p@ss;1\n {2}security: WPA/);
+  });
+
+  test('qr_create draws a styled SVG', async () => {
+    // When
+    const result = await call('qr_create', { type: 'url', text: 'app.ionelul.com', output: at('qr.svg'), dotStyle: 'dots', color: '#1f4e79' });
+
+    // Then
+    assert.match(result.text, /Content: https:\/\/app\.ionelul\.com/);
+    const svg = await readFile(at('qr.svg'), 'utf8');
+    assert.match(svg, /^<svg[^>]+viewBox/);
+    assert.match(svg, /#1f4e79/);
+  });
+
+  test('barcode_create writes an EAN-13 PNG at 300 DPI, completing the check digit, that code_read reads', async () => {
+    // When
+    const made = await call('barcode_create', { type: 'ean13', text: '590123412345', output: at('ean.png') });
+    const svg = await call('barcode_create', { type: 'code128', text: 'ABC-123', output: at('code.svg') });
+    const read = await call('code_read', { files: [at('ean.png')] });
+    const bad = await call('barcode_create', { type: 'ean13', text: '12AB', output: at('bad.png') });
+
+    // Then
+    assert.match(made.text, /300 DPI/);
+    assert.match(svg.text, /\d+\.\d x \d+\.\d mm/);
+    assert.match(read.text, /- EAN-13: 5901234123457\n {2}type: product/);
+    assert.equal(bad.isError, true);
+    assert.match(bad.text, /Not a valid ean13 value/);
+  });
+
+  test('code_read says when an image has no code', async () => {
+    // Given
+    await writeFile(at('white.png'), encodePng(64, 64, new Uint8Array(64 * 64 * 4).fill(255)));
+
+    // When
+    const result = await call('code_read', { files: [at('white.png')] });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.equal(result.text, '  No code found');
+  });
+});
+
+/** A width x height PNG: a red square on a transparent background. */
+function squarePng(width, height) {
+  const rgba = new Uint8Array(width * height * 4);
+  for (let y = height / 4; y < (height * 3) / 4; y++) {
+    for (let x = width / 4; x < (width * 3) / 4; x++) rgba.set([220, 30, 30, 255], (y * width + x) * 4);
+  }
+  return encodePng(width, height, rgba);
+}
+
+const pngSize = (bytes) => [bytes.readUInt32BE(16), bytes.readUInt32BE(20)];
+
+describe('images', () => {
+  test('image_convert shrinks a PNG into WebP and JPEG, keeping the aspect ratio', async () => {
+    // Given
+    await writeFile(at('square.png'), squarePng(400, 200));
+
+    // When
+    const webp = await call('image_convert', { files: [at('square.png')], format: 'webp', maxWidth: 100 });
+    const jpeg = await call('image_convert', { files: [at('square.png')], format: 'jpeg', quality: 70, outputDir: at('out') });
+
+    // Then
+    assert.equal(webp.isError, false, webp.text);
+    assert.match(webp.text, /square-converted\.webp: 100x50, /);
+    assert.equal((await readFile(at('square-converted.webp'))).subarray(8, 12).toString(), 'WEBP');
+    assert.match(jpeg.text, /out\/square\.jpg: 400x200, /);
+    assert.deepEqual([...(await readFile(at('out/square.jpg'))).subarray(0, 2)], [0xff, 0xd8]);
+  });
+
+  test('image_convert resizes a PNG and keeps it a PNG', async () => {
+    // When
+    const result = await call('image_convert', { files: [at('square.png')], scale: 50, outputDir: at('half') });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.deepEqual(pngSize(await readFile(at('half/square.png'))), [200, 100]);
+  });
+
+  test('image_to_svg traces a square into an SVG path', async () => {
+    // When
+    const result = await call('image_to_svg', { file: at('square.png'), preset: 'mono' });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /square\.svg, .*\d+ paths from 400x200 pixels/);
+    assert.match(await readFile(at('square.svg'), 'utf8'), /<svg[^>]*viewBox="0 0 400 200"/);
+  });
+
+  test('images_to_pdf puts a PNG and a WebP on A4 pages turned to fit them', async () => {
+    // When
+    const result = await call('images_to_pdf', { files: [at('square.png'), at('square-converted.webp')], output: at('album.pdf') });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    const doc = await PDFDocument.load(await readFile(at('album.pdf')));
+    assert.deepEqual(doc.getPages().map((page) => page.getSize()).map(({ width, height }) => [Math.round(width), Math.round(height)]), [[842, 595], [842, 595]]);
+  });
+});
+
+describe('invoice', () => {
+  test('invoice_to_pdf writes a Romanian invoice with VAT rounded per rate and a logo', async () => {
+    // Given
+    await writeFile(at('logo.png'), squarePng(120, 60));
+    const invoice = {
+      number: 'FCT 0042',
+      issueDate: '2026-10-12',
+      dueDate: '2026-10-26',
+      seller: { name: 'Furnizor Ștefănescu SRL', taxId: 'RO123456', iban: 'RO49AAAA1B31007593840000' },
+      buyer: { name: 'Client SA' },
+      items: [
+        { description: 'Consultanță', qty: 3, price: 33.335 },
+        { description: 'Carte', qty: 1, price: 50, vat: 11 },
+      ],
+      logo: at('logo.png'),
+      lang: 'ro',
+      output: at('factura.pdf'),
+    };
+
+    // When
+    const result = await call('invoice_to_pdf', invoice);
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /Without VAT: 150,01 RON\nVAT 21% on 100,01: 21,00\nVAT 11% on 50,00: 5,50\nTotal: 176,51 RON$/);
+    const doc = await PDFDocument.load(await readFile(at('factura.pdf')));
+    assert.equal(doc.getPageCount(), 1);
+    assert.equal(doc.getTitle(), 'Factură FCT 0042');
+  });
+
+  test('invoice_to_pdf rejects a date that is not YYYY-MM-DD', async () => {
+    // When
+    const result = await call('invoice_to_pdf', {
+      number: '1', issueDate: '12.10.2026', seller: { name: 'A' }, buyer: { name: 'B' }, items: [{ description: 'x', qty: 1, price: 1 }], output: at('bad-date.pdf'),
+    });
+
+    // Then
+    assert.equal(result.isError, true);
+    assert.match(result.text, /Dates are YYYY-MM-DD \(got "12\.10\.2026"\)/);
+  });
+});
+
+describe('ocr', () => {
+  test('ocr_image reads Romanian text with comma-below diacritics', async () => {
+    // Given
+    const image = fileURLToPath(new URL('fixtures/text-ro.png', import.meta.url));
+
+    // When
+    const result = await call('ocr_image', { files: [image], languages: ['ron'], layout: 'lines' });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.equal(result.text, 'Factura numărul 42 din octombrie\nȘtefan plătește 150 de lei până mâine.');
+  });
+});
+
+describe('more images', () => {
+  test('favicon_create writes the icon set, the .ico and the manifest', async () => {
+    // When
+    const result = await call('favicon_create', { file: at('square.png'), outputDir: at('icons'), paddingPercent: 10, name: 'Demo' });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /Wrote 7 files/);
+    assert.match(result.text, /<link rel="icon" href="\/favicon\.ico"/);
+    assert.deepEqual(pngSize(await readFile(at('icons/apple-touch-icon.png'))), [180, 180]);
+    const ico = await readFile(at('icons/favicon.ico'));
+    assert.deepEqual([ico.readUInt16LE(2), ico.readUInt16LE(4)], [1, 3]);
+    assert.equal(JSON.parse(await readFile(at('icons/site.webmanifest'), 'utf8')).name, 'Demo');
+  });
+
+  test('gif_create joins images into a looping GIF', async () => {
+    // When
+    const result = await call('gif_create', { files: [at('square.png'), at('square-converted.webp')], output: at('anim.gif'), width: 120, delayMs: 300 });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /2 frames of 120x60/);
+    const gif = await readFile(at('anim.gif'));
+    assert.equal(gif.subarray(0, 6).toString(), 'GIF89a');
+    assert.deepEqual([gif.readUInt16LE(6), gif.readUInt16LE(8)], [120, 60]);
+  });
+
+  test('image_palette finds the red square, ignoring the transparent background', async () => {
+    // When
+    const result = await call('image_palette', { file: at('square.png'), colors: 2 });
+
+    // Then
+    assert.match(result.text, /^#dc1e1e {2}100% {2}rgb\(220 30 30\)/);
+  });
+
+  test('image_metadata_read shows the GPS position and camera, and says when there is nothing', async () => {
+    // Given
+    await writeFile(at('gps.jpg'), jpegWithGps());
+
+    // When
+    const photo = await call('image_metadata_read', { file: at('gps.jpg') });
+    const none = await call('image_metadata_read', { file: at('square.png') });
+
+    // Then
+    assert.equal(photo.isError, false, photo.text);
+    assert.match(photo.text, /^GPS: 44\.500000, 26\.000000 \(https:\/\/www\.openstreetmap\.org\/\?mlat=44\.5&mlon=26/);
+    assert.match(photo.text, /Make: Canon\nModel: EOS R6/);
+    assert.equal(none.text, 'No metadata found');
+  });
+});
+
+describe('more text', () => {
+  test('markdown_to_html writes a styled page next to the Markdown file', async () => {
+    // Given
+    await writeFile(at('notes.md'), '# Plan\n\n- [x] **done**\n\n| a | b |\n|---|---|\n| 1 | 2 |\n');
+
+    // When
+    const result = await call('markdown_to_html', { file: at('notes.md') });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    const html = await readFile(at('notes.html'), 'utf8');
+    assert.match(html, /<title>Plan<\/title>/);
+    assert.match(html, /<input checked="" disabled="" type="checkbox"> <strong>done<\/strong>/);
+    assert.match(html, /<td>1<\/td>/);
+  });
+
+  test('regex_test lists matches with groups and applies a replacement', async () => {
+    // When
+    const result = await call('regex_test', { pattern: '(?<y>\\d{4})-(\\d{2})', text: 'from 2025-10 to 2026-01', replace: '$2/$<y>' });
+
+    // Then
+    assert.equal(result.text, '2 match(es)\n[5-12] "2025-10"  $1="2025" $2="10" y="2025"\n[16-23] "2026-01"  $1="2026" $2="01" y="2026"\n\nReplaced:\nfrom 10/2025 to 01/2026');
+  });
+
+  test('lorem_ipsum starts with the classic sentence', async () => {
+    // When
+    const result = await call('lorem_ipsum', { unit: 'words', count: 7 });
+
+    // Then
+    assert.match(result.text, /^lorem ipsum dolor sit amet \w+ \w+$/);
+  });
+});
+
+describe('pdf sign', () => {
+  test('pdf_sign stamps the last page at the bottom right, keeping the image proportions', async () => {
+    // Given
+    await textPdf(at('contract.pdf'), [['Page one'], ['Page two']]);
+
+    // When
+    const result = await call('pdf_sign', { file: at('contract.pdf'), image: at('square.png'), widthMM: 40 });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /contract-signed\.pdf: signed page\(s\) 2,/);
+    const doc = await PDFDocument.load(await readFile(at('contract-signed.pdf')));
+    assert.equal(doc.getPageCount(), 2);
+    const content = (n) => doc.getPage(n).node.Contents();
+    assert.notEqual(String(content(1)), String(content(0)));
   });
 });

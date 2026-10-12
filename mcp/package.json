@@ -1,7 +1,7 @@
 {
   "name": "app-ionelul-mcp",
-  "version": "0.2.0",
-  "description": "Local MCP server with the app.ionelul.com file tools: PDF, Office to PDF, e-Factura, LaTeX CV, image metadata and checksums. Files never leave your machine.",
+  "version": "0.3.0",
+  "description": "Local MCP server with the app.ionelul.com tools: PDF, Office to PDF, e-Factura, invoices, LaTeX CV, OCR, QR codes and barcodes, image conversion, and text utilities. Files never leave your machine.",
   "type": "module",
   "bin": {
     "app-ionelul-mcp": "dist/index.js"
@@ -18,11 +18,18 @@
     "mcp",
     "pdf",
     "e-factura",
+    "invoice",
     "docx",
     "xlsx",
     "pptx",
     "latex",
-    "cv"
+    "cv",
+    "ocr",
+    "qr-code",
+    "barcode",
+    "image",
+    "favicon",
+    "romanian"
   ],
   "scripts": {
     "build": "node build.mjs",
@@ -31,9 +38,18 @@
     "prepublishOnly": "npm test"
   },
   "dependencies": {
+    "@jsquash/avif": "^2.1.1",
+    "@jsquash/jpeg": "^1.6.0",
+    "@jsquash/oxipng": "^2.3.0",
+    "@jsquash/png": "^3.1.1",
+    "@jsquash/resize": "^2.1.1",
+    "@jsquash/webp": "^1.5.0",
     "@modelcontextprotocol/sdk": "^1.32.1",
+    "bwip-js": "^4.11.4",
     "pdfjs-dist": "^6.4.299",
-    "zod": "^4.6.5"
+    "tesseract.js": "^7.0.0",
+    "zod": "^4.6.5",
+    "zxing-wasm": "^3.1.5"
   },
   "devDependencies": {
     "@xmldom/xmldom": "^0.9.12",
