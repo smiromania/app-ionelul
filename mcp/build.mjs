@@ -25,14 +25,16 @@ const nodeVersions = {
     // The app loads bwip-js's browser build; Node gets its own (same API plus PNG buffers).
     b.onResolve({ filter: /^bwip-js\/browser$/ }, () => ({ path: 'bwip-js/node', external: true }));
     // Only the CV section titles of each locale, not the whole message files.
-    b.onResolve({ filter: /^cv-labels$/ }, () => ({ path: 'cv-labels', namespace: 'cv-labels' }));
-    b.onLoad({ filter: /.*/, namespace: 'cv-labels' }, async () => {
-      const labels = {};
+    // Likewise only the invoice PDF labels.
+    const labels = { 'cv-labels': (m) => m.cvMaker.tex, 'invoice-labels': (m) => m.invoiceMaker.pdf };
+    b.onResolve({ filter: /^(cv|invoice)-labels$/ }, (args) => ({ path: args.path, namespace: 'labels' }));
+    b.onLoad({ filter: /.*/, namespace: 'labels' }, async (args) => {
+      const out = {};
       for (const file of (await readdir(LOCALES)).sort()) {
         const { default: messages } = await import(pathToFileURL(path.join(LOCALES, file)));
-        labels[path.basename(file, '.js')] = messages.cvMaker.tex;
+        out[path.basename(file, '.js')] = labels[args.path](messages);
       }
-      return { contents: JSON.stringify(labels), loader: 'json' };
+      return { contents: JSON.stringify(out), loader: 'json' };
     });
     // Vite's `?url` font imports become data: URLs, which Node's fetch reads.
     b.onResolve({ filter: /\.ttf\?url$/ }, (args) => ({

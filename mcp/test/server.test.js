@@ -99,7 +99,7 @@ describe('server', () => {
 
     // Then
     assert.deepEqual(tools.map((t) => t.name).sort(), [
-      'barcode_create', 'base64', 'code_read', 'color_convert', 'cv_to_pdf', 'efactura_read', 'efactura_to_pdf', 'file_checksum', 'image_convert', 'image_strip_metadata', 'image_to_svg', 'images_to_pdf',
+      'barcode_create', 'base64', 'code_read', 'color_convert', 'cv_to_pdf', 'efactura_read', 'efactura_to_pdf', 'file_checksum', 'image_convert', 'image_strip_metadata', 'image_to_svg', 'images_to_pdf', 'invoice_to_pdf',
       'office_to_pdf', 'password_generate', 'pdf_edit', 'pdf_form_fill', 'pdf_form_read', 'pdf_info', 'pdf_merge',
       'pdf_organize', 'pdf_split', 'pdf_to_excel', 'pdf_to_word', 'qr_create', 'romanian_diacritics', 'text_case', 'text_diff',
       'text_stats', 'timestamp_convert', 'unit_convert', 'uuid',
@@ -675,5 +675,47 @@ describe('images', () => {
     assert.equal(result.isError, false, result.text);
     const doc = await PDFDocument.load(await readFile(at('album.pdf')));
     assert.deepEqual(doc.getPages().map((page) => page.getSize()).map(({ width, height }) => [Math.round(width), Math.round(height)]), [[842, 595], [842, 595]]);
+  });
+});
+
+describe('invoice', () => {
+  test('invoice_to_pdf writes a Romanian invoice with VAT rounded per rate and a logo', async () => {
+    // Given
+    await writeFile(at('logo.png'), squarePng(120, 60));
+    const invoice = {
+      number: 'FCT 0042',
+      issueDate: '2026-10-12',
+      dueDate: '2026-10-26',
+      seller: { name: 'Furnizor Ștefănescu SRL', taxId: 'RO123456', iban: 'RO49AAAA1B31007593840000' },
+      buyer: { name: 'Client SA' },
+      items: [
+        { description: 'Consultanță', qty: 3, price: 33.335 },
+        { description: 'Carte', qty: 1, price: 50, vat: 11 },
+      ],
+      logo: at('logo.png'),
+      lang: 'ro',
+      output: at('factura.pdf'),
+    };
+
+    // When
+    const result = await call('invoice_to_pdf', invoice);
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /Without VAT: 150,01 RON\nVAT 21% on 100,01: 21,00\nVAT 11% on 50,00: 5,50\nTotal: 176,51 RON$/);
+    const doc = await PDFDocument.load(await readFile(at('factura.pdf')));
+    assert.equal(doc.getPageCount(), 1);
+    assert.equal(doc.getTitle(), 'Factură FCT 0042');
+  });
+
+  test('invoice_to_pdf rejects a date that is not YYYY-MM-DD', async () => {
+    // When
+    const result = await call('invoice_to_pdf', {
+      number: '1', issueDate: '12.10.2026', seller: { name: 'A' }, buyer: { name: 'B' }, items: [{ description: 'x', qty: 1, price: 1 }], output: at('bad-date.pdf'),
+    });
+
+    // Then
+    assert.equal(result.isError, true);
+    assert.match(result.text, /Dates are YYYY-MM-DD \(got "12\.10\.2026"\)/);
   });
 });
