@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { TbArrowBackUp, TbDownload, TbEraser, TbLoader2, TbPhotoPlus, TbRefresh, TbWand } from 'react-icons/tb';
 import FileDrop from '../../components/tool/FileDrop';
 import RangeField from '../../components/tool/RangeField';
+import SplitSlider from '../../components/tool/SplitSlider';
 import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
 import { tools } from '../../data/tools';
@@ -361,15 +362,7 @@ export default function WatermarkRemover() {
                   <span className="bgr-stage__tag bgr-stage__tag--right" aria-hidden="true">
                     {s.view.original}
                   </span>
-                  <input
-                    type="range"
-                    className="bgr-stage__slider"
-                    min={0}
-                    max={100}
-                    value={split}
-                    aria-label={s.view.compare}
-                    onChange={(event) => setSplit(Number(event.target.value))}
-                  />
+                  <SplitSlider className="bgr-stage__slider" value={split} onChange={setSplit} label={s.view.compare} />
                 </>
               ) : (
                 <div
