@@ -22,7 +22,7 @@
         "cv.data",
         "cv.js"
       ],
-      "bytes": 11806276
+      "bytes": 11891993
     }
   ],
   "worker": "worker-5b0b03d695.js",
@@ -46,18 +46,18 @@
     },
     {
       "path": "cv.js",
-      "file": "cv-3b317cdcd6.js",
-      "bytes": 157334,
-      "download": 157334,
-      "sha256": "3b317cdcd64dc26d6ab3cbf1b6ba05555a709593d077738e926c0f77e59fa7a8",
+      "file": "cv-f19e528bb7.js",
+      "bytes": 158269,
+      "download": 158269,
+      "sha256": "f19e528bb7b53e4ea1f6e19e25a3aa93ad82916d9773dd6ff0ddfd96a290e561",
       "role": "bundle-js"
     },
     {
       "path": "cv.data",
-      "file": "cv-63a1f556d8.data.gz",
-      "bytes": 11806276,
-      "download": 9068178,
-      "sha256": "63a1f556d84bf502c291d799f9389b5e73a81184bf0b5e5036a8b7147063756b",
+      "file": "cv-a270031468.data.gz",
+      "bytes": 11891993,
+      "download": 9128149,
+      "sha256": "a2700314682f52d329d6aad68431c0b4fd8402cc52bd799dfca1d97070a7fa0b",
       "role": "bundle-data",
       "gzip": true
     }
