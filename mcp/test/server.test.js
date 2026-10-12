@@ -99,7 +99,7 @@ describe('server', () => {
 
     // Then
     assert.deepEqual(tools.map((t) => t.name).sort(), [
-      'barcode_create', 'base64', 'code_read', 'color_convert', 'cv_to_pdf', 'efactura_read', 'efactura_to_pdf', 'file_checksum', 'image_strip_metadata',
+      'barcode_create', 'base64', 'code_read', 'color_convert', 'cv_to_pdf', 'efactura_read', 'efactura_to_pdf', 'file_checksum', 'image_convert', 'image_strip_metadata', 'image_to_svg', 'images_to_pdf',
       'office_to_pdf', 'password_generate', 'pdf_edit', 'pdf_form_fill', 'pdf_form_read', 'pdf_info', 'pdf_merge',
       'pdf_organize', 'pdf_split', 'pdf_to_excel', 'pdf_to_word', 'qr_create', 'romanian_diacritics', 'text_case', 'text_diff',
       'text_stats', 'timestamp_convert', 'unit_convert', 'uuid',
@@ -617,5 +617,63 @@ describe('codes', () => {
     // Then
     assert.equal(result.isError, false, result.text);
     assert.equal(result.text, '  No code found');
+  });
+});
+
+/** A width x height PNG: a red square on a transparent background. */
+function squarePng(width, height) {
+  const rgba = new Uint8Array(width * height * 4);
+  for (let y = height / 4; y < (height * 3) / 4; y++) {
+    for (let x = width / 4; x < (width * 3) / 4; x++) rgba.set([220, 30, 30, 255], (y * width + x) * 4);
+  }
+  return encodePng(width, height, rgba);
+}
+
+const pngSize = (bytes) => [bytes.readUInt32BE(16), bytes.readUInt32BE(20)];
+
+describe('images', () => {
+  test('image_convert shrinks a PNG into WebP and JPEG, keeping the aspect ratio', async () => {
+    // Given
+    await writeFile(at('square.png'), squarePng(400, 200));
+
+    // When
+    const webp = await call('image_convert', { files: [at('square.png')], format: 'webp', maxWidth: 100 });
+    const jpeg = await call('image_convert', { files: [at('square.png')], format: 'jpeg', quality: 70, outputDir: at('out') });
+
+    // Then
+    assert.equal(webp.isError, false, webp.text);
+    assert.match(webp.text, /square-converted\.webp: 100x50, /);
+    assert.equal((await readFile(at('square-converted.webp'))).subarray(8, 12).toString(), 'WEBP');
+    assert.match(jpeg.text, /out\/square\.jpg: 400x200, /);
+    assert.deepEqual([...(await readFile(at('out/square.jpg'))).subarray(0, 2)], [0xff, 0xd8]);
+  });
+
+  test('image_convert resizes a PNG and keeps it a PNG', async () => {
+    // When
+    const result = await call('image_convert', { files: [at('square.png')], scale: 50, outputDir: at('half') });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.deepEqual(pngSize(await readFile(at('half/square.png'))), [200, 100]);
+  });
+
+  test('image_to_svg traces a square into an SVG path', async () => {
+    // When
+    const result = await call('image_to_svg', { file: at('square.png'), preset: 'mono' });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /square\.svg, .*\d+ paths from 400x200 pixels/);
+    assert.match(await readFile(at('square.svg'), 'utf8'), /<svg[^>]*viewBox="0 0 400 200"/);
+  });
+
+  test('images_to_pdf puts a PNG and a WebP on A4 pages turned to fit them', async () => {
+    // When
+    const result = await call('images_to_pdf', { files: [at('square.png'), at('square-converted.webp')], output: at('album.pdf') });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    const doc = await PDFDocument.load(await readFile(at('album.pdf')));
+    assert.deepEqual(doc.getPages().map((page) => page.getSize()).map(({ width, height }) => [Math.round(width), Math.round(height)]), [[842, 595], [842, 595]]);
   });
 });
