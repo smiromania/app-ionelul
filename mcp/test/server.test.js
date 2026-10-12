@@ -376,6 +376,34 @@ describe('cv', () => {
     assert.match(tex, /\\item Teste e2e/);
   });
 
+  test('cv_to_pdf typesets the Academic template with projects and awards', async () => {
+    // Given
+    const cv = {
+      name: 'Marian-Ionel Stefan',
+      education: [
+        { degree: 'M.Sc. in Computer Vision', school: 'Politehnica Bucharest', start: '2026', end: '2028' },
+        { degree: 'B.Sc. in Applied Electronics', school: 'Politehnica Bucharest', start: '2022', end: '2026' },
+      ],
+      skills: [{ label: 'QA', items: 'Playwright, Detox' }],
+      languages: [{ language: 'English', level: 'advanced' }],
+      projects: [{ project: 'Portfolio', tech: 'React', link: 'github.com/smiromania', details: 'Side projects' }],
+      awards: [{ award: '1st Place: CTF', issuer: 'Electron', date: 'Apr 2025', details: ['FPGA', 'Cryptography'] }],
+    };
+
+    // When
+    const result = await call('cv_to_pdf', { cv, template: 'academic', output: at('academic.pdf'), saveTex: true });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.equal(await pageCount(at('academic.pdf')), 1);
+    const tex = await readFile(at('academic.tex'), 'utf8');
+    assert.match(tex, /SmallCapsFont=lmromancaps10-regular\.otf/);
+    assert.equal(tex.match(/\\cvhead\{Politehnica Bucharest\}/g).length, 1);
+    assert.match(tex, /QA: & Playwright, Detox \\\\\nLanguages: & English \(advanced\)/);
+    assert.match(tex, /\\textbf\{Portfolio\} \{\\itshape React\}\\cvright\{\\href\{https:\/\/github\.com\/smiromania\}/);
+    assert.match(tex, /\\textbf\{1st Place: CTF\}\\cvright\{Electron\}\\par\nFPGA Cryptography\\cvright\{Apr 2025\}/);
+  });
+
   test('cv_to_pdf compiles a .tex file and reports a missing package with its line', async () => {
     // Given
     await writeFile(at('ok.tex'), '\\documentclass{article}\n\\usepackage{fontspec}\n\\begin{document}\nОлена Ș\n\\end{document}\n');
