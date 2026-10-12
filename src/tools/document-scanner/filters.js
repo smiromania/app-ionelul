@@ -76,12 +76,14 @@ function createCanvas(width, height) {
 /**
  * Lighting estimate: the page shrunk, dilated (so dark text drops out) and
  * blurred, then stretched back. Dividing by it flattens shadows and turns
- * the paper white while keeping ink dark.
+ * the paper white while keeping ink dark. `cell` is how many pixels make one
+ * pixel of the estimate: smaller follows sharper shadow edges, but must stay
+ * well above the stroke width or the ink is taken for lighting.
  */
-function backgroundMap(canvas) {
+export function backgroundMap(canvas, cell = 24) {
   const { width, height } = canvas;
-  const sw = Math.max(8, Math.round(width / 24));
-  const sh = Math.max(8, Math.round(height / 24));
+  const sw = Math.max(8, Math.round(width / cell));
+  const sh = Math.max(8, Math.round(height / cell));
   const small = createCanvas(sw, sh);
   const sctx = small.getContext('2d', { willReadFrequently: true });
   sctx.drawImage(canvas, 0, 0, sw, sh);

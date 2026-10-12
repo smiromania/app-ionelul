@@ -1098,7 +1098,7 @@ export default {
     languages: 'Jazyky na obrázku',
     languagesHint: 'Vyberte všechny jazyky, které se objevují; první použití každého stáhne 1–3 MB.',
     languageNames: { eng: 'Angličtina', ron: 'Rumunština', deu: 'Němčina', fra: 'Francouzština', spa: 'Španělština', ita: 'Italština', hun: 'Maďarština', por: 'Portugalština', nld: 'Nizozemština', pol: 'Polština', ces: 'Čeština', bul: 'Bulharština', ukr: 'Ukrajinština', tur: 'Turečtina' },
-    enhance: 'Vylepšit fotky (odstíny šedi a kontrast)',
+    enhance: 'Vylepšit fotky (bez stínů, kontrast, oříznutí a narovnání stránky)',
     layout: 'Rozvržení textu',
     layouts: { paragraphs: 'Odstavce', lines: 'Zachovat zalomení řádků' },
     showBoxes: 'Zobrazit rozpoznaná slova na obrázku',

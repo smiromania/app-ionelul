@@ -1095,7 +1095,7 @@ export default {
     languages: 'Języki na obrazie',
     languagesHint: 'Wybierz każdy język, który się pojawia; pierwsze użycie każdego pobiera 1-3 MB.',
     languageNames: { eng: 'angielski', ron: 'rumuński', deu: 'niemiecki', fra: 'francuski', spa: 'hiszpański', ita: 'włoski', hun: 'węgierski', por: 'portugalski', nld: 'niderlandzki', pol: 'polski', ces: 'czeski', bul: 'bułgarski', ukr: 'ukraiński', tur: 'turecki' },
-    enhance: 'Popraw zdjęcia (skala szarości i kontrast)',
+    enhance: 'Popraw zdjęcia (bez cieni, kontrast, przycięcie i wyprostowanie strony)',
     layout: 'Układ tekstu',
     layouts: { paragraphs: 'Akapity', lines: 'Zachowaj podziały wierszy' },
     showBoxes: 'Pokaż rozpoznane słowa na obrazie',
