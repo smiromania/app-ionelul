@@ -1098,7 +1098,7 @@ export default {
     languages: 'Idiomas de la imagen',
     languagesHint: 'Elige todos los idiomas que aparezcan; la primera vez que uses cada uno se descargan de 1 a 3 MB.',
     languageNames: { eng: 'Inglés', ron: 'Rumano', deu: 'Alemán', fra: 'Francés', spa: 'Español', ita: 'Italiano', hun: 'Húngaro', por: 'Portugués', nld: 'Neerlandés', pol: 'Polaco', ces: 'Checo', bul: 'Búlgaro', ukr: 'Ucraniano', tur: 'Turco' },
-    enhance: 'Mejorar fotos (escala de grises y contraste)',
+    enhance: 'Mejorar fotos (sin sombras, contraste, recortar y enderezar la página)',
     layout: 'Disposición del texto',
     layouts: { paragraphs: 'Párrafos', lines: 'Mantener saltos de línea' },
     showBoxes: 'Mostrar las palabras reconocidas en la imagen',

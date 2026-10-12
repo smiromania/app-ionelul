@@ -1098,7 +1098,7 @@ export default {
     languages: 'Resimdeki diller',
     languagesHint: 'Görünen tüm dilleri seçin; her dilin ilk kullanımında 1-3 MB indirilir.',
     languageNames: { eng: 'İngilizce', ron: 'Rumence', deu: 'Almanca', fra: 'Fransızca', spa: 'İspanyolca', ita: 'İtalyanca', hun: 'Macarca', por: 'Portekizce', nld: 'Felemenkçe', pol: 'Lehçe', ces: 'Çekçe', bul: 'Bulgarca', ukr: 'Ukraynaca', tur: 'Türkçe' },
-    enhance: 'Fotoğrafları iyileştir (gri tonlama ve kontrast)',
+    enhance: 'Fotoğrafları iyileştir (gölgeleri kaldır, kontrast, sayfayı kırp ve düzelt)',
     layout: 'Metin düzeni',
     layouts: { paragraphs: 'Paragraflar', lines: 'Satır sonlarını koru' },
     showBoxes: 'Tanınan kelimeleri resim üzerinde göster',

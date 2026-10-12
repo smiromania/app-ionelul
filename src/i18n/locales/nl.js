@@ -1098,7 +1098,7 @@ export default {
     languages: 'Talen in de afbeelding',
     languagesHint: 'Kies elke taal die voorkomt; de eerste keer downloadt elke taal 1-3 MB.',
     languageNames: { eng: 'Engels', ron: 'Roemeens', deu: 'Duits', fra: 'Frans', spa: 'Spaans', ita: 'Italiaans', hun: 'Hongaars', por: 'Portugees', nld: 'Nederlands', pol: 'Pools', ces: 'Tsjechisch', bul: 'Bulgaars', ukr: 'Oekraïens', tur: 'Turks' },
-    enhance: 'Foto’s verbeteren (grijstinten en contrast)',
+    enhance: 'Foto’s verbeteren (schaduwen weg, contrast, pagina bijsnijden en rechtzetten)',
     layout: 'Tekstindeling',
     layouts: { paragraphs: 'Alinea’s', lines: 'Regeleinden behouden' },
     showBoxes: 'Herkende woorden op de afbeelding tonen',

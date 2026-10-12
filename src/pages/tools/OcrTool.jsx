@@ -10,6 +10,7 @@ import { LOCALE_INFO } from '../../i18n/locales';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
 import { INPUT_ACCEPT, decodeFile, isSupportedInput, saveBlob } from '../../tools/image/codecs';
+import { flattenPage, removeShadows, textAxis } from '../../tools/pdf/photo';
 
 const TOOL = tools.find((tool) => tool.id === 'ocr');
 
@@ -20,14 +21,25 @@ const MAX_SIDE = 4000;
 
 let nextId = 1;
 
+/** The source drawn at most MAX_SIDE on its longest side, for page detection. */
+function capped(bitmap) {
+  const scale = Math.min(1, MAX_SIDE / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.round(bitmap.width * scale);
+  canvas.height = Math.round(bitmap.height * scale);
+  canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  return canvas;
+}
+
 /**
  * Image -> canvas ready for OCR: rotated, scaled to a good size, and with
- * `enhance`, grayscale plus a contrast stretch (helps photos of paper).
+ * `enhance`, grey with shadows evened out and contrast stretched (helps
+ * photos of paper).
  */
-function prepare(bitmap, rotation, enhance) {
+function prepare(source, rotation, enhance) {
   const odd = rotation % 180 !== 0;
-  const w = odd ? bitmap.height : bitmap.width;
-  const h = odd ? bitmap.width : bitmap.height;
+  const w = odd ? source.height : source.width;
+  const h = odd ? source.width : source.height;
   const longest = Math.max(w, h);
   const scale = longest < MIN_SIDE ? MIN_SIDE / longest : longest > MAX_SIDE ? MAX_SIDE / longest : 1;
   const canvas = document.createElement('canvas');
@@ -39,33 +51,13 @@ function prepare(bitmap, rotation, enhance) {
   ctx.imageSmoothingQuality = 'high';
   ctx.translate(canvas.width / 2, canvas.height / 2);
   ctx.rotate((rotation * Math.PI) / 180);
-  ctx.drawImage(bitmap, (-bitmap.width * scale) / 2, (-bitmap.height * scale) / 2, bitmap.width * scale, bitmap.height * scale);
+  ctx.drawImage(source, (-source.width * scale) / 2, (-source.height * scale) / 2, source.width * scale, source.height * scale);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-
-  if (enhance) {
-    const image = ctx.getImageData(0, 0, canvas.width, canvas.height);
-    const d = image.data;
-    const histogram = new Uint32Array(256);
-    for (let i = 0; i < d.length; i += 4) {
-      const l = (0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]) | 0;
-      d[i] = l;
-      histogram[l]++;
-    }
-    // Stretch the 1st-99th percentile to full range.
-    const total = d.length / 4;
-    let low = 0;
-    let high = 255;
-    for (let sum = 0; low < 255 && (sum += histogram[low]) < total * 0.01; low++);
-    for (let sum = 0; high > 0 && (sum += histogram[high]) < total * 0.01; high--);
-    const range = Math.max(1, high - low);
-    for (let i = 0; i < d.length; i += 4) {
-      const v = Math.min(255, Math.max(0, ((d[i] - low) / range) * 255));
-      d[i] = d[i + 1] = d[i + 2] = v;
-    }
-    ctx.putImageData(image, 0, 0);
-  }
-  return canvas;
+  return enhance ? removeShadows(canvas) : canvas;
 }
+
+/** Below this overall confidence, the page may be upside down: worth reading the other way too. */
+const RETRY_CONFIDENCE = 70;
 
 function confidenceClass(confidence) {
   if (confidence >= 85) return 'high';
@@ -78,7 +70,7 @@ export default function OcrTool() {
   const s = t.ocrTool;
   useSeo({ locale, ...pageMeta(locale, TOOL.id), basePath: TOOL.path, jsonLd: pageJsonLd(locale, TOOL.id) });
 
-  const [items, setItems] = useState([]); // { id, name, rotation, status, result, preview, edited, progress }
+  const [items, setItems] = useState([]); // { id, name, rotation (null: automatic), applied, status, result, preview, edited, progress }
   const [selectedId, setSelectedId] = useState(null);
   const [languages, setLanguages] = useState(() => LOCALE_INFO[locale].ocr.filter((code) => LANGUAGES.includes(code)));
   const [enhance, setEnhance] = useState(true);
@@ -113,7 +105,7 @@ export default function OcrTool() {
         const bitmap = await decodeFile(file);
         const id = nextId++;
         bitmaps.current.set(id, bitmap);
-        added.push({ id, name: file.name, rotation: 0, status: 'pending', result: null, resultKey: null, preview: null, edited: null });
+        added.push({ id, name: file.name, rotation: null, applied: 0, status: 'pending', result: null, resultKey: null, preview: null, edited: null });
       } catch (error) {
         console.error(error);
         failed.push(t.imageTools.invalid.replace('{name}', file.name));
@@ -133,7 +125,7 @@ export default function OcrTool() {
   }
 
   // Recognize whatever is out of date, one image at a time.
-  const keyOf = (item) => `${settingsKey}|${item.rotation}`;
+  const keyOf = (item) => `${settingsKey}|${item.rotation ?? 'auto'}`;
   const pendingIds = items
     .filter((item) => item.resultKey !== keyOf(item))
     .map((item) => item.id)
@@ -162,11 +154,23 @@ export default function OcrTool() {
         const key = keyOf(item);
         update(id, { status: 'working', progress: 0 });
         try {
-          const canvas = prepare(bitmap, item.rotation, enhance);
-          workerRef.current.setProgressId(id);
-          const result = await recognize(workerRef.current.worker, canvas, { romanian: languages.includes('ron') });
+          const source = enhance ? flattenPage(capped(bitmap)) : bitmap;
+          const read = async (rotation) => {
+            const canvas = prepare(source, rotation, enhance);
+            workerRef.current.setProgressId(id);
+            const result = await recognize(workerRef.current.worker, canvas, { romanian: languages.includes('ron') });
+            return { canvas, result, rotation };
+          };
+          // Unless turned by hand: the way the lines run, then the other way
+          // up if the text reads poorly (upside down or on the wrong side).
+          let best = await read(item.rotation ?? textAxis(source));
+          if (item.rotation == null && best.result.confidence < RETRY_CONFIDENCE && run === generation.current) {
+            const other = await read((best.rotation + 180) % 360);
+            if (other.result.confidence > best.result.confidence + 5) best = other;
+          }
           if (run !== generation.current) return;
-          update(id, { status: 'done', result, resultKey: key, edited: null, preview: canvas.toDataURL('image/jpeg', 0.8) });
+          const { canvas, result, rotation } = best;
+          update(id, { status: 'done', result, resultKey: key, edited: null, applied: rotation, preview: canvas.toDataURL('image/jpeg', 0.8) });
         } catch (error) {
           console.error(error);
           if (run !== generation.current) return;
@@ -301,7 +305,7 @@ export default function OcrTool() {
                     <button
                       type="button"
                       className="social-btn"
-                      onClick={() => update(selected.id, { rotation: (selected.rotation + 90) % 360, preview: null })}
+                      onClick={() => update(selected.id, { rotation: ((selected.rotation ?? selected.applied) + 90) % 360, preview: null })}
                     >
                       <TbRotateClockwise2 aria-hidden="true" /> {s.rotate}
                     </button>
