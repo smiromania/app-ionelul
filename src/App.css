@@ -3392,12 +3392,37 @@ a.tool-card:focus-visible {
 @media (max-width: 768px) {
   .navbar {
     flex-direction: column;
-    gap: 0.75rem;
-    padding: 1rem;
+    gap: 0.3rem;
+    padding: 0.5rem;
   }
 
   .nav-links {
-    gap: 4px;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .nav-links a {
+    padding: 3px 5px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  .lang-menu {
+    margin-left: 2px;
+  }
+
+  .lang-menu summary {
+    padding: 3px 6px;
+  }
+
+  .footer {
+    padding: 0.45rem 0.75rem calc(0.45rem + env(safe-area-inset-bottom, 0px));
+    font-size: 0.75rem;
+    line-height: 1.45;
+  }
+
+  .footer p {
+    margin: 0;
   }
 
   .content {
@@ -5483,6 +5508,12 @@ del.diff-del {
   border: 2px solid var(--bg-color);
   border-radius: 50%;
   background: var(--blue);
+}
+@media (max-width: 768px) {
+  /* The footer bar is shorter on phones. */
+  .a11y-fab {
+    bottom: calc(3.75rem + env(safe-area-inset-bottom, 0px));
+  }
 }
 .a11y-dialog {
   width: min(30rem, calc(100vw - 2rem));
