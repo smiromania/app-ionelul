@@ -415,6 +415,7 @@ export default {
       auto: 'Podle dokumentu',
       a4: 'A4',
       letter: 'US Letter',
+      fitA4: 'Přizpůsobit na A4 (bez ořezu)',
       dpi: 'Rozlišení',
       quality: 'Kvalita',
       download: 'Stáhnout',

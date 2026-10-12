@@ -495,6 +495,7 @@ export default {
       auto: 'Same as document',
       a4: 'A4',
       letter: 'US Letter',
+      fitA4: 'Fit to A4 (no cropping)',
       dpi: 'Resolution',
       quality: 'Quality',
       download: 'Download',

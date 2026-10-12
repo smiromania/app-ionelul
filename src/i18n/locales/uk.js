@@ -412,6 +412,7 @@ export default {
       auto: 'Як у документі',
       a4: 'A4',
       letter: 'US Letter',
+      fitA4: 'Вмістити в A4 (без обрізання)',
       dpi: 'Роздільність',
       quality: 'Якість',
       download: 'Завантажити',

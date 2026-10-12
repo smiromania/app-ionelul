@@ -412,6 +412,7 @@ export default {
       auto: 'Mint a dokumentum',
       a4: 'A4',
       letter: 'US Letter',
+      fitA4: 'Igazítás A4-re (vágás nélkül)',
       dpi: 'Felbontás',
       quality: 'Minőség',
       download: 'Letöltés',

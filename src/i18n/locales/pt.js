@@ -412,6 +412,7 @@ export default {
       auto: 'Igual ao documento',
       a4: 'A4',
       letter: 'Carta (EUA)',
+      fitA4: 'Ajustar a A4 (sem cortar)',
       dpi: 'Resolução',
       quality: 'Qualidade',
       download: 'Baixar',

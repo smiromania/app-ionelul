@@ -409,6 +409,7 @@ export default {
       auto: 'Като документа',
       a4: 'A4',
       letter: 'US Letter',
+      fitA4: 'Вмести в A4 (без изрязване)',
       dpi: 'Резолюция',
       quality: 'Качество',
       download: 'Изтегли',

@@ -493,6 +493,7 @@ export default {
       auto: 'Ca documentul',
       a4: 'A4',
       letter: 'US Letter',
+      fitA4: 'Încadrează în A4 (fără tăiere)',
       dpi: 'Rezoluție',
       quality: 'Calitate',
       download: 'Descarcă',

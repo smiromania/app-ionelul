@@ -1479,6 +1479,15 @@ a.tool-card:focus-visible {
   }
 }
 
+.scan-fit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
 .scan-toolbar {
   display: flex;
   flex-wrap: wrap;
