@@ -19,6 +19,8 @@ const LISTS = {
   education: { fields: ['degree', 'school', 'location', 'start', 'end', 'details'], text: 'details' },
   skills: { fields: ['label', 'items'] },
   languages: { fields: ['language', 'level'] },
+  projects: { fields: ['project', 'tech', 'link', 'details'], text: 'details' },
+  awards: { fields: ['award', 'issuer', 'date', 'details'], text: 'details' },
 };
 const newEntry = (list, id = uid()) => ({ id, ...Object.fromEntries(LISTS[list].fields.map((key) => [key, ''])) });
 const PERSONAL = ['name', 'headline', 'email', 'phone', 'location', 'website', 'linkedin', 'github'];

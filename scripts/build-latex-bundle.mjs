@@ -47,7 +47,7 @@ const FONTS = [
   /\/opentype\/public\/libertine\/Lin(Libertine_(R|RB|RI|RBI)|Biolinum_(R|RB|RI|RBO))\.otf$/,
   /\/opentype\/public\/fontawesome5\//,
   // fontspec loads Latin Modern before \setmainfont; \texttt uses LM Mono.
-  /\/opentype\/public\/lm\/(lmroman10-(regular|bold|italic|bolditalic)|lmmono(lt)?10-(regular|italic|bold))\.otf$/,
+  /\/opentype\/public\/lm\/(lmroman10-(regular|bold|italic|bolditalic)|lmromancaps10-regular|lmmono(lt)?10-(regular|italic|bold))\.otf$/,
   /\/type1\/public\/amsfonts\/(cm|symbols)\//,
 ];
 const FONT_DIR = /\/fonts\/(opentype|truetype|type1)\//;
@@ -90,8 +90,10 @@ const SAMPLE = {
   education: [{ degree: 'BSc', school: 'Uni', location: '', start: '2012', end: '2016', details: '' }],
   skills: [{ label: 'Test', items: 'Playwright' }],
   languages: [{ language: 'Română', level: 'C2' }],
+  projects: [{ project: 'Proiect', tech: 'React', link: 'github.com/a/b', details: 'Una\nDouă' }],
+  awards: [{ award: 'Locul 1', issuer: 'CTF', date: '2025', details: 'Descriere' }],
 };
-const LABELS = { summary: 'Summary', experience: 'Experience', education: 'Education', skills: 'Skills', languages: 'Languages', present: 'present' };
+const LABELS = { summary: 'Summary', experience: 'Experience', education: 'Education', skills: 'Skills', languages: 'Languages', projects: 'Projects', awards: 'Awards', present: 'present' };
 
 function documents() {
   const docs = { probe: PROBE };
