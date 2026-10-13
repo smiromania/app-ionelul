@@ -92,5 +92,21 @@ test.describe('ADHD demo', () => {
       await expect(page.getByTestId('adhd-live-status')).toHaveText('No face', { timeout: 60_000 });
       await expect(page.getByText('Frames / s')).toBeVisible();
     });
+
+    test('stops the camera', async ({ page }) => {
+      // Given a running live analysis
+      await page.goto('/adhd-demo');
+      await page.getByRole('tab', { name: 'Live camera' }).click();
+      await page.getByRole('button', { name: 'Start camera' }).click();
+      await expect(page.getByTestId('adhd-live-status')).toHaveText('No face', { timeout: 60_000 });
+
+      // When the camera is stopped
+      await page.getByRole('button', { name: 'Stop camera' }).click();
+
+      // Then the camera is released and can be started again
+      await expect(page.getByRole('button', { name: 'Start camera' })).toBeVisible();
+      await expect(page.getByTestId('adhd-live-status')).toHaveCount(0);
+      expect(await page.locator('.adhd-camera video').evaluate((video) => video.srcObject)).toBeNull();
+    });
   });
 });
