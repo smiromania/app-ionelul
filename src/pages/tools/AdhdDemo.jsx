@@ -380,8 +380,6 @@ function CameraMode({ s }) {
     };
   }, [on, s]);
 
-  const statusLabel = live ? s.live.status[live.status] : s.live.status.off;
-
   return (
     <div className="bgr-workspace">
       <div className="pdf-main">
@@ -389,8 +387,8 @@ function CameraMode({ s }) {
           <video ref={videoRef} playsInline muted aria-label={s.camera.preview} />
           <canvas ref={overlayRef} aria-hidden="true" />
           {on && (
-            <span className={`adhd-badge adhd-badge--${live?.status ?? 'starting'}`} role="status">
-              {statusLabel}
+            <span className={`adhd-badge adhd-badge--${live?.status ?? 'starting'}`} role="status" data-testid="adhd-live-status">
+              {s.live.status[live?.status ?? 'starting']}
             </span>
           )}
           {!on && <p className="adhd-camera__hint">{s.camera.hint}</p>}

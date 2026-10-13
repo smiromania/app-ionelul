@@ -2740,7 +2740,7 @@ export default {
     },
     live: {
       heading: 'Analiză live',
-      status: { off: 'Oprit', starting: 'Se inițializează...', noFace: 'Fața nu e găsită', attentive: 'Atent', inattentive: 'Neatent' },
+      status: { starting: 'Se inițializează...', noFace: 'Fața nu e găsită', attentive: 'Atent', inattentive: 'Neatent' },
       score: 'Scor netezit',
       inattentive: 'Neatent, ultimele 30 s',
       peak: 'Maxim, ultimele 30 s',

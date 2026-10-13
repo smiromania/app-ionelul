@@ -2742,7 +2742,7 @@ export default {
     },
     live: {
       heading: 'Live analysis',
-      status: { off: 'Off', starting: 'Warming up...', noFace: 'No face', attentive: 'Attentive', inattentive: 'Inattentive' },
+      status: { starting: 'Warming up...', noFace: 'No face', attentive: 'Attentive', inattentive: 'Inattentive' },
       score: 'Smoothed score',
       inattentive: 'Inattentive, last 30 s',
       peak: 'Peak, last 30 s',
