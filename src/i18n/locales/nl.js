@@ -2412,6 +2412,8 @@ export default {
       gif: 'Een geanimeerde GIF uit afbeeldingen.',
       videoConvert: 'Zet elke video om naar MP4, MKV, MOV, WebM, TS of AVI, wissel van codec (H.265 naar H.264, AV1, VP9…) of kopieer de sporen, of sla het geluid op. Vereist ffmpeg.',
       videoToGif: 'Een geanimeerde GIF uit een videofragment. Vereist ffmpeg.',
+      imageUpscale: 'Vergroot afbeeldingen 2× of 4× met AI (Real-ESRGAN).',
+      videoUpscale: 'Vergroot een videofragment 2× of 4× met AI, beeld voor beeld, met geluid. Vereist ffmpeg.',
       qr: 'QR-codes voor links, wifi, contacten en afspraken, als SVG of PNG.',
       barcode: 'EAN, Code 128, Data Matrix en andere barcodes, op drukformaat.',
       codeRead: 'Alle QR-codes en barcodes in een afbeelding lezen.',
@@ -2455,7 +2457,7 @@ export default {
       },
       {
         q: 'Wat is nog niet beschikbaar?',
-        a: 'De tools die een browsercanvas, een microfoon of grote AI-modellen nodig hebben: PDF comprimeren en zwartlakken, OCR van gescande PDF’s, achtergrond verwijderen, vergroten, gezichten vervagen, spraak en opnemen. Gebruik ze hier op de site.',
+        a: 'De tools die een browsercanvas, een microfoon of grote AI-modellen nodig hebben: PDF comprimeren en zwartlakken, OCR van gescande PDF’s, achtergrond verwijderen, gezichten vervagen, spraak en opnemen. Gebruik ze hier op de site.',
       },
     ],
   },

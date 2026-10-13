@@ -2412,6 +2412,8 @@ export default {
       gif: 'Un GIF animado a partir de imágenes.',
       videoConvert: 'Convierte cualquier vídeo a MP4, MKV, MOV, WebM, TS o AVI, cambia el códec (H.265 a H.264, AV1, VP9…) o copia las pistas, o extrae el sonido. Requiere ffmpeg.',
       videoToGif: 'Un GIF animado a partir de un fragmento de vídeo. Requiere ffmpeg.',
+      imageUpscale: 'Amplía imágenes 2× o 4× con IA (Real-ESRGAN).',
+      videoUpscale: 'Amplía un fragmento de vídeo 2× o 4× con IA, fotograma a fotograma, con sonido. Requiere ffmpeg.',
       qr: 'Códigos QR para enlaces, Wi-Fi, contactos y eventos, en SVG o PNG.',
       barcode: 'EAN, Code 128, Data Matrix y otros códigos de barras, a tamaño de impresión.',
       codeRead: 'Lee todos los códigos QR y de barras de una imagen.',
@@ -2455,7 +2457,7 @@ export default {
       },
       {
         q: '¿Qué no está disponible todavía?',
-        a: 'Las herramientas que necesitan el canvas del navegador, el micrófono o modelos de IA grandes: compresión y censura de PDF, OCR de PDF escaneados, quitar fondos, ampliar imágenes, difuminar caras, voz y grabación. Úsalas aquí en la web.',
+        a: 'Las herramientas que necesitan el canvas del navegador, el micrófono o modelos de IA grandes: compresión y censura de PDF, OCR de PDF escaneados, quitar fondos, difuminar caras, voz y grabación. Úsalas aquí en la web.',
       },
     ],
   },

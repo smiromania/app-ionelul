@@ -2412,6 +2412,8 @@ export default {
       gif: 'Görsellerden hareketli GIF.',
       videoConvert: 'Her videoyu MP4, MKV, MOV, WebM, TS veya AVI’ye dönüştürme, kodek değiştirme (H.265’ten H.264’e, AV1, VP9…) ya da izleri kopyalama veya sesi çıkarma. ffmpeg gerekir.',
       videoToGif: 'Bir video kesitinden hareketli GIF. ffmpeg gerekir.',
+      imageUpscale: 'Görselleri yapay zekâ ile 2× veya 4× büyütme (Real-ESRGAN).',
+      videoUpscale: 'Bir video kesitini yapay zekâ ile kare kare 2× veya 4× büyütme, sesiyle. ffmpeg gerekir.',
       qr: 'Bağlantı, Wi-Fi, kişi ve etkinlikler için QR kod, SVG veya PNG olarak.',
       barcode: 'EAN, Code 128, Data Matrix ve diğer barkodlar, baskı boyutunda.',
       codeRead: 'Bir görseldeki tüm QR kodları ve barkodları okuma.',
@@ -2455,7 +2457,7 @@ export default {
       },
       {
         q: 'Henüz neler yok?',
-        a: 'Tarayıcı canvas’ı, mikrofon veya büyük yapay zekâ modelleri gerektiren araçlar: PDF sıkıştırma ve karartma, taranmış PDF’lerde OCR, arka plan silme, büyütme, yüz bulanıklaştırma, konuşma ve kayıt. Bunları burada, sitede kullanın.',
+        a: 'Tarayıcı canvas’ı, mikrofon veya büyük yapay zekâ modelleri gerektiren araçlar: PDF sıkıştırma ve karartma, taranmış PDF’lerde OCR, arka plan silme, yüz bulanıklaştırma, konuşma ve kayıt. Bunları burada, sitede kullanın.',
       },
     ],
   },

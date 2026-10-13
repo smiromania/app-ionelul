@@ -3931,6 +3931,8 @@ export default {
       gif: 'GIF animat din imagini.',
       videoConvert: 'Convertește orice video în MP4, MKV, MOV, WebM, TS sau AVI, schimbă codecul (H.265 în H.264, AV1, VP9…) sau copiază fluxurile, ori extrage sunetul. Necesită ffmpeg.',
       videoToGif: 'GIF animat dintr-un fragment video. Necesită ffmpeg.',
+      imageUpscale: 'Mărește imaginile de 2 sau 4 ori cu AI (Real-ESRGAN).',
+      videoUpscale: 'Mărește un fragment video de 2 sau 4 ori cu AI, cadru cu cadru, cu sunet. Necesită ffmpeg.',
       qr: 'Coduri QR pentru linkuri, Wi-Fi, contacte și evenimente, ca SVG sau PNG.',
       barcode: 'EAN, Code 128, Data Matrix și alte coduri de bare, la mărimea de tipar.',
       codeRead: 'Citește toate codurile QR și de bare dintr-o imagine.',
@@ -3974,7 +3976,7 @@ export default {
       },
       {
         q: 'Ce nu este disponibil încă?',
-        a: 'Uneltele care au nevoie de canvas-ul browserului, de microfon sau de modele AI mari: compresia și înnegrirea PDF, OCR pe PDF-uri scanate, eliminarea fundalului, mărirea imaginilor, blurarea fețelor, vorbire și înregistrare. Folosește-le aici, pe site.',
+        a: 'Uneltele care au nevoie de canvas-ul browserului, de microfon sau de modele AI mari: compresia și înnegrirea PDF, OCR pe PDF-uri scanate, eliminarea fundalului, blurarea fețelor, vorbire și înregistrare. Folosește-le aici, pe site.',
       },
     ],
   },
