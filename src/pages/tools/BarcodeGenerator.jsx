@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { TbAlertTriangle, TbCircleCheck, TbClipboardCopy, TbDownload, TbFileTypePdf, TbFileZip } from 'react-icons/tb';
+import PreviewDock from '../../components/tool/PreviewDock';
 import RangeField from '../../components/tool/RangeField';
 import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
@@ -444,9 +445,9 @@ export default function BarcodeGenerator() {
 
         <aside className="qr-side" aria-label={s.preview.heading}>
           <div className="panel-group qr-preview-card">
-            <div className={`qr-preview bc-preview${design.transparent ? ' qr-preview--checker' : ''}`}>
+            <PreviewDock className={`qr-preview bc-preview${design.transparent ? ' qr-preview--checker' : ''}`}>
               {previewSrc && <img src={previewSrc} alt={first.slice(0, 120)} />}
-            </div>
+            </PreviewDock>
             {rendered?.svg && (
               <>
                 <p className={`qr-scan qr-scan--${scan}`} role="status" aria-live="polite">

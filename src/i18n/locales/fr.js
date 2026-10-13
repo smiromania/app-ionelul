@@ -247,6 +247,10 @@ export default {
     credits: 'Réalisé avec des logiciels open source :',
     howHeading: 'Comment ça marche',
     faqHeading: 'FAQ',
+    previewDock: {
+      show: 'Revenir à l’aperçu',
+      hide: 'Masquer l’aperçu',
+    },
     drop: {
       title: 'Déposez une image ici',
       titleMultiple: 'Déposez des images ici',

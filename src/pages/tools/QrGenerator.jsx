@@ -19,6 +19,7 @@ import {
   TbTrash,
   TbWifi,
 } from 'react-icons/tb';
+import PreviewDock from '../../components/tool/PreviewDock';
 import RangeField from '../../components/tool/RangeField';
 import ToolHeader from '../../components/tool/ToolHeader';
 import RelatedTools from '../../components/RelatedTools';
@@ -657,9 +658,9 @@ export default function QrGenerator() {
 
         <aside className="qr-side" aria-label={q.preview.heading}>
           <div className="panel-group qr-preview-card">
-            <div className={`qr-preview${design.transparent ? ' qr-preview--checker' : ''}${empty ? ' qr-preview--sample' : ''}`}>
+            <PreviewDock className={`qr-preview${design.transparent ? ' qr-preview--checker' : ''}${empty ? ' qr-preview--sample' : ''}`}>
               {previewSrc && <img src={previewSrc} alt={empty ? '' : payload.slice(0, 120)} />}
-            </div>
+            </PreviewDock>
             {empty ? (
               <p className="field-hint">{q.preview.placeholder}</p>
             ) : (

@@ -239,6 +239,10 @@ export default {
     credits: 'Nyílt forráskódú szoftverekkel készült:',
     howHeading: 'Hogyan működik',
     faqHeading: 'GYIK',
+    previewDock: {
+      show: 'Vissza az előnézethez',
+      hide: 'Előnézet elrejtése',
+    },
     drop: {
       title: 'Húzz ide egy képet',
       titleMultiple: 'Húzz ide képeket',

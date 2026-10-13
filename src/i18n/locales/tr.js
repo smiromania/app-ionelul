@@ -242,6 +242,10 @@ export default {
     credits: 'Açık kaynak yazılımlarla geliştirildi:',
     howHeading: 'Nasıl çalışır?',
     faqHeading: 'Sık sorulan sorular',
+    previewDock: {
+      show: 'Önizlemeye dön',
+      hide: 'Önizlemeyi gizle',
+    },
     drop: {
       title: 'Resmi buraya bırakın',
       titleMultiple: 'Resimleri buraya bırakın',

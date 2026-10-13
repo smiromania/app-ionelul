@@ -236,6 +236,10 @@ export default {
     credits: 'Създадено със софтуер с отворен код:',
     howHeading: 'Как работи',
     faqHeading: 'Често задавани въпроси',
+    previewDock: {
+      show: 'Обратно към визуализацията',
+      hide: 'Скрий визуализацията',
+    },
     drop: {
       title: 'Пусни снимка тук',
       titleMultiple: 'Пусни снимки тук',

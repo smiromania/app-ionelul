@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { TbArrowDown, TbArrowUp, TbDownload, TbPhotoPlus, TbTrash, TbX } from 'react-icons/tb';
 import FileDrop from '../../components/tool/FileDrop';
 import HexColorField from '../../components/tool/HexColorField';
+import PreviewDock from '../../components/tool/PreviewDock';
 import RangeField from '../../components/tool/RangeField';
 import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
@@ -145,7 +146,9 @@ export default function CollageMaker() {
       ) : (
         <div className="bgr-workspace">
           <div className="pdf-main">
-            <canvas ref={canvasRef} className="pe-canvas" aria-label={s.previewLabel} />
+            <PreviewDock>
+              <canvas ref={canvasRef} className="pe-canvas" aria-label={s.previewLabel} />
+            </PreviewDock>
             <ul className="collage-list">
               {images.map((image, i) => (
                 <li key={image.id} className="collage-list__item">

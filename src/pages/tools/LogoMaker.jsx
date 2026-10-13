@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { TbDownload } from 'react-icons/tb';
 import HexColorField from '../../components/tool/HexColorField';
+import PreviewDock from '../../components/tool/PreviewDock';
 import RangeField from '../../components/tool/RangeField';
 import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
@@ -48,9 +49,9 @@ export default function LogoMaker() {
 
       <div className="bgr-workspace">
         <div className="pdf-main">
-          <div className={`logo-stage${transparent ? ' logo-stage--checks' : ''}`} style={transparent ? undefined : { background }}>
+          <PreviewDock className={`logo-stage${transparent ? ' logo-stage--checks' : ''}`} style={transparent ? undefined : { background }}>
             <img src={src} alt={s.previewLabel} />
-          </div>
+          </PreviewDock>
           <div className="tool-actions">
             <button type="button" className="contact-btn" onClick={downloadPng} disabled={busy}>
               <TbDownload aria-hidden="true" /> {s.downloadPng}

@@ -10,6 +10,7 @@ import {
   TbRotateClockwise,
 } from 'react-icons/tb';
 import FileDrop from '../../components/tool/FileDrop';
+import PreviewDock from '../../components/tool/PreviewDock';
 import RangeField from '../../components/tool/RangeField';
 import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
@@ -201,7 +202,9 @@ export default function PhotoEditor() {
                 </div>
               </>
             ) : (
-              <canvas ref={canvasRef} className="pe-canvas" aria-label={s.previewLabel} />
+              <PreviewDock>
+                <canvas ref={canvasRef} className="pe-canvas" aria-label={s.previewLabel} />
+              </PreviewDock>
             )}
           </div>
 
