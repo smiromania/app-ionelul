@@ -3097,6 +3097,7 @@ export default {
       officeToPdf: 'Office olmadan Word, Excel ve PowerPoint’ten PDF’e.',
       anonymize: 'Word ve metin dosyalarındaki adları, kimlik numaralarını, adresleri, telefonları ve IBAN’ları bir yapay zekâ okumadan önce gizler.',
       deadline: 'Yasal bir sürenin son günü: Romanya usul hukuku, Medeni Kanun veya AB kuralları, resmî tatiller dahil.',
+      letter: 'GDPR talepleri, ödeme ihtarı veya vekaletname, 14 dilde, PDF, Word ya da metin olarak.',
       efactura: 'e-Factura’yı (XML veya SPV zip) okuma, toplamları kontrol etme ve PDF olarak kaydetme.',
       cv: 'LaTeX ile dizilmiş özgeçmiş (Klasik, Modern veya Akademik), bilgilerinizden ya da kendi .tex dosyanızdan, PDF olarak.',
       metadata: 'Fotoğraflardaki GPS, kamera ve diğer meta verileri görme ve silme.',

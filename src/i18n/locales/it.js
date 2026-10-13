@@ -3106,6 +3106,7 @@ export default {
       officeToPdf: 'Word, Excel e PowerPoint in PDF, senza Office.',
       anonymize: 'Nasconde nomi, numeri di documento, indirizzi, telefoni e IBAN nei file Word e di testo, prima che li legga un’IA.',
       deadline: 'L’ultimo giorno di un termine: procedura rumena, Codice civile o regole UE, festività comprese.',
+      letter: 'Richieste GDPR, diffida di pagamento o procura, in 14 lingue, come PDF, Word o testo.',
       efactura: 'Leggere una e-Factura (XML o zip SPV), controllarne i totali e salvarla in PDF.',
       cv: 'Un CV composto con LaTeX (Classico, Moderno o Accademico) dai tuoi dati o dal tuo .tex, in PDF.',
       metadata: 'Vedi e rimuovi GPS, fotocamera e altri metadati delle foto.',

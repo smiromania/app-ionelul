@@ -1,6 +1,6 @@
 {
   "name": "app-ionelul-mcp",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Local MCP server with the app.ionelul.com tools: PDF, Office to PDF, e-Factura, invoices, LaTeX CV, OCR, QR codes and barcodes, image conversion, AI image and video upscaling, video conversion and GIFs, and text utilities. Files never leave your machine.",
   "type": "module",
   "bin": {

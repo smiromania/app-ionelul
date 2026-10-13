@@ -3102,6 +3102,7 @@ export default {
       officeToPdf: 'Word, Excel a PowerPoint do PDF, bez Office.',
       anonymize: 'Skryje jména, rodná čísla, adresy, telefony a IBAN v souborech Word a textových souborech dřív, než je přečte AI.',
       deadline: 'Poslední den lhůty: rumunský procesní řád, občanský zákoník nebo pravidla EU, včetně svátků.',
+      letter: 'Žádosti podle GDPR, výzva k zaplacení nebo plná moc, ve 14 jazycích, jako PDF, Word nebo text.',
       efactura: 'Načtení e-Factury (XML nebo zip z SPV), kontrola součtů a uložení do PDF.',
       cv: 'Životopis sázený v LaTeXu (Klasická, Moderní nebo Akademická) z vašich údajů nebo vlastního .tex, jako PDF.',
       metadata: 'Zobrazení a odstranění GPS, fotoaparátu a dalších metadat fotek.',

@@ -3099,6 +3099,7 @@ export default {
       officeToPdf: 'Word, Excel és PowerPoint PDF-be, Office nélkül.',
       anonymize: 'Elrejti a neveket, azonosítókat, címeket, telefonszámokat és IBAN-okat Word- és szövegfájlokban, mielőtt egy MI elolvasná őket.',
       deadline: 'Egy határidő utolsó napja: román eljárásjog, Polgári Törvénykönyv vagy uniós szabályok, ünnepnapokkal.',
+      letter: 'GDPR-kérelmek, fizetési felszólítás vagy meghatalmazás, 14 nyelven, PDF, Word vagy szöveg formában.',
       efactura: 'e-Factura (XML vagy SPV-zip) olvasása, végösszegek ellenőrzése és mentés PDF-be.',
       cv: 'LaTeX-szel szedett önéletrajz (Klasszikus, Modern vagy Akadémiai) az adataidból vagy saját .tex-ből, PDF-ben.',
       metadata: 'A GPS, a fényképező és más fotó-metaadatok megtekintése és törlése.',

@@ -4762,6 +4762,7 @@ export default {
       officeToPdf: 'Word, Excel și PowerPoint în PDF, fără Office.',
       anonymize: 'Ascunde nume, CNP-uri, adrese, telefoane și IBAN-uri din fișiere Word și text, înainte să le citească un AI.',
       deadline: 'Ultima zi a unui termen legal: CPC, CPP, Codul civil sau regulile UE, cu sărbătorile legale.',
+      letter: 'Cereri GDPR, notificare de punere în întârziere sau împuternicire, în 14 limbi, ca PDF, Word sau text.',
       efactura: 'Citește o e-Factură (XML sau zip din SPV), verifică totalurile și o salvează ca PDF.',
       cv: 'Un CV tipărit cu LaTeX (Clasic, Modern sau Academic) din datele tale sau din propriul .tex, ca PDF.',
       metadata: 'Vezi și elimină GPS-ul, camera și alte metadate din poze.',

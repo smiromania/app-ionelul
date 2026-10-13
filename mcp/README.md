@@ -40,6 +40,7 @@ Requires Node.js 20 or newer.
 | `office_to_pdf` | `.docx`, `.xlsx`, `.pptx`, `.odp` to PDF without Office |
 | `document_anonymize` | Hide names, addresses, national ID numbers (CNP, PESEL, SSN…), phones, e-mails, IBANs in `.docx` or text; returns only counts, never the originals |
 | `legal_deadline` | Last day of a legal term: Romanian procedure codes, Civil Code, EU Regulation 1182/71 or plain days, with public holidays of 17 countries, explained step by step |
+| `legal_letter` | GDPR requests (access, rectification, erasure, objection, portability, withdrawal of consent), a formal notice to pay or a power of attorney, in 14 languages, as PDF, `.docx` or text |
 | `images_to_pdf` | Images to one PDF, A4/Letter or page per image size |
 | `efactura_read` | Read a Romanian e-Factura (XML or ANAF SPV `.zip`) and check its totals |
 | `efactura_to_pdf` | Readable A4 PDF of each invoice |

@@ -3100,6 +3100,7 @@ export default {
       officeToPdf: 'Word, Excel i PowerPoint do PDF, bez Office.',
       anonymize: 'Ukrywa imiona i nazwiska, numery PESEL i dokumentów, adresy, telefony i IBAN-y w plikach Word i tekstowych, zanim przeczyta je AI.',
       deadline: 'Ostatni dzień terminu: rumuńska procedura, kodeks cywilny lub przepisy UE, z dniami świątecznymi.',
+      letter: 'Wnioski RODO, wezwanie do zapłaty lub pełnomocnictwo, w 14 językach, jako PDF, Word lub tekst.',
       efactura: 'Odczyt e-Faktury (XML lub zip z SPV), sprawdzenie sum i zapis jako PDF.',
       cv: 'CV złożone w LaTeX (Klasyczny, Nowoczesny lub Akademicki) z Twoich danych lub z własnego .tex, jako PDF.',
       metadata: 'Zobacz i usuń GPS, aparat i inne metadane zdjęć.',
