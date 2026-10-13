@@ -25,6 +25,7 @@ export default function PreviewDock({ children, ...props }) {
   const { t } = useI18n();
   const ref = useRef(null);
   const miniRef = useRef(null);
+  const dockRef = useRef(null);
   const [past, setPast] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const [empty, setEmpty] = useState(true);
@@ -56,6 +57,9 @@ export default function PreviewDock({ children, ...props }) {
   useEffect(() => {
     if (!shown) return undefined;
     const draw = () => {
+      // Just under the sticky navbar, whose height changes when it wraps.
+      const nav = document.querySelector('.navbar');
+      if (dockRef.current) dockRef.current.style.top = `${(nav?.getBoundingClientRect().bottom ?? 0) + 12}px`;
       const mini = miniRef.current;
       const src = source(ref.current);
       setEmpty(!src);
@@ -90,7 +94,7 @@ export default function PreviewDock({ children, ...props }) {
         {children}
       </div>
       {shown && (
-        <div className="preview-dock" hidden={empty} data-testid="preview-dock">
+        <div ref={dockRef} className="preview-dock" hidden={empty} data-testid="preview-dock">
           <button type="button" className="preview-dock__show" onClick={back}>
             <canvas ref={miniRef} aria-hidden="true" />
             <span className="visually-hidden">{t.tool.previewDock.show}</span>

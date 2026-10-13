@@ -18,8 +18,13 @@ test.describe('Preview dock', () => {
       await page.getByText('Quiet zone', { exact: true }).scrollIntoViewIfNeeded();
       await expect(preview).not.toBeInViewport();
 
-      // Then a small copy of the code stays in the corner
+      // Then a small copy of the code stays in the top-right corner, just under the navbar
       await expect(dock).toBeVisible();
+      const nav = await page.getByRole('navigation').first().boundingBox();
+      const box = await dock.boundingBox();
+      expect(box.y).toBeGreaterThanOrEqual(nav.y + nav.height);
+      expect(box.y).toBeLessThan(nav.y + nav.height + 24);
+      expect(412 - (box.x + box.width)).toBeLessThan(24);
       expect(await dock.locator('canvas').evaluate((canvas) => canvas.width > 0 && canvas.height > 0)).toBe(true);
 
       // When the copy is tapped

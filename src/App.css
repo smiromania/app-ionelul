@@ -6106,9 +6106,9 @@ html.a11y-focus :focus-visible {
 .preview-dock {
   position: fixed;
   right: 1rem;
-  /* Same height as the accessibility button, on the other side. */
-  bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
-  z-index: 150;
+  /* Under the navbar; the exact top is set from its height. */
+  top: 5rem;
+  z-index: 90;
 }
 
 .preview-dock[hidden] {
@@ -6132,8 +6132,8 @@ html.a11y-focus :focus-visible {
 
 .preview-dock__hide {
   position: absolute;
-  top: -10px;
-  right: -10px;
+  bottom: -10px;
+  left: -10px;
   display: grid;
   place-items: center;
   width: 26px;
