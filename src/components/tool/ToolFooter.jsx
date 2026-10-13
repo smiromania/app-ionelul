@@ -146,6 +146,14 @@ const CREDITS = {
   whisper: [
     { name: 'Whisper', url: 'https://github.com/openai/whisper', license: 'MIT' },
     { name: 'Transformers.js', url: 'https://github.com/huggingface/transformers.js', license: 'Apache-2.0' },
+    { name: 'OPUS-MT (Helsinki-NLP)', url: 'https://github.com/Helsinki-NLP/Opus-MT', license: 'CC-BY-4.0' },
+    { name: 'M2M100', url: 'https://huggingface.co/facebook/m2m100_418M', license: 'MIT' },
+    { name: 'RNNoise', url: 'https://github.com/xiph/rnnoise', license: 'BSD-3-Clause' },
+    { name: 'rnnoise-wasm', url: 'https://github.com/shiguredo/rnnoise-wasm', license: 'Apache-2.0' },
+  ],
+  rnnoise: [
+    { name: 'RNNoise', url: 'https://github.com/xiph/rnnoise', license: 'BSD-3-Clause' },
+    { name: 'rnnoise-wasm', url: 'https://github.com/shiguredo/rnnoise-wasm', license: 'Apache-2.0' },
   ],
   tesseract: [
     { name: 'Tesseract.js', url: 'https://github.com/naptha/tesseract.js', license: 'Apache-2.0' },

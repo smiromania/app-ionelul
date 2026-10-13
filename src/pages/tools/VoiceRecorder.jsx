@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { TbDownload, TbMicrophone, TbPlayerPause, TbPlayerPlay, TbPlayerStopFilled, TbRefresh } from 'react-icons/tb';
+import { TbDownload, TbLoader2, TbMicrophone, TbPlayerPause, TbPlayerPlay, TbPlayerStopFilled, TbRefresh, TbWaveSine } from 'react-icons/tb';
 import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
 import { tools } from '../../data/tools';
@@ -52,11 +52,31 @@ export default function VoiceRecorder() {
   const [options, setOptions] = useState({ echoCancellation: true, noiseSuppression: true, autoGainControl: true });
   const [converting, setConverting] = useState(false);
   const [convertError, setConvertError] = useState(false);
+  const [clean, setClean] = useState(null); // { blob, url, of } of the recording with the noise removed
+  const [cleaning, setCleaning] = useState(false);
 
   const getStream = useCallback(async () => ({ stream: await navigator.mediaDevices.getUserMedia({ audio: options }) }), [options]);
   const rec = useRecorder({ getStream, mimes: MIMES });
   const supported = typeof window === 'undefined' || (Boolean(navigator.mediaDevices?.getUserMedia) && typeof MediaRecorder !== 'undefined');
   const recording = rec.state === 'recording' || rec.state === 'paused';
+
+  useEffect(() => () => clean && URL.revokeObjectURL(clean.url), [clean]);
+
+  async function removeNoise() {
+    setCleaning(true);
+    setConvertError(false);
+    try {
+      const { decodeToMono, denoise, monoWav } = await import('../../tools/denoise/denoise');
+      const { samples, rate } = await decodeToMono(rec.result.blob);
+      const blob = monoWav(await denoise(samples, rate), rate);
+      setClean({ blob, url: URL.createObjectURL(blob), of: rec.result.url });
+    } catch (error) {
+      console.error(error);
+      setConvertError(true);
+    } finally {
+      setCleaning(false);
+    }
+  }
 
   async function downloadWav() {
     setConverting(true);
@@ -149,6 +169,21 @@ export default function VoiceRecorder() {
                 <TbDownload aria-hidden="true" /> {converting ? s.converting : s.downloadWav}
               </button>
             </div>
+            <div className="vr-clean">
+              <button type="button" className="social-btn" onClick={removeNoise} disabled={cleaning || clean?.of === rec.result.url}>
+                {cleaning ? <TbLoader2 className="spin" aria-hidden="true" /> : <TbWaveSine aria-hidden="true" />} {cleaning ? s.cleaning : s.removeNoise}
+              </button>
+              <small className="field-hint">{s.removeNoiseHint}</small>
+              {clean?.of === rec.result.url && (
+                <>
+                  <span className="field-label">{s.cleaned}</span>
+                  <audio controls src={clean.url} className="vr-audio" />
+                  <button type="button" className="contact-btn" onClick={() => saveBlob(clean.blob, 'recording-clean.wav')}>
+                    <TbDownload aria-hidden="true" /> {s.downloadClean}
+                  </button>
+                </>
+              )}
+            </div>
             {convertError && (
               <p className="form-status form-status--error" role="alert">
                 {s.errors.convert}
@@ -159,7 +194,7 @@ export default function VoiceRecorder() {
         <p className="field-hint">{s.privacy}</p>
       </div>
 
-      <ToolFooter tool={TOOL} how={s.how} faq={s.faq} />
+      <ToolFooter tool={TOOL} credits="rnnoise" how={s.how} faq={s.faq} />
     </section>
   );
 }

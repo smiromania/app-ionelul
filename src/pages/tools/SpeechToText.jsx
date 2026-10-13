@@ -35,7 +35,7 @@ export default function SpeechToText() {
   const [error, setError] = useState(null);
   const [recording, setRecording] = useState(null); // { started }
   const [now, setNow] = useState(0);
-  const [options, setOptions] = useState({ model: 'base', language: '', task: 'transcribe' });
+  const [options, setOptions] = useState({ model: 'base', language: '', task: 'transcribe', denoise: false });
   const [status, setStatus] = useState({ stage: 'idle' });
   const [partial, setPartial] = useState('');
   const [result, setResult] = useState(null); // { chunks, text }
@@ -143,7 +143,14 @@ export default function SpeechToText() {
           onPartial: setPartial,
         });
       }
-      const output = await transcriberRef.current.transcribe(options.model, audio.samples.slice(), {
+      let samples = audio.samples.slice();
+      if (options.denoise) {
+        setStatus({ stage: 'denoise' });
+        const { denoise } = await import('../../tools/denoise/denoise');
+        samples = await denoise(samples, 16000);
+        setStatus({ stage: 'download', loaded: 0, total: 0 });
+      }
+      const output = await transcriberRef.current.transcribe(options.model, samples, {
         language: options.language || null,
         task: options.task,
       });
@@ -202,7 +209,7 @@ export default function SpeechToText() {
     setTimeout(() => setNotice(null), 2000);
   };
 
-  const busy = status.stage === 'download' || status.stage === 'running';
+  const busy = status.stage === 'download' || status.stage === 'running' || status.stage === 'denoise';
   const subBusy = subStatus && subStatus.stage !== 'error';
   const detectedSource = result ? (TRANSLATE_LANGUAGES.includes(result.language) ? result.language : detectLanguage(text)) : null;
   const subFrom = subSource || detectedSource;
@@ -448,18 +455,25 @@ export default function SpeechToText() {
               />
               {s.translate}
             </label>
+            <label className="check-field">
+              <input type="checkbox" checked={options.denoise} disabled={busy} onChange={(e) => setOptions((o) => ({ ...o, denoise: e.target.checked }))} />
+              {s.denoise}
+            </label>
+            <small className="field-hint">{s.denoiseHint}</small>
 
             {busy ? (
               <div className="up-progress" role="status">
                 <div className="wc-bar">
                   <span
                     style={{
-                      width: `${status.stage === 'download' ? (status.total ? (status.loaded / status.total) * 100 : 2) : (status.done / status.total) * 100}%`,
+                      width: `${status.stage === 'denoise' ? 2 : status.stage === 'download' ? (status.total ? (status.loaded / status.total) * 100 : 2) : (status.done / status.total) * 100}%`,
                     }}
                   />
                 </div>
                 <p className="field-hint">
-                  {status.stage === 'download'
+                  {status.stage === 'denoise'
+                    ? s.denoising
+                    : status.stage === 'download'
                     ? s.downloading.replace('{mb}', Math.round((status.total || 0) / 1e6) || SPEECH_MODELS[options.model].mb)
                     : status.total > 1
                       ? s.running.replace('{done}', status.done).replace('{total}', status.total).replace('{eta}', formatTime(status.eta, s.time))
