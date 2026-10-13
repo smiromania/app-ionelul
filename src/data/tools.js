@@ -35,7 +35,7 @@ export const tools = [
   { id: 'logo-maker', category: 'image', path: '/logo-maker', version: '1.0.0', copy: 'logoMaker' },
   { id: 'collage-maker', category: 'image', path: '/collage-maker', version: '1.0.1', copy: 'collage', wide: true },
   { id: 'gif-maker', category: 'image', path: '/gif-maker', version: '1.0.0', copy: 'gifMaker' },
-  { id: 'image-upscaler', category: 'image', path: '/image-upscaler', version: '1.0.0', copy: 'upscaler' },
+  { id: 'image-upscaler', category: 'image', path: '/image-upscaler', version: '1.0.1', copy: 'upscaler', wide: true },
   { id: 'ocr', category: 'document', path: '/ocr', version: '1.1.2', copy: 'ocrTool', wide: true },
   { id: 'e-factura', category: 'document', path: '/e-factura', version: '1.0.1', copy: 'efactura', wide: true },
   { id: 'invoice-maker', category: 'document', path: '/invoice-maker', version: '1.0.1', copy: 'invoiceMaker', wide: true },
