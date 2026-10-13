@@ -56,6 +56,7 @@ Requires Node.js 20 or newer.
 | `image_strip_metadata` | Lossless removal of EXIF, GPS, XMP and IPTC from JPEG, PNG, WebP |
 | `favicon_create` | `favicon.ico`, PNG icons, `site.webmanifest` and the `<link>` tags |
 | `gif_create` | Animated GIF from images |
+| `image_upscale` | Enlarge 2× or 4× with Real-ESRGAN AI, transparency kept |
 | `qr_create` | QR code (SVG with styles, or PNG) for text, links, Wi-Fi, contacts, events and more |
 | `barcode_create` | EAN, UPC, ISBN, Code 128/39/93, ITF-14, GS1-128, Codabar, Data Matrix, PDF417, Aztec as SVG (mm) or PNG (DPI) |
 | `code_read` | Decode every QR code and barcode in an image and explain its content |
@@ -66,6 +67,7 @@ Requires Node.js 20 or newer.
 | --- | --- |
 | `video_convert` | Any video ffmpeg reads (AVI, WMV, FLV, H.266/VVC with ffmpeg 7+…) to MP4, MOV, MKV, WebM, MPEG-TS or AVI with H.264, H.265, AV1, VP9 or VP8, or the streams copied as they are (MKV to MP4 in seconds); the sound to MP3, M4A, OGG, WAV; compress, shrink, trim, mute |
 | `video_to_gif` | Animated GIF from a clip of up to 60 s, with a palette made for that clip |
+| `video_upscale` | Enlarge a clip of up to 60 s 2× or 4× with Real-ESRGAN AI, frame by frame, up to 4K; sound kept, OpenCV `mp4v` read too |
 
 ### Text and utilities
 
@@ -90,8 +92,10 @@ Outputs never replace an existing file unless the call passes `overwrite: true`.
 
 `cv_to_pdf` needs a LaTeX engine: the first call downloads it (~21 MB) from app.ionelul.com, checks it against the sha256 in the server, and caches it in `~/.cache/app-ionelul-mcp/latex`. Only the engine is downloaded; your CV stays on your machine. Set `IONELUL_LATEX_ASSETS` to a folder or URL to load it from somewhere else.
 
-`video_convert` and `video_to_gif` use the `ffmpeg` installed on your machine (`brew install ffmpeg`, `sudo apt install ffmpeg` or `winget install ffmpeg`); set `FFMPEG_PATH` to use another binary. Nothing is bundled or downloaded for them.
+`video_convert`, `video_to_gif` and `video_upscale` use the `ffmpeg` installed on your machine (`brew install ffmpeg`, `sudo apt install ffmpeg` or `winget install ffmpeg`); set `FFMPEG_PATH` to use another binary. ffmpeg itself is not bundled or downloaded.
+
+`image_upscale` and `video_upscale` run Real-ESRGAN on ONNX Runtime. To keep the server small, ONNX Runtime (about 113 MB) is not part of the package: the first upscale installs it with npm into `~/.cache/app-ionelul-mcp`, and the model (2.5 or 4.9 MB) is downloaded from app.ionelul.com, checked against its sha256 and cached there too. Set `IONELUL_UPSCALE_MODELS` to a folder or URL to load the models from somewhere else.
 
 `ocr_image` downloads each language's model (2-15 MB) from app.ionelul.com on first use and caches it in `~/.cache/app-ionelul-mcp/tesseract`; set `IONELUL_TESSERACT_LANG` to load them from elsewhere.
 
-Not in the server, because they need a browser canvas, video codecs or large AI models: PDF compression, redaction, OCR of scanned PDFs (and scanned pages in `pdf_to_word`), background removal, upscaling, face blurring, watermark removal, speech and recording, and GIF/WebP/BMP pictures inside Office files (they show as placeholders).
+Not in the server, because they need a browser canvas, video codecs or large AI models: PDF compression, redaction, OCR of scanned PDFs (and scanned pages in `pdf_to_word`), background removal, face blurring, watermark removal, speech and recording, and GIF/WebP/BMP pictures inside Office files (they show as placeholders).

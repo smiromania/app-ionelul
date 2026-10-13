@@ -136,6 +136,7 @@ before(async () => {
     ...process.env,
     IONELUL_LATEX_ASSETS: fileURLToPath(new URL('../../public/latex/', import.meta.url)),
     IONELUL_TESSERACT_LANG: fileURLToPath(new URL('../../public/tesseract/lang', import.meta.url)),
+    IONELUL_UPSCALE_MODELS: fileURLToPath(new URL('../../public/models/upscale/', import.meta.url)),
     XDG_CACHE_HOME: dir,
   };
   await client.connect(new StdioClientTransport({ command: process.execPath, args: [server], env, stderr: 'ignore' }));
@@ -170,7 +171,7 @@ describe('server', () => {
       'ocr_image', 'office_to_pdf', 'password_generate', 'pdf_edit', 'pdf_form_fill', 'pdf_form_read', 'pdf_info',
       'pdf_merge', 'pdf_organize', 'pdf_sign', 'pdf_split', 'pdf_to_excel', 'pdf_to_word', 'qr_create', 'regex_test',
       'romanian_diacritics', 'text_case', 'text_diff', 'text_stats', 'timestamp_convert', 'unit_convert', 'uuid',
-      'video_convert', 'video_to_gif',
+      'video_convert', 'video_to_gif', 'image_upscale', 'video_upscale',
     ].sort());
   });
 });
@@ -905,9 +906,9 @@ describe('pdf sign', () => {
 });
 
 /** A 3 s, 320x240, 25 fps test pattern (H.264 unless `codec`), with a tone unless `silent`; the container follows the extension. */
-function sampleVideo(file, { silent = false, codec = ['libx264', '-pix_fmt', 'yuv420p'] } = {}) {
-  const tone = silent ? [] : ['-f', 'lavfi', '-i', 'sine=frequency=440:duration=3'];
-  execFileSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', 'testsrc=size=320x240:rate=25:duration=3', ...tone, '-c:v', ...codec, '-shortest', '-y', file]);
+function sampleVideo(file, { silent = false, codec = ['libx264', '-pix_fmt', 'yuv420p'], size = '320x240', rate = 25, duration = 3 } = {}) {
+  const tone = silent ? [] : ['-f', 'lavfi', '-i', `sine=frequency=440:duration=${duration}`];
+  execFileSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', `testsrc=size=${size}:rate=${rate}:duration=${duration}`, ...tone, '-c:v', ...codec, '-shortest', '-y', file]);
 }
 
 const hasFfmpeg = (() => {
@@ -1090,5 +1091,65 @@ describe('video', { skip: !hasFfmpeg && 'ffmpeg is not installed' }, () => {
     // Then
     assert.equal(result.isError, true);
     assert.match(result.text, /end must be after start/);
+  });
+});
+
+describe('upscale', () => {
+  test('image_upscale enlarges a transparent PNG 2x and keeps it a PNG', async () => {
+    // Given
+    await writeFile(at('icon.png'), squarePng(24, 16));
+
+    // When
+    const result = await call('image_upscale', { files: [at('icon.png')], model: 'anime' });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /icon-2x\.png: 24x16 -> 48x32/);
+    assert.deepEqual(pngSize(await readFile(at('icon-2x.png'))), [48, 32]);
+  });
+  test('image_upscale enlarges 4x into WebP in another folder', async () => {
+    // Given
+    await writeFile(at('small.png'), squarePng(20, 20));
+
+    // When
+    const result = await call('image_upscale', { files: [at('small.png')], scale: 4, format: 'webp', outputDir: at('big') });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /big\/small-4x\.webp: 20x20 -> 80x80/);
+    assert.equal((await readFile(at('big/small-4x.webp'))).subarray(8, 12).toString(), 'WEBP');
+  });
+  test('video_upscale enlarges a short clip 2x and keeps the sound', { skip: !hasFfmpeg && 'ffmpeg is not installed' }, async () => {
+    // Given
+    sampleVideo(at('tiny.mp4'), { size: '64x48', rate: 10, duration: 1 });
+
+    // When
+    const result = await call('video_upscale', { file: at('tiny.mp4'), model: 'anime' });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /tiny-2x\.mp4: 128x96, 10 frames, 1\.0 s, aac,/);
+  });
+  test('video_upscale reads an OpenCV MPEG-4 video and upscales only the chosen part', { skip: !hasFfmpeg && 'ffmpeg is not installed' }, async () => {
+    // Given
+    sampleVideo(at('opencv.mp4'), { silent: true, codec: ['mpeg4', '-tag:v', 'mp4v'], size: '64x48', rate: 10, duration: 2 });
+
+    // When
+    const result = await call('video_upscale', { file: at('opencv.mp4'), model: 'anime', scale: 4, start: 0.5, end: 1, output: at('opencv-big.mp4') });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /opencv-big\.mp4: 256x192, 5 frames, 0\.5 s, no sound,/);
+  });
+  test('video_upscale refuses a result above 4K', { skip: !hasFfmpeg && 'ffmpeg is not installed' }, async () => {
+    // Given
+    sampleVideo(at('hd.mp4'), { silent: true, size: '1280x720', rate: 10, duration: 0.3 });
+
+    // When
+    const result = await call('video_upscale', { file: at('hd.mp4'), scale: 4 });
+
+    // Then
+    assert.equal(result.isError, true);
+    assert.match(result.text, /1280x720 at 4x would pass 4K/);
   });
 });

@@ -2409,6 +2409,8 @@ export default {
       gif: 'Animált GIF képekből.',
       videoConvert: 'Bármilyen videó átalakítása MP4, MKV, MOV, WebM, TS vagy AVI formátumba, kodekcsere (H.265-ből H.264, AV1, VP9…) vagy a sávok másolása, illetve a hang kimentése. ffmpeg szükséges.',
       videoToGif: 'Animált GIF egy videórészletből. ffmpeg szükséges.',
+      imageUpscale: 'Képek nagyítása 2× vagy 4× MI-vel (Real-ESRGAN).',
+      videoUpscale: 'Videórészlet nagyítása 2× vagy 4× MI-vel, képkockánként, hanggal. ffmpeg szükséges.',
       qr: 'QR-kódok linkekhez, Wi-Fihez, névjegyekhez és eseményekhez, SVG-ben vagy PNG-ben.',
       barcode: 'EAN, Code 128, Data Matrix és más vonalkódok nyomtatási méretben.',
       codeRead: 'Egy kép összes QR-kódjának és vonalkódjának beolvasása.',
@@ -2452,7 +2454,7 @@ export default {
       },
       {
         q: 'Mi nem érhető el még?',
-        a: 'Azok az eszközök, amelyekhez böngészős canvas, mikrofon vagy nagy MI-modell kell: PDF-tömörítés és kitakarás, szkennelt PDF-ek OCR-je, háttér eltávolítása, felskálázás, arcok elmosása, beszéd és felvétel. Ezeket itt az oldalon használd.',
+        a: 'Azok az eszközök, amelyekhez böngészős canvas, mikrofon vagy nagy MI-modell kell: PDF-tömörítés és kitakarás, szkennelt PDF-ek OCR-je, háttér eltávolítása, arcok elmosása, beszéd és felvétel. Ezeket itt az oldalon használd.',
       },
     ],
   },

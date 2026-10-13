@@ -2412,6 +2412,8 @@ export default {
       gif: 'Animovaný GIF z obrázků.',
       videoConvert: 'Převod libovolného videa do MP4, MKV, MOV, WebM, TS nebo AVI, změna kodeku (H.265 na H.264, AV1, VP9…) nebo kopírování stop, případně extrakce zvuku. Vyžaduje ffmpeg.',
       videoToGif: 'Animovaný GIF z úseku videa. Vyžaduje ffmpeg.',
+      imageUpscale: 'Zvětšení obrázků 2× nebo 4× pomocí AI (Real-ESRGAN).',
+      videoUpscale: 'Zvětšení úseku videa 2× nebo 4× pomocí AI, snímek po snímku, se zvukem. Vyžaduje ffmpeg.',
       qr: 'QR kódy pro odkazy, Wi-Fi, kontakty a události, jako SVG nebo PNG.',
       barcode: 'EAN, Code 128, Data Matrix a další čárové kódy v tiskové velikosti.',
       codeRead: 'Přečte všechny QR a čárové kódy v obrázku.',
@@ -2455,7 +2457,7 @@ export default {
       },
       {
         q: 'Co zatím není k dispozici?',
-        a: 'Nástroje, které potřebují canvas prohlížeče, mikrofon nebo velké modely AI: komprese a začernění PDF, OCR naskenovaných PDF, odstranění pozadí, zvětšení, rozmazání obličejů, řeč a nahrávání. Používejte je zde na webu.',
+        a: 'Nástroje, které potřebují canvas prohlížeče, mikrofon nebo velké modely AI: komprese a začernění PDF, OCR naskenovaných PDF, odstranění pozadí, rozmazání obličejů, řeč a nahrávání. Používejte je zde na webu.',
       },
     ],
   },
