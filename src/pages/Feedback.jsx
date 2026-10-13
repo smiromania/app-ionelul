@@ -125,14 +125,8 @@ export default function Feedback() {
             </small>
           </div>
 
-          <input
-            type="text"
-            name="_honey"
-            className="visually-hidden"
-            tabIndex={-1}
-            autoComplete="off"
-            aria-hidden="true"
-          />
+          {/* display:none, not visually-hidden: autofill skips unrendered fields, so it cannot trip the honeypot. */}
+          <input type="text" name="_honey" hidden tabIndex={-1} autoComplete="off" />
 
           {status === 'error' && (
             <p className="form-status form-status--error" role="alert">
