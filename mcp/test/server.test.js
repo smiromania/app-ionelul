@@ -1026,6 +1026,19 @@ describe('video', { skip: !hasFfmpeg && 'ffmpeg is not installed' }, () => {
     assert.ok(Math.abs(after - before) / before < 0.1, `${before} -> ${after} bytes`);
   });
 
+  test('video_convert turns an MPEG-4 AVI into an MPEG-TS stream', async () => {
+    // Given
+    sampleVideo(at('old.avi'), { codec: ['mpeg4', '-q:v', '5'] });
+
+    // When
+    const result = await call('video_convert', { file: at('old.avi'), format: 'ts' });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /old\.ts: h264 320x240, aac,/);
+    assert.equal((await readFile(at('old.ts')))[0], 0x47);
+  });
+
   test('video_to_gif turns a clip into a looping GIF no wider than asked', async () => {
     // Given
     sampleVideo(at('moving.mp4'));
