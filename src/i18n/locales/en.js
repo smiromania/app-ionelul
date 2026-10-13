@@ -1059,6 +1059,8 @@ export default {
     format: 'Format',
     sameFormat: 'Same as original',
     quality: 'Quality',
+    sharpen: 'Sharpness',
+    sharpenHint: 'Brings out edges and fine detail. Too much adds halos.',
     background: 'Background colour',
     output: 'Output',
     metadataNote: 'Location, camera and other metadata (EXIF) are removed from the results.',

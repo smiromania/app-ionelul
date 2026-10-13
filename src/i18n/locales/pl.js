@@ -976,6 +976,8 @@ export default {
     format: 'Format',
     sameFormat: 'Jak oryginał',
     quality: 'Jakość',
+    sharpen: 'Ostrość',
+    sharpenHint: 'Podkreśla krawędzie i drobne szczegóły. Zbyt mocne dodaje poświaty.',
     background: 'Kolor tła',
     output: 'Wynik',
     metadataNote: 'Lokalizacja, dane aparatu i inne metadane (EXIF) są usuwane z wyników.',

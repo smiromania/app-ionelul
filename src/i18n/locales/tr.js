@@ -979,6 +979,8 @@ export default {
     format: 'Format',
     sameFormat: 'Orijinalle aynı',
     quality: 'Kalite',
+    sharpen: 'Keskinlik',
+    sharpenHint: 'Kenarları ve ince ayrıntıları belirginleştirir. Fazlası hale ekler.',
     background: 'Arka plan rengi',
     output: 'Çıktı',
     metadataNote: 'Konum, kamera ve diğer meta veriler (EXIF) sonuçlardan kaldırılır.',

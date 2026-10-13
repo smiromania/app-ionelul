@@ -1,10 +1,11 @@
 /**
  * Photo editing on a canvas: quarter-turn rotation, flips, crop, light and
- * colour adjustments, one-tap filters and a vignette. The preview and the
+ * colour adjustments, sharpening, one-tap filters and a vignette. The preview and the
  * download run the same function, at different sizes.
  */
 
 import { blurCanvas } from './blur';
+import { sharpenCanvas, sharpenRadius } from './sharpen';
 
 export const DEFAULT_EDIT = {
   turns: 0, // quarter turns clockwise
@@ -17,6 +18,7 @@ export const DEFAULT_EDIT = {
   warmth: 0,
   fade: 0, // 0..100
   vignette: 0, // 0..100
+  sharpen: 0, // 0..100
   filter: 'none',
 };
 
@@ -167,6 +169,7 @@ export function renderEdit(source, edit, maxSide = Infinity) {
   canvas.getContext('2d').drawImage(full, full.width * crop.x, full.height * crop.y, canvas.width, canvas.height, 0, 0, canvas.width, canvas.height);
   full.width = 0;
   full.height = 0;
+  sharpenCanvas(canvas, edit.sharpen, sharpenRadius(canvas.width, canvas.height));
 
   const look = FILTER_LOOK[edit.filter] ?? {};
   if (look.sketch) {

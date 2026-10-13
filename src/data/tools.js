@@ -30,7 +30,7 @@ export const tools = [
   { id: 'blur-faces', category: 'image', path: '/blur-faces', version: '1.1.2', copy: 'blurFaces', wide: true },
   { id: 'image-metadata', category: 'image', path: '/image-metadata', version: '1.0.0', copy: 'metadata' },
   { id: 'image-watermark', category: 'image', path: '/image-watermark', version: '1.0.0', copy: 'watermark' },
-  { id: 'photo-editor', category: 'image', path: '/photo-editor', version: '1.0.1', copy: 'photoEditor', wide: true },
+  { id: 'photo-editor', category: 'image', path: '/photo-editor', version: '1.1.0', copy: 'photoEditor', wide: true },
   { id: 'text-on-image', category: 'image', path: '/text-on-image', version: '1.0.1', copy: 'textOnImage', wide: true },
   { id: 'logo-maker', category: 'image', path: '/logo-maker', version: '1.0.0', copy: 'logoMaker' },
   { id: 'collage-maker', category: 'image', path: '/collage-maker', version: '1.0.1', copy: 'collage', wide: true },

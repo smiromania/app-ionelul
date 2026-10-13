@@ -979,6 +979,8 @@ export default {
     format: 'Formato',
     sameFormat: 'Come l’originale',
     quality: 'Qualità',
+    sharpen: 'Nitidezza',
+    sharpenHint: 'Mette in risalto bordi e dettagli fini. Troppa aggiunge aloni.',
     background: 'Colore di sfondo',
     output: 'Output',
     metadataNote: 'Posizione, fotocamera e altri metadati (EXIF) vengono rimossi dai risultati.',

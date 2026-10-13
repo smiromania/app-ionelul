@@ -1057,6 +1057,8 @@ export default {
     format: 'Format',
     sameFormat: 'Ca originalul',
     quality: 'Calitate',
+    sharpen: 'Claritate',
+    sharpenHint: 'Scoate în evidență contururile și detaliile fine. Prea mult adaugă halouri.',
     background: 'Culoarea fundalului',
     output: 'Rezultat',
     metadataNote: 'Locația, camera și alte metadate (EXIF) sunt eliminate din rezultate.',
