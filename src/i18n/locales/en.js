@@ -2702,7 +2702,7 @@ export default {
   },
   behaviourAnalysis: {
     lead: 'The demo of my bachelor thesis. A convolutional network looks at five consecutive frames of your face at a time, so it sees movement rather than a still picture, and scores how much it looks like the atypical behaviour (sudden head moves, looking away, fidgeting) labelled in the training videos. Everything runs in your browser.',
-    recording: 'Record like the thesis volunteers did: sit close to the camera so your eye movements are visible, and try to keep still.',
+    recording: 'Record like the thesis volunteers did: sit close to the camera so your eye movements are visible, look at the screen and try to keep still.',
     disclaimer: 'Research prototype, not a medical device. It was trained on a small set of labelled recordings (AUC 0.77 on held-out sequences) and cannot diagnose ADHD. Only a specialist can.',
     modeLabel: 'Input',
     modes: { video: 'Video file', camera: 'Live camera' },

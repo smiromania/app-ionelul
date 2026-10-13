@@ -2700,7 +2700,7 @@ export default {
   },
   behaviourAnalysis: {
     lead: 'Demo-ul lucrării mele de licență. O rețea convoluțională se uită la câte cinci cadre consecutive cu fața ta, deci vede mișcarea, nu o poză statică, și estimează cât de mult seamănă cu comportamentul atipic (mișcări bruște ale capului, privit în altă parte, agitație) etichetat în videoclipurile de antrenare. Totul rulează în browser.',
-    recording: 'Înregistrează-te ca voluntarii din licență: stai aproape de cameră, ca să se vadă mișcarea ochilor, și încearcă să stai nemișcat.',
+    recording: 'Înregistrează-te ca voluntarii din licență: stai aproape de cameră, ca să se vadă mișcarea ochilor, privește ecranul și încearcă să stai nemișcat.',
     disclaimer: 'Prototip de cercetare, nu dispozitiv medical. A fost antrenat pe un set mic de înregistrări etichetate (AUC 0,77 pe secvențe de test) și nu poate diagnostica ADHD. Doar un specialist poate.',
     modeLabel: 'Sursă',
     modes: { video: 'Fișier video', camera: 'Cameră live' },
