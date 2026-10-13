@@ -3037,6 +3037,8 @@ export default {
     threshold: 'Eşik',
     thresholdShort: 'eşik',
     rules: 'Ortalama puan eşiği geçtiğinde, sürenin %20’sinden fazlası atipik olduğunda ya da dizilerin %15’inden fazlası %75’i aşıp atipik süre %10’u geçtiğinde işaretlenir.',
+    engine: 'Çalıştığı yer: yüz algılama {face}, ağ {model}',
+    engineNames: { gpu: 'GPU', cpu: 'CPU' },
     chartLabel: 'Video boyunca atipik davranış puanı',
     chartHint: 'O ana gitmek için grafiğe tıklayın. Çizgideki boşluklar yüzün görünmediği anlardır.',
     csv: 'Puanları indir (CSV)',

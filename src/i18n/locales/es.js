@@ -3047,6 +3047,8 @@ export default {
     threshold: 'Umbral',
     thresholdShort: 'umbral',
     rules: 'Se marca cuando la puntuación media supera el umbral, cuando más del 20 % del tiempo es atípico o cuando más del 15 % de las secuencias superan el 75 % con más de un 10 % de tiempo atípico.',
+    engine: 'Se ejecuta en: detección de la cara {face}, red {model}',
+    engineNames: { gpu: 'GPU', cpu: 'CPU' },
     chartLabel: 'Puntuación de comportamiento atípico a lo largo del vídeo',
     chartHint: 'Haz clic en el gráfico para saltar a ese momento. Los cortes de la línea son momentos sin una cara visible.',
     csv: 'Descargar puntuaciones (CSV)',

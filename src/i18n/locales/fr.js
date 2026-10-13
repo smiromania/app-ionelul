@@ -3060,6 +3060,8 @@ export default {
     threshold: 'Seuil',
     thresholdShort: 'seuil',
     rules: 'Signalé quand le score moyen dépasse le seuil, quand plus de 20 % du temps est atypique, ou quand plus de 15 % des séquences dépassent 75 % avec plus de 10 % de temps atypique.',
+    engine: 'S’exécute sur : détection du visage {face}, réseau {model}',
+    engineNames: { gpu: 'GPU', cpu: 'CPU' },
     chartLabel: 'Score de comportement atypique au fil de la vidéo',
     chartHint: 'Cliquez sur le graphique pour aller à ce moment. Les interruptions de la ligne sont des moments sans visage visible.',
     csv: 'Télécharger les scores (CSV)',

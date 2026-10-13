@@ -3037,6 +3037,8 @@ export default {
     threshold: 'Drempel',
     thresholdShort: 'drempel',
     rules: 'Gemarkeerd als de gemiddelde score boven de drempel komt, als meer dan 20% van de tijd afwijkend is, of als meer dan 15% van de reeksen boven 75% piekt met meer dan 10% afwijkende tijd.',
+    engine: 'Draait op: gezichtsherkenning {face}, netwerk {model}',
+    engineNames: { gpu: 'GPU', cpu: 'CPU' },
     chartLabel: 'Score voor afwijkend gedrag door de video heen',
     chartHint: 'Klik op de grafiek om naar dat moment te springen. Onderbrekingen in de lijn zijn momenten zonder zichtbaar gezicht.',
     csv: 'Scores downloaden (CSV)',

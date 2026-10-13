@@ -3041,6 +3041,8 @@ export default {
     threshold: 'Limite',
     thresholdShort: 'limite',
     rules: 'Marcado quando a pontuação média passa do limite, quando mais de 20% do tempo é atípico ou quando mais de 15% das sequências passam de 75% com mais de 10% de tempo atípico.',
+    engine: 'Executando em: detecção do rosto {face}, rede {model}',
+    engineNames: { gpu: 'GPU', cpu: 'CPU' },
     chartLabel: 'Pontuação de comportamento atípico ao longo do vídeo',
     chartHint: 'Clique no gráfico para ir até esse momento. As quebras na linha são momentos sem rosto visível.',
     csv: 'Baixar pontuações (CSV)',

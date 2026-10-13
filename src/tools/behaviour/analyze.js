@@ -9,7 +9,8 @@
  * probability that the sequence shows atypical behaviour.
  *
  * The PyTorch checkpoint was exported to ONNX (public/models/behaviour/) and runs
- * on ONNX Runtime's WASM build. Nothing leaves the device.
+ * on ONNX Runtime: on WebGPU when the browser has it, else on the CPU (WASM).
+ * Nothing leaves the device.
  */
 import { FaceLandmarker } from '@mediapipe/tasks-vision';
 import { vision } from '../faces';
@@ -21,10 +22,16 @@ const MARGIN = 0.25;
 const MEAN = [0.485, 0.456, 0.406];
 const STD = [0.229, 0.224, 0.225];
 
+const ORT_VERSION = '1.30.0';
+// The WebGPU build of ONNX Runtime (27 MB) is over Cloudflare's 25 MiB file limit: it comes from jsDelivr.
+const ORT_WEBGPU_WASM = `https://cdn.jsdelivr.net/npm/onnxruntime-web@${ORT_VERSION}/dist/ort-wasm-simd-threaded.asyncify.wasm`;
+
 let landmarkerPromise = null;
 let sessionPromise = null;
-let ort = null;
+/** Where each model runs, for the page to show: 'gpu' or 'cpu'. */
+export const engines = { face: null, model: null };
 
+// Stays on the CPU: MediaPipe's GPU (WebGL) path was slower here, reading frames back from the GPU.
 function getLandmarker() {
   landmarkerPromise ??= vision()
     .then((fileset) =>
@@ -37,6 +44,10 @@ function getLandmarker() {
         minTrackingConfidence: 0.5,
       }),
     )
+    .then((landmarker) => {
+      engines.face = 'cpu';
+      return landmarker;
+    })
     .catch((error) => {
       landmarkerPromise = null;
       throw error;
@@ -44,14 +55,36 @@ function getLandmarker() {
   return landmarkerPromise;
 }
 
-function getSession() {
-  sessionPromise ??= import('onnxruntime-web/wasm')
-    .then((module) => {
-      ort = module;
-      ort.env.wasm.wasmPaths = { wasm: '/onnxruntime/ort-wasm-simd-threaded.wasm' };
-      // A 1.7 MB model: one thread is plenty and keeps the main thread free of worker setup.
-      ort.env.wasm.numThreads = 1;
-      return ort.InferenceSession.create(MODEL_URL, { executionProviders: ['wasm'] });
+async function webgpuSession() {
+  const adapter = await navigator.gpu?.requestAdapter();
+  if (!adapter) throw new Error('no WebGPU adapter');
+  // A software adapter (SwiftShader) was 8x slower than the CPU path.
+  if (adapter.info?.isFallbackAdapter ?? adapter.isFallbackAdapter) throw new Error('software WebGPU adapter');
+  const ort = await import('onnxruntime-web/webgpu');
+  ort.env.wasm.wasmPaths = { wasm: ORT_WEBGPU_WASM };
+  ort.env.wasm.numThreads = 1;
+  const session = await ort.InferenceSession.create(MODEL_URL, { executionProviders: ['webgpu'] });
+  return { ort, session, engine: 'gpu' };
+}
+
+async function wasmSession() {
+  const ort = await import('onnxruntime-web/wasm');
+  ort.env.wasm.wasmPaths = { wasm: '/onnxruntime/ort-wasm-simd-threaded.wasm' };
+  // A 1.7 MB model: one thread is plenty and keeps the main thread free of worker setup.
+  ort.env.wasm.numThreads = 1;
+  const session = await ort.InferenceSession.create(MODEL_URL, { executionProviders: ['wasm'] });
+  return { ort, session, engine: 'cpu' };
+}
+
+/** The CNN on WebGPU, else on the CPU (WebAssembly). */
+function getSession({ cpu = false } = {}) {
+  sessionPromise ??= (cpu ? wasmSession() : webgpuSession().catch((error) => {
+    console.warn('CNN on WebGPU unavailable, using the CPU', error);
+    return wasmSession();
+  }))
+    .then((runtime) => {
+      engines.model = runtime.engine;
+      return runtime;
     })
     .catch((error) => {
       sessionPromise = null;
@@ -119,8 +152,23 @@ function toTensor({ data, width, height }) {
  * once five are in, scores them. Missing faces reset the window, as in Python.
  */
 export async function createScorer() {
-  const [landmarker, session] = await loadModels();
+  const [landmarker, loaded] = await loadModels();
+  let runtime = loaded;
   let window = [];
+
+  // A GPU that fails mid-run (lost device, driver bug) hands over to the CPU for good.
+  async function infer(input) {
+    const run = ({ ort, session }) => session.run({ frames: new ort.Tensor('float32', input, [1, SEQ_LEN * 3, SIZE, SIZE]) });
+    try {
+      return await run(runtime);
+    } catch (error) {
+      if (runtime.engine !== 'gpu') throw error;
+      console.warn('CNN on WebGPU failed, switching to the CPU', error);
+      sessionPromise = null;
+      runtime = await getSession({ cpu: true });
+      return run(runtime);
+    }
+  }
 
   return {
     reset() {
@@ -147,7 +195,7 @@ export async function createScorer() {
       const input = new Float32Array(SEQ_LEN * 3 * SIZE * SIZE);
       window.forEach((frame, i) => input.set(frame, i * frame.length));
       window = window.slice(2);
-      const { prob } = await session.run({ frames: new ort.Tensor('float32', input, [1, SEQ_LEN * 3, SIZE, SIZE]) });
+      const { prob } = await infer(input);
       return { points, box, prob: prob.data[0] };
     },
   };
@@ -184,7 +232,7 @@ export async function analyzeVideo(file, { onProgress, signal } = {}) {
         lastYield = performance.now();
       }
     }
-    return { fps, duration, points };
+    return { fps, duration, points, engines: { ...engines } };
   } finally {
     input.dispose();
   }

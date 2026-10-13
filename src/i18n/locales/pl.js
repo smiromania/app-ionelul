@@ -3043,6 +3043,8 @@ export default {
     threshold: 'Próg',
     thresholdShort: 'próg',
     rules: 'Oznaczane, gdy średni wynik przekracza próg, gdy ponad 20% czasu jest nietypowe lub gdy ponad 15% sekwencji przekracza 75% przy ponad 10% czasu nietypowego.',
+    engine: 'Działa na: wykrywanie twarzy {face}, sieć {model}',
+    engineNames: { gpu: 'GPU', cpu: 'CPU' },
     chartLabel: 'Wynik nietypowego zachowania w trakcie wideo',
     chartHint: 'Kliknij wykres, aby przejść do tego momentu. Przerwy w linii to chwile bez widocznej twarzy.',
     csv: 'Pobierz wyniki (CSV)',
