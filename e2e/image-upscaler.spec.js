@@ -23,12 +23,18 @@ self.addEventListener('message', ({ data }) => {
 });
 `;
 
+/** Stands in for the face restoration worker: it would only be asked about faces, and there are none. */
+const FAKE_RESTORE = `
+self.addEventListener('message', ({ data }) => self.postMessage({ type: 'result', id: data.id, rgba: data.rgba }, [data.rgba.buffer]));
+`;
+
 test.describe('AI image upscaler', () => {
   test.beforeEach(async ({ page }) => {
     await page.route(/\/assets\/worker-[^/]+\.js$/, async (route) => {
       const response = await route.fetch();
       const body = await response.text();
       if (/\.type!==`upscale`/.test(body)) await route.fulfill({ response, body: FAKE_WORKER });
+      else if (/`colorize`/.test(body)) await route.fulfill({ response, body: FAKE_RESTORE });
       else await route.fulfill({ response, body });
     });
   });
@@ -52,5 +58,17 @@ test.describe('AI image upscaler', () => {
     expect(file.suggestedFilename()).toBe('margine-2x.png');
     expect(info.center[0]).toBeGreaterThan(200);
     expect(near(info.corner, [60, 60, 60, 255], 2)).toBe(true);
+  });
+
+  test('looks for faces to restore after upscaling', async ({ page }) => {
+    // Given a picture without faces, upscaled with face restoration on
+    await page.goto('/image-upscaler');
+    await page.locator('input[type="file"]').first().setInputFiles(pngFile(40, 30, [60, 60, 60], 'logo.png', [180, 180, 180]));
+    await page.getByLabel('Also restore faces (GFPGAN)').check();
+    await page.getByRole('button', { name: 'Upscale', exact: true }).click();
+
+    // Then it is enlarged, and says that no face needed restoring
+    await expect(page.getByRole('button', { name: 'Download (80 × 60)' })).toBeVisible();
+    await expect(page.getByText('No faces were found, so only the upscaling was applied.')).toBeVisible();
   });
 });
