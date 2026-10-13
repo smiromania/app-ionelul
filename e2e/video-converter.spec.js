@@ -40,4 +40,21 @@ test.describe('Video converter', () => {
     expect(mkv.includes('A_AAC')).toBe(true);
   });
 
+  test('turns an H.265 MKV back into an H.264 MP4', async ({ page }) => {
+    // Given an H.265 (HEVC) video in MKV
+    await page.goto('/video-converter');
+    await page.locator('input[type="file"]').setInputFiles(media('hevc.mkv'));
+    await expect(page.getByRole('definition').filter({ hasText: 'H.265 (HEVC)' })).toBeVisible();
+
+    // When it is converted to MP4 with H.264 video
+    await page.getByLabel('Video codec').selectOption('avc');
+    const { name, bytes } = await convertAndDownload(page);
+
+    // Then the MP4 carries H.264 instead of H.265
+    expect(name).toBe('hevc.mp4');
+    expect(isMp4(bytes)).toBe(true);
+    expect(bytes.includes('avc1')).toBe(true);
+    expect(bytes.includes('hvc1') || bytes.includes('hev1')).toBe(false);
+  });
+
 });
