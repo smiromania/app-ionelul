@@ -11,6 +11,7 @@ import Footer from './components/Footer';
 import Feedback from './pages/Feedback';
 import Home from './pages/Home';
 import Mcp from './pages/Mcp';
+import Changelog from './pages/Changelog';
 import NotFound from './pages/NotFound';
 import useAccessibility from './hooks/useAccessibility';
 import useI18n from './i18n/useI18n';
@@ -28,6 +29,7 @@ const PAGE_BY_KEY = {
   home: Home,
   feedback: Feedback,
   mcp: Mcp,
+  changelog: Changelog,
   ...Object.fromEntries(Object.entries(TOOL_PAGES).map(([id, load]) => [id, lazy(load)])),
 };
 

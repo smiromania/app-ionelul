@@ -22,6 +22,11 @@ export default {
       description:
         'Use the free PDF, Office to PDF, e-Factura and photo metadata tools from Claude, Cursor and other AI assistants. Runs locally: your files never leave your computer.',
     },
+    changelog: {
+      title: 'Changelog: New Tools and Version Updates | app.ionelul.com',
+      description:
+        'Every new tool and version update on app.ionelul.com, by date. See what changed in the free browser tools for PDF, images, video and text.',
+    },
     notFound: {
       title: '404: Page Not Found | app.ionelul.com',
       description: 'The requested page does not exist on app.ionelul.com.',
@@ -3979,9 +3984,20 @@ export default {
       },
     ],
   },
+  changelog: {
+    heading: 'Changelog',
+    lead: 'New tools and version updates, by day. Newest first.',
+    added: 'New',
+    updated: 'Updated',
+    addedCount: '{n} new',
+    updatedCount: '{n} updated',
+    to: 'to',
+    empty: 'No changes recorded yet.',
+  },
   footer: {
     feedback: 'Feedback',
     mcp: 'MCP server',
+    changelog: 'Changelog',
   },
   notFound: {
     heading: 'System Error',

@@ -27,6 +27,7 @@ export const pages = {
   '/': 'home',
   '/feedback': 'feedback',
   '/mcp': 'mcp',
+  '/changelog': 'changelog',
   ...Object.fromEntries(tools.filter((tool) => tool.version).map((tool) => [tool.path, tool.id])),
 };
 

@@ -16,6 +16,11 @@ export default {
       description:
         'Folosește uneltele gratuite pentru PDF, Office în PDF, e-Factura și metadate foto din Claude, Cursor și alți asistenți AI. Rulează local: fișierele rămân la tine.',
     },
+    changelog: {
+      title: 'Jurnal de modificări: unelte noi și versiuni | app.ionelul.com',
+      description:
+        'Fiecare unealtă nouă și actualizare de versiune de pe app.ionelul.com, pe zile. Vezi ce s-a schimbat la uneltele gratuite pentru PDF, imagini, video și text.',
+    },
     notFound: {
       title: '404: Pagina nu există | app.ionelul.com',
       description: 'Pagina cerută nu există pe app.ionelul.com.',
@@ -3985,9 +3990,20 @@ export default {
       },
     ],
   },
+  changelog: {
+    heading: 'Jurnal de modificări',
+    lead: 'Unelte noi și actualizări de versiune, pe zile. Cele mai recente primele.',
+    added: 'Nou',
+    updated: 'Actualizat',
+    addedCount: '{n} noi',
+    updatedCount: '{n} actualizate',
+    to: 'la',
+    empty: 'Nicio modificare înregistrată încă.',
+  },
   footer: {
     feedback: 'Feedback',
     mcp: 'Server MCP',
+    changelog: 'Modificări',
   },
   notFound: {
     heading: 'Eroare de sistem',

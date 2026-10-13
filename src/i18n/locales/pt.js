@@ -16,6 +16,11 @@ export default {
       description:
         'Use as ferramentas grátis de PDF, Office para PDF, e-Factura e metadados de fotos no Claude, Cursor e outros assistentes de IA. Roda localmente: seus arquivos ficam com você.',
     },
+    changelog: {
+      title: 'Registo de alterações: novas ferramentas e versões',
+      description:
+        'Cada ferramenta nova e cada atualização de versão em app.ionelul.com, por data. Veja o que mudou nas ferramentas gratuitas para PDF, imagens, vídeo e texto.',
+    },
     notFound: {
       title: '404: Página Não Encontrada | app.ionelul.com',
       description: 'A página solicitada não existe em app.ionelul.com.',
@@ -2463,9 +2468,20 @@ export default {
       },
     ],
   },
+  changelog: {
+    heading: 'Registo de alterações',
+    lead: 'Ferramentas novas e atualizações de versão, por dia. As mais recentes primeiro.',
+    added: 'Nova',
+    updated: 'Atualizada',
+    addedCount: '{n} novas',
+    updatedCount: '{n} atualizadas',
+    to: 'para',
+    empty: 'Ainda não há alterações registadas.',
+  },
   footer: {
     feedback: 'Feedback',
     mcp: 'Servidor MCP',
+    changelog: 'Alterações',
   },
   notFound: {
     heading: 'Erro do sistema',

@@ -163,6 +163,9 @@ public/pyodide/
 public/ffmpeg/
 public/clang/
 
+# Built from git history by scripts/build-changelog.mjs
+src/data/changelog.json
+
 # Playwright
 test-results/
 playwright-report/

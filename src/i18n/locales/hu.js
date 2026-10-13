@@ -16,6 +16,11 @@ export default {
       description:
         'Használd az ingyenes PDF-, Office–PDF-, e-Factura- és fotómetaadat-eszközöket a Claude-ból, a Cursorból és más AI-asszisztensekből. Helyben fut: a fájljaid nálad maradnak.',
     },
+    changelog: {
+      title: 'Változásnapló: új eszközök és verziók | app.ionelul.com',
+      description:
+        'Minden új eszköz és verziófrissítés az app.ionelul.com oldalon, dátum szerint. Nézd meg, mi változott az ingyenes PDF-, kép-, videó- és szövegeszközökben.',
+    },
     notFound: {
       title: '404: Az oldal nem található | app.ionelul.com',
       description: 'A keresett oldal nem létezik az app.ionelul.com-on.',
@@ -2463,9 +2468,20 @@ export default {
       },
     ],
   },
+  changelog: {
+    heading: 'Változásnapló',
+    lead: 'Új eszközök és verziófrissítések, napok szerint. A legújabb elöl.',
+    added: 'Új',
+    updated: 'Frissítve',
+    addedCount: '{n} új',
+    updatedCount: '{n} frissítve',
+    to: 'erre:',
+    empty: 'Még nincs rögzített változás.',
+  },
   footer: {
     feedback: 'Visszajelzés',
     mcp: 'MCP-szerver',
+    changelog: 'Változásnapló',
   },
   notFound: {
     heading: 'Rendszerhiba',

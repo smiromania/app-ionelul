@@ -16,6 +16,11 @@ export default {
       description:
         'Nutzen Sie die kostenlosen Tools für PDF, Office zu PDF, e-Factura und Foto-Metadaten in Claude, Cursor und anderen KI-Assistenten. Lokal: Ihre Dateien bleiben bei Ihnen.',
     },
+    changelog: {
+      title: 'Änderungsprotokoll: neue Tools und Versionen | app.ionelul.com',
+      description:
+        'Jedes neue Tool und jedes Versionsupdate auf app.ionelul.com, nach Datum. Sieh, was sich bei den kostenlosen Browser-Tools für PDF, Bilder, Video und Text geändert hat.',
+    },
     notFound: {
       title: '404: Seite nicht gefunden | app.ionelul.com',
       description: 'Die angeforderte Seite existiert auf app.ionelul.com nicht.',
@@ -2466,9 +2471,20 @@ export default {
       },
     ],
   },
+  changelog: {
+    heading: 'Änderungsprotokoll',
+    lead: 'Neue Tools und Versionsupdates, nach Tag. Neueste zuerst.',
+    added: 'Neu',
+    updated: 'Aktualisiert',
+    addedCount: '{n} neu',
+    updatedCount: '{n} aktualisiert',
+    to: 'auf',
+    empty: 'Noch keine Änderungen erfasst.',
+  },
   footer: {
     feedback: 'Feedback',
     mcp: 'MCP-Server',
+    changelog: 'Änderungen',
   },
   notFound: {
     heading: 'Systemfehler',
