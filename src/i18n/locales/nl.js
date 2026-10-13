@@ -16,6 +16,11 @@ export default {
       description:
         'Gebruik de gratis tools voor PDF, Office naar PDF, e-Factura en fotometadata vanuit Claude, Cursor en andere AI-assistenten. Draait lokaal: je bestanden blijven bij jou.',
     },
+    changelog: {
+      title: 'Wijzigingslog: nieuwe tools en versies | app.ionelul.com',
+      description:
+        'Elke nieuwe tool en elke versie-update op app.ionelul.com, per datum. Bekijk wat er veranderd is in de gratis browsertools voor pdf, afbeeldingen, video en tekst.',
+    },
     notFound: {
       title: '404: pagina niet gevonden | app.ionelul.com',
       description: 'De opgevraagde pagina bestaat niet op app.ionelul.com.',
@@ -2466,9 +2471,20 @@ export default {
       },
     ],
   },
+  changelog: {
+    heading: 'Wijzigingslog',
+    lead: 'Nieuwe tools en versie-updates, per dag. Nieuwste eerst.',
+    added: 'Nieuw',
+    updated: 'Bijgewerkt',
+    addedCount: '{n} nieuw',
+    updatedCount: '{n} bijgewerkt',
+    to: 'naar',
+    empty: 'Nog geen wijzigingen vastgelegd.',
+  },
   footer: {
     feedback: 'Feedback',
     mcp: 'MCP-server',
+    changelog: 'Wijzigingen',
   },
   notFound: {
     heading: 'Systeemfout',

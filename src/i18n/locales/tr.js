@@ -16,6 +16,11 @@ export default {
       description:
         'Ücretsiz PDF, Office’ten PDF’e, e-Factura ve fotoğraf meta verisi araçlarını Claude, Cursor ve diğer yapay zekâ asistanlarından kullanın. Yerel çalışır: dosyalarınız sizde kalır.',
     },
+    changelog: {
+      title: 'Değişiklik günlüğü: yeni araçlar ve sürümler',
+      description:
+        'app.ionelul.com üzerindeki her yeni araç ve sürüm güncellemesi, tarihe göre. PDF, görsel, video ve metin için ücretsiz tarayıcı araçlarında nelerin değiştiğini görün.',
+    },
     notFound: {
       title: '404: Sayfa Bulunamadı | app.ionelul.com',
       description: 'İstenen sayfa app.ionelul.com’da bulunmuyor.',
@@ -2466,9 +2471,20 @@ export default {
       },
     ],
   },
+  changelog: {
+    heading: 'Değişiklik günlüğü',
+    lead: 'Yeni araçlar ve sürüm güncellemeleri, güne göre. En yenisi en üstte.',
+    added: 'Yeni',
+    updated: 'Güncellendi',
+    addedCount: '{n} yeni',
+    updatedCount: '{n} güncellendi',
+    to: 'sürümüne',
+    empty: 'Henüz kayıtlı bir değişiklik yok.',
+  },
   footer: {
     feedback: 'Geri bildirim',
     mcp: 'MCP sunucusu',
+    changelog: 'Değişiklikler',
   },
   notFound: {
     heading: 'Sistem Hatası',

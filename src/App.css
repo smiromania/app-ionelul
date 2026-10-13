@@ -1439,6 +1439,143 @@ a.tool-card:focus-visible {
   }
 }
 
+/* --- Changelog: days on a main line, each day's changes on a branch off it --- */
+.changelog {
+  --rail: 11px;
+  list-style: none;
+  position: relative;
+  margin-top: 1.5rem;
+}
+
+.changelog::before {
+  content: '';
+  position: absolute;
+  left: var(--rail);
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
+  background: var(--lime-border);
+}
+
+.changelog__day summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.3rem 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.changelog__day summary::-webkit-details-marker {
+  display: none;
+}
+
+.changelog__node {
+  position: relative;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  color: var(--lime);
+  background: var(--bg-color);
+}
+
+.changelog__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 24px;
+}
+
+.changelog__head time {
+  margin-right: 0.35rem;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.changelog__chevron {
+  flex-shrink: 0;
+  margin-top: 4px;
+  color: var(--text-subtle);
+  transform: rotate(-90deg);
+  transition: transform var(--dur) var(--ease);
+}
+
+.changelog__day details[open] .changelog__chevron {
+  transform: none;
+}
+
+.changelog__count,
+.changelog__tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--blue-border);
+  border-radius: 999px;
+  color: var(--blue);
+  white-space: nowrap;
+}
+
+.changelog__count--added,
+.changelog__change--added .changelog__tag {
+  border-color: var(--lime-border);
+  color: var(--lime);
+}
+
+/* The branch: leaves the main line below the day, then runs down beside it. */
+.changelog__changes {
+  position: relative;
+  list-style: none;
+  margin: 0.25rem 0 1.25rem calc(var(--rail) + 24px);
+  padding-left: 1rem;
+  border-left: 2px solid var(--blue-border);
+}
+
+.changelog__changes::before {
+  content: '';
+  position: absolute;
+  left: -26px;
+  top: -10px;
+  width: 24px;
+  height: 14px;
+  border: 2px solid var(--blue-border);
+  border-top: 0;
+  border-right: 0;
+  border-bottom-left-radius: 12px;
+}
+
+.changelog__change {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.6rem;
+  padding: 0.3rem 0;
+}
+
+.changelog__change::before {
+  content: '';
+  position: absolute;
+  left: calc(-1rem - 5px);
+  top: calc(0.3rem + 0.55em);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--bg-color);
+  border: 2px solid var(--blue);
+}
+
+.changelog__change--added::before {
+  border-color: var(--lime);
+}
+
+.changelog__version {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
 /* --- Document scanner --- */
 .dropzone__camera {
   margin-top: 0.85rem;

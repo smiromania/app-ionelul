@@ -16,6 +16,11 @@ export default {
       description:
         'Používejte bezplatné nástroje pro PDF, Office do PDF, e-Factura a metadata fotek z Claude, Cursoru a dalších AI asistentů. Běží lokálně: vaše soubory zůstanou u vás.',
     },
+    changelog: {
+      title: 'Seznam změn: nové nástroje a verze | app.ionelul.com',
+      description:
+        'Každý nový nástroj a každá aktualizace verze na app.ionelul.com, podle data. Podívejte se, co se změnilo v bezplatných nástrojích pro PDF, obrázky, video a text.',
+    },
     notFound: {
       title: '404: Stránka nenalezena | app.ionelul.com',
       description: 'Požadovaná stránka na app.ionelul.com neexistuje.',
@@ -2466,9 +2471,20 @@ export default {
       },
     ],
   },
+  changelog: {
+    heading: 'Seznam změn',
+    lead: 'Nové nástroje a aktualizace verzí, podle dnů. Nejnovější nahoře.',
+    added: 'Nový',
+    updated: 'Aktualizováno',
+    addedCount: 'nové: {n}',
+    updatedCount: 'aktualizované: {n}',
+    to: 'na',
+    empty: 'Zatím nejsou zaznamenány žádné změny.',
+  },
   footer: {
     feedback: 'Zpětná vazba',
     mcp: 'MCP server',
+    changelog: 'Seznam změn',
   },
   notFound: {
     heading: 'Systémová chyba',

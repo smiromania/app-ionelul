@@ -16,6 +16,11 @@ export default {
       description:
         'Utilisez les outils gratuits PDF, Office en PDF, e-Factura et métadonnées photo depuis Claude, Cursor et d’autres assistants IA. En local : vos fichiers restent chez vous.',
     },
+    changelog: {
+      title: 'Journal des modifications : nouveaux outils et versions',
+      description:
+        'Chaque nouvel outil et chaque mise à jour de version sur app.ionelul.com, par date. Voyez ce qui a changé dans les outils gratuits pour PDF, images, vidéo et texte.',
+    },
     notFound: {
       title: '404 : page introuvable | app.ionelul.com',
       description: 'La page demandée n’existe pas sur app.ionelul.com.',
@@ -2471,9 +2476,20 @@ export default {
       },
     ],
   },
+  changelog: {
+    heading: 'Journal des modifications',
+    lead: 'Nouveaux outils et mises à jour de version, par jour. Les plus récents en premier.',
+    added: 'Nouveau',
+    updated: 'Mis à jour',
+    addedCount: '{n} nouveaux',
+    updatedCount: '{n} mis à jour',
+    to: 'vers',
+    empty: 'Aucune modification enregistrée pour le moment.',
+  },
   footer: {
     feedback: 'Avis',
     mcp: 'Serveur MCP',
+    changelog: 'Modifications',
   },
   notFound: {
     heading: 'Erreur système',

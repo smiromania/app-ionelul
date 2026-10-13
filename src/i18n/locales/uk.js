@@ -16,6 +16,11 @@ export default {
       description:
         'Використовуйте безкоштовні інструменти для PDF, Office у PDF, e-Factura і метаданих фото з Claude, Cursor та інших AI-асистентів. Працює локально: файли лишаються у вас.',
     },
+    changelog: {
+      title: 'Журнал змін: нові інструменти та версії | app.ionelul.com',
+      description:
+        'Кожен новий інструмент і кожне оновлення версії на app.ionelul.com за датами. Дізнайтеся, що змінилося в безкоштовних інструментах для PDF, зображень, відео й тексту.',
+    },
     notFound: {
       title: '404: сторінку не знайдено | app.ionelul.com',
       description: 'Запитаної сторінки на app.ionelul.com не існує.',
@@ -2463,9 +2468,20 @@ export default {
       },
     ],
   },
+  changelog: {
+    heading: 'Журнал змін',
+    lead: 'Нові інструменти й оновлення версій, за днями. Найновіші зверху.',
+    added: 'Новий',
+    updated: 'Оновлено',
+    addedCount: 'нових: {n}',
+    updatedCount: 'оновлено: {n}',
+    to: 'до',
+    empty: 'Змін поки не зафіксовано.',
+  },
   footer: {
     feedback: 'Відгуки',
     mcp: 'MCP-сервер',
+    changelog: 'Журнал змін',
   },
   notFound: {
     heading: 'Системна помилка',

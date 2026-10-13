@@ -16,6 +16,11 @@ export default {
       description:
         'Używaj darmowych narzędzi do PDF, Office do PDF, e-Factura i metadanych zdjęć w Claude, Cursor i innych asystentach AI. Działa lokalnie: pliki zostają u Ciebie.',
     },
+    changelog: {
+      title: 'Dziennik zmian: nowe narzędzia i wersje | app.ionelul.com',
+      description:
+        'Każde nowe narzędzie i każda aktualizacja wersji w app.ionelul.com, według daty. Zobacz, co się zmieniło w darmowych narzędziach do PDF, obrazów, wideo i tekstu.',
+    },
     notFound: {
       title: '404: Nie znaleziono strony | app.ionelul.com',
       description: 'Ta strona nie istnieje na app.ionelul.com.',
@@ -2463,9 +2468,20 @@ export default {
       },
     ],
   },
+  changelog: {
+    heading: 'Dziennik zmian',
+    lead: 'Nowe narzędzia i aktualizacje wersji, według dni. Najnowsze na górze.',
+    added: 'Nowe',
+    updated: 'Zaktualizowane',
+    addedCount: 'nowe: {n}',
+    updatedCount: 'zaktualizowane: {n}',
+    to: 'do',
+    empty: 'Brak zapisanych zmian.',
+  },
   footer: {
     feedback: 'Opinie',
     mcp: 'Serwer MCP',
+    changelog: 'Dziennik zmian',
   },
   notFound: {
     heading: 'Błąd systemu',

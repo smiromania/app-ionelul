@@ -21,6 +21,10 @@ export default function Footer() {
           {t.footer.mcp}
         </Link>{' '}
         &middot;{' '}
+        <Link to={to('/changelog')} className="footer-link">
+          {t.footer.changelog}
+        </Link>{' '}
+        &middot;{' '}
         <Link to={to('/feedback')} className="footer-link">
           {t.footer.feedback}
         </Link>
