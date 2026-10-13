@@ -2736,7 +2736,7 @@ export default {
       start: 'Start camera',
       stop: 'Stop camera',
       preview: 'Camera preview',
-      hint: 'Start the camera and sit close to it, facing it, so your eye movements are visible. Nothing is recorded or sent anywhere.',
+      hint: 'Start the camera and sit close to it, facing it, so your eye movements are visible, and try to keep still. Nothing is recorded or sent anywhere.',
       denied: 'Camera access was blocked. Allow it in the browser’s site settings and try again.',
       notFound: 'No camera was found.',
       unsupported: 'This browser cannot use the camera.',
@@ -2762,7 +2762,7 @@ export default {
     faq: [
       { q: 'Does this diagnose ADHD?', a: 'No. It is a student research prototype trained on a few labelled recordings. It reacts to movement such as turning away or fidgeting, which has many causes. ADHD is diagnosed by a specialist.' },
       { q: 'Is my video uploaded?', a: 'No. The face landmarker and the network (a 1.7 MB ONNX file) run in your browser; the video and the camera feed never leave your device.' },
-      { q: 'How was the model trained?', a: 'In PyTorch, on short recordings of volunteers watching a cartoon and a documentary, reading a text and playing a patience game, seated close to the camera so their eye movements could be seen, labelled second by second for events such as sudden head moves, looking away and fidgeting. Sequences of five frames were stacked into 15 channels so the first layer learns motion.' },
+      { q: 'How was the model trained?', a: 'In PyTorch, on short recordings of volunteers watching a cartoon and a documentary, reading a text and playing a patience game, seated close to the camera so their eye movements could be seen and asked to try to keep still, labelled second by second for events such as sudden head moves, looking away and fidgeting. Sequences of five frames were stacked into 15 channels so the first layer learns motion.' },
       { q: 'Why does it score my still face low?', a: 'That is the point: it looks for change between frames. Keep still and the score drops; turn away or move suddenly and it rises.' },
     ],
   },
