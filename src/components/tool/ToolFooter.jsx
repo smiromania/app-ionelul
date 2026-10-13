@@ -22,6 +22,12 @@ const CREDITS = {
     { name: 'YOLOS plate detector', url: 'https://huggingface.co/nickmuchi/yolos-small-finetuned-license-plate-detection', license: 'YOLOS: Apache-2.0' },
     { name: 'Transformers.js', url: 'https://github.com/huggingface/transformers.js', license: 'Apache-2.0' },
   ],
+  behaviour: [
+    { name: 'MediaPipe Face Landmarker', url: 'https://github.com/google-ai-edge/mediapipe', license: 'Apache-2.0' },
+    { name: 'ONNX Runtime Web', url: 'https://github.com/microsoft/onnxruntime', license: 'MIT' },
+    { name: 'Mediabunny', url: 'https://github.com/Vanilagy/mediabunny', license: 'MPL-2.0' },
+    { name: 'FFmpeg via ffmpeg.wasm', url: 'https://github.com/ffmpegwasm/ffmpeg.wasm', license: 'GPL-2.0-or-later' },
+  ],
   inpaint: [
     { name: 'MI-GAN', url: 'https://github.com/Picsart-AI-Research/MI-GAN', license: 'MIT' },
     { name: 'ONNX Runtime Web', url: 'https://github.com/microsoft/onnxruntime', license: 'MIT' },

@@ -1,5 +1,6 @@
 import {
   TbArrowsExchange,
+  TbBrain,
   TbDropletOff,
   TbTerminal2,
   TbArrowsMinimize,
@@ -104,6 +105,7 @@ const ICONS = {
   'logo-maker': TbHexagonLetterL,
   'text-to-speech': TbVolume,
   'video-to-gif': TbVideo,
+  'behaviour-analysis': TbBrain,
   'screen-recorder': TbDeviceDesktop,
   'voice-recorder': TbPlayerRecord,
   'invoice-maker': TbReceipt2,
