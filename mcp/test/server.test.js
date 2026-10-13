@@ -1107,4 +1107,16 @@ describe('upscale', () => {
     assert.match(result.text, /icon-2x\.png: 24x16 -> 48x32/);
     assert.deepEqual(pngSize(await readFile(at('icon-2x.png'))), [48, 32]);
   });
+  test('image_upscale enlarges 4x into WebP in another folder', async () => {
+    // Given
+    await writeFile(at('small.png'), squarePng(20, 20));
+
+    // When
+    const result = await call('image_upscale', { files: [at('small.png')], scale: 4, format: 'webp', outputDir: at('big') });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /big\/small-4x\.webp: 20x20 -> 80x80/);
+    assert.equal((await readFile(at('big/small-4x.webp'))).subarray(8, 12).toString(), 'WEBP');
+  });
 });
