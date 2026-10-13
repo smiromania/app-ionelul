@@ -124,6 +124,9 @@ async function prepareNative(file, info, { container, video, audio, height, qual
     input,
     output,
     showWarnings: false,
+    // Shifting timestamps keeps AAC's negative start (encoder priming) copyable; "forced" turns any other
+    // copy failure into a discarded track, so the stream falls back to ffmpeg instead of being silently re-encoded.
+    copy: { shiftTolerance: Infinity, mode: video === 'copy' && (audio === 'copy' || audio === 'none') ? 'forced' : 'preferred' },
     video: video === 'copy' ? {} : { ...encode(video), ...(height && height < info.height ? { height } : {}) },
     audio: audio === 'none' ? { discard: true } : audio === 'copy' ? {} : encode(audio),
   });

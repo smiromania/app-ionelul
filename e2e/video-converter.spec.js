@@ -38,6 +38,7 @@ test.describe('Video converter', () => {
     expect(mkv.subarray(0, 4)).toEqual(EBML);
     expect(mkv.includes('V_MPEG4/ISO/AVC')).toBe(true);
     expect(mkv.includes('A_AAC')).toBe(true);
+    expect(mkv.includes('A_OPUS')).toBe(false);
   });
 
   test('turns an H.265 MKV back into an H.264 MP4', async ({ page }) => {
