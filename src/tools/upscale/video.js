@@ -7,15 +7,20 @@ export const MODELS = { general: 'realesr-general-x4v3', anime: 'realesr-animevi
 /** The largest output the browsers' H.264 encoders take. */
 export const MAX_OUTPUT = { width: 3840, height: 2160 };
 
-/** Length, display size, frame rate and sound of a video. */
+/**
+ * Length, display size, frame rate and sound of a video. `decodable` is false
+ * when the browser can't decode it (e.g. OpenCV's MPEG-4 "mp4v"); null when
+ * there is no video track.
+ */
 export async function probeVideo(file) {
   const mb = await import('mediabunny');
   const input = new mb.Input({ source: new mb.BlobSource(file), formats: mb.ALL_FORMATS });
   try {
     const [video, audio, duration] = await Promise.all([input.getPrimaryVideoTrack(), input.getPrimaryAudioTrack(), input.computeDuration()]);
-    if (!video || !(await video.canDecode())) return null;
+    if (!video) return null;
+    if (!(await video.canDecode())) return { decodable: false, hasAudio: Boolean(audio) };
     const stats = await video.computePacketStats(100);
-    return { duration, width: video.displayWidth, height: video.displayHeight, fps: stats.averagePacketRate || 30, hasAudio: Boolean(audio) };
+    return { decodable: true, duration, width: video.displayWidth, height: video.displayHeight, fps: stats.averagePacketRate || 30, hasAudio: Boolean(audio) };
   } finally {
     input.dispose();
   }

@@ -12,6 +12,8 @@ import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
 import { formatBytes, saveBlob } from '../../tools/image/codecs';
 import { VIDEO_ACCEPT, isCanceled, supported } from '../../tools/media/convert';
 
+const ACCEPT = `${VIDEO_ACCEPT},.wmv,.flv,.mpg,.mpeg`;
+
 const TOOL = tools.find((tool) => tool.id === 'video-upscaler');
 const clock = (seconds) => `${Math.floor(seconds / 60)}:${(seconds % 60).toFixed(1).padStart(4, '0')}`;
 const minutes = (seconds) => (seconds < 90 ? `${Math.max(1, Math.round(seconds))} s` : `${Math.round(seconds / 60)} min`);
@@ -22,13 +24,13 @@ export default function VideoUpscaler() {
   const s = t.videoUpscaler;
   useSeo({ locale, ...pageMeta(locale, TOOL.id), basePath: TOOL.path, jsonLd: pageJsonLd(locale, TOOL.id) });
 
-  const [video, setVideo] = useState(null); // { file, url, name, size, duration, width, height, fps, hasAudio }
+  const [video, setVideo] = useState(null); // { file, url, name, size, duration, width, height, fps, hasAudio, converted, lostSound }
   const [range, setRange] = useState({ start: 0, end: 0 });
   const [settings, setSettings] = useState({ model: 'general', scale: 2 });
   const [sizes, setSizes] = useState({}); // scale -> output size, or null when too large
   const [backend, setBackend] = useState(null);
   const [error, setError] = useState(null);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(null); // null, or { stage: 'read' | 'download' | 'convert', share }
   const [busy, setBusy] = useState(null); // { stage: 'download' | 'preview' | 'frames', share, frame?, total? }
   const [preview, setPreview] = useState(null); // { before, after, seconds }
   const [result, setResult] = useState(null); // { blob, url, ext }
@@ -58,14 +60,21 @@ export default function VideoUpscaler() {
     setError(null);
     setResult(null);
     setPreview(null);
-    setLoading(true);
+    setLoading({ stage: 'read', share: 0 });
     try {
       const { probeVideo, outputSize } = await load();
-      const info = await probeVideo(file);
-      if (!info || !(info.duration > 0)) throw new Error('no video');
+      let info = await probeVideo(file).catch(() => ({ decodable: false, hasAudio: false }));
+      let source = file;
+      // Codecs the browser can't decode go through ffmpeg.wasm first, every frame kept.
+      if (info && !info.decodable) {
+        const { transcode } = await import('../../tools/behaviour/transcode');
+        source = await transcode(file, { onProgress: (stage, share) => setLoading({ stage, share }) });
+        info = { ...(await probeVideo(source)), converted: true, lostSound: info.hasAudio };
+      }
+      if (!info?.decodable || !(info.duration > 0)) throw new Error('no video');
       const fit = { 2: outputSize(info.width, info.height, 2), 4: outputSize(info.width, info.height, 4) };
       setSizes(fit);
-      setVideo({ file, url: URL.createObjectURL(file), name: file.name, size: file.size, ...info });
+      setVideo({ file: source, url: URL.createObjectURL(source), name: file.name, size: file.size, ...info });
       // Short clips by default: every frame goes through the model.
       setRange({ start: 0, end: Math.min(info.duration, 5) });
       setSettings((old) => ({ ...old, scale: fit[old.scale] ? old.scale : 2 }));
@@ -73,7 +82,7 @@ export default function VideoUpscaler() {
     } catch {
       setError(s.unreadable);
     } finally {
-      setLoading(false);
+      setLoading(null);
     }
   }
 
@@ -180,12 +189,12 @@ export default function VideoUpscaler() {
         <>
           <FileDrop
             onFiles={open}
-            accept={VIDEO_ACCEPT}
+            accept={ACCEPT}
             title={s.drop}
             hint={s.dropHint}
             formats={s.formats}
             icon={TbVideo}
-            busyLabel={loading ? s.reading : undefined}
+            busyLabel={loading ? (loading.stage === 'read' ? s.reading : (loading.stage === 'download' ? s.downloadingConverter : s.converting).replace('{percent}', Math.round(loading.share * 100))) : undefined}
             error={error ?? (typeof window !== 'undefined' && !supported() ? s.noSupport : undefined)}
           />
           <p className="field-hint">{s.privacy}</p>
@@ -208,6 +217,13 @@ export default function VideoUpscaler() {
             <small className="field-hint">
               {s.info.replace('{size}', formatBytes(video.size)).replace('{dims}', `${video.width} × ${video.height}`).replace('{length}', clock(video.duration)).replace('{fps}', Math.round(video.fps))}
             </small>
+
+            {video.converted && (
+              <p className="field-hint">
+                {s.convertedNote}
+                {video.lostSound && ` ${s.convertedNoSound}`}
+              </p>
+            )}
 
             {preview && (
               <div className="panel-group" aria-live="polite">
