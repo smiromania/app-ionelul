@@ -9,4 +9,9 @@ Exported from the PyTorch checkpoint `cnn_temporal_foarte_bun.pt`
 (best validation AUC 0.771) with `torch.onnx.export`, opset 17. Its output
 matches PyTorch to the last digit on the same input.
 
+The first convolution is widened from 15 to 16 input channels (a zero
+channel, with the input padded to match inside the graph), which changes no
+result: ONNX Runtime's WebGPU backend (1.30) computes a 15-channel
+convolution wrongly.
+
 Served from this site so videos never depend on a third-party CDN.

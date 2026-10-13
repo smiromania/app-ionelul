@@ -20,6 +20,9 @@ const ACCEPT = 'video/*,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp,.wmv,.flv,.mpg,.mpeg
 const LIVE_INTERVAL = 1000 / 15;
 const LIVE_WINDOW = 30;
 
+/** "Runs on" line: which device each model ended up on. */
+const engineLine = (s, engines) => s.engine.replace('{face}', s.engineNames[engines.face] ?? '–').replace('{model}', s.engineNames[engines.model] ?? '–');
+
 const pct = (value) => `${Math.round(value * 100)}%`;
 const clock = (seconds) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
 
@@ -267,6 +270,7 @@ function VideoMode({ s }) {
               </dl>
               <RangeField label={s.threshold} value={threshold} min={5} max={95} unit="%" onChange={setThreshold} />
               <p className="field-hint">{s.rules}</p>
+              <p className="field-hint" data-testid="ba-engine">{engineLine(s, analysis.engines)}</p>
               <button type="button" className="social-btn" onClick={exportCsv}>
                 <TbDownload aria-hidden="true" /> {s.csv}
               </button>
@@ -305,7 +309,7 @@ function CameraMode({ s }) {
 
     async function start() {
       if (!navigator.mediaDevices?.getUserMedia) throw Object.assign(new Error('unsupported'), { name: 'NotSupportedError' });
-      const [{ createScorer }, media] = await Promise.all([
+      const [{ createScorer, engines }, media] = await Promise.all([
         load(),
         navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } } }),
       ]);
@@ -316,6 +320,7 @@ function CameraMode({ s }) {
       const scorer = await createScorer();
       if (stopped) return;
       state.t0 = performance.now();
+      state.engines = engines;
 
       async function tick() {
         if (stopped) return;
@@ -352,6 +357,7 @@ function CameraMode({ s }) {
             episode: t - state.episodeStart,
             peak: withFace.length ? Math.max(...withFace.map((h) => h.prob)) : 0,
             fps: state.fps,
+            engines: { ...state.engines },
           });
           drawOverlay(result, mesh, frame.width, frame.height);
         }
@@ -466,6 +472,11 @@ function CameraMode({ s }) {
           <label className="check-field">
             <input type="checkbox" checked={showMesh} onChange={(event) => setShowMesh(event.target.checked)} /> {s.live.mesh}
           </label>
+          {on && live && (
+            <p className="field-hint" data-testid="ba-engine">
+              {engineLine(s, live.engines)}
+            </p>
+          )}
           <p className="field-hint">{s.live.hint}</p>
         </fieldset>
       </aside>

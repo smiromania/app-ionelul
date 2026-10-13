@@ -8,7 +8,7 @@ export async function read(file) {
   return new Uint8Array(await readFile(resolve(file)));
 }
 
-const exists = (file) => access(file).then(() => true, () => false);
+export const exists = (file) => access(file).then(() => true, () => false);
 
 /** `input` with a suffix and/or new extension, next to it. */
 export function besides(input, suffix, ext) {

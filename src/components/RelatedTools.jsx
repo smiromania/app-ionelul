@@ -33,6 +33,7 @@ const ALSO = {
   'screen-recorder': ['voice-recorder', 'speech-to-text', 'image-metadata'],
   'video-to-gif': ['gif-maker', 'screen-recorder'],
   'video-upscaler': ['image-upscaler', 'video-compressor', 'video-to-gif'],
+  'video-converter': ['video-compressor', 'video-to-audio', 'video-to-gif'],
   'text-to-speech': ['speech-to-text', 'word-counter', 'voice-recorder'],
   'logo-maker': ['text-on-image', 'image-resizer', 'background-remover'],
   'pptx-to-pdf': ['pdf-tools', 'images-to-pdf', 'ocr'],
