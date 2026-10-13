@@ -57,4 +57,21 @@ test.describe('Video converter', () => {
     expect(bytes.includes('hvc1') || bytes.includes('hev1')).toBe(false);
   });
 
+  test('converts an MPEG-4 AVI the browser cannot read into a playable MP4', async ({ page }) => {
+    // Given an AVI with MPEG-4 Part 2 video and MP3 sound
+    await page.goto('/video-converter');
+    await page.locator('input[type="file"]').setInputFiles(media('mpeg4.avi'));
+    await expect(page.getByRole('definition').filter({ hasText: 'AVI' })).toBeVisible({ timeout: 60_000 });
+
+    // When it is converted to MP4, which has no room for its video as it is
+    await expect(page.getByLabel('Video codec')).toHaveValue('avc');
+    await expect(page.getByText('needs the built-in converter')).toBeVisible();
+    const { name, bytes } = await convertAndDownload(page);
+
+    // Then the MP4 has H.264 video
+    expect(name).toBe('mpeg4.mp4');
+    expect(isMp4(bytes)).toBe(true);
+    expect(bytes.includes('avc1')).toBe(true);
+  });
+
 });
