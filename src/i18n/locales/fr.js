@@ -57,6 +57,7 @@ export default {
     noResults: 'Aucun outil ne correspond à cette recherche. Essayez un autre mot ou envoyez un avis pour le demander.',
   },
   categories: {
+    featured: 'À la une',
     image: 'Image',
     document: 'Documents',
     text: 'Texte',

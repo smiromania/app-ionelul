@@ -80,6 +80,7 @@ export default {
     feedbackCta: 'Send feedback',
   },
   categories: {
+    featured: 'Featured',
     image: 'Image',
     document: 'Documents',
     text: 'Text',

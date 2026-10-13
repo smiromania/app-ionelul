@@ -52,6 +52,7 @@ export default {
     noResults: 'Nenhuma ferramenta corresponde à busca. Tente outra palavra ou envie feedback para pedi-la.',
   },
   categories: {
+    featured: 'Destaques',
     image: 'Imagem',
     document: 'Documentos',
     text: 'Texto',

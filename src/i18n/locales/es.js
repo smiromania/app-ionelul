@@ -52,6 +52,7 @@ export default {
     noResults: 'Ninguna herramienta coincide con la búsqueda. Prueba con otra palabra o envía tus comentarios para pedirla.',
   },
   categories: {
+    featured: 'Destacadas',
     image: 'Imagen',
     document: 'Documentos',
     text: 'Texto',

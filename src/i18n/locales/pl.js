@@ -52,6 +52,7 @@ export default {
     noResults: 'Żadne narzędzie nie pasuje do wyszukiwania. Spróbuj innego słowa lub wyślij opinię, aby je zamówić.',
   },
   categories: {
+    featured: 'Polecane',
     image: 'Zdjęcia',
     document: 'Dokumenty',
     text: 'Tekst',

@@ -52,6 +52,7 @@ export default {
     noResults: 'Nessuno strumento corrisponde alla ricerca. Prova un’altra parola o invia un feedback per richiederlo.',
   },
   categories: {
+    featured: 'In evidenza',
     image: 'Immagini',
     document: 'Documenti',
     text: 'Testo',

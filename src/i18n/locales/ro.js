@@ -78,6 +78,7 @@ export default {
     feedbackCta: 'Trimite feedback',
   },
   categories: {
+    featured: 'Recomandate',
     image: 'Imagini',
     document: 'Documente',
     text: 'Text',

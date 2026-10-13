@@ -52,6 +52,7 @@ export default {
     noResults: 'Egyetlen eszköz sem felel meg a keresésnek. Próbálj másik szót, vagy küldj visszajelzést, ha kéred az eszközt.',
   },
   categories: {
+    featured: 'Kiemelt',
     image: 'Kép',
     document: 'Dokumentumok',
     text: 'Szöveg',

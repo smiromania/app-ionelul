@@ -17,6 +17,9 @@
  */
 export const CATEGORIES = ['image', 'document', 'text', 'audio', 'utility'];
 
+/** Shown first on the home page, in this order; they stay in their own category too. */
+export const FEATURED = ['background-remover', 'document-scanner', 'ocr', 'pdf-tools', 'text-to-speech', 'behaviour-analysis'];
+
 export const tools = [
   { id: 'background-remover', category: 'image', path: '/background-remover', version: '1.2.0', copy: 'bgRemover' },
   { id: 'image-compressor', category: 'image', path: '/image-compressor', version: '1.0.0', copy: 'imageCompressor' },

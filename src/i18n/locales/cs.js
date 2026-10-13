@@ -52,6 +52,7 @@ export default {
     noResults: 'Hledání neodpovídá žádný nástroj. Zkuste jiné slovo nebo pošlete zpětnou vazbu a nástroj si vyžádejte.',
   },
   categories: {
+    featured: 'Doporučené',
     image: 'Obrázky',
     document: 'Dokumenty',
     text: 'Text',
