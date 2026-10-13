@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -169,6 +170,7 @@ describe('server', () => {
       'ocr_image', 'office_to_pdf', 'password_generate', 'pdf_edit', 'pdf_form_fill', 'pdf_form_read', 'pdf_info',
       'pdf_merge', 'pdf_organize', 'pdf_sign', 'pdf_split', 'pdf_to_excel', 'pdf_to_word', 'qr_create', 'regex_test',
       'romanian_diacritics', 'text_case', 'text_diff', 'text_stats', 'timestamp_convert', 'unit_convert', 'uuid',
+      'video_convert',
     ].sort());
   });
 });
@@ -899,5 +901,88 @@ describe('pdf sign', () => {
     assert.equal(doc.getPageCount(), 2);
     const content = (n) => doc.getPage(n).node.Contents();
     assert.notEqual(String(content(1)), String(content(0)));
+  });
+});
+
+/** A 3 s, 320x240, 25 fps test pattern as H.264 MP4, with a tone unless `silent`. */
+function sampleVideo(file, { silent = false } = {}) {
+  const tone = silent ? [] : ['-f', 'lavfi', '-i', 'sine=frequency=440:duration=3'];
+  execFileSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', 'testsrc=size=320x240:rate=25:duration=3', ...tone, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-shortest', '-y', file]);
+}
+
+const hasFfmpeg = (() => {
+  try {
+    execFileSync('ffmpeg', ['-version'], { stdio: 'ignore' });
+    return true;
+  } catch {
+    return false;
+  }
+})();
+
+describe('video', { skip: !hasFfmpeg && 'ffmpeg is not installed' }, () => {
+  test('video_convert turns an MP4 into a smaller-height WebM, keeping the aspect ratio and the sound', async () => {
+    // Given
+    sampleVideo(at('clip.mp4'));
+
+    // When
+    const result = await call('video_convert', { file: at('clip.mp4'), format: 'webm', maxHeight: 120, quality: 'low' });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /clip\.webm: 160x120, 3\.0 s, \d+ kB -> \d+ kB$/);
+    assert.equal((await readFile(at('clip.webm'))).readUInt32BE(0), 0x1a45dfa3);
+  });
+
+  test('video_convert trims a clip and drops its sound', async () => {
+    // Given
+    sampleVideo(at('trim.mp4'));
+
+    // When
+    const result = await call('video_convert', { file: at('trim.mp4'), output: at('trim-short.mp4'), start: 1, end: 2.5, mute: true });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /trim-short\.mp4: 320x240, 1\.5 s, no sound,/);
+  });
+
+  test('video_convert extracts the sound to MP3', async () => {
+    // Given
+    sampleVideo(at('song.mp4'));
+
+    // When
+    const result = await call('video_convert', { file: at('song.mp4'), output: at('song.mp3') });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /song\.mp3: 3\.0 s,/);
+    const bytes = await readFile(at('song.mp3'));
+    assert.ok(bytes.subarray(0, 3).toString() === 'ID3' || bytes[0] === 0xff);
+  });
+
+  test('video_convert says when a video has no sound to extract and leaves no file behind', async () => {
+    // Given
+    sampleVideo(at('silent.mp4'), { silent: true });
+
+    // When
+    const result = await call('video_convert', { file: at('silent.mp4'), format: 'wav' });
+
+    // Then
+    assert.equal(result.isError, true);
+    assert.match(result.text, /has no sound to extract/);
+    await assert.rejects(readFile(at('silent.wav')));
+  });
+
+  test('video_convert refuses to overwrite an existing file', async () => {
+    // Given
+    sampleVideo(at('keep.mp4'));
+    await writeFile(at('keep.webm'), 'mine');
+
+    // When
+    const result = await call('video_convert', { file: at('keep.mp4'), format: 'webm' });
+
+    // Then
+    assert.equal(result.isError, true);
+    assert.match(result.text, /already exists/);
+    assert.equal(await readFile(at('keep.webm'), 'utf8'), 'mine');
   });
 });
