@@ -52,6 +52,7 @@ export default {
     noResults: 'Kein Tool passt zu dieser Suche. Versuchen Sie ein anderes Wort oder senden Sie Feedback, um es sich zu wünschen.',
   },
   categories: {
+    featured: 'Empfohlen',
     image: 'Bild',
     document: 'Dokumente',
     text: 'Text',

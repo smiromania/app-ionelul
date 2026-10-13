@@ -52,6 +52,7 @@ export default {
     noResults: 'Geen tool past bij deze zoekopdracht. Probeer een ander woord of stuur feedback om de tool aan te vragen.',
   },
   categories: {
+    featured: 'Uitgelicht',
     image: 'Afbeeldingen',
     document: 'Documenten',
     text: 'Tekst',

@@ -52,6 +52,7 @@ export default {
     noResults: 'Bu aramayla eşleşen araç yok. Başka bir kelime deneyin ya da aracı istemek için geri bildirim gönderin.',
   },
   categories: {
+    featured: 'Öne çıkanlar',
     image: 'Resim',
     document: 'Belgeler',
     text: 'Metin',

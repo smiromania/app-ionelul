@@ -9,10 +9,10 @@ import { preloadTool } from '../pages/tools/loaders';
  * that is not built yet renders the same card with no link and a "soon" badge,
  * so the grid keeps its shape.
  */
-export default function ToolCard({ tool }) {
+export default function ToolCard({ tool, idPrefix = 'tool' }) {
   const { t, to } = useI18n();
   const { name, description } = t.tools[tool.id];
-  const headingId = `tool-${tool.id}`;
+  const headingId = `${idPrefix}-${tool.id}`;
 
   const body = (
     <>

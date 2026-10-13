@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { TbMessageReport, TbSearch } from 'react-icons/tb';
 import ToolCard from '../components/ToolCard';
-import { CATEGORIES, tools } from '../data/tools';
+import { CATEGORIES, FEATURED, tools } from '../data/tools';
 import useSeo from '../hooks/useSeo';
 import useI18n from '../i18n/useI18n';
 import { messages } from '../i18n/messages';
@@ -26,6 +26,8 @@ export default function Home() {
   const [query, setQuery] = useState('');
   const terms = fold(query).split(/\s+/).filter(Boolean);
   const visible = terms.length ? tools.filter((tool) => matches(tool, terms, t)) : tools;
+  // Hidden while searching so results don't list the same tool twice.
+  const featured = terms.length ? [] : FEATURED.map((id) => tools.find((tool) => tool.id === id));
 
   return (
     <section className="tab-section tab-section--wide">
@@ -62,6 +64,19 @@ export default function Home() {
         <p className="field-hint" role="status">
           {visible.length ? t.home.resultsCount.replace('{n}', visible.length) : t.home.noResults}
         </p>
+      )}
+
+      {featured.length > 0 && (
+        <section className="tool-category" aria-labelledby="category-featured">
+          <h2 id="category-featured" className="section-heading">
+            {t.categories.featured}
+          </h2>
+          <ul className="tool-grid">
+            {featured.map((tool) => (
+              <ToolCard key={tool.id} tool={tool} idPrefix="featured" />
+            ))}
+          </ul>
+        </section>
       )}
 
       {CATEGORIES.map((category) => {
