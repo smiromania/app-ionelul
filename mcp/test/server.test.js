@@ -1093,3 +1093,18 @@ describe('video', { skip: !hasFfmpeg && 'ffmpeg is not installed' }, () => {
     assert.match(result.text, /end must be after start/);
   });
 });
+
+describe('upscale', () => {
+  test('image_upscale enlarges a transparent PNG 2x and keeps it a PNG', async () => {
+    // Given
+    await writeFile(at('icon.png'), squarePng(24, 16));
+
+    // When
+    const result = await call('image_upscale', { files: [at('icon.png')], model: 'anime' });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /icon-2x\.png: 24x16 -> 48x32/);
+    assert.deepEqual(pngSize(await readFile(at('icon-2x.png'))), [48, 32]);
+  });
+});
