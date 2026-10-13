@@ -2628,6 +2628,7 @@ export default {
       pdfToWord: 'Een bewerkbaar Word-document uit de tekst van een pdf.',
       pdfToExcel: 'Tabellen uit een pdf naar Excel of CSV.',
       officeToPdf: 'Word, Excel en PowerPoint naar pdf, zonder Office.',
+      anonymize: 'Verberg namen, ID-nummers, adressen, telefoonnummers en IBAN’s in Word- en tekstbestanden voordat een AI ze leest.',
       efactura: 'Een e-Factura (XML of SPV-zip) lezen, de totalen controleren en als pdf opslaan.',
       cv: 'Een met LaTeX opgemaakt cv (Klassiek, Modern of Academisch) uit je gegevens of je eigen .tex, als PDF.',
       metadata: 'GPS, camera en andere fotometadata bekijken en verwijderen.',

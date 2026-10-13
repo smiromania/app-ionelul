@@ -165,7 +165,7 @@ describe('server', () => {
 
     // Then
     assert.deepEqual(tools.map((t) => t.name).sort(), [
-      'barcode_create', 'base64', 'code_read', 'color_convert', 'cv_to_pdf', 'efactura_read', 'efactura_to_pdf',
+      'barcode_create', 'base64', 'code_read', 'color_convert', 'cv_to_pdf', 'document_anonymize', 'efactura_read', 'efactura_to_pdf',
       'favicon_create', 'file_checksum', 'gif_create', 'image_convert', 'image_metadata_read', 'image_palette',
       'image_strip_metadata', 'image_to_svg', 'images_to_pdf', 'invoice_to_pdf', 'lorem_ipsum', 'markdown_to_html',
       'ocr_image', 'office_to_pdf', 'password_generate', 'pdf_edit', 'pdf_form_fill', 'pdf_form_read', 'pdf_info',
@@ -302,6 +302,43 @@ describe('pdf', () => {
     assert.equal(result.isError, false, result.text);
     const xml = new TextDecoder().decode(unzipSync(await readFile(at('letter.docx')))['word/document.xml']);
     assert.match(xml, /Dear reader,/);
+  });
+});
+
+describe('anonymize', () => {
+  test('document_anonymize replaces personal data in text without returning it', async () => {
+    // When
+    const result = await call('document_anonymize', {
+      text: 'Reclamantul POPESCU ION, CNP 1800101125801, tel. 0722 123 456. Mr. John Smith wrote to john@example.com. Popescu a plătit.',
+      language: 'ro',
+    });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /Reclamantul \[Persoana 1\], CNP \[Cod 1\], tel\. \[Telefon 1\]\. Mr\. \[Persoana 2\]/);
+    assert.match(result.text, /\[Persoana 1\] a plătit/);
+    assert.doesNotMatch(result.text, /1800101125801|POPESCU|Smith|example\.com/);
+  });
+
+  test('document_anonymize rewrites a Word file and writes the key apart', async () => {
+    // Given
+    const docx = buildDocx([{ type: 'paragraph', runs: [{ text: 'Witness: Mrs. ' }, { text: 'Anna Müller', bold: true }, { text: ', IBAN RO49 AAAA 1B31 0075 9384 0000.' }] }], {
+      width: 595,
+      height: 842,
+      margin: 56,
+    });
+    await writeFile(at('witness.docx'), docx);
+
+    // When
+    const result = await call('document_anonymize', { file: at('witness.docx'), style: 'initials', key_output: at('witness-key.csv') });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.doesNotMatch(result.text, /Müller|RO49/);
+    const xml = new TextDecoder().decode(unzipSync(await readFile(at('witness-anonymized.docx')))['word/document.xml']);
+    assert.match(xml, /A\.M\./);
+    assert.doesNotMatch(xml, /Müller|RO49 AAAA/);
+    assert.match(await readFile(at('witness-key.csv'), 'utf8'), /A\.M\.,Anna Müller,person,1/);
   });
 });
 

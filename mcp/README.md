@@ -38,6 +38,7 @@ Requires Node.js 20 or newer.
 | `pdf_to_excel` | Tables found from the text layout, to `.xlsx` or `.csv` |
 | `pdf_to_word` | Editable `.docx` rebuilt from the text layer |
 | `office_to_pdf` | `.docx`, `.xlsx`, `.pptx`, `.odp` to PDF without Office |
+| `document_anonymize` | Hide names, addresses, national ID numbers (CNP, PESEL, SSN…), phones, e-mails, IBANs in `.docx` or text; returns only counts, never the originals |
 | `images_to_pdf` | Images to one PDF, A4/Letter or page per image size |
 | `efactura_read` | Read a Romanian e-Factura (XML or ANAF SPV `.zip`) and check its totals |
 | `efactura_to_pdf` | Readable A4 PDF of each invoice |

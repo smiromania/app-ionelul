@@ -2628,6 +2628,7 @@ export default {
       pdfToWord: 'Un documento Word modificabile dal testo di un PDF.',
       pdfToExcel: 'Le tabelle di un PDF in Excel o CSV.',
       officeToPdf: 'Word, Excel e PowerPoint in PDF, senza Office.',
+      anonymize: 'Nasconde nomi, numeri di documento, indirizzi, telefoni e IBAN nei file Word e di testo, prima che li legga un’IA.',
       efactura: 'Leggere una e-Factura (XML o zip SPV), controllarne i totali e salvarla in PDF.',
       cv: 'Un CV composto con LaTeX (Classico, Moderno o Accademico) dai tuoi dati o dal tuo .tex, in PDF.',
       metadata: 'Vedi e rimuovi GPS, fotocamera e altri metadati delle foto.',

@@ -2628,6 +2628,7 @@ export default {
       pdfToWord: 'Bir PDF’in metninden düzenlenebilir Word belgesi.',
       pdfToExcel: 'PDF’teki tabloları Excel’e veya CSV’ye aktarma.',
       officeToPdf: 'Office olmadan Word, Excel ve PowerPoint’ten PDF’e.',
+      anonymize: 'Word ve metin dosyalarındaki adları, kimlik numaralarını, adresleri, telefonları ve IBAN’ları bir yapay zekâ okumadan önce gizler.',
       efactura: 'e-Factura’yı (XML veya SPV zip) okuma, toplamları kontrol etme ve PDF olarak kaydetme.',
       cv: 'LaTeX ile dizilmiş özgeçmiş (Klasik, Modern veya Akademik), bilgilerinizden ya da kendi .tex dosyanızdan, PDF olarak.',
       metadata: 'Fotoğraflardaki GPS, kamera ve diğer meta verileri görme ve silme.',

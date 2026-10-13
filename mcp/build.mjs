@@ -25,9 +25,9 @@ const nodeVersions = {
     // The app loads bwip-js's browser build; Node gets its own (same API plus PNG buffers).
     b.onResolve({ filter: /^bwip-js\/browser$/ }, () => ({ path: 'bwip-js/node', external: true }));
     // Only the CV section titles of each locale, not the whole message files.
-    // Likewise only the invoice PDF labels.
-    const labels = { 'cv-labels': (m) => m.cvMaker.tex, 'invoice-labels': (m) => m.invoiceMaker.pdf };
-    b.onResolve({ filter: /^(cv|invoice)-labels$/ }, (args) => ({ path: args.path, namespace: 'labels' }));
+    // Likewise only the invoice PDF labels and the anonymizer's replacement words.
+    const labels = { 'cv-labels': (m) => m.cvMaker.tex, 'invoice-labels': (m) => m.invoiceMaker.pdf, 'anonymizer-labels': (m) => m.anonymizer.labels };
+    b.onResolve({ filter: /^(cv|invoice|anonymizer)-labels$/ }, (args) => ({ path: args.path, namespace: 'labels' }));
     b.onLoad({ filter: /.*/, namespace: 'labels' }, async (args) => {
       const out = {};
       for (const file of (await readdir(LOCALES)).sort()) {

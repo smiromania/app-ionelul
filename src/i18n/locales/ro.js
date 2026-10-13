@@ -4412,6 +4412,7 @@ export default {
       pdfToWord: 'Un document Word editabil din textul unui PDF.',
       pdfToExcel: 'Tabele din PDF în Excel sau CSV.',
       officeToPdf: 'Word, Excel și PowerPoint în PDF, fără Office.',
+      anonymize: 'Ascunde nume, CNP-uri, adrese, telefoane și IBAN-uri din fișiere Word și text, înainte să le citească un AI.',
       efactura: 'Citește o e-Factură (XML sau zip din SPV), verifică totalurile și o salvează ca PDF.',
       cv: 'Un CV tipărit cu LaTeX (Clasic, Modern sau Academic) din datele tale sau din propriul .tex, ca PDF.',
       metadata: 'Vezi și elimină GPS-ul, camera și alte metadate din poze.',

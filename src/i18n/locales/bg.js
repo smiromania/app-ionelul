@@ -2622,6 +2622,7 @@ export default {
       pdfToWord: 'Редактируем Word документ от текста на PDF.',
       pdfToExcel: 'Таблици от PDF към Excel или CSV.',
       officeToPdf: 'Word, Excel и PowerPoint към PDF, без Office.',
+      anonymize: 'Скрива имена, ЕГН, адреси, телефони и IBAN във Word и текстови файлове, преди да ги прочете ИИ.',
       efactura: 'Четене на e-Factura (XML или zip от SPV), проверка на сумите и запис като PDF.',
       cv: 'CV, набрано с LaTeX (Класически, Модерен или Академичен) от вашите данни или собствен .tex, като PDF.',
       metadata: 'Преглед и премахване на GPS, фотоапарат и други метаданни от снимки.',
