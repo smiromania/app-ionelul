@@ -24,6 +24,7 @@ const TOOLS = [
   { key: 'pdfToExcel', names: ['pdf_to_excel'], tool: 'pdf-to-excel' },
   { key: 'officeToPdf', names: ['office_to_pdf'], tool: 'office-to-pdf' },
   { key: 'anonymize', names: ['document_anonymize'], tool: 'document-anonymizer' },
+  { key: 'deadline', names: ['legal_deadline'], tool: 'deadline-calculator' },
   { key: 'imagesToPdf', names: ['images_to_pdf'], tool: 'images-to-pdf' },
   { key: 'efactura', names: ['efactura_read', 'efactura_to_pdf'], tool: 'e-factura' },
   { key: 'invoice', names: ['invoice_to_pdf'], tool: 'invoice-maker' },

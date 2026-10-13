@@ -2959,6 +2959,7 @@ export default {
       pdfToExcel: 'Tabulky z PDF do Excelu nebo CSV.',
       officeToPdf: 'Word, Excel a PowerPoint do PDF, bez Office.',
       anonymize: 'Skryje jména, rodná čísla, adresy, telefony a IBAN v souborech Word a textových souborech dřív, než je přečte AI.',
+      deadline: 'Poslední den lhůty: rumunský procesní řád, občanský zákoník nebo pravidla EU, včetně svátků.',
       efactura: 'Načtení e-Factury (XML nebo zip z SPV), kontrola součtů a uložení do PDF.',
       cv: 'Životopis sázený v LaTeXu (Klasická, Moderní nebo Akademická) z vašich údajů nebo vlastního .tex, jako PDF.',
       metadata: 'Zobrazení a odstranění GPS, fotoaparátu a dalších metadat fotek.',

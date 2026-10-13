@@ -2964,6 +2964,7 @@ export default {
       pdfToExcel: 'Les tableaux d’un PDF vers Excel ou CSV.',
       officeToPdf: 'Word, Excel et PowerPoint en PDF, sans Office.',
       anonymize: 'Masquer noms, numéros d’identité, adresses, téléphones et IBAN dans les fichiers Word et texte, avant qu’une IA ne les lise.',
+      deadline: 'Le dernier jour d’un délai : procédure roumaine, Code civil ou règles de l’UE, jours fériés compris.',
       efactura: 'Lire une e-Factura (XML ou zip SPV), vérifier ses totaux et l’enregistrer en PDF.',
       cv: 'Un CV composé avec LaTeX (Classique, Moderne ou Académique) à partir de vos informations ou de votre .tex, en PDF.',
       metadata: 'Voir et retirer le GPS, l’appareil et les autres métadonnées des photos.',

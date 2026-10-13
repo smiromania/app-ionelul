@@ -167,7 +167,7 @@ describe('server', () => {
     assert.deepEqual(tools.map((t) => t.name).sort(), [
       'barcode_create', 'base64', 'code_read', 'color_convert', 'cv_to_pdf', 'document_anonymize', 'efactura_read', 'efactura_to_pdf',
       'favicon_create', 'file_checksum', 'gif_create', 'image_convert', 'image_metadata_read', 'image_palette',
-      'image_strip_metadata', 'image_to_svg', 'images_to_pdf', 'invoice_to_pdf', 'lorem_ipsum', 'markdown_to_html',
+      'image_strip_metadata', 'image_to_svg', 'images_to_pdf', 'invoice_to_pdf', 'legal_deadline', 'lorem_ipsum', 'markdown_to_html',
       'ocr_image', 'office_to_pdf', 'password_generate', 'pdf_edit', 'pdf_form_fill', 'pdf_form_read', 'pdf_info',
       'pdf_merge', 'pdf_organize', 'pdf_sign', 'pdf_split', 'pdf_to_excel', 'pdf_to_word', 'qr_create', 'regex_test',
       'romanian_diacritics', 'text_case', 'text_diff', 'text_stats', 'timestamp_convert', 'unit_convert', 'uuid',
@@ -339,6 +339,23 @@ describe('anonymize', () => {
     assert.match(xml, /A\.M\./);
     assert.doesNotMatch(xml, /Müller|RO49 AAAA/);
     assert.match(await readFile(at('witness-key.csv'), 'utf8'), /A\.M\.,Anna Müller,person,1/);
+  });
+});
+
+describe('deadline', () => {
+  test('legal_deadline counts clear days and skips Orthodox Easter', async () => {
+    // When
+    const result = await call('legal_deadline', { system: 'ro-civil', start: '2026-03-10', amount: 30, unit: 'days', language: 'ro' });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /^2026-04-14 \(marți, 14 aprilie 2026\)/);
+    assert.match(result.text, /10 aprilie 2026 e sărbătoare legală/);
+  });
+
+  test('legal_deadline uses the holidays of the chosen country', async () => {
+    const result = await call('legal_deadline', { system: 'eu', start: '2026-12-23', amount: 2, unit: 'days', country: 'DE' });
+    assert.match(result.text, /^2026-12-28/);
   });
 });
 
