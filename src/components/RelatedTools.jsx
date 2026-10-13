@@ -19,6 +19,7 @@ const ALSO = {
   ocr: ['document-scanner', 'pdf-tools', 'speech-to-text'],
   'e-factura': ['pdf-tools', 'ocr'],
   'document-anonymizer': ['pdf-tools', 'ocr', 'image-metadata', 'blur-faces'],
+  'deadline-calculator': ['document-anonymizer', 'timestamp-converter', 'pdf-tools'],
   'online-ide': ['regex-tester', 'text-diff', 'base64-encoder'],
   'regex-tester': ['regex-generator', 'online-ide', 'text-diff'],
   'regex-generator': ['regex-tester', 'online-ide', 'text-diff'],

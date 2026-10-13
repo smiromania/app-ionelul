@@ -5605,6 +5605,117 @@ del.diff-del {
   white-space: nowrap;
 }
 
+/* Deadline calculator */
+.dl-inputs {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr) minmax(0, 1fr);
+  gap: 0.8rem;
+}
+@media (max-width: 560px) {
+  .dl-inputs {
+    grid-template-columns: 1fr 1fr;
+  }
+  .dl-inputs .field:first-child {
+    grid-column: 1 / -1;
+  }
+}
+.dl-direction {
+  grid-template-columns: repeat(2, 1fr);
+}
+.dl-result {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.2rem 1.3rem 1.3rem;
+  background: var(--surface-1);
+  border: 1px solid var(--lime-border);
+  border-radius: var(--radius-lg);
+}
+.tool-page .dl-result__label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--blue);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.tool-page .dl-result__date {
+  font-size: var(--step-1);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--lime-bright);
+}
+.tool-page .dl-result__left {
+  color: var(--text-muted);
+}
+.dl-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-left: 1.2rem;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.tool-page .dl-calendar__title {
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: capitalize;
+}
+.dl-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+  text-align: center;
+  font-size: 0.82rem;
+}
+.dl-grid__head {
+  padding-bottom: 0.2rem;
+  font-size: 0.72rem;
+  color: var(--text-faint);
+  text-transform: capitalize;
+}
+.dl-day {
+  display: inline-grid;
+  place-items: center;
+  min-height: 30px;
+  border-radius: var(--radius-sm);
+  color: var(--text-color);
+  font-family: var(--font-mono);
+}
+.dl-day--counted {
+  background: var(--blue-wash);
+}
+.dl-day--closed {
+  color: #ff8f8f;
+  background: rgba(255, 110, 110, 0.08);
+}
+.dl-day--start {
+  outline: 1px dashed var(--blue);
+  outline-offset: -1px;
+}
+.dl-day--last {
+  color: var(--bg-color);
+  background: var(--lime);
+  font-weight: 700;
+}
+.dl-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+  list-style: none;
+  font-size: 0.78rem;
+  color: var(--text-faint);
+}
+.dl-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.dl-legend .dl-day {
+  width: 14px;
+  min-height: 14px;
+  border-radius: 4px;
+}
+
 /* Regex generator */
 .rxg-modes {
   grid-template-columns: repeat(2, 1fr);

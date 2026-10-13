@@ -23,6 +23,7 @@ export const TOOL_PAGES = {
   'images-to-pdf': () => import('./ImagesToPdf.jsx'),
   'ocr': () => import('./OcrTool.jsx'),
   'document-anonymizer': () => import('./DocumentAnonymizer.jsx'),
+  'deadline-calculator': () => import('./DeadlineCalculator.jsx'),
   'pdf-tools': () => import('./PdfTools.jsx'),
   'qr-generator': () => import('./QrGenerator.jsx'),
   'qr-scanner': () => import('./QrScanner.jsx'),
