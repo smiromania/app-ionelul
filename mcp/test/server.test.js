@@ -136,6 +136,7 @@ before(async () => {
     ...process.env,
     IONELUL_LATEX_ASSETS: fileURLToPath(new URL('../../public/latex/', import.meta.url)),
     IONELUL_TESSERACT_LANG: fileURLToPath(new URL('../../public/tesseract/lang', import.meta.url)),
+    IONELUL_UPSCALE_MODELS: fileURLToPath(new URL('../../public/models/upscale/', import.meta.url)),
     XDG_CACHE_HOME: dir,
   };
   await client.connect(new StdioClientTransport({ command: process.execPath, args: [server], env, stderr: 'ignore' }));
@@ -170,7 +171,7 @@ describe('server', () => {
       'ocr_image', 'office_to_pdf', 'password_generate', 'pdf_edit', 'pdf_form_fill', 'pdf_form_read', 'pdf_info',
       'pdf_merge', 'pdf_organize', 'pdf_sign', 'pdf_split', 'pdf_to_excel', 'pdf_to_word', 'qr_create', 'regex_test',
       'romanian_diacritics', 'text_case', 'text_diff', 'text_stats', 'timestamp_convert', 'unit_convert', 'uuid',
-      'video_convert', 'video_to_gif',
+      'video_convert', 'video_to_gif', 'image_upscale', 'video_upscale',
     ].sort());
   });
 });
@@ -905,9 +906,9 @@ describe('pdf sign', () => {
 });
 
 /** A 3 s, 320x240, 25 fps test pattern (H.264 unless `codec`), with a tone unless `silent`; the container follows the extension. */
-function sampleVideo(file, { silent = false, codec = ['libx264', '-pix_fmt', 'yuv420p'] } = {}) {
-  const tone = silent ? [] : ['-f', 'lavfi', '-i', 'sine=frequency=440:duration=3'];
-  execFileSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', 'testsrc=size=320x240:rate=25:duration=3', ...tone, '-c:v', ...codec, '-shortest', '-y', file]);
+function sampleVideo(file, { silent = false, codec = ['libx264', '-pix_fmt', 'yuv420p'], size = '320x240', rate = 25, duration = 3 } = {}) {
+  const tone = silent ? [] : ['-f', 'lavfi', '-i', `sine=frequency=440:duration=${duration}`];
+  execFileSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', `testsrc=size=${size}:rate=${rate}:duration=${duration}`, ...tone, '-c:v', ...codec, '-shortest', '-y', file]);
 }
 
 const hasFfmpeg = (() => {

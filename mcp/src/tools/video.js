@@ -3,6 +3,7 @@ import { mkdir, rename, rm, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { z } from 'zod';
 import { besides, exists, resolve } from '../io.js';
+import { SCALE, upscaler } from '../upscale.js';
 
 const reply = (text) => ({ content: [{ type: 'text', text }] });
 
@@ -30,6 +31,8 @@ async function probe(file) {
   const rate = log.match(/Stream #.*Video:.*?, (\d+(?:\.\d+)?) fps/);
   const codecs = { video: log.match(/Stream #.*Video: (\w+)/)?.[1] ?? null, audio: log.match(/Stream #.*Audio: (\w+)/)?.[1] ?? null };
   return {
+    // ffmpeg turns frames upright when it decodes them; a quarter turn swaps the decoded size.
+    turned: /rotation of -?(90|270)/.test(log),
     duration: time ? Number(time[1]) * 3600 + Number(time[2]) * 60 + Number(time[3]) : null,
     width: size ? Number(size[1]) : 0,
     height: size ? Number(size[2]) : 0,
@@ -106,6 +109,37 @@ const list = (items) => items.join(', ');
 
 const time = z.number().min(0);
 const GIF_SECONDS = 60;
+const UPSCALE_SECONDS = 60;
+/** H.264 encoders and players top out around 4K. */
+const MAX_UPSCALED = [3840, 2160];
+/** Audio codecs MP4 takes as they are; anything else becomes AAC. */
+const MP4_AUDIO = ['aac', 'mp3', 'opus', 'ac3', 'eac3', 'alac', 'flac'];
+
+/** Reads exactly `size` bytes at a time from a stream. */
+async function* frames(stream, size) {
+  let pending = Buffer.alloc(0);
+  for await (const chunk of stream) {
+    pending = pending.length ? Buffer.concat([pending, chunk]) : chunk;
+    while (pending.length >= size) {
+      yield pending.subarray(0, size);
+      pending = pending.subarray(size);
+    }
+  }
+}
+
+/** Writes to a child's stdin, waiting when its buffer is full. */
+const feed = (stdin, bytes) => (stdin.write(bytes) ? Promise.resolve() : new Promise((done) => stdin.once('drain', done)));
+
+function pipeFfmpeg(args, stdin) {
+  const child = spawn(FFMPEG, ['-hide_banner', '-nostdin', '-loglevel', 'error', ...args], { stdio: [stdin, 'pipe', 'pipe'] });
+  let log = '';
+  child.stderr.on('data', (chunk) => (log = (log + chunk).slice(-4000)));
+  const closed = new Promise((done, fail) => {
+    child.on('error', (error) => fail(error.code === 'ENOENT' ? new Error(MISSING) : error));
+    child.on('close', (code) => (code === 0 ? done() : fail(new Error(`ffmpeg failed: ${log.trim().split('\n').slice(-3).join('\n')}`))));
+  });
+  return { child, closed };
+}
 
 export function register(server) {
   server.registerTool(
@@ -207,6 +241,82 @@ export function register(server) {
       });
       const out = await probe(target);
       return reply(`Wrote ${target}: ${out.width}x${out.height}, ${seconds(cut.length)} at ${fps} fps, ${kb(size)}`);
+    },
+  );
+
+  server.registerTool(
+    'video_upscale',
+    {
+      title: 'AI video upscaling',
+      description:
+        `Enlarges a video (or a clip of it, at most ${UPSCALE_SECONDS} s) 2x or 4x with Real-ESRGAN, frame by frame, on this machine; results up to 4K. ` +
+        'Reads anything ffmpeg reads, including OpenCV MPEG-4 (mp4v); writes H.264 MP4 with the sound kept. Every frame goes through the model, so expect ' +
+        'about 0.5 s per 480p frame on a recent CPU. The first call installs ONNX Runtime (about 113 MB) and downloads the model (5 MB). Needs ffmpeg installed.',
+      inputSchema: {
+        file: z.string(),
+        output: z.string().optional().describe('.mp4 path (default: <name>-<scale>x.mp4 next to the video)'),
+        scale: z.union([z.literal(2), z.literal(4)]).optional().describe('Default 2'),
+        model: z.enum(['general', 'anime']).optional().describe('general for live action (default), anime for animation (about twice as fast)'),
+        start: time.optional().describe('Seconds'),
+        end: time.optional().describe(`Seconds (default: the end, at most ${UPSCALE_SECONDS} s after start)`),
+        overwrite: z.boolean().optional(),
+      },
+    },
+    async ({ file, output, scale = 2, model = 'general', start, end, overwrite }, extra) => {
+      const input = resolve(file);
+      const target = output ? resolve(output) : besides(input, `-${scale}x`, '.mp4');
+      if (target === input) throw new Error('The output must be a different file than the input');
+      if (!overwrite && (await exists(target))) throw new Error(`${target} already exists (pass overwrite: true to replace it)`);
+      const info = await probe(input);
+      if (!info.hasVideo || !info.width) throw new Error(`${file} has no video track`);
+      const [width, height] = info.turned ? [info.height, info.width] : [info.width, info.height];
+      const [OW, OH] = [width * scale, height * scale];
+      const [maxLong, maxShort] = MAX_UPSCALED;
+      if (Math.max(OW, OH) > maxLong || Math.min(OW, OH) > maxShort) throw new Error(`${width}x${height} at ${scale}x would pass 4K (${maxLong}x${maxShort}); shrink it first or pick 2x`);
+      const cut = clip(start, end, info.duration);
+      const length = Math.min(cut.length, UPSCALE_SECONDS);
+      if (!(length > 0)) throw new Error('The clip is empty');
+      const fps = info.fps || 25;
+      const total = Math.max(1, Math.round(length * fps));
+      const ai = await upscaler(model);
+
+      await mkdir(path.dirname(target), { recursive: true });
+      const part = `${target}.part`;
+      const window = [...cut.before, '-i', input, '-t', String(length)];
+      const reader = pipeFfmpeg([...window, '-map', '0:v:0', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], 'ignore');
+      const sound = info.hasAudio ? ['-map', '1:a:0', ...(MP4_AUDIO.includes(info.audioCodec) ? ['-c:a', 'copy'] : ['-c:a', 'aac', '-b:a', '192k'])] : [];
+      const writer = pipeFfmpeg(
+        [
+          '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', `${width * SCALE}x${height * SCALE}`, '-framerate', String(fps), '-i', '-',
+          ...window, '-map', '0:v:0', ...sound,
+          ...(scale === SCALE ? [] : ['-vf', `scale=${OW}:${OH}:flags=lanczos`]),
+          '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-shortest', '-f', 'mp4', '-y', part,
+        ],
+        'pipe',
+      );
+      writer.closed.catch(() => {});
+      let done = 0;
+      try {
+        for await (const frame of frames(reader.child.stdout, width * height * 3)) {
+          await feed(writer.child.stdin, await ai.run(width, height, frame));
+          done++;
+          if (extra?._meta?.progressToken !== undefined) {
+            await extra.sendNotification({ method: 'notifications/progress', params: { progressToken: extra._meta.progressToken, progress: done, total } }).catch(() => {});
+          }
+        }
+        await reader.closed;
+        writer.child.stdin.end();
+        await writer.closed;
+      } catch (error) {
+        reader.child.kill();
+        writer.child.kill();
+        await rm(part, { force: true });
+        throw error;
+      }
+      await rename(part, target);
+      const out = await probe(target);
+      const trimmed = cut.length > UPSCALE_SECONDS ? ` (the first ${UPSCALE_SECONDS} s of the clip)` : '';
+      return reply(`Wrote ${target}: ${out.width}x${out.height}, ${done} frames, ${seconds(out.duration)}${trimmed}, ${out.audioCodec ?? 'no sound'}, ${kb((await stat(target)).size)}`);
     },
   );
 }
