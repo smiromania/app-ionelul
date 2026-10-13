@@ -12,6 +12,6 @@ for (const tool of tools.filter((item) => item.version)) {
 
     // Then it is served and shows its own title
     expect(response.status()).toBe(200);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(en.tools[tool.id].name);
+    await expect(page.getByRole('heading', { level: 1 }).first()).toHaveText(en.tools[tool.id].name);
   });
 }
