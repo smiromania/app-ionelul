@@ -15,7 +15,7 @@ test.describe('Translate & Summarize', () => {
     await page.route(/\/assets\/worker-[^/]+\.js$/, async (route) => {
       const response = await route.fetch();
       const body = await response.text();
-      if (/`translation`/.test(body)) await route.fulfill({ response, body: FAKE_WORKER });
+      if (/\.type===`translate`/.test(body)) await route.fulfill({ response, body: FAKE_WORKER });
       else await route.fulfill({ response, body });
     });
     await page.goto('/translator');
