@@ -74,4 +74,22 @@ test.describe('Video converter', () => {
     expect(bytes.includes('avc1')).toBe(true);
   });
 
+  test('re-encodes an MP4 into a smaller-height VP9 WebM with Opus sound', async ({ page }) => {
+    // Given an H.264 MP4 of 320 x 240
+    await page.goto('/video-converter');
+    await page.locator('input[type="file"]').setInputFiles(media('h264.mp4'));
+
+    // When it is converted to WebM at 180p
+    await page.getByLabel('Format', { exact: true }).selectOption('webm');
+    await expect(page.getByLabel('Video codec')).toHaveValue('vp9');
+    await expect(page.getByLabel('Audio codec')).toHaveValue('opus');
+    await page.getByLabel('Resolution').selectOption('180');
+    const { name, bytes } = await convertAndDownload(page);
+
+    // Then the WebM has VP9 video and Opus sound
+    expect(name).toBe('h264.webm');
+    expect(bytes.subarray(0, 4)).toEqual(EBML);
+    expect(bytes.includes('V_VP9')).toBe(true);
+    expect(bytes.includes('A_OPUS')).toBe(true);
+  });
 });
