@@ -100,6 +100,7 @@ const ICONS = {
   'contrast-checker': TbContrast2,
   'color-palette': TbPalette,
   'image-upscaler': TbZoomInArea,
+  'video-upscaler': TbZoomInArea,
   'speech-to-text': TbMicrophone2,
   'pptx-to-pdf': TbPresentation,
   'logo-maker': TbHexagonLetterL,

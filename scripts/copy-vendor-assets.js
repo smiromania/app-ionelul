@@ -23,6 +23,11 @@
  *                    watermark remover's inpainting model (the other AI tools
  *                    run through Transformers.js, whose build is too big to host)
  *
+ * public/onnxruntime-webgpu/  ONNX Runtime Web's WebGPU build, for the video upscaler.
+ *                    Its WASM (~27 MB) is gzipped to fit
+ *                    Cloudflare's 25 MiB per-file limit; skipped when it already
+ *                    matches the installed version.
+ *
  * public/pyodide/    Pyodide, the Python runtime of the online IDE (packages
  *                    such as numpy come from jsDelivr, only when imported)
  *
@@ -103,6 +108,20 @@ async function copyOnnxruntime() {
   await cp(join(src, 'ort-wasm-simd-threaded.wasm'), join(dest, 'ort-wasm-simd-threaded.wasm'));
 }
 
+async function copyOnnxruntimeWebgpu() {
+  const src = join(MODULES, 'onnxruntime-web');
+  const dest = join(PUBLIC, 'onnxruntime-webgpu');
+  const { version: installed } = JSON.parse(await readFile(join(src, 'package.json'), 'utf8'));
+  // The WebGPU bundle loads the asyncify build, not the JSEP one.
+  const version = `${installed} asyncify`;
+  const stamp = join(dest, 'VERSION');
+  if ((await readFile(stamp, 'utf8').catch(() => '')) === version) return;
+  await rm(dest, { recursive: true, force: true });
+  await mkdir(dest, { recursive: true });
+  await pipeline(createReadStream(join(src, 'dist', 'ort-wasm-simd-threaded.asyncify.wasm')), createGzip({ level: 9 }), createWriteStream(join(dest, 'ort-wasm-simd-threaded.asyncify.wasm.gz')));
+  await writeFile(stamp, version);
+}
+
 async function copyPyodide() {
   const src = join(MODULES, 'pyodide');
   const dest = join(PUBLIC, 'pyodide');
@@ -143,7 +162,8 @@ await copyPdfjs();
 await copyTesseract();
 await copyMediapipe();
 await copyOnnxruntime();
+await copyOnnxruntimeWebgpu();
 await copyPyodide();
 await copyFfmpeg();
 await copyClang();
-console.log('copied vendor assets to public/pdfjs/, public/tesseract/, public/mediapipe/, public/onnxruntime/, public/pyodide/, public/ffmpeg/ and public/clang/');
+console.log('copied vendor assets to public/pdfjs/, public/tesseract/, public/mediapipe/, public/onnxruntime/, public/onnxruntime-webgpu/, public/pyodide/, public/ffmpeg/ and public/clang/');

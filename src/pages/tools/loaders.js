@@ -34,6 +34,7 @@ export const TOOL_PAGES = {
   'timestamp-converter': () => import('./TimestampConverter.jsx'),
   'favicon-generator': () => import('./FaviconGenerator.jsx'),
   'image-to-svg': () => import('./ImageToSvg.jsx'),
+  'video-upscaler': () => import('./VideoUpscaler.jsx'),
   'video-converter': () => import('./VideoConverter.jsx'),
   'video-compressor': () => import('./VideoCompressor.jsx'),
   'video-to-audio': () => import('./VideoToAudio.jsx'),
