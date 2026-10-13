@@ -53,6 +53,9 @@ export default function Feedback() {
         }),
       });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      // FormSubmit reports rejections with HTTP 200 and success "false".
+      const result = await response.json();
+      if (String(result.success) !== 'true') throw new Error(result.message);
       setStatus('sent');
     } catch {
       setStatus('error');
