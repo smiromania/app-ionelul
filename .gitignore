@@ -158,6 +158,7 @@ public/pdfjs/
 public/tesseract/
 public/mediapipe/
 public/onnxruntime/
+public/onnxruntime-webgpu/
 public/pyodide/
 public/clang/
 
