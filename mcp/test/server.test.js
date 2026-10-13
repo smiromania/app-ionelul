@@ -170,7 +170,7 @@ describe('server', () => {
       'ocr_image', 'office_to_pdf', 'password_generate', 'pdf_edit', 'pdf_form_fill', 'pdf_form_read', 'pdf_info',
       'pdf_merge', 'pdf_organize', 'pdf_sign', 'pdf_split', 'pdf_to_excel', 'pdf_to_word', 'qr_create', 'regex_test',
       'romanian_diacritics', 'text_case', 'text_diff', 'text_stats', 'timestamp_convert', 'unit_convert', 'uuid',
-      'video_convert',
+      'video_convert', 'video_to_gif',
     ].sort());
   });
 });
@@ -984,5 +984,46 @@ describe('video', { skip: !hasFfmpeg && 'ffmpeg is not installed' }, () => {
     assert.equal(result.isError, true);
     assert.match(result.text, /already exists/);
     assert.equal(await readFile(at('keep.webm'), 'utf8'), 'mine');
+  });
+
+  test('video_to_gif turns a clip into a looping GIF no wider than asked', async () => {
+    // Given
+    sampleVideo(at('moving.mp4'));
+
+    // When
+    const result = await call('video_to_gif', { file: at('moving.mp4'), start: 0.5, end: 2.5, width: 200, fps: 8 });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /moving\.gif: 200x150, 2\.0 s at 8 fps, \d+ kB$/);
+    const gif = await readFile(at('moving.gif'));
+    assert.equal(gif.subarray(0, 6).toString(), 'GIF89a');
+    assert.deepEqual([gif.readUInt16LE(6), gif.readUInt16LE(8)], [200, 150]);
+    assert.ok(gif.includes('NETSCAPE2.0'));
+  });
+
+  test('video_to_gif keeps a small video at its own size', async () => {
+    // Given
+    sampleVideo(at('small.mp4'));
+
+    // When
+    const result = await call('video_to_gif', { file: at('small.mp4'), output: at('gifs/small.gif'), loop: false });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /small\.gif: 320x240, 3\.0 s at 10 fps/);
+    assert.ok(!(await readFile(at('gifs/small.gif'))).includes('NETSCAPE2.0'));
+  });
+
+  test('video_to_gif rejects an end before the start', async () => {
+    // Given
+    sampleVideo(at('backwards.mp4'));
+
+    // When
+    const result = await call('video_to_gif', { file: at('backwards.mp4'), start: 2, end: 1 });
+
+    // Then
+    assert.equal(result.isError, true);
+    assert.match(result.text, /end must be after start/);
   });
 });

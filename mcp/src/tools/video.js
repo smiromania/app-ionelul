@@ -90,6 +90,7 @@ const AUDIO_CODEC = {
 };
 
 const time = z.number().min(0);
+const GIF_SECONDS = 60;
 
 export function register(server) {
   server.registerTool(
@@ -141,6 +142,44 @@ export function register(server) {
       const shape = out.hasVideo ? `${out.width}x${out.height}, ` : '';
       const sound = out.hasVideo && !out.hasAudio ? ', no sound' : '';
       return reply(`Wrote ${target}: ${shape}${seconds(out.duration)}${sound}, ${kb((await stat(input)).size)} -> ${kb(size)}`);
+    },
+  );
+
+  server.registerTool(
+    'video_to_gif',
+    {
+      title: 'GIF from a video',
+      description:
+        `Turns a clip of a video (at most ${GIF_SECONDS} s) into an animated GIF with ffmpeg on this machine, using a palette made for that clip. ` +
+        'Pick the part with start/end; frame rate and width keep the file small. Needs ffmpeg installed.',
+      inputSchema: {
+        file: z.string(),
+        output: z.string().optional().describe('.gif path (default: <name>.gif next to the video)'),
+        start: time.optional().describe('Seconds'),
+        end: time.optional().describe(`Seconds (default: the end of the video, at most ${GIF_SECONDS} s after start)`),
+        fps: z.number().int().min(1).max(30).optional().describe('Default 10'),
+        width: z.number().int().min(16).max(1920).optional().describe('Default 480 (never enlarged)'),
+        loop: z.boolean().optional().describe('Default true'),
+        overwrite: z.boolean().optional(),
+      },
+    },
+    async ({ file, output, start, end, fps = 10, width = 480, loop = true, overwrite }) => {
+      const input = resolve(file);
+      const target = output ? resolve(output) : besides(input, '', '.gif');
+      const info = await probe(input);
+      if (!info.hasVideo) throw new Error(`${file} has no video track`);
+      const cut = clip(start, end, info.duration);
+      if (cut.length > GIF_SECONDS) throw new Error(`The clip is ${seconds(cut.length)}; pick at most ${GIF_SECONDS} s with start and end`);
+      const scale = `scale='min(${width},iw)':-1:flags=lanczos`;
+      const graph = `fps=${fps},${scale},split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle`;
+      const size = await encode(input, target, {
+        muxer: 'gif',
+        before: cut.before,
+        after: [...cut.after, '-filter_complex', graph, '-an', '-loop', loop ? '0' : '-1'],
+        overwrite,
+      });
+      const out = await probe(target);
+      return reply(`Wrote ${target}: ${out.width}x${out.height}, ${seconds(cut.length)} at ${fps} fps, ${kb(size)}`);
     },
   );
 }
