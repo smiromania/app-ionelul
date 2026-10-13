@@ -1039,6 +1039,18 @@ describe('video', { skip: !hasFfmpeg && 'ffmpeg is not installed' }, () => {
     assert.equal((await readFile(at('old.ts')))[0], 0x47);
   });
 
+  test('video_convert says which codecs a WebM takes', async () => {
+    // Given
+    sampleVideo(at('wrong.mp4'));
+
+    // When
+    const result = await call('video_convert', { file: at('wrong.mp4'), format: 'webm', videoCodec: 'h264' });
+
+    // Then
+    assert.equal(result.isError, true);
+    assert.match(result.text, /webm takes the video codecs vp9, av1, vp8, not h264/);
+  });
+
   test('video_to_gif turns a clip into a looping GIF no wider than asked', async () => {
     // Given
     sampleVideo(at('moving.mp4'));
