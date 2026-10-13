@@ -15,6 +15,7 @@ import {
   TbTrash,
 } from 'react-icons/tb';
 import Dropzone from '../../components/tool/Dropzone';
+import PreviewDock from '../../components/tool/PreviewDock';
 import RangeField from '../../components/tool/RangeField';
 import ToolHeader from '../../components/tool/ToolHeader';
 import RelatedTools from '../../components/RelatedTools';
@@ -465,12 +466,12 @@ export default function DocumentScanner() {
                 </div>
               </div>
             ) : (
-              <div className="scan-result">
+              <PreviewDock className="scan-result">
                 <canvas ref={resultRef} aria-label={fill(s.pages.thumb, { n: selectedIndex + 1 })} />
                 <button type="button" className="scan-result__crop" onClick={() => setMode('crop')}>
                   <TbCrop aria-hidden="true" /> {s.pages.crop}
                 </button>
-              </div>
+              </PreviewDock>
             )}
 
             <ol className="scan-pages" aria-label={s.pages.heading}>

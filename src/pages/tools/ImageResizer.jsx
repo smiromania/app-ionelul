@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { TbCrop, TbLink, TbLinkOff } from 'react-icons/tb';
 import FileDrop from '../../components/tool/FileDrop';
+import PreviewDock from '../../components/tool/PreviewDock';
 import RangeField from '../../components/tool/RangeField';
 import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
@@ -242,12 +243,12 @@ export default function ImageResizer() {
               </div>
             ) : (
               selected && (
-                <div className="img-preview">
+                <PreviewDock className="img-preview">
                   <CompareView before={original} after={resultBlob} aspect={selected.width / selected.height} labels={common.compare} />
                   <button type="button" className="social-btn" onClick={startCrop}>
                     <TbCrop aria-hidden="true" /> {selected.crop ? s.editCrop : s.crop}
                   </button>
-                </div>
+                </PreviewDock>
               )
             )}
             <ImageBatchList batch={batch} accept={INPUT_ACCEPT} t={t} zipName="resized-images.zip" />

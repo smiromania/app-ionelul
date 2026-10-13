@@ -4,6 +4,7 @@ import { TbArrowBackUp, TbDownload, TbPhotoPlus, TbRefresh } from 'react-icons/t
 import HexColorField from '../../components/tool/HexColorField';
 import Dropzone from '../../components/tool/Dropzone';
 import { toBrowserImage } from '../../components/tool/heic';
+import PreviewDock from '../../components/tool/PreviewDock';
 import RangeField from '../../components/tool/RangeField';
 import SplitSlider from '../../components/tool/SplitSlider';
 import ToolHeader from '../../components/tool/ToolHeader';
@@ -324,7 +325,7 @@ export default function BackgroundRemover() {
       {phase === 'ready' && image && (
         <div className="bgr-workspace">
           <div className="bgr-stage-wrap">
-            <div
+            <PreviewDock
               className={`bgr-stage${tool === 'compare' ? '' : ' bgr-stage--paint'}`}
               style={{
                 '--split': `${split}%`,
@@ -333,7 +334,7 @@ export default function BackgroundRemover() {
               }}
             >
               <canvas ref={originalRef} className="bgr-stage__original" aria-label={s.view.original} />
-              <canvas ref={resultRef} className="bgr-stage__result" aria-label={s.view.result} />
+              <canvas ref={resultRef} className="bgr-stage__result" data-dock aria-label={s.view.result} />
               {tool === 'compare' ? (
                 <>
                   <span className="bgr-stage__divider" aria-hidden="true" />
@@ -373,7 +374,7 @@ export default function BackgroundRemover() {
                   />
                 </div>
               )}
-            </div>
+            </PreviewDock>
           </div>
 
           <div className="bgr-panel">

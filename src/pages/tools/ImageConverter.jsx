@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
 import FileDrop from '../../components/tool/FileDrop';
+import PreviewDock from '../../components/tool/PreviewDock';
 import RangeField from '../../components/tool/RangeField';
 import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
@@ -97,9 +98,9 @@ export default function ImageConverter() {
         <div className="bgr-workspace pdf-workspace">
           <div className="pdf-main">
             {selected && previewable && (
-              <div className="img-preview">
+              <PreviewDock className="img-preview">
                 <CompareView before={original} after={resultBlob} aspect={selected.width / selected.height} labels={common.compare} />
-              </div>
+              </PreviewDock>
             )}
             <ImageBatchList batch={batch} accept={INPUT_ACCEPT} t={t} zipName={`converted-${spec.ext}.zip`} showSavings={false} />
           </div>

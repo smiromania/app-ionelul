@@ -5,8 +5,10 @@ import useI18n from '../../i18n/useI18n';
 const PHONE = '(max-width: 860px)';
 const BOX = 112;
 
-// The image or canvas to mirror: the last image (the result in a before/after view), else the first canvas.
+// The image or canvas to mirror: one marked data-dock, else the last image (the result in a before/after view), else the first canvas.
 function source(root) {
+  const marked = root.querySelector('[data-dock]');
+  if (marked?.width && marked.height) return { el: marked, w: marked.width, h: marked.height };
   const images = root.querySelectorAll('img');
   const img = images[images.length - 1];
   if (img?.complete && img.naturalWidth) return { el: img, w: img.naturalWidth, h: img.naturalHeight };
