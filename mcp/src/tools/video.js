@@ -28,13 +28,16 @@ async function probe(file) {
   const time = log.match(/Duration: (\d+):(\d+):(\d+(?:\.\d+)?)/);
   const size = log.match(/Stream #.*Video:.*?, (\d{2,5})x(\d{2,5})/);
   const rate = log.match(/Stream #.*Video:.*?, (\d+(?:\.\d+)?) fps/);
+  const codecs = { video: log.match(/Stream #.*Video: (\w+)/)?.[1] ?? null, audio: log.match(/Stream #.*Audio: (\w+)/)?.[1] ?? null };
   return {
     duration: time ? Number(time[1]) * 3600 + Number(time[2]) * 60 + Number(time[3]) : null,
     width: size ? Number(size[1]) : 0,
     height: size ? Number(size[2]) : 0,
     fps: rate ? Number(rate[1]) : null,
-    hasVideo: /Stream #.*Video:/.test(log),
-    hasAudio: /Stream #.*Audio:/.test(log),
+    hasVideo: Boolean(codecs.video),
+    hasAudio: Boolean(codecs.audio),
+    videoCodec: codecs.video,
+    audioCodec: codecs.audio,
   };
 }
 
@@ -68,26 +71,38 @@ function clip(start, end, duration) {
 const kb = (bytes) => `${Math.max(1, Math.round(bytes / 1024))} kB`;
 const seconds = (value) => (Number.isFinite(value) ? `${value.toFixed(1)} s` : 'unknown length');
 
-/** Container, codecs and quality settings per output format. */
+/** Containers with the codecs they take (the first is the default), and the audio-only formats. */
 const FORMATS = {
-  mp4: { muxer: 'mp4', video: 'h264' },
-  mov: { muxer: 'mov', video: 'h264' },
-  mkv: { muxer: 'matroska', video: 'h264' },
-  webm: { muxer: 'webm', video: 'vp9' },
-  mp3: { muxer: 'mp3', audio: ['-c:a', 'libmp3lame'], q: { high: ['-q:a', '2'], medium: ['-q:a', '4'], low: ['-q:a', '6'] } },
-  m4a: { muxer: 'ipod', audio: ['-c:a', 'aac'], q: { high: ['-b:a', '192k'], medium: ['-b:a', '128k'], low: ['-b:a', '96k'] } },
-  ogg: { muxer: 'ogg', audio: ['-c:a', 'libopus'], q: { high: ['-b:a', '160k'], medium: ['-b:a', '112k'], low: ['-b:a', '64k'] } },
-  wav: { muxer: 'wav', audio: ['-c:a', 'pcm_s16le'], q: {} },
+  mp4: { muxer: 'mp4', video: ['h264', 'h265', 'av1', 'vp9'], audio: ['aac', 'opus', 'mp3', 'flac'] },
+  mov: { muxer: 'mov', video: ['h264', 'h265'], audio: ['aac', 'mp3', 'pcm'] },
+  mkv: { muxer: 'matroska', video: ['h264', 'h265', 'av1', 'vp9', 'vp8'], audio: ['aac', 'opus', 'mp3', 'flac', 'vorbis', 'pcm'] },
+  webm: { muxer: 'webm', video: ['vp9', 'av1', 'vp8'], audio: ['opus', 'vorbis'] },
+  ts: { muxer: 'mpegts', video: ['h264', 'h265'], audio: ['aac', 'mp3'] },
+  avi: { muxer: 'avi', video: ['h264'], audio: ['mp3', 'pcm'] },
+  mp3: { muxer: 'mp3', audio: ['mp3'] },
+  m4a: { muxer: 'ipod', audio: ['aac'] },
+  ogg: { muxer: 'ogg', audio: ['opus', 'vorbis'] },
+  wav: { muxer: 'wav', audio: ['pcm'] },
 };
-const CRF = { h264: { high: 20, medium: 24, low: 30 }, vp9: { high: 30, medium: 36, low: 42 } };
+const pick = (q, high, medium, low) => String({ high, medium, low }[q]);
 const VIDEO_CODEC = {
-  h264: (crf) => ['-c:v', 'libx264', '-preset', 'fast', '-crf', String(crf), '-pix_fmt', 'yuv420p'],
-  vp9: (crf) => ['-c:v', 'libvpx-vp9', '-crf', String(crf), '-b:v', '0', '-row-mt', '1', '-deadline', 'good', '-cpu-used', '4'],
+  h264: (q) => ['-c:v', 'libx264', '-preset', 'fast', '-crf', pick(q, 20, 24, 30), '-pix_fmt', 'yuv420p'],
+  h265: (q) => ['-c:v', 'libx265', '-preset', 'fast', '-crf', pick(q, 22, 28, 32), '-pix_fmt', 'yuv420p', '-x265-params', 'log-level=error'],
+  av1: (q) => ['-c:v', 'libsvtav1', '-preset', '8', '-crf', pick(q, 28, 35, 45), '-pix_fmt', 'yuv420p'],
+  vp9: (q) => ['-c:v', 'libvpx-vp9', '-crf', pick(q, 30, 36, 42), '-b:v', '0', '-row-mt', '1', '-deadline', 'good', '-cpu-used', '4'],
+  vp8: (q) => ['-c:v', 'libvpx', '-crf', pick(q, 8, 16, 30), '-b:v', '8M', '-deadline', 'good', '-cpu-used', '4'],
 };
 const AUDIO_CODEC = {
-  h264: { high: ['-c:a', 'aac', '-b:a', '192k'], medium: ['-c:a', 'aac', '-b:a', '128k'], low: ['-c:a', 'aac', '-b:a', '96k'] },
-  vp9: { high: ['-c:a', 'libopus', '-b:a', '160k'], medium: ['-c:a', 'libopus', '-b:a', '112k'], low: ['-c:a', 'libopus', '-b:a', '64k'] },
+  aac: (q) => ['-c:a', 'aac', '-b:a', pick(q, '192k', '128k', '96k')],
+  opus: (q) => ['-c:a', 'libopus', '-b:a', pick(q, '160k', '112k', '64k')],
+  mp3: (q) => ['-c:a', 'libmp3lame', '-q:a', pick(q, 2, 4, 6)],
+  vorbis: (q) => ['-c:a', 'libvorbis', '-q:a', pick(q, 6, 4, 2)],
+  flac: () => ['-c:a', 'flac'],
+  pcm: () => ['-c:a', 'pcm_s16le'],
 };
+const VIDEO_CODECS = Object.keys(VIDEO_CODEC);
+const AUDIO_CODECS = Object.keys(AUDIO_CODEC);
+const list = (items) => items.join(', ');
 
 const time = z.number().min(0);
 const GIF_SECONDS = 60;
@@ -98,12 +113,15 @@ export function register(server) {
     {
       title: 'Convert and compress video',
       description:
-        'Converts video between MP4, MOV, MKV (H.264 + AAC) and WebM (VP9 + Opus), or extracts the sound to MP3, M4A, OGG or WAV, with ffmpeg on this machine. ' +
+        'Converts any video ffmpeg on this machine can read (AVI, WMV, FLV, MPEG, H.266/VVC with ffmpeg 7+…) to MP4, MOV, MKV, WebM, MPEG-TS or AVI, ' +
+        'or extracts the sound to MP3, M4A, OGG or WAV. Picks the video codec (H.264, H.265, AV1, VP9, VP8) and audio codec, or copies the streams with no re-encode (videoCodec/audioCodec "copy", e.g. MKV to MP4). ' +
         'Can shrink to a maximum height (aspect kept, never enlarged), cap the frame rate, trim to a start/end and drop the sound. Needs ffmpeg installed.',
       inputSchema: {
         file: z.string(),
         format: z.enum(Object.keys(FORMATS)).optional().describe('Default: from the output extension, else mp4'),
         output: z.string().optional().describe('Default: <name>.<format> next to the input (<name>-converted.<format> for the same extension)'),
+        videoCodec: z.enum([...VIDEO_CODECS, 'copy']).optional().describe('Default: h264, or vp9 for webm; "copy" keeps the original stream'),
+        audioCodec: z.enum([...AUDIO_CODECS, 'copy']).optional().describe('Default: the format\'s first (aac, opus for webm/ogg, mp3, pcm); "copy" keeps it'),
         quality: z.enum(['high', 'medium', 'low']).optional().describe('Lower means smaller files (default medium)'),
         maxHeight: z.number().int().min(16).max(4320).optional().describe('e.g. 1080, 720, 480'),
         fps: z.number().min(1).max(120).optional().describe('Frame rate cap'),
@@ -113,7 +131,7 @@ export function register(server) {
         overwrite: z.boolean().optional(),
       },
     },
-    async ({ file, format, output, quality = 'medium', maxHeight, fps, start, end, mute = false, overwrite }) => {
+    async ({ file, format, output, videoCodec, audioCodec, quality = 'medium', maxHeight, fps, start, end, mute = false, overwrite }) => {
       const input = resolve(file);
       const kind = format ?? path.extname(output ?? '').slice(1).toLowerCase().replace('m4v', 'mp4');
       const spec = FORMATS[kind] ?? FORMATS.mp4;
@@ -123,25 +141,34 @@ export function register(server) {
       const cut = clip(start, end, info.duration);
       const args = [...cut.after, '-map_metadata', '-1'];
 
+      const vcodec = videoCodec ?? spec.video?.[0];
+      const acodec = audioCodec ?? spec.audio[0];
+      const name = ext.slice(1);
+      if (spec.video && vcodec !== 'copy' && !spec.video.includes(vcodec)) throw new Error(`${name} takes the video codecs ${list(spec.video)}, not ${vcodec}`);
+      if (acodec !== 'copy' && !spec.audio.includes(acodec)) throw new Error(`${name} takes the audio codecs ${list(spec.audio)}, not ${acodec}`);
+      const sound = mute || !info.hasAudio ? [] : ['-map', '0:a:0', ...(acodec === 'copy' ? ['-c:a', 'copy'] : AUDIO_CODEC[acodec](quality))];
+
       if (spec.video) {
         if (!info.hasVideo) throw new Error(`${file} has no video track; pick mp3, m4a, ogg or wav to convert its sound`);
         const filters = [];
         if (maxHeight && info.height > maxHeight) filters.push(`scale=-2:${maxHeight}:flags=lanczos`);
         if (fps && !(info.fps <= fps)) filters.push(`fps=${fps}`);
-        args.push('-map', '0:v:0', ...VIDEO_CODEC[spec.video](CRF[spec.video][quality]));
+        if (vcodec === 'copy' && filters.length) throw new Error('maxHeight and fps need a re-encode: pick a videoCodec instead of copy');
+        args.push('-map', '0:v:0', ...(vcodec === 'copy' ? ['-c:v', 'copy'] : VIDEO_CODEC[vcodec](quality)));
         if (filters.length) args.push('-vf', filters.join(','));
-        if (!mute && info.hasAudio) args.push('-map', '0:a:0', ...AUDIO_CODEC[spec.video][quality]);
+        // Apple players only take HEVC tagged hvc1.
+        if ((spec.muxer === 'mp4' || spec.muxer === 'mov') && (vcodec === 'h265' || (vcodec === 'copy' && info.videoCodec === 'hevc'))) args.push('-tag:v', 'hvc1');
+        args.push(...sound);
         if (spec.muxer === 'mp4' || spec.muxer === 'mov') args.push('-movflags', '+faststart');
       } else {
         if (!info.hasAudio) throw new Error(`${file} has no sound to extract`);
-        args.push('-vn', '-map', '0:a:0', ...spec.audio, ...(spec.q[quality] ?? []));
+        args.push('-vn', ...sound);
       }
 
       const size = await encode(input, target, { muxer: spec.muxer, before: cut.before, after: args, overwrite });
       const out = await probe(target);
-      const shape = out.hasVideo ? `${out.width}x${out.height}, ` : '';
-      const sound = out.hasVideo && !out.hasAudio ? ', no sound' : '';
-      return reply(`Wrote ${target}: ${shape}${seconds(out.duration)}${sound}, ${kb((await stat(input)).size)} -> ${kb(size)}`);
+      const streams = [out.hasVideo && `${out.videoCodec} ${out.width}x${out.height}`, out.audioCodec ?? 'no sound'].filter(Boolean).join(', ');
+      return reply(`Wrote ${target}: ${streams}, ${seconds(out.duration)}, ${kb((await stat(input)).size)} -> ${kb(size)}`);
     },
   );
 

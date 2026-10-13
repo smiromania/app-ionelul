@@ -929,7 +929,7 @@ describe('video', { skip: !hasFfmpeg && 'ffmpeg is not installed' }, () => {
 
     // Then
     assert.equal(result.isError, false, result.text);
-    assert.match(result.text, /clip\.webm: 160x120, 3\.0 s, \d+ kB -> \d+ kB$/);
+    assert.match(result.text, /clip\.webm: vp9 160x120, opus, 3\.0 s, \d+ kB -> \d+ kB$/);
     assert.equal((await readFile(at('clip.webm'))).readUInt32BE(0), 0x1a45dfa3);
   });
 
@@ -942,7 +942,7 @@ describe('video', { skip: !hasFfmpeg && 'ffmpeg is not installed' }, () => {
 
     // Then
     assert.equal(result.isError, false, result.text);
-    assert.match(result.text, /trim-short\.mp4: 320x240, 1\.5 s, no sound,/);
+    assert.match(result.text, /trim-short\.mp4: h264 320x240, no sound, 1\.5 s,/);
   });
 
   test('video_convert extracts the sound to MP3', async () => {
@@ -954,7 +954,7 @@ describe('video', { skip: !hasFfmpeg && 'ffmpeg is not installed' }, () => {
 
     // Then
     assert.equal(result.isError, false, result.text);
-    assert.match(result.text, /song\.mp3: 3\.0 s,/);
+    assert.match(result.text, /song\.mp3: mp3, 3\.0 s,/);
     const bytes = await readFile(at('song.mp3'));
     assert.ok(bytes.subarray(0, 3).toString() === 'ID3' || bytes[0] === 0xff);
   });
