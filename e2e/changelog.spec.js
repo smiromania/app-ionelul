@@ -40,4 +40,22 @@ test.describe('Changelog', () => {
     await expect(page).toHaveURL(/\/background-remover$/);
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Background Remover');
   });
+
+  test('shows an update as the old version going to the new one', async ({ page }) => {
+    // Given the changelog
+    await page.goto('/changelog');
+    const day = page.locator('.changelog__day', { has: page.locator('time[datetime="2026-10-09"]') });
+
+    // When 9 October 2026 is opened
+    await day.getByText('9 October 2026').click();
+
+    // Then its counts sum up the day
+    await expect(day.locator('summary')).toContainText('49 new');
+    await expect(day.locator('summary')).toContainText('2 updated');
+
+    // Then the updated tool shows both versions
+    const change = day.getByRole('listitem').filter({ hasText: 'Document Scanner' });
+    await expect(change).toContainText('Updated');
+    await expect(change.locator('code')).toHaveText('1.0.0 → 1.1.0');
+  });
 });
