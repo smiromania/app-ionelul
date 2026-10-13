@@ -976,6 +976,8 @@ export default {
     format: 'Formátum',
     sameFormat: 'Mint az eredeti',
     quality: 'Minőség',
+    sharpen: 'Élesség',
+    sharpenHint: 'Kiemeli a széleket és a finom részleteket. A túl sok glóriát okoz.',
     background: 'Háttérszín',
     output: 'Kimenet',
     metadataNote: 'A helyadatok, a fényképezőgép adatai és egyéb metaadatok (EXIF) törlődnek az eredményből.',

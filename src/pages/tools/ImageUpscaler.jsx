@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { TbDownload, TbPhotoPlus, TbPlayerStop, TbSparkles } from 'react-icons/tb';
 import CompareView from '../../components/tool/CompareView';
 import FileDrop from '../../components/tool/FileDrop';
+import RangeField from '../../components/tool/RangeField';
 import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
 import { HEIC_ACCEPT, toBrowserImage } from '../../components/tool/heic';
@@ -12,11 +13,21 @@ import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
 import { saveBlob } from '../../tools/files';
 import { MODELS } from '../../tools/upscale/models';
 import { canvasToBlob } from '../../tools/image/codecs';
+import { sharpenCanvas } from '../../tools/image/sharpen';
 
 const TOOL = tools.find((tool) => tool.id === 'image-upscaler');
 const ACCEPT = ['image/png', 'image/jpeg', 'image/webp', 'image/avif', 'image/gif', 'image/bmp', ...HEIC_ACCEPT].join(',');
 const FORMATS = { png: ['image/png', 'png'], jpeg: ['image/jpeg', 'jpg'], webp: ['image/webp', 'webp'] };
 const TILE = 112;
+
+/** A copy of the upscaled canvas with sharpening applied. */
+function sharpenedCopy(source, amount) {
+  const canvas = document.createElement('canvas');
+  canvas.width = source.width;
+  canvas.height = source.height;
+  canvas.getContext('2d').drawImage(source, 0, 0);
+  return sharpenCanvas(canvas, amount, 1);
+}
 
 
 /** Input size actually processed: the image, shrunk if the result would be too large. */
@@ -41,11 +52,35 @@ export default function ImageUpscaler() {
   const [status, setStatus] = useState({ stage: 'idle' }); // idle | download | running | done | error
   const [result, setResult] = useState(null); // { canvas, url, width, height }
   const [format, setFormat] = useState('png');
+  const [sharpen, setSharpen] = useState(0);
+  const [sharpenedUrl, setSharpenedUrl] = useState(null);
   const [loadError, setLoadError] = useState(null);
   const upscalerRef = useRef(null);
   const startRef = useRef(0);
 
   useEffect(() => () => upscalerRef.current?.terminate(), []);
+
+  useEffect(() => {
+    let alive = true;
+    const replace = (url) =>
+      setSharpenedUrl((current) => {
+        if (current) URL.revokeObjectURL(current);
+        return url;
+      });
+    if (!result || !sharpen) {
+      replace(null);
+      return undefined;
+    }
+    // Waits for the slider to settle: sharpening a large result takes a moment.
+    const timer = setTimeout(async () => {
+      const blob = await canvasToBlob(sharpenedCopy(result.canvas, sharpen), 'image/png');
+      if (alive) replace(URL.createObjectURL(blob));
+    }, 250);
+    return () => {
+      alive = false;
+      clearTimeout(timer);
+    };
+  }, [result, sharpen]);
 
   async function load([original]) {
     setLoadError(null);
@@ -142,7 +177,8 @@ export default function ImageUpscaler() {
 
   async function download() {
     const [mime, ext] = FORMATS[format];
-    let canvas = result.canvas;
+    const image = sharpen ? sharpenedCopy(result.canvas, sharpen) : result.canvas;
+    let canvas = image;
     if (format === 'jpeg') {
       // JPG has no transparency: flatten on white.
       canvas = document.createElement('canvas');
@@ -151,7 +187,7 @@ export default function ImageUpscaler() {
       const ctx = canvas.getContext('2d');
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(result.canvas, 0, 0);
+      ctx.drawImage(image, 0, 0);
     }
     const blob = await canvasToBlob(canvas, mime, format === 'png' ? undefined : 0.95);
     saveBlob(blob, `${source.name}-${MODELS[result.model].scale}x.${ext}`);
@@ -180,7 +216,7 @@ export default function ImageUpscaler() {
         <div className="bgr-workspace">
           <div className="pdf-main">
             {result ? (
-              <CompareView before={source.url} after={result.url} beforeLabel={s.before} afterLabel={s.after} label={s.compare} />
+              <CompareView before={source.url} after={sharpenedUrl ?? result.url} beforeLabel={s.before} afterLabel={s.after} label={s.compare} />
             ) : (
               <div className="cp-image up-preview">
                 <img src={source.url} alt={source.name} />
@@ -247,6 +283,7 @@ export default function ImageUpscaler() {
             {result && (
               <fieldset className="panel-group">
                 <legend>{s.save}</legend>
+                <RangeField label={t.imageTools.sharpen} hint={t.imageTools.sharpenHint} value={sharpen} min={0} max={100} onChange={setSharpen} />
                 <div className="field">
                   <label htmlFor="up-format">{t.imageTools.format}</label>
                   <select id="up-format" value={format} onChange={(e) => setFormat(e.target.value)}>

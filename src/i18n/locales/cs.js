@@ -979,6 +979,8 @@ export default {
     format: 'Formát',
     sameFormat: 'Stejný jako originál',
     quality: 'Kvalita',
+    sharpen: 'Ostrost',
+    sharpenHint: 'Zvýrazní hrany a jemné detaily. Příliš mnoho přidá svatozáře.',
     background: 'Barva pozadí',
     output: 'Výstup',
     metadataNote: 'Poloha, fotoaparát a další metadata (EXIF) se z výsledků odstraní.',

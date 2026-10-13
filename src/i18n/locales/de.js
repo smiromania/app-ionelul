@@ -979,6 +979,8 @@ export default {
     format: 'Format',
     sameFormat: 'Wie das Original',
     quality: 'Qualität',
+    sharpen: 'Schärfe',
+    sharpenHint: 'Hebt Kanten und feine Details hervor. Zu viel erzeugt Lichthöfe.',
     background: 'Hintergrundfarbe',
     output: 'Ausgabe',
     metadataNote: 'Standort, Kamera und andere Metadaten (EXIF) werden aus den Ergebnissen entfernt.',

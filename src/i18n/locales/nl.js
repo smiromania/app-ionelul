@@ -979,6 +979,8 @@ export default {
     format: 'Formaat',
     sameFormat: 'Zelfde als origineel',
     quality: 'Kwaliteit',
+    sharpen: 'Scherpte',
+    sharpenHint: 'Laat randen en fijne details uitkomen. Te veel geeft halo\'s.',
     background: 'Achtergrondkleur',
     output: 'Uitvoer',
     metadataNote: 'Locatie, camera en andere metadata (EXIF) worden uit de resultaten verwijderd.',

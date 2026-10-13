@@ -29,7 +29,7 @@ const PREVIEW_MAX = 1100;
 /** Full-size exports above this many pixels would need too much canvas memory. */
 const EXPORT_MAX = 8192;
 const RATIOS = { free: null, '1:1': 1, '4:3': 4 / 3, '3:2': 3 / 2, '16:9': 16 / 9, '3:4': 3 / 4, '9:16': 9 / 16 };
-const ADJUSTMENTS = ['brightness', 'contrast', 'saturation', 'warmth', 'fade', 'vignette'];
+const ADJUSTMENTS = ['brightness', 'contrast', 'saturation', 'warmth', 'fade', 'vignette', 'sharpen'];
 const FORMATS = {
   png: { mime: 'image/png', ext: 'png', lossy: false },
   jpeg: { mime: 'image/jpeg', ext: 'jpg', lossy: true },
@@ -255,9 +255,9 @@ export default function PhotoEditor() {
               {ADJUSTMENTS.map((key) => (
                 <RangeField
                   key={key}
-                  label={s.adjust[key]}
+                  label={key === 'sharpen' ? t.imageTools.sharpen : s.adjust[key]}
                   value={edit[key]}
-                  min={key === 'fade' || key === 'vignette' ? 0 : -100}
+                  min={['fade', 'vignette', 'sharpen'].includes(key) ? 0 : -100}
                   max={100}
                   onChange={(value) => change({ [key]: value }, key)}
                 />

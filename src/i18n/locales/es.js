@@ -979,6 +979,8 @@ export default {
     format: 'Formato',
     sameFormat: 'Igual que el original',
     quality: 'Calidad',
+    sharpen: 'Nitidez',
+    sharpenHint: 'Realza los bordes y los detalles finos. Demasiado añade halos.',
     background: 'Color de fondo',
     output: 'Salida',
     metadataNote: 'La ubicación, la cámara y otros metadatos (EXIF) se eliminan de los resultados.',
