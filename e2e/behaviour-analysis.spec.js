@@ -93,6 +93,18 @@ test.describe('Behaviour analysis demo', () => {
       await expect(page.getByText('Frames / s')).toBeVisible();
     });
 
+    test('shows which device runs the models', async ({ page }) => {
+      // Given the live camera mode
+      await page.goto('/behaviour-analysis');
+      await page.getByRole('tab', { name: 'Live camera' }).click();
+
+      // When the camera is started
+      await page.getByRole('button', { name: 'Start camera' }).click();
+
+      // Then the page says where face detection and the network run
+      await expect(page.getByTestId('ba-engine')).toHaveText(/^Runs on: face detection CPU, network (CPU|GPU)$/, { timeout: 60_000 });
+    });
+
     test('stops the camera', async ({ page }) => {
       // Given a running live analysis
       await page.goto('/behaviour-analysis');
