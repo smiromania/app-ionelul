@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
 import TextEditor from '../../components/tool/TextEditor';
@@ -31,9 +32,11 @@ export default function RegexTester() {
   const s = t.regex;
   useSeo({ locale, ...pageMeta(locale, TOOL.id), basePath: TOOL.path, jsonLd: pageJsonLd(locale, TOOL.id) });
 
-  const [pattern, setPattern] = useState(String.raw`(\w+)@(\w+)\.com`);
-  const [flags, setFlags] = useState('gi');
-  const [text, setText] = useState('ana@example.com, ion@test.com');
+  // The regex generator links here as ?pattern=…&flags=…&text=… to test what it made.
+  const [searchParams] = useSearchParams();
+  const [pattern, setPattern] = useState(() => searchParams.get('pattern') ?? String.raw`(\w+)@(\w+)\.com`);
+  const [flags, setFlags] = useState(() => (searchParams.has('pattern') ? FLAGS.filter((flag) => (searchParams.get('flags') ?? 'g').includes(flag)).join('') : 'gi'));
+  const [text, setText] = useState(() => searchParams.get('text') ?? 'ana@example.com, ion@test.com');
   const [replacement, setReplacement] = useState('');
   const [replaceOn, setReplaceOn] = useState(false);
   const [state, setState] = useState(EMPTY);
