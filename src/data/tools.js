@@ -72,4 +72,5 @@ export const tools = [
   { id: 'color-palette', category: 'utility', path: '/color-palette', version: '1.1.0', copy: 'colorPalette' },
   { id: 'screen-recorder', category: 'utility', path: '/screen-recorder', version: '1.0.0', copy: 'screenRecorder' },
   { id: 'video-to-gif', category: 'utility', path: '/video-to-gif', version: '1.0.0', copy: 'videoToGif' },
+  { id: 'adhd-demo', category: 'utility', path: '/adhd-demo', version: '1.0.0', copy: 'adhdDemo', wide: true },
 ];

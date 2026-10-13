@@ -16,6 +16,7 @@ export const TOOL_PAGES = {
   'image-resizer': () => import('./ImageResizer.jsx'),
   'image-metadata': () => import('./ImageMetadata.jsx'),
   'blur-faces': () => import('./BlurFaces.jsx'),
+  'adhd-demo': () => import('./AdhdDemo.jsx'),
   'watermark-remover': () => import('./WatermarkRemover.jsx'),
   'passport-photo': () => import('./PassportPhoto.jsx'),
   'images-to-pdf': () => import('./ImagesToPdf.jsx'),
