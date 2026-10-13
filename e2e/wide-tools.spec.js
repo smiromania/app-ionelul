@@ -1,0 +1,27 @@
+import { expect, test } from './fixtures.js';
+
+async function expectWholeRow(page, path) {
+  // Given a workspace tool opened on a desktop screen
+  await page.goto(path);
+  const tool = page.locator('section.tool-page');
+  await expect(tool.locator('h1')).toBeVisible();
+
+  // When its layout is measured
+  const width = (await tool.boundingBox()).width;
+  const howItWorks = page.getByRole('heading', { name: 'How it works' });
+  const related = page.getByRole('heading', { name: 'Related tools' });
+
+  // Then the tool takes the whole row and its related tools sit under "How it works"
+  expect(width).toBeGreaterThan(900);
+  await expect(related).toHaveCount(1);
+  await expect(related).toBeVisible();
+  expect((await related.boundingBox()).y).toBeGreaterThan((await howItWorks.boundingBox()).y);
+}
+
+test.describe('Wide workspace tools', () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+
+  test('PDF tools takes the whole row, with related tools below', async ({ page }) => {
+    await expectWholeRow(page, '/pdf-tools');
+  });
+});
