@@ -5914,8 +5914,8 @@ html.a11y-focus :focus-visible {
   }
 }
 
-/* --- ADHD demo --- */
-.adhd-disclaimer {
+/* --- behaviour analysis demo --- */
+.ba-disclaimer {
   display: flex;
   gap: 8px;
   align-items: flex-start;
@@ -5927,68 +5927,68 @@ html.a11y-focus :focus-visible {
   border-radius: var(--radius-md);
   background: rgba(255, 190, 80, 0.07);
 }
-.adhd-disclaimer svg {
+.ba-disclaimer svg {
   flex: none;
   margin-top: 2px;
 }
-.adhd-progress {
+.ba-progress {
   display: grid;
   gap: 6px;
   margin-top: 0.75rem;
   font-size: 0.88rem;
   color: var(--text-muted);
 }
-.adhd-progress progress {
+.ba-progress progress {
   width: 100%;
   accent-color: var(--lime);
 }
-.adhd-chart {
+.ba-chart {
   position: relative;
   margin-top: 0.75rem;
   border: 1px solid var(--panel-border);
   border-radius: var(--radius-md);
   background: var(--surface-1);
 }
-.adhd-chart__svg {
+.ba-chart__svg {
   display: block;
   width: 100%;
   height: auto;
   touch-action: pan-y;
 }
-.adhd-chart__svg--seek {
+.ba-chart__svg--seek {
   cursor: pointer;
 }
-.adhd-chart__grid {
+.ba-chart__grid {
   stroke: var(--panel-border);
   stroke-width: 1;
 }
-.adhd-chart__tick {
+.ba-chart__tick {
   font-family: var(--font-mono);
   font-size: 11px;
   fill: var(--text-subtle);
 }
-.adhd-chart__threshold {
+.ba-chart__threshold {
   stroke: var(--text-subtle);
   stroke-width: 1.5;
   stroke-dasharray: 5 4;
 }
-.adhd-chart__line {
+.ba-chart__line {
   fill: none;
   stroke: var(--lime);
   stroke-width: 2;
   stroke-linejoin: round;
   stroke-linecap: round;
 }
-.adhd-chart__cursor {
+.ba-chart__cursor {
   stroke: var(--text-faint);
   stroke-width: 1;
 }
-.adhd-chart__dot {
+.ba-chart__dot {
   fill: var(--lime);
   stroke: var(--surface-1);
   stroke-width: 2;
 }
-.adhd-chart__tip {
+.ba-chart__tip {
   position: absolute;
   top: 6px;
   transform: translateX(-50%);
@@ -6002,7 +6002,7 @@ html.a11y-focus :focus-visible {
   border-radius: var(--radius-sm);
   background: var(--bg-color);
 }
-.adhd-verdict {
+.ba-verdict {
   display: flex;
   gap: 10px;
   align-items: flex-start;
@@ -6012,41 +6012,41 @@ html.a11y-focus :focus-visible {
   border-radius: var(--radius-md);
   background: var(--lime-wash);
 }
-.adhd-verdict > svg {
+.ba-verdict > svg {
   flex: none;
   font-size: 1.5rem;
   color: var(--lime);
 }
-.adhd-verdict strong {
+.ba-verdict strong {
   display: block;
   font-size: 1.05rem;
 }
-.adhd-verdict span {
+.ba-verdict span {
   font-size: 0.85rem;
   color: var(--text-muted);
 }
-.adhd-verdict--atypical {
+.ba-verdict--atypical {
   border-color: rgba(255, 107, 107, 0.5);
   background: rgba(255, 107, 107, 0.08);
 }
-.adhd-verdict--atypical > svg {
+.ba-verdict--atypical > svg {
   color: #ff8a8a;
 }
-.adhd-stats {
+.ba-stats {
   grid-template-columns: repeat(2, 1fr);
 }
-.adhd-stats dd {
+.ba-stats dd {
   font-size: 1.15rem;
 }
-.adhd-camera {
+.ba-camera {
   position: relative;
   overflow: hidden;
   aspect-ratio: 4 / 3;
   border-radius: 10px;
   background: #000;
 }
-.adhd-camera video,
-.adhd-camera canvas {
+.ba-camera video,
+.ba-camera canvas {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -6055,11 +6055,11 @@ html.a11y-focus :focus-visible {
   /* A selfie view: mirrored, like a mirror. */
   transform: scaleX(-1);
 }
-.adhd-camera--off video,
-.adhd-camera--off canvas {
+.ba-camera--off video,
+.ba-camera--off canvas {
   visibility: hidden;
 }
-.adhd-camera__hint {
+.ba-camera__hint {
   position: absolute;
   inset: 0;
   display: grid;
@@ -6069,7 +6069,7 @@ html.a11y-focus :focus-visible {
   text-align: center;
   color: var(--text-muted);
 }
-.adhd-badge {
+.ba-badge {
   position: absolute;
   top: 10px;
   left: 10px;
@@ -6080,12 +6080,12 @@ html.a11y-focus :focus-visible {
   color: var(--bg-color);
   background: var(--text-subtle);
 }
-.adhd-badge--attentive {
+.ba-badge--attentive {
   background: var(--lime);
 }
-.adhd-badge--inattentive {
+.ba-badge--inattentive {
   background: #ff8a8a;
 }
-.adhd-badge--starting {
+.ba-badge--starting {
   background: #ffc46b;
 }

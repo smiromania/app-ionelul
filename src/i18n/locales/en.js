@@ -183,9 +183,9 @@ export default {
       name: 'Video to GIF',
       description: 'Turn a part of a video into an animated GIF. Pick the start, end, speed and size. Runs in your browser.',
     },
-    'adhd-demo': {
-      name: 'ADHD Behaviour Demo',
-      description: 'Research demo from a bachelor thesis: a temporal CNN scores face movement in a video or live camera for ADHD-like behaviour. Not a diagnosis.',
+    'behaviour-analysis': {
+      name: 'Behaviour Analysis Demo',
+      description: 'Research demo from a bachelor thesis: a temporal CNN scores face movement in a video or live camera for atypical behaviour. Not a diagnosis.',
     },
     'online-ide': {
       name: 'Online IDE',
@@ -2700,7 +2700,7 @@ export default {
       { q: 'Is my video uploaded?', a: 'No. The GIF is made in your browser.' },
     ],
   },
-  adhdDemo: {
+  behaviourAnalysis: {
     lead: 'The demo of my bachelor thesis. A convolutional network looks at five consecutive frames of your face at a time, so it sees movement rather than a still picture, and scores how much it looks like the atypical behaviour (sudden head moves, looking away, fidgeting) labelled in the training videos. Everything runs in your browser.',
     disclaimer: 'Research prototype, not a medical device. It was trained on a small set of labelled recordings (AUC 0.77 on held-out sequences) and cannot diagnose ADHD. Only a specialist can.',
     modeLabel: 'Input',
@@ -2719,9 +2719,9 @@ export default {
     cancel: 'Cancel',
     result: 'Result',
     verdict: {
-      atypical: 'ADHD-like pattern',
+      atypical: 'Atypical behaviour',
       atypicalHint: 'The movement matched the atypical behaviour the model learned often enough to trip the thesis rules.',
-      typical: 'No ADHD-like pattern',
+      typical: 'Typical behaviour',
       typicalHint: 'The movement stayed mostly below the threshold.',
     },
     stats: { mean: 'Mean score', max: 'Peak score', atypicalTime: 'Atypical time', spikes: 'Spikes over 75%', sequences: 'Sequences', length: 'Length' },
@@ -3591,9 +3591,9 @@ export default {
         title: 'Video to GIF Converter – Free, No Upload, No Watermark',
         description: 'Convert a video clip to an animated GIF: choose the start and end, frame rate and width, preview and download. Works with MP4, MOV and WebM. Free, no watermark, nothing uploaded.',
       },
-      'adhd-demo': {
-        title: 'ADHD Behaviour Detection Demo – Temporal CNN in the Browser',
-        description: 'Bachelor thesis demo: MediaPipe face landmarks and a temporal CNN score head movement for ADHD-like behaviour, from a video or your webcam. Runs in your browser. Not a medical diagnosis.',
+      'behaviour-analysis': {
+        title: 'Behaviour Analysis Demo – Temporal CNN on Face Video, in the Browser',
+        description: 'Bachelor thesis demo: MediaPipe face landmarks and a temporal CNN score head movement for atypical behaviour, from a video or your webcam. Runs in your browser. Not a medical diagnosis.',
       },
       'online-ide': {
         title: 'Online IDE – Run Python, C++, JavaScript & SQL, Free',

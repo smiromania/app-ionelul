@@ -1,21 +1,21 @@
 /**
- * The temporal CNN of a bachelor thesis on ADHD-like behaviour, run in the browser.
+ * The temporal CNN of a bachelor thesis on behaviour analysis, run in the browser.
  *
  * Same pipeline as the Python version (cnn_temporal.py): MediaPipe finds the
  * face, the face box plus a 25% margin is cut out, resized to 112 px and
  * normalised with the ImageNet mean/std. Five such crops, taken every second
  * video frame, are stacked into 15 channels so the network sees movement;
  * the window then slides by two crops. The network ends in a sigmoid: the
- * probability that the sequence shows atypical (ADHD-like) behaviour.
+ * probability that the sequence shows atypical behaviour.
  *
- * The PyTorch checkpoint was exported to ONNX (public/models/adhd/) and runs
+ * The PyTorch checkpoint was exported to ONNX (public/models/behaviour/) and runs
  * on ONNX Runtime's WASM build. Nothing leaves the device.
  */
 import { FaceLandmarker } from '@mediapipe/tasks-vision';
 import { vision } from '../faces';
 import { FRAME_SKIP, SEQ_LEN } from './verdict';
 
-const MODEL_URL = '/models/adhd/adhd_temporal.onnx';
+const MODEL_URL = '/models/behaviour/behaviour_temporal.onnx';
 const SIZE = 112;
 const MARGIN = 0.25;
 const MEAN = [0.485, 0.456, 0.406];

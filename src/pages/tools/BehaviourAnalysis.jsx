@@ -9,11 +9,11 @@ import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
 import { saveBlob } from '../../tools/image/codecs';
-import { EMA_ALPHA, nextStatus, summarize } from '../../tools/adhd/verdict';
+import { EMA_ALPHA, nextStatus, summarize } from '../../tools/behaviour/verdict';
 
-const TOOL = tools.find((tool) => tool.id === 'adhd-demo');
+const TOOL = tools.find((tool) => tool.id === 'behaviour-analysis');
 
-const load = () => import('../../tools/adhd/analyze');
+const load = () => import('../../tools/behaviour/analyze');
 /** Anything ffmpeg reads: what the browser can't decode is converted first. */
 const ACCEPT = 'video/*,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp,.wmv,.flv,.mpg,.mpeg,.ts,.mts,.ogv';
 /** Camera frames are scored at about 15 per second: every second frame of the 30 fps training videos. */
@@ -61,7 +61,7 @@ function ProbChart({ points, threshold, from, to, label, onSeek, s }) {
   }
 
   return (
-    <div className="adhd-chart">
+    <div className="ba-chart">
       <svg
         viewBox={`0 0 ${W} ${H}`}
         role="img"
@@ -72,35 +72,35 @@ function ProbChart({ points, threshold, from, to, label, onSeek, s }) {
           const near = pick(event);
           if (near && onSeek) onSeek(near.sec);
         }}
-        className={onSeek ? 'adhd-chart__svg adhd-chart__svg--seek' : 'adhd-chart__svg'}
+        className={onSeek ? 'ba-chart__svg ba-chart__svg--seek' : 'ba-chart__svg'}
       >
         {[0, 0.25, 0.5, 0.75, 1].map((v) => (
           <g key={v}>
-            <line x1={pad.l} x2={W - pad.r} y1={y(v)} y2={y(v)} className="adhd-chart__grid" />
-            <text x={pad.l - 6} y={y(v) + 4} textAnchor="end" className="adhd-chart__tick">
+            <line x1={pad.l} x2={W - pad.r} y1={y(v)} y2={y(v)} className="ba-chart__grid" />
+            <text x={pad.l - 6} y={y(v) + 4} textAnchor="end" className="ba-chart__tick">
               {pct(v)}
             </text>
           </g>
         ))}
         {ticks.map((t) => (
-          <text key={t} x={x(t)} y={H - 8} textAnchor="middle" className="adhd-chart__tick">
+          <text key={t} x={x(t)} y={H - 8} textAnchor="middle" className="ba-chart__tick">
             {clock(t)}
           </text>
         ))}
-        <line x1={pad.l} x2={W - pad.r} y1={y(threshold)} y2={y(threshold)} className="adhd-chart__threshold" />
-        <text x={W - pad.r} y={y(threshold) - 5} textAnchor="end" className="adhd-chart__tick">
+        <line x1={pad.l} x2={W - pad.r} y1={y(threshold)} y2={y(threshold)} className="ba-chart__threshold" />
+        <text x={W - pad.r} y={y(threshold) - 5} textAnchor="end" className="ba-chart__tick">
           {s.thresholdShort}
         </text>
-        <path d={d} className="adhd-chart__line" />
+        <path d={d} className="ba-chart__line" />
         {hover && (
           <g>
-            <line x1={x(hover.sec)} x2={x(hover.sec)} y1={pad.t} y2={H - pad.b} className="adhd-chart__cursor" />
-            <circle cx={x(hover.sec)} cy={y(hover.prob)} r="5" className="adhd-chart__dot" />
+            <line x1={x(hover.sec)} x2={x(hover.sec)} y1={pad.t} y2={H - pad.b} className="ba-chart__cursor" />
+            <circle cx={x(hover.sec)} cy={y(hover.prob)} r="5" className="ba-chart__dot" />
           </g>
         )}
       </svg>
       {hover && (
-        <div className="adhd-chart__tip" style={{ left: `${(x(hover.sec) / W) * 100}%` }}>
+        <div className="ba-chart__tip" style={{ left: `${(x(hover.sec) / W) * 100}%` }}>
           <strong>{pct(hover.prob)}</strong> · {clock(hover.sec)}
         </div>
       )}
@@ -111,7 +111,7 @@ function ProbChart({ points, threshold, from, to, label, onSeek, s }) {
 function Verdict({ summary, s }) {
   const Icon = summary.atypical ? TbAlertTriangle : TbCircleCheck;
   return (
-    <div className={`adhd-verdict ${summary.atypical ? 'adhd-verdict--atypical' : ''}`} role="status">
+    <div className={`ba-verdict ${summary.atypical ? 'ba-verdict--atypical' : ''}`} role="status">
       <Icon aria-hidden="true" />
       <div>
         <strong>{summary.atypical ? s.verdict.atypical : s.verdict.typical}</strong>
@@ -149,7 +149,7 @@ function VideoMode({ s }) {
         if (readError.code !== 'unreadable') throw readError;
         // A codec the browser lacks (e.g. OpenCV's mp4v): convert it locally, then analyse that.
         setProgress({ stage: 'download', done: 0, total: 1 });
-        const { transcode } = await import('../../tools/adhd/transcode');
+        const { transcode } = await import('../../tools/behaviour/transcode');
         const converted = await transcode(file, { signal: controller.signal, onProgress: (stage, share) => setProgress({ stage, done: share, total: 1 }) });
         setVideo({ file, url: URL.createObjectURL(converted) });
         result = await analyzeVideo(converted, options);
@@ -188,7 +188,7 @@ function VideoMode({ s }) {
 
   function exportCsv() {
     const rows = ['second,probability', ...analysis.points.map((p) => `${p.sec.toFixed(3)},${p.prob.toFixed(4)}`)];
-    saveBlob(new Blob([rows.join('\n')], { type: 'text/csv' }), `${video.file.name.replace(/\.[^.]+$/, '')}-adhd.csv`);
+    saveBlob(new Blob([rows.join('\n')], { type: 'text/csv' }), `${video.file.name.replace(/\.[^.]+$/, '')}-behaviour.csv`);
   }
 
   return (
@@ -196,7 +196,7 @@ function VideoMode({ s }) {
       <div className="pdf-main">
         <video ref={playerRef} src={video.url} controls playsInline muted className="sr-video" />
         {progress && (
-          <div className="adhd-progress">
+          <div className="ba-progress">
             <progress max={progress.total} value={progress.done} aria-label={s.analyzing} />
             <span>
               {progress.loading
@@ -239,7 +239,7 @@ function VideoMode({ s }) {
           {summary && (
             <>
               <Verdict summary={summary} s={s} />
-              <dl className="wc-stats adhd-stats">
+              <dl className="wc-stats ba-stats">
                 <div>
                   <dt>{s.stats.mean}</dt>
                   <dd>{pct(summary.mean)}</dd>
@@ -402,15 +402,15 @@ function CameraMode({ s }) {
   return (
     <div className="bgr-workspace">
       <div className="pdf-main">
-        <div className={`adhd-camera ${on ? '' : 'adhd-camera--off'}`}>
+        <div className={`ba-camera ${on ? '' : 'ba-camera--off'}`}>
           <video ref={videoRef} playsInline muted aria-label={s.camera.preview} />
           <canvas ref={overlayRef} aria-hidden="true" />
           {on && (
-            <span className={`adhd-badge adhd-badge--${live?.status ?? 'starting'}`} role="status" data-testid="adhd-live-status">
+            <span className={`ba-badge ba-badge--${live?.status ?? 'starting'}`} role="status" data-testid="ba-live-status">
               {s.live.status[live?.status ?? 'starting']}
             </span>
           )}
-          {!on && <p className="adhd-camera__hint">{s.camera.hint}</p>}
+          {!on && <p className="ba-camera__hint">{s.camera.hint}</p>}
         </div>
         {on && live?.history.length > 1 && (
           <ProbChart points={live.history} threshold={threshold / 100} from={Math.max(0, live.t - LIVE_WINDOW)} to={Math.max(live.t, LIVE_WINDOW)} label={s.live.chartLabel} s={s} />
@@ -439,7 +439,7 @@ function CameraMode({ s }) {
             </p>
           )}
           {on && live && (
-            <dl className="wc-stats adhd-stats">
+            <dl className="wc-stats ba-stats">
               <div>
                 <dt>{s.live.score}</dt>
                 <dd>{live.ema == null ? '–' : pct(live.ema)}</dd>
@@ -473,16 +473,16 @@ function CameraMode({ s }) {
   );
 }
 
-export default function AdhdDemo() {
+export default function BehaviourAnalysis() {
   const { locale, t } = useI18n();
-  const s = t.adhdDemo;
+  const s = t.behaviourAnalysis;
   useSeo({ locale, ...pageMeta(locale, TOOL.id), basePath: TOOL.path, jsonLd: pageJsonLd(locale, TOOL.id) });
   const [mode, setMode] = useState('video');
 
   return (
     <section className="tab-section tab-section--wide tab-section--xwide tool-page">
       <ToolHeader tool={TOOL} lead={s.lead} />
-      <p className="adhd-disclaimer">
+      <p className="ba-disclaimer">
         <TbAlertTriangle aria-hidden="true" /> {s.disclaimer}
       </p>
 
@@ -499,7 +499,7 @@ export default function AdhdDemo() {
 
       {mode === 'video' ? <VideoMode s={s} /> : <CameraMode s={s} />}
 
-      <ToolFooter tool={TOOL} credits="adhd" how={s.how} faq={s.faq} />
+      <ToolFooter tool={TOOL} credits="behaviour" how={s.how} faq={s.faq} />
     </section>
   );
 }

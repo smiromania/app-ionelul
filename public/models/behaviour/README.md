@@ -1,7 +1,7 @@
-# ADHD demo model
+# Behaviour analysis model
 
-`adhd_temporal.onnx` - the temporal CNN from a bachelor thesis on detecting
-ADHD-like behaviour from face video (used by the ADHD demo). Input: five
+`behaviour_temporal.onnx` - the temporal CNN from a bachelor thesis on detecting
+ADHD-like behaviour from face video (used by the behaviour analysis demo). Input: five
 112 px face crops stacked as 15 channels, ImageNet-normalised
 (`frames`, 1 x 15 x 112 x 112); output: the sigmoid probability (`prob`).
 

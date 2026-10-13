@@ -103,7 +103,7 @@ const ICONS = {
   'logo-maker': TbHexagonLetterL,
   'text-to-speech': TbVolume,
   'video-to-gif': TbVideo,
-  'adhd-demo': TbBrain,
+  'behaviour-analysis': TbBrain,
   'screen-recorder': TbDeviceDesktop,
   'voice-recorder': TbPlayerRecord,
   'invoice-maker': TbReceipt2,

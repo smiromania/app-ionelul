@@ -30,10 +30,10 @@ test.use({
   launchOptions: { args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] },
 });
 
-test.describe('ADHD demo', () => {
+test.describe('Behaviour analysis demo', () => {
   test('warns that it is a research prototype and offers video and camera input', async ({ page }) => {
     // Given the demo page
-    await page.goto('/adhd-demo');
+    await page.goto('/behaviour-analysis');
 
     // Then the disclaimer and both input modes are shown, video first
     await expect(page.getByText('Research prototype, not a medical device.')).toBeVisible();
@@ -44,7 +44,7 @@ test.describe('ADHD demo', () => {
 
   test('reports a video without a face instead of a verdict', async ({ page }) => {
     // Given a video in which no face ever appears
-    await page.goto('/adhd-demo');
+    await page.goto('/behaviour-analysis');
     const video = await facelessWebm(page);
 
     // When it is analysed
@@ -52,13 +52,13 @@ test.describe('ADHD demo', () => {
 
     // Then no verdict is given and the missing face is explained
     await expect(page.getByRole('alert')).toHaveText(/No face was found long enough to score/, { timeout: 60_000 });
-    await expect(page.getByText('ADHD-like pattern')).toHaveCount(0);
+    await expect(page.getByText('Atypical behaviour', { exact: true })).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Download scores (CSV)' })).toHaveCount(0);
   });
 
   test('goes back to the file picker for another video', async ({ page }) => {
     // Given an analysed video
-    await page.goto('/adhd-demo');
+    await page.goto('/behaviour-analysis');
     await page.locator('input[type="file"]').first().setInputFiles(await facelessWebm(page));
     await expect(page.getByRole('alert')).toBeVisible({ timeout: 60_000 });
 
@@ -72,41 +72,41 @@ test.describe('ADHD demo', () => {
 
   test('shows the Romanian page', async ({ page }) => {
     // Given the Romanian version of the demo
-    await page.goto('/ro/adhd-demo');
+    await page.goto('/ro/behaviour-analysis');
 
     // Then the title and modes are translated
-    await expect(page.getByRole('heading', { level: 1, name: 'Demo detecție ADHD' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Demo analiză comportamentală' })).toBeVisible();
     await expect(page.getByRole('tab', { name: 'Cameră live' })).toBeVisible();
   });
 
   test.describe('live camera', () => {
     test('runs live on the camera and says when no face is seen', async ({ page }) => {
       // Given the live camera mode (a fake camera without a face)
-      await page.goto('/adhd-demo');
+      await page.goto('/behaviour-analysis');
       await page.getByRole('tab', { name: 'Live camera' }).click();
 
       // When the camera is started
       await page.getByRole('button', { name: 'Start camera' }).click();
 
       // Then frames are analysed and the missing face is reported
-      await expect(page.getByTestId('adhd-live-status')).toHaveText('No face', { timeout: 60_000 });
+      await expect(page.getByTestId('ba-live-status')).toHaveText('No face', { timeout: 60_000 });
       await expect(page.getByText('Frames / s')).toBeVisible();
     });
 
     test('stops the camera', async ({ page }) => {
       // Given a running live analysis
-      await page.goto('/adhd-demo');
+      await page.goto('/behaviour-analysis');
       await page.getByRole('tab', { name: 'Live camera' }).click();
       await page.getByRole('button', { name: 'Start camera' }).click();
-      await expect(page.getByTestId('adhd-live-status')).toHaveText('No face', { timeout: 60_000 });
+      await expect(page.getByTestId('ba-live-status')).toHaveText('No face', { timeout: 60_000 });
 
       // When the camera is stopped
       await page.getByRole('button', { name: 'Stop camera' }).click();
 
       // Then the camera is released and can be started again
       await expect(page.getByRole('button', { name: 'Start camera' })).toBeVisible();
-      await expect(page.getByTestId('adhd-live-status')).toHaveCount(0);
-      expect(await page.locator('.adhd-camera video').evaluate((video) => video.srcObject)).toBeNull();
+      await expect(page.getByTestId('ba-live-status')).toHaveCount(0);
+      expect(await page.locator('.ba-camera video').evaluate((video) => video.srcObject)).toBeNull();
     });
   });
 });

@@ -181,9 +181,9 @@ export default {
       name: 'Video în GIF',
       description: 'Transformă o parte dintr-un videoclip într-un GIF animat. Alege începutul, sfârșitul, viteza și mărimea. Rulează în browser.',
     },
-    'adhd-demo': {
-      name: 'Demo detecție ADHD',
-      description: 'Demo din lucrarea de licență: o rețea CNN temporală analizează mișcarea feței dintr-un video sau de la cameră și caută comportament de tip ADHD. Nu e un diagnostic.',
+    'behaviour-analysis': {
+      name: 'Demo analiză comportamentală',
+      description: 'Demo din lucrarea de licență: o rețea CNN temporală analizează mișcarea feței dintr-un video sau de la cameră și caută comportament atipic. Nu e un diagnostic.',
     },
     'online-ide': {
       name: 'IDE online',
@@ -2698,7 +2698,7 @@ export default {
       { q: 'Videoclipul este încărcat pe un server?', a: 'Nu. GIF-ul se face în browserul tău.' },
     ],
   },
-  adhdDemo: {
+  behaviourAnalysis: {
     lead: 'Demo-ul lucrării mele de licență. O rețea convoluțională se uită la câte cinci cadre consecutive cu fața ta, deci vede mișcarea, nu o poză statică, și estimează cât de mult seamănă cu comportamentul atipic (mișcări bruște ale capului, privit în altă parte, agitație) etichetat în videoclipurile de antrenare. Totul rulează în browser.',
     disclaimer: 'Prototip de cercetare, nu dispozitiv medical. A fost antrenat pe un set mic de înregistrări etichetate (AUC 0,77 pe secvențe de test) și nu poate diagnostica ADHD. Doar un specialist poate.',
     modeLabel: 'Sursă',
@@ -2717,9 +2717,9 @@ export default {
     cancel: 'Anulează',
     result: 'Rezultat',
     verdict: {
-      atypical: 'Tipar de tip ADHD',
+      atypical: 'Comportament atipic',
       atypicalHint: 'Mișcarea a semănat suficient de des cu comportamentul atipic învățat de model încât să declanșeze regulile din licență.',
-      typical: 'Fără tipar de tip ADHD',
+      typical: 'Comportament tipic',
       typicalHint: 'Mișcarea a rămas în mare parte sub prag.',
     },
     stats: { mean: 'Scor mediu', max: 'Scor maxim', atypicalTime: 'Timp atipic', spikes: 'Vârfuri peste 75%', sequences: 'Secvențe', length: 'Durată' },
@@ -3592,9 +3592,9 @@ export default {
         title: 'Convertor video în GIF – gratuit, fără încărcare, fără filigran',
         description: 'Convertește o secvență video într-un GIF animat: alege începutul și sfârșitul, cadrele pe secundă și lățimea, previzualizează și descarcă. Merge cu MP4, MOV și WebM. Gratuit, fără filigran, nimic nu se încarcă.',
       },
-      'adhd-demo': {
-        title: 'Demo detecție comportament ADHD – CNN temporal în browser',
-        description: 'Demo de licență: reperele faciale MediaPipe și o rețea CNN temporală evaluează mișcarea capului pentru comportament de tip ADHD, dintr-un video sau de la cameră. Rulează în browser. Nu e un diagnostic medical.',
+      'behaviour-analysis': {
+        title: 'Demo analiză comportamentală – CNN temporal pe video, în browser',
+        description: 'Demo de licență: reperele faciale MediaPipe și o rețea CNN temporală evaluează mișcarea capului pentru comportament atipic, dintr-un video sau de la cameră. Rulează în browser. Nu e un diagnostic medical.',
       },
       'online-ide': {
         title: 'IDE online – rulează Python, C++, JavaScript și SQL, gratuit',
