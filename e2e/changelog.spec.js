@@ -58,4 +58,19 @@ test.describe('Changelog', () => {
     await expect(change).toContainText('Updated');
     await expect(change.locator('code')).toHaveText('1.0.0 → 1.1.0');
   });
+
+  test('opens from the footer in the reader’s language', async ({ page }) => {
+    // Given the Romanian home page
+    await page.goto('/ro');
+
+    // When the changelog link in the footer is followed
+    await page.getByRole('contentinfo').getByRole('link', { name: 'Modificări' }).click();
+
+    // Then the Romanian changelog opens, with Romanian dates and labels
+    await expect(page).toHaveURL(/\/ro\/changelog$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Jurnal de modificări');
+    const day = page.locator('.changelog__day', { has: page.locator('time[datetime="2026-10-08"]') });
+    await expect(day.locator('time')).toHaveText('8 octombrie 2026');
+    await expect(day.locator('summary')).toContainText('2 noi');
+  });
 });
