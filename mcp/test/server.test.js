@@ -904,10 +904,10 @@ describe('pdf sign', () => {
   });
 });
 
-/** A 3 s, 320x240, 25 fps test pattern as H.264 MP4, with a tone unless `silent`. */
-function sampleVideo(file, { silent = false } = {}) {
+/** A 3 s, 320x240, 25 fps test pattern (H.264 unless `codec`), with a tone unless `silent`; the container follows the extension. */
+function sampleVideo(file, { silent = false, codec = ['libx264', '-pix_fmt', 'yuv420p'] } = {}) {
   const tone = silent ? [] : ['-f', 'lavfi', '-i', 'sine=frequency=440:duration=3'];
-  execFileSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', 'testsrc=size=320x240:rate=25:duration=3', ...tone, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-shortest', '-y', file]);
+  execFileSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', 'testsrc=size=320x240:rate=25:duration=3', ...tone, '-c:v', ...codec, '-shortest', '-y', file]);
 }
 
 const hasFfmpeg = (() => {
@@ -984,6 +984,18 @@ describe('video', { skip: !hasFfmpeg && 'ffmpeg is not installed' }, () => {
     assert.equal(result.isError, true);
     assert.match(result.text, /already exists/);
     assert.equal(await readFile(at('keep.webm'), 'utf8'), 'mine');
+  });
+
+  test('video_convert turns an H.265 MKV back into an H.264 MP4', async () => {
+    // Given
+    sampleVideo(at('hevc.mkv'), { codec: ['libx265', '-pix_fmt', 'yuv420p', '-x265-params', 'log-level=error'] });
+
+    // When
+    const result = await call('video_convert', { file: at('hevc.mkv'), format: 'mp4', videoCodec: 'h264' });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /hevc\.mp4: h264 320x240, aac, 3\.0 s,/);
   });
 
   test('video_to_gif turns a clip into a looping GIF no wider than asked', async () => {
