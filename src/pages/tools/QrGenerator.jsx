@@ -370,6 +370,7 @@ export default function QrGenerator() {
             placeholder={spec.placeholder ? q.content[spec.placeholder] : undefined}
             value={f[spec.key]}
             onChange={(e) => setField(spec.key)(e.target.value)}
+            autoComplete="off"
           />
         )}
       </div>
@@ -593,6 +594,7 @@ export default function QrGenerator() {
                   <label htmlFor="qr-frame-text">{q.frame.text}</label>
                   <input
                     id="qr-frame-text"
+                    autoComplete="off"
                     maxLength={28}
                     value={frame.text}
                     onChange={(e) => setFrame((current) => ({ ...current, text: e.target.value }))}

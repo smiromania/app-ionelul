@@ -964,7 +964,7 @@ export default function PdfTools() {
             <p className="field-hint">{p.organize.intro}</p>
             <div className="field">
               <label htmlFor="pdf-name">{p.organize.filename}</label>
-              <input id="pdf-name" value={fileName} placeholder={base} onChange={(e) => setFileName(e.target.value)} />
+              <input id="pdf-name" value={fileName} placeholder={base} onChange={(e) => setFileName(e.target.value)} autoComplete="off" />
             </div>
             {actionButtons(downloadPdf)}
           </>
@@ -992,6 +992,7 @@ export default function PdfTools() {
                 <label htmlFor="pdf-ranges">{p.split.rangesLabel}</label>
                 <input
                   id="pdf-ranges"
+                  autoComplete="off"
                   value={split.ranges}
                   placeholder={`1-${Math.max(1, Math.ceil(pages.length / 2))}, ${Math.ceil(pages.length / 2) + 1}-`}
                   onChange={(e) => setSplit((current) => ({ ...current, ranges: e.target.value }))}
@@ -1059,7 +1060,7 @@ export default function PdfTools() {
           <>
             <div className="field">
               <label htmlFor="pdf-wm-text">{p.watermark.text}</label>
-              <input id="pdf-wm-text" value={watermark.text} onChange={(e) => setWm('text')(e.target.value)} />
+              <input id="pdf-wm-text" value={watermark.text} onChange={(e) => setWm('text')(e.target.value)} autoComplete="off" />
             </div>
             <RangeField label={p.watermark.size} value={watermark.size} min={8} max={140} unit=" pt" onChange={setWm('size')} />
             <RangeField label={p.watermark.opacity} value={watermark.opacity} min={5} max={100} unit="%" onChange={setWm('opacity')} />
@@ -1124,7 +1125,7 @@ export default function PdfTools() {
               {numbers.format === 'custom' && (
                 <div className="field">
                   <label htmlFor="pdf-nb-custom">{p.numbers.customLabel}</label>
-                  <input id="pdf-nb-custom" value={numbers.custom} onChange={(e) => setNb('custom')(e.target.value)} />
+                  <input id="pdf-nb-custom" value={numbers.custom} onChange={(e) => setNb('custom')(e.target.value)} autoComplete="off" />
                   <small className="field-hint">{p.numbers.customHint}</small>
                 </div>
               )}
@@ -1265,6 +1266,7 @@ export default function PdfTools() {
                 <label htmlFor={`pdf-meta-${key}`}>{p.metadata[key]}</label>
                 <input
                   id={`pdf-meta-${key}`}
+                  autoComplete="off"
                   value={metadata[key]}
                   onChange={(e) => setMetadata((current) => ({ ...current, [key]: e.target.value }))}
                 />
@@ -1325,6 +1327,7 @@ export default function PdfTools() {
                 <label htmlFor="pdf-sign-name">{p.sign.name}</label>
                 <input
                   id="pdf-sign-name"
+                  autoComplete="name"
                   value={sign.typed}
                   placeholder={p.sign.namePlaceholder}
                   onChange={(e) => setSign((current) => ({ ...current, typed: e.target.value }))}
@@ -1402,6 +1405,7 @@ export default function PdfTools() {
                 <div className="input-with-button">
                   <input
                     id="pdf-redact-query"
+                    autoComplete="off"
                     value={redact.query}
                     placeholder={p.redact.searchPlaceholder}
                     onChange={(e) => setRedact((current) => ({ ...current, query: e.target.value }))}
