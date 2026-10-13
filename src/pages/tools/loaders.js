@@ -27,6 +27,7 @@ export const TOOL_PAGES = {
   'barcode-generator': () => import('./BarcodeGenerator.jsx'),
   'base64-encoder': () => import('./Base64Encoder.jsx'),
   'regex-tester': () => import('./RegexTester.jsx'),
+  'regex-generator': () => import('./RegexGenerator.jsx'),
   'online-ide': () => import('./OnlineIde.jsx'),
   'uuid-generator': () => import('./UuidGenerator.jsx'),
   'lorem-ipsum': () => import('./LoremIpsum.jsx'),
