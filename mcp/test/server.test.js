@@ -1011,6 +1011,21 @@ describe('video', { skip: !hasFfmpeg && 'ffmpeg is not installed' }, () => {
     assert.ok((await readFile(at('to-hevc-converted.mp4'))).includes('hvc1'));
   });
 
+  test('video_convert copies the streams into MKV without re-encoding', async () => {
+    // Given
+    sampleVideo(at('remux.mp4'));
+    const before = (await readFile(at('remux.mp4'))).length;
+
+    // When
+    const result = await call('video_convert', { file: at('remux.mp4'), format: 'mkv', videoCodec: 'copy', audioCodec: 'copy' });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /remux\.mkv: h264 320x240, aac, 3\.0 s,/);
+    const after = (await readFile(at('remux.mkv'))).length;
+    assert.ok(Math.abs(after - before) / before < 0.1, `${before} -> ${after} bytes`);
+  });
+
   test('video_to_gif turns a clip into a looping GIF no wider than asked', async () => {
     // Given
     sampleVideo(at('moving.mp4'));
