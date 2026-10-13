@@ -159,6 +159,7 @@ public/tesseract/
 public/mediapipe/
 public/onnxruntime/
 public/pyodide/
+public/ffmpeg/
 public/clang/
 
 # Playwright
