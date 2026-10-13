@@ -208,7 +208,7 @@ function InvoiceForm({ saved }) {
               </div>
               <div className="field">
                 <label htmlFor="inv-number">{s.numberLabel}</label>
-                <input id="inv-number" value={data.number} onChange={(e) => set('number')(e.target.value)} />
+                <input id="inv-number" value={data.number} onChange={(e) => set('number')(e.target.value)} autoComplete="off" />
               </div>
               <div className="field">
                 <label htmlFor="inv-currency">{s.currency}</label>
@@ -271,7 +271,7 @@ function InvoiceForm({ saved }) {
                   <label htmlFor={`inv-d-${item.id}`}>
                     {s.pdf.description} {i + 1}
                   </label>
-                  <input id={`inv-d-${item.id}`} value={item.description} onChange={(e) => updateItem(item.id, { description: e.target.value })} />
+                  <input id={`inv-d-${item.id}`} value={item.description} onChange={(e) => updateItem(item.id, { description: e.target.value })} autoComplete="off" />
                 </div>
                 <div className="field-row field-row--tight">
                   <div className="field">
