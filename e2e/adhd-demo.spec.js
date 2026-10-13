@@ -78,4 +78,19 @@ test.describe('ADHD demo', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Demo detecție ADHD' })).toBeVisible();
     await expect(page.getByRole('tab', { name: 'Cameră live' })).toBeVisible();
   });
+
+  test.describe('live camera', () => {
+    test('runs live on the camera and says when no face is seen', async ({ page }) => {
+      // Given the live camera mode (a fake camera without a face)
+      await page.goto('/adhd-demo');
+      await page.getByRole('tab', { name: 'Live camera' }).click();
+
+      // When the camera is started
+      await page.getByRole('button', { name: 'Start camera' }).click();
+
+      // Then frames are analysed and the missing face is reported
+      await expect(page.getByTestId('adhd-live-status')).toHaveText('No face', { timeout: 60_000 });
+      await expect(page.getByText('Frames / s')).toBeVisible();
+    });
+  });
 });
