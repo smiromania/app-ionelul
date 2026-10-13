@@ -55,4 +55,18 @@ test.describe('ADHD demo', () => {
     await expect(page.getByText('ADHD-like pattern')).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Download scores (CSV)' })).toHaveCount(0);
   });
+
+  test('goes back to the file picker for another video', async ({ page }) => {
+    // Given an analysed video
+    await page.goto('/adhd-demo');
+    await page.locator('input[type="file"]').first().setInputFiles(await facelessWebm(page));
+    await expect(page.getByRole('alert')).toBeVisible({ timeout: 60_000 });
+
+    // When another video is asked for
+    await page.getByRole('button', { name: 'Analyse another video' }).click();
+
+    // Then the drop zone is back and the error is gone
+    await expect(page.getByText('Drop a video of a face here')).toBeVisible();
+    await expect(page.getByRole('alert')).toHaveCount(0);
+  });
 });
