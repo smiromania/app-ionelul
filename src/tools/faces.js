@@ -9,7 +9,7 @@ let fileset = null;
 let detector = null;
 let landmarker = null;
 
-const vision = () => (fileset ??= FilesetResolver.forVisionTasks('/mediapipe/wasm'));
+export const vision = () => (fileset ??= FilesetResolver.forVisionTasks('/mediapipe/wasm'));
 
 /** The detector sees 192 px squares: below this a tile is not worth scanning. */
 const MIN_TILE = 160;

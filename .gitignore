@@ -160,6 +160,7 @@ public/mediapipe/
 public/onnxruntime/
 public/onnxruntime-webgpu/
 public/pyodide/
+public/ffmpeg/
 public/clang/
 
 # Playwright

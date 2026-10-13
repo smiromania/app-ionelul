@@ -31,6 +31,11 @@
  * public/pyodide/    Pyodide, the Python runtime of the online IDE (packages
  *                    such as numpy come from jsDelivr, only when imported)
  *
+ * public/ffmpeg/     ffmpeg.wasm's core, for videos the browser itself can't decode
+ *                    (the ADHD demo converts them first). The WASM is gzipped
+ *                    to fit Cloudflare's 25 MiB per-file limit; skipped when it
+ *                    already matches the installed version.
+ *
  * public/clang/      YoWASP Clang/LLD, the C and C++ compiler of the online IDE.
  *                    The compiler and its sysroot are gzipped (*.gz) to fit
  *                    Cloudflare's 25 MiB per-file limit; src/tools/ide/worker.js
@@ -125,6 +130,19 @@ async function copyPyodide() {
   for (const file of ['pyodide.mjs', 'pyodide.asm.mjs', 'pyodide.asm.wasm', 'python_stdlib.zip', 'pyodide-lock.json']) await cp(join(src, file), join(dest, file));
 }
 
+async function copyFfmpeg() {
+  const src = join(MODULES, '@ffmpeg', 'core');
+  const dest = join(PUBLIC, 'ffmpeg');
+  const { version } = JSON.parse(await readFile(join(src, 'package.json'), 'utf8'));
+  const stamp = join(dest, 'VERSION');
+  if ((await readFile(stamp, 'utf8').catch(() => '')) === version) return;
+  await rm(dest, { recursive: true, force: true });
+  await mkdir(dest, { recursive: true });
+  await cp(join(src, 'dist', 'esm', 'ffmpeg-core.js'), join(dest, 'ffmpeg-core.js'));
+  await pipeline(createReadStream(join(src, 'dist', 'esm', 'ffmpeg-core.wasm')), createGzip({ level: 9 }), createWriteStream(join(dest, 'ffmpeg-core.wasm.gz')));
+  await writeFile(stamp, version);
+}
+
 async function copyClang() {
   const src = join(MODULES, '@yowasp', 'clang');
   const dest = join(PUBLIC, 'clang');
@@ -146,5 +164,6 @@ await copyMediapipe();
 await copyOnnxruntime();
 await copyOnnxruntimeWebgpu();
 await copyPyodide();
+await copyFfmpeg();
 await copyClang();
-console.log('copied vendor assets to public/pdfjs/, public/tesseract/, public/mediapipe/, public/onnxruntime/, public/onnxruntime-webgpu/, public/pyodide/ and public/clang/');
+console.log('copied vendor assets to public/pdfjs/, public/tesseract/, public/mediapipe/, public/onnxruntime/, public/onnxruntime-webgpu/, public/pyodide/, public/ffmpeg/ and public/clang/');

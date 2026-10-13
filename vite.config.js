@@ -26,5 +26,6 @@ export default defineConfig({
   worker: { format: 'es', plugins: () => [dropOnnxRuntimeWasm()] },
   // transformers.js ships prebuilt ESM with its own WASM loading; pre-bundling
   // it in dev breaks the runtime's file lookups.
-  optimizeDeps: { exclude: ['@huggingface/transformers'] },
+  // ffmpeg.wasm starts its worker from its own folder: pre-bundling loses it.
+  optimizeDeps: { exclude: ['@huggingface/transformers', '@ffmpeg/ffmpeg'] },
 })
