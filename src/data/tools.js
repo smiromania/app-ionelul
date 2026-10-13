@@ -23,7 +23,7 @@ export const FEATURED = ['background-remover', 'document-scanner', 'ocr', 'pdf-t
 export const tools = [
   { id: 'background-remover', category: 'image', path: '/background-remover', version: '1.2.1', copy: 'bgRemover', wide: true },
   { id: 'image-compressor', category: 'image', path: '/image-compressor', version: '1.0.0', copy: 'imageCompressor' },
-  { id: 'image-resizer', category: 'image', path: '/image-resizer', version: '1.0.0', copy: 'imageResizer' },
+  { id: 'image-resizer', category: 'image', path: '/image-resizer', version: '1.1.0', copy: 'imageResizer' },
   { id: 'image-converter', category: 'image', path: '/image-converter', version: '1.0.0', copy: 'imageConverter' },
   { id: 'passport-photo', category: 'image', path: '/passport-photo', version: '1.0.0', copy: 'passport' },
   { id: 'watermark-remover', category: 'image', path: '/watermark-remover', version: '1.0.0', copy: 'watermarkRemover', wide: true },

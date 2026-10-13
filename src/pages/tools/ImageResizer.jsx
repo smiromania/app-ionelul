@@ -14,6 +14,7 @@ import CropEditor from '../../tools/image/CropEditor';
 import { centeredRect } from '../../tools/image/crop';
 import ImageBatchList from '../../tools/image/ImageBatchList';
 import { FORMATS, INPUT_ACCEPT, bitmapToImageData, encodeImage, flatten, resizeImageData, sameFormat } from '../../tools/image/codecs';
+import { sharpenImageData } from '../../tools/image/sharpen';
 import useImageBatch from '../../tools/image/useImageBatch';
 
 const TOOL = tools.find((tool) => tool.id === 'image-resizer');
@@ -51,6 +52,7 @@ const DEFAULTS = {
   background: '#ffffff',
   noEnlarge: true,
   method: 'lanczos3',
+  sharpen: 0, // 0..100
   format: 'same',
   quality: 85,
 };
@@ -123,6 +125,7 @@ async function resizeOne({ item, bitmap }, s) {
     out = ctx.getImageData(0, 0, target.width, target.height);
   }
 
+  sharpenImageData(out, s.sharpen);
   if (!spec.alpha) flatten(out, s.background);
   const bytes = await encodeImage(out, format, { quality: s.quality, level: 2 });
   return { bytes, mime: spec.mime, ext: spec.ext, width: out.width, height: out.height };
@@ -378,6 +381,7 @@ export default function ImageResizer() {
                   ))}
                 </select>
               </div>
+              <RangeField label={common.sharpen} hint={common.sharpenHint} value={settings.sharpen} min={0} max={100} onChange={set('sharpen')} />
               <p className="field-hint">{common.metadataNote}</p>
             </fieldset>
           </div>
