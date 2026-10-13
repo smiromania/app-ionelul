@@ -1141,4 +1141,15 @@ describe('upscale', () => {
     assert.equal(result.isError, false, result.text);
     assert.match(result.text, /opencv-big\.mp4: 256x192, 5 frames, 0\.5 s, no sound,/);
   });
+  test('video_upscale refuses a result above 4K', { skip: !hasFfmpeg && 'ffmpeg is not installed' }, async () => {
+    // Given
+    sampleVideo(at('hd.mp4'), { silent: true, size: '1280x720', rate: 10, duration: 0.3 });
+
+    // When
+    const result = await call('video_upscale', { file: at('hd.mp4'), scale: 4 });
+
+    // Then
+    assert.equal(result.isError, true);
+    assert.match(result.text, /1280x720 at 4x would pass 4K/);
+  });
 });
