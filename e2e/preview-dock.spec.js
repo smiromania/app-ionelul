@@ -49,6 +49,28 @@ test.describe('Preview dock', () => {
       // Then the copy does not come back
       await expect(dock).toBeHidden();
     });
+
+    test('shows the document scan in the corner while the settings are changed', async ({ page }) => {
+      // Given a scanned page on a phone, with its crop applied
+      await page.goto('/document-scanner');
+      await page.locator('input[type="file"]').first().setInputFiles(pngFile(600, 800, [240, 240, 235], 'pagina.png'));
+      await page.getByRole('button', { name: 'Apply crop' }).tap();
+      const scan = page.locator('.scan-result canvas');
+      await expect(scan).toBeVisible();
+
+      // When the page scrolls to the bottom, past the scan
+      await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+      await expect(scan).not.toBeInViewport();
+
+      // Then a small copy of the scan, in its proportions, stays in the corner
+      const dock = page.getByTestId('preview-dock');
+      await expect(dock).toBeVisible();
+      const ratios = await page.evaluate(() => {
+        const ratio = (canvas) => canvas.width / canvas.height;
+        return [ratio(document.querySelector('.scan-result canvas')), ratio(document.querySelector('.preview-dock canvas'))];
+      });
+      expect(ratios[1]).toBeCloseTo(ratios[0], 1);
+    });
   });
 
   test('never shows on a wide screen', async ({ page }) => {
