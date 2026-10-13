@@ -31,4 +31,20 @@ test.describe('Feedback form', () => {
       message: 'The PDF merge button does nothing.',
     });
   });
+
+  test('shows the error when FormSubmit rejects the message', async ({ page }) => {
+    // Given FormSubmit rejecting the post with HTTP 200
+    await page.route(ENDPOINT, (route) =>
+      route.fulfill({ json: { success: 'false', message: 'Make sure you open this page through a web server.' } }),
+    );
+    await page.goto('/feedback');
+
+    // When a message is sent
+    await page.getByLabel('Message').fill('The PDF merge button does nothing.');
+    await page.getByRole('button', { name: 'Send feedback' }).click();
+
+    // Then the error and the direct email are shown instead of a thank-you
+    await expect(page.getByRole('alert')).toContainText('Something went wrong.');
+    await expect(page.getByRole('status')).toHaveCount(0);
+  });
 });
