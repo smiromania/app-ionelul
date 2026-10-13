@@ -2,7 +2,7 @@ import { test as base, expect } from '@playwright/test';
 
 /** True once React has hydrated the page's controls (a whole boundary at a time); input before that is lost. */
 const hydrated = () =>
-  [...document.querySelectorAll('main input, main button, main select, main textarea')].some((el) =>
+  [...document.querySelectorAll('main input, main button, main select, main textarea, main summary')].some((el) =>
     Object.keys(el).some((key) => key.startsWith('__reactProps$')),
   );
 
