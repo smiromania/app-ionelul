@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -169,6 +170,7 @@ describe('server', () => {
       'ocr_image', 'office_to_pdf', 'password_generate', 'pdf_edit', 'pdf_form_fill', 'pdf_form_read', 'pdf_info',
       'pdf_merge', 'pdf_organize', 'pdf_sign', 'pdf_split', 'pdf_to_excel', 'pdf_to_word', 'qr_create', 'regex_test',
       'romanian_diacritics', 'text_case', 'text_diff', 'text_stats', 'timestamp_convert', 'unit_convert', 'uuid',
+      'video_convert', 'video_to_gif',
     ].sort());
   });
 });
@@ -899,5 +901,194 @@ describe('pdf sign', () => {
     assert.equal(doc.getPageCount(), 2);
     const content = (n) => doc.getPage(n).node.Contents();
     assert.notEqual(String(content(1)), String(content(0)));
+  });
+});
+
+/** A 3 s, 320x240, 25 fps test pattern (H.264 unless `codec`), with a tone unless `silent`; the container follows the extension. */
+function sampleVideo(file, { silent = false, codec = ['libx264', '-pix_fmt', 'yuv420p'] } = {}) {
+  const tone = silent ? [] : ['-f', 'lavfi', '-i', 'sine=frequency=440:duration=3'];
+  execFileSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', 'testsrc=size=320x240:rate=25:duration=3', ...tone, '-c:v', ...codec, '-shortest', '-y', file]);
+}
+
+const hasFfmpeg = (() => {
+  try {
+    execFileSync('ffmpeg', ['-version'], { stdio: 'ignore' });
+    return true;
+  } catch {
+    return false;
+  }
+})();
+
+describe('video', { skip: !hasFfmpeg && 'ffmpeg is not installed' }, () => {
+  test('video_convert turns an MP4 into a smaller-height WebM, keeping the aspect ratio and the sound', async () => {
+    // Given
+    sampleVideo(at('clip.mp4'));
+
+    // When
+    const result = await call('video_convert', { file: at('clip.mp4'), format: 'webm', maxHeight: 120, quality: 'low' });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /clip\.webm: vp9 160x120, opus, 3\.0 s, \d+ kB -> \d+ kB$/);
+    assert.equal((await readFile(at('clip.webm'))).readUInt32BE(0), 0x1a45dfa3);
+  });
+
+  test('video_convert trims a clip and drops its sound', async () => {
+    // Given
+    sampleVideo(at('trim.mp4'));
+
+    // When
+    const result = await call('video_convert', { file: at('trim.mp4'), output: at('trim-short.mp4'), start: 1, end: 2.5, mute: true });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /trim-short\.mp4: h264 320x240, no sound, 1\.5 s,/);
+  });
+
+  test('video_convert extracts the sound to MP3', async () => {
+    // Given
+    sampleVideo(at('song.mp4'));
+
+    // When
+    const result = await call('video_convert', { file: at('song.mp4'), output: at('song.mp3') });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /song\.mp3: mp3, 3\.0 s,/);
+    const bytes = await readFile(at('song.mp3'));
+    assert.ok(bytes.subarray(0, 3).toString() === 'ID3' || bytes[0] === 0xff);
+  });
+
+  test('video_convert says when a video has no sound to extract and leaves no file behind', async () => {
+    // Given
+    sampleVideo(at('silent.mp4'), { silent: true });
+
+    // When
+    const result = await call('video_convert', { file: at('silent.mp4'), format: 'wav' });
+
+    // Then
+    assert.equal(result.isError, true);
+    assert.match(result.text, /has no sound to extract/);
+    await assert.rejects(readFile(at('silent.wav')));
+  });
+
+  test('video_convert refuses to overwrite an existing file', async () => {
+    // Given
+    sampleVideo(at('keep.mp4'));
+    await writeFile(at('keep.webm'), 'mine');
+
+    // When
+    const result = await call('video_convert', { file: at('keep.mp4'), format: 'webm' });
+
+    // Then
+    assert.equal(result.isError, true);
+    assert.match(result.text, /already exists/);
+    assert.equal(await readFile(at('keep.webm'), 'utf8'), 'mine');
+  });
+
+  test('video_convert turns an H.265 MKV back into an H.264 MP4', async () => {
+    // Given
+    sampleVideo(at('hevc.mkv'), { codec: ['libx265', '-pix_fmt', 'yuv420p', '-x265-params', 'log-level=error'] });
+
+    // When
+    const result = await call('video_convert', { file: at('hevc.mkv'), format: 'mp4', videoCodec: 'h264' });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /hevc\.mp4: h264 320x240, aac, 3\.0 s,/);
+  });
+
+  test('video_convert encodes H.265 into MP4 tagged hvc1 for Apple players', async () => {
+    // Given
+    sampleVideo(at('to-hevc.mp4'));
+
+    // When
+    const result = await call('video_convert', { file: at('to-hevc.mp4'), videoCodec: 'h265', quality: 'low' });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /to-hevc-converted\.mp4: hevc 320x240, aac,/);
+    assert.ok((await readFile(at('to-hevc-converted.mp4'))).includes('hvc1'));
+  });
+
+  test('video_convert copies the streams into MKV without re-encoding', async () => {
+    // Given
+    sampleVideo(at('remux.mp4'));
+    const before = (await readFile(at('remux.mp4'))).length;
+
+    // When
+    const result = await call('video_convert', { file: at('remux.mp4'), format: 'mkv', videoCodec: 'copy', audioCodec: 'copy' });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /remux\.mkv: h264 320x240, aac, 3\.0 s,/);
+    const after = (await readFile(at('remux.mkv'))).length;
+    assert.ok(Math.abs(after - before) / before < 0.1, `${before} -> ${after} bytes`);
+  });
+
+  test('video_convert turns an MPEG-4 AVI into an MPEG-TS stream', async () => {
+    // Given
+    sampleVideo(at('old.avi'), { codec: ['mpeg4', '-q:v', '5'] });
+
+    // When
+    const result = await call('video_convert', { file: at('old.avi'), format: 'ts' });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /old\.ts: h264 320x240, aac,/);
+    assert.equal((await readFile(at('old.ts')))[0], 0x47);
+  });
+
+  test('video_convert says which codecs a WebM takes', async () => {
+    // Given
+    sampleVideo(at('wrong.mp4'));
+
+    // When
+    const result = await call('video_convert', { file: at('wrong.mp4'), format: 'webm', videoCodec: 'h264' });
+
+    // Then
+    assert.equal(result.isError, true);
+    assert.match(result.text, /webm takes the video codecs vp9, av1, vp8, not h264/);
+  });
+
+  test('video_to_gif turns a clip into a looping GIF no wider than asked', async () => {
+    // Given
+    sampleVideo(at('moving.mp4'));
+
+    // When
+    const result = await call('video_to_gif', { file: at('moving.mp4'), start: 0.5, end: 2.5, width: 200, fps: 8 });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /moving\.gif: 200x150, 2\.0 s at 8 fps, \d+ kB$/);
+    const gif = await readFile(at('moving.gif'));
+    assert.equal(gif.subarray(0, 6).toString(), 'GIF89a');
+    assert.deepEqual([gif.readUInt16LE(6), gif.readUInt16LE(8)], [200, 150]);
+    assert.ok(gif.includes('NETSCAPE2.0'));
+  });
+
+  test('video_to_gif keeps a small video at its own size', async () => {
+    // Given
+    sampleVideo(at('small.mp4'));
+
+    // When
+    const result = await call('video_to_gif', { file: at('small.mp4'), output: at('gifs/small.gif'), loop: false });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /small\.gif: 320x240, 3\.0 s at 10 fps/);
+    assert.ok(!(await readFile(at('gifs/small.gif'))).includes('NETSCAPE2.0'));
+  });
+
+  test('video_to_gif rejects an end before the start', async () => {
+    // Given
+    sampleVideo(at('backwards.mp4'));
+
+    // When
+    const result = await call('video_to_gif', { file: at('backwards.mp4'), start: 2, end: 1 });
+
+    // Then
+    assert.equal(result.isError, true);
+    assert.match(result.text, /end must be after start/);
   });
 });

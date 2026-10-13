@@ -2394,6 +2394,8 @@ export default {
       palette: 'Bir görselin ana renkleri.',
       favicon: 'Logonuzdan favicon seti, manifest ve link etiketleri.',
       gif: 'Görsellerden hareketli GIF.',
+      videoConvert: 'Her videoyu MP4, MKV, MOV, WebM, TS veya AVI’ye dönüştürme, kodek değiştirme (H.265’ten H.264’e, AV1, VP9…) ya da izleri kopyalama veya sesi çıkarma. ffmpeg gerekir.',
+      videoToGif: 'Bir video kesitinden hareketli GIF. ffmpeg gerekir.',
       qr: 'Bağlantı, Wi-Fi, kişi ve etkinlikler için QR kod, SVG veya PNG olarak.',
       barcode: 'EAN, Code 128, Data Matrix ve diğer barkodlar, baskı boyutunda.',
       codeRead: 'Bir görseldeki tüm QR kodları ve barkodları okuma.',
@@ -2437,7 +2439,7 @@ export default {
       },
       {
         q: 'Henüz neler yok?',
-        a: 'Tarayıcı canvas’ı, video kodekleri veya büyük yapay zekâ modelleri gerektiren araçlar: PDF sıkıştırma ve karartma, taranmış PDF’lerde OCR, arka plan silme, büyütme, yüz bulanıklaştırma, konuşma, ses ve video. Bunları burada, sitede kullanın.',
+        a: 'Tarayıcı canvas’ı, mikrofon veya büyük yapay zekâ modelleri gerektiren araçlar: PDF sıkıştırma ve karartma, taranmış PDF’lerde OCR, arka plan silme, büyütme, yüz bulanıklaştırma, konuşma ve kayıt. Bunları burada, sitede kullanın.',
       },
     ],
   },

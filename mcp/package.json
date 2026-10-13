@@ -1,7 +1,7 @@
 {
   "name": "app-ionelul-mcp",
-  "version": "0.3.0",
-  "description": "Local MCP server with the app.ionelul.com tools: PDF, Office to PDF, e-Factura, invoices, LaTeX CV, OCR, QR codes and barcodes, image conversion, and text utilities. Files never leave your machine.",
+  "version": "0.4.0",
+  "description": "Local MCP server with the app.ionelul.com tools: PDF, Office to PDF, e-Factura, invoices, LaTeX CV, OCR, QR codes and barcodes, image conversion, video conversion and GIFs, and text utilities. Files never leave your machine.",
   "type": "module",
   "bin": {
     "app-ionelul-mcp": "dist/index.js"
@@ -29,6 +29,9 @@
     "barcode",
     "image",
     "favicon",
+    "video",
+    "gif",
+    "ffmpeg",
     "romanian"
   ],
   "scripts": {
