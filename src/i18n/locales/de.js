@@ -242,6 +242,10 @@ export default {
     credits: 'Erstellt mit Open-Source-Software:',
     howHeading: 'So funktioniert’s',
     faqHeading: 'Häufige Fragen',
+    previewDock: {
+      show: 'Zurück zur Vorschau',
+      hide: 'Vorschau ausblenden',
+    },
     drop: {
       title: 'Bild hierher ziehen',
       titleMultiple: 'Bilder hierher ziehen',

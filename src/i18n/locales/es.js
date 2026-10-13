@@ -242,6 +242,10 @@ export default {
     credits: 'Hecho con software de código abierto:',
     howHeading: 'Cómo funciona',
     faqHeading: 'Preguntas frecuentes',
+    previewDock: {
+      show: 'Volver a la vista previa',
+      hide: 'Ocultar la vista previa',
+    },
     drop: {
       title: 'Suelta una imagen aquí',
       titleMultiple: 'Suelta imágenes aquí',

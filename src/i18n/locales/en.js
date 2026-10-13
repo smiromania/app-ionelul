@@ -322,6 +322,10 @@ export default {
     credits: 'Built with open-source software:',
     howHeading: 'How it works',
     faqHeading: 'FAQ',
+    previewDock: {
+      show: 'Back to the preview',
+      hide: 'Hide the preview',
+    },
     drop: {
       title: 'Drop an image here',
       titleMultiple: 'Drop images here',

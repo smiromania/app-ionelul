@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { TbArrowBackUp, TbDownload, TbEraser, TbLoader2, TbPhotoPlus, TbRefresh, TbWand } from 'react-icons/tb';
 import FileDrop from '../../components/tool/FileDrop';
+import PreviewDock from '../../components/tool/PreviewDock';
 import RangeField from '../../components/tool/RangeField';
 import SplitSlider from '../../components/tool/SplitSlider';
 import ToolFooter from '../../components/tool/ToolFooter';
@@ -346,12 +347,12 @@ export default function WatermarkRemover() {
       ) : (
         <div className="bgr-workspace">
           <div className="bgr-stage-wrap">
-            <div
+            <PreviewDock
               className={`bgr-stage wmr-stage${tool === 'compare' ? '' : ' bgr-stage--paint'}`}
               style={{ '--split': `${split}%`, '--aspect': image.previewWidth / image.previewHeight, aspectRatio: `${image.previewWidth} / ${image.previewHeight}` }}
             >
               <canvas ref={originalView} className="bgr-stage__original" aria-label={s.view.original} />
-              <canvas ref={resultView} className="bgr-stage__result" aria-label={s.view.result} />
+              <canvas ref={resultView} className="bgr-stage__result" data-dock aria-label={s.view.result} />
               <canvas ref={maskView} className="wmr-stage__marks" hidden={tool === 'compare'} aria-hidden="true" />
               {tool === 'compare' ? (
                 <>
@@ -387,7 +388,7 @@ export default function WatermarkRemover() {
                   <TbLoader2 className="spin" aria-hidden="true" /> {statusText}
                 </div>
               )}
-            </div>
+            </PreviewDock>
             <p className="field-hint">{s.hint}</p>
           </div>
 

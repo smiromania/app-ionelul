@@ -6101,3 +6101,48 @@ html.a11y-focus :focus-visible {
 .ba-badge--starting {
   background: #ffc46b;
 }
+
+/* --- Preview dock: on phones, a small copy of a tool's preview once it scrolls away --- */
+.preview-dock {
+  position: fixed;
+  right: 1rem;
+  /* Under the navbar; the exact top is set from its height. */
+  top: 5rem;
+  z-index: 90;
+}
+
+.preview-dock[hidden] {
+  display: none;
+}
+
+.preview-dock__show {
+  display: block;
+  padding: 4px;
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  background: var(--surface-1);
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+
+.preview-dock__show canvas {
+  display: block;
+  border-radius: 6px;
+}
+
+.preview-dock__hide {
+  position: absolute;
+  bottom: -10px;
+  left: -10px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--panel-border);
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+}

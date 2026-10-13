@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { TbDownload, TbFaceId, TbFileZip, TbLoader2, TbPhotoPlus, TbTrash, TbX } from 'react-icons/tb';
 import FileDrop from '../../components/tool/FileDrop';
+import PreviewDock from '../../components/tool/PreviewDock';
 import RangeField from '../../components/tool/RangeField';
 import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
@@ -317,23 +318,25 @@ export default function BlurFaces() {
                           .filter(Boolean)
                           .join(' ')}
                 </p>
-                <RedactStage
-                  pageUrl={preview?.id === selected.id ? preview.url : null}
-                  aspect={preview?.id === selected.id ? preview.aspect : 1.5}
-                  boxes={visibleBoxes(selected).map((box) => ({ ...box, ...(box.auto ? padded(box, settings.padding) : {}) }))}
-                  color="transparent"
-                  onAdd={(rect) => update(selected.id, (item) => ({ boxes: [...item.boxes, { id: nextId++, ...rect, auto: false }] }))}
-                  onChange={(id, patch) =>
-                    update(selected.id, (item) => ({
-                      // Editing a detected box turns it into a manual one at its padded size.
-                      boxes: item.boxes.map((box) =>
-                        box.id === id ? { ...(box.auto ? padded(box, settings.padding) : box), id, kind: box.kind, ...patch, auto: false } : box,
-                      ),
-                    }))
-                  }
-                  onRemove={(id) => update(selected.id, (item) => ({ boxes: item.boxes.filter((box) => box.id !== id) }))}
-                  labels={s.stage}
-                />
+                <PreviewDock>
+                  <RedactStage
+                    pageUrl={preview?.id === selected.id ? preview.url : null}
+                    aspect={preview?.id === selected.id ? preview.aspect : 1.5}
+                    boxes={visibleBoxes(selected).map((box) => ({ ...box, ...(box.auto ? padded(box, settings.padding) : {}) }))}
+                    color="transparent"
+                    onAdd={(rect) => update(selected.id, (item) => ({ boxes: [...item.boxes, { id: nextId++, ...rect, auto: false }] }))}
+                    onChange={(id, patch) =>
+                      update(selected.id, (item) => ({
+                        // Editing a detected box turns it into a manual one at its padded size.
+                        boxes: item.boxes.map((box) =>
+                          box.id === id ? { ...(box.auto ? padded(box, settings.padding) : box), id, kind: box.kind, ...patch, auto: false } : box,
+                        ),
+                      }))
+                    }
+                    onRemove={(id) => update(selected.id, (item) => ({ boxes: item.boxes.filter((box) => box.id !== id) }))}
+                    labels={s.stage}
+                  />
+                </PreviewDock>
               </>
             )}
           </div>

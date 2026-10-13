@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { TbArrowDown, TbArrowUp, TbDownload, TbMovie, TbPhotoPlus, TbTrash, TbX } from 'react-icons/tb';
 import FileDrop from '../../components/tool/FileDrop';
 import HexColorField from '../../components/tool/HexColorField';
+import PreviewDock from '../../components/tool/PreviewDock';
 import RangeField from '../../components/tool/RangeField';
 import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
@@ -151,7 +152,9 @@ export default function GifMaker() {
       ) : (
         <div className="bgr-workspace">
           <div className="pdf-main">
-            <canvas ref={previewRef} className="pe-canvas" aria-label={s.previewLabel} />
+            <PreviewDock>
+              <canvas ref={previewRef} className="pe-canvas" aria-label={s.previewLabel} />
+            </PreviewDock>
             <p className="field-hint">{s.previewHint}</p>
             <ul className="collage-list">
               {images.map((image, i) => (

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { TbArrowBackUp, TbCircleCheck, TbAlertTriangle, TbDownload, TbFileTypePdf, TbPhotoPlus } from 'react-icons/tb';
 import FileDrop from '../../components/tool/FileDrop';
+import PreviewDock from '../../components/tool/PreviewDock';
 import RangeField from '../../components/tool/RangeField';
 import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
@@ -189,7 +190,7 @@ export default function PassportPhoto() {
               </div>
             ) : (
               <div className="passport-preview">
-                <div className="passport-photo" style={{ aspectRatio: `${preset.w} / ${preset.h}` }}>
+                <PreviewDock className="passport-photo" style={{ aspectRatio: `${preset.w} / ${preset.h}` }}>
                   {previewUrl && <img src={previewUrl} alt={s.previewAlt} />}
                   <svg viewBox={`0 0 ${preset.w} ${preset.h}`} preserveAspectRatio="none" aria-hidden="true">
                     {/* Allowed band for the top of the head and the chin. */}
@@ -199,7 +200,7 @@ export default function PassportPhoto() {
                     <line x1="0" x2={preset.w} y1={place.bottom} y2={place.bottom} className="passport-line" />
                     <line x1={preset.w / 2} x2={preset.w / 2} y1="0" y2={preset.h} className="passport-line passport-line--center" />
                   </svg>
-                </div>
+                </PreviewDock>
                 <ul className="passport-checks">
                   {checks.map((check) => (
                     <li key={check.key} className={check.ok ? 'ok' : 'warn'}>

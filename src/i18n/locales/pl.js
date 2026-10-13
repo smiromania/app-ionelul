@@ -239,6 +239,10 @@ export default {
     credits: 'Zbudowane z oprogramowania open source:',
     howHeading: 'Jak to działa',
     faqHeading: 'Najczęstsze pytania',
+    previewDock: {
+      show: 'Wróć do podglądu',
+      hide: 'Ukryj podgląd',
+    },
     drop: {
       title: 'Upuść tutaj zdjęcie',
       titleMultiple: 'Upuść tutaj zdjęcia',

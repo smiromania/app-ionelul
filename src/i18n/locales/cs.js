@@ -242,6 +242,10 @@ export default {
     credits: 'Vytvořeno pomocí open-source softwaru:',
     howHeading: 'Jak to funguje',
     faqHeading: 'Časté dotazy',
+    previewDock: {
+      show: 'Zpět na náhled',
+      hide: 'Skrýt náhled',
+    },
     drop: {
       title: 'Přetáhněte sem obrázek',
       titleMultiple: 'Přetáhněte sem obrázky',

@@ -320,6 +320,10 @@ export default {
     credits: 'Construit cu software open-source:',
     howHeading: 'Cum funcționează',
     faqHeading: 'Întrebări frecvente',
+    previewDock: {
+      show: 'Înapoi la previzualizare',
+      hide: 'Ascunde previzualizarea',
+    },
     drop: {
       title: 'Trage o imagine aici',
       titleMultiple: 'Trage imaginile aici',

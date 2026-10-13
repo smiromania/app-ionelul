@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { TbDownload, TbPhotoPlus, TbPlus, TbTrash } from 'react-icons/tb';
 import FileDrop from '../../components/tool/FileDrop';
 import HexColorField from '../../components/tool/HexColorField';
+import PreviewDock from '../../components/tool/PreviewDock';
 import RangeField from '../../components/tool/RangeField';
 import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
@@ -168,15 +169,17 @@ export default function TextOnImage() {
       ) : (
         <div className="bgr-workspace">
           <div className="pdf-main">
-            <canvas
-              ref={canvasRef}
-              className="pe-canvas pe-canvas--drag"
-              aria-label={s.previewLabel}
-              onPointerDown={onPointerDown}
-              onPointerMove={onPointerMove}
-              onPointerUp={() => (dragRef.current = null)}
-              onPointerCancel={() => (dragRef.current = null)}
-            />
+            <PreviewDock>
+              <canvas
+                ref={canvasRef}
+                className="pe-canvas pe-canvas--drag"
+                aria-label={s.previewLabel}
+                onPointerDown={onPointerDown}
+                onPointerMove={onPointerMove}
+                onPointerUp={() => (dragRef.current = null)}
+                onPointerCancel={() => (dragRef.current = null)}
+              />
+            </PreviewDock>
             <p className="field-hint">{s.dragHint}</p>
           </div>
 

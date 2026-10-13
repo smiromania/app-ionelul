@@ -242,6 +242,10 @@ export default {
     credits: 'Realizzato con software open source:',
     howHeading: 'Come funziona',
     faqHeading: 'Domande frequenti',
+    previewDock: {
+      show: 'Torna all’anteprima',
+      hide: 'Nascondi l’anteprima',
+    },
     drop: {
       title: 'Trascina qui un’immagine',
       titleMultiple: 'Trascina qui le immagini',

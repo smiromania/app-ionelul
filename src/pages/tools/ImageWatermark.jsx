@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import HexColorField from '../../components/tool/HexColorField';
 import FileDrop from '../../components/tool/FileDrop';
+import PreviewDock from '../../components/tool/PreviewDock';
 import RangeField from '../../components/tool/RangeField';
 import { toBrowserImage } from '../../components/tool/heic';
 import ToolFooter from '../../components/tool/ToolFooter';
@@ -97,9 +98,9 @@ export default function ImageWatermark() {
         <div className="bgr-workspace pdf-workspace">
           <div className="pdf-main">
             {selected && (
-              <div className="img-preview">
+              <PreviewDock className="img-preview">
                 <CompareView before={original} after={resultBlob} aspect={selected.width / selected.height} labels={common.compare} />
-              </div>
+              </PreviewDock>
             )}
             <ImageBatchList batch={batch} accept={INPUT_ACCEPT} t={t} zipName="watermarked.zip" showSavings={false} />
           </div>

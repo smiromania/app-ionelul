@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
 import FileDrop from '../../components/tool/FileDrop';
+import PreviewDock from '../../components/tool/PreviewDock';
 import RangeField from '../../components/tool/RangeField';
 import ToolHeader from '../../components/tool/ToolHeader';
 import ToolFooter from '../../components/tool/ToolFooter';
@@ -133,14 +134,14 @@ export default function ImageCompressor() {
         <div className="bgr-workspace pdf-workspace">
           <div className="pdf-main">
             {selected && (
-              <div className="img-preview">
+              <PreviewDock className="img-preview">
                 <CompareView before={original} after={resultBlob} aspect={selected.width / selected.height} labels={common.compare} />
                 {selected.result?.kept && <p className="field-hint">{s.kept}</p>}
                 {selected.result?.overTarget && <p className="field-hint">{s.overTarget}</p>}
                 {selected.result?.quality != null && settings.mode === 'target' && (
                   <p className="field-hint">{s.usedQuality.replace('{q}', selected.result.quality)}</p>
                 )}
-              </div>
+              </PreviewDock>
             )}
             <ImageBatchList batch={batch} accept={INPUT_ACCEPT} t={t} zipName="compressed-images.zip" />
           </div>

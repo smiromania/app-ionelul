@@ -242,6 +242,10 @@ export default {
     credits: 'Gemaakt met opensourcesoftware:',
     howHeading: 'Zo werkt het',
     faqHeading: 'Veelgestelde vragen',
+    previewDock: {
+      show: 'Terug naar het voorbeeld',
+      hide: 'Voorbeeld verbergen',
+    },
     drop: {
       title: 'Sleep een afbeelding hierheen',
       titleMultiple: 'Sleep afbeeldingen hierheen',
