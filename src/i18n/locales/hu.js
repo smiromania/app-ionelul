@@ -2383,6 +2383,8 @@ export default {
       palette: 'Egy kép fő színei.',
       favicon: 'Favicon-készlet, manifest és link tagek a logódból.',
       gif: 'Animált GIF képekből.',
+      videoConvert: 'Videók átalakítása és tömörítése MP4 vagy WebM formátumba, vagy a hang kimentése MP3-ba. ffmpeg szükséges.',
+      videoToGif: 'Animált GIF egy videórészletből. ffmpeg szükséges.',
       qr: 'QR-kódok linkekhez, Wi-Fihez, névjegyekhez és eseményekhez, SVG-ben vagy PNG-ben.',
       barcode: 'EAN, Code 128, Data Matrix és más vonalkódok nyomtatási méretben.',
       codeRead: 'Egy kép összes QR-kódjának és vonalkódjának beolvasása.',
@@ -2426,7 +2428,7 @@ export default {
       },
       {
         q: 'Mi nem érhető el még?',
-        a: 'Azok az eszközök, amelyekhez böngészős canvas, videókodek vagy nagy MI-modell kell: PDF-tömörítés és kitakarás, szkennelt PDF-ek OCR-je, háttér eltávolítása, felskálázás, arcok elmosása, beszéd, hang és videó. Ezeket itt az oldalon használd.',
+        a: 'Azok az eszközök, amelyekhez böngészős canvas, mikrofon vagy nagy MI-modell kell: PDF-tömörítés és kitakarás, szkennelt PDF-ek OCR-je, háttér eltávolítása, felskálázás, arcok elmosása, beszéd és felvétel. Ezeket itt az oldalon használd.',
       },
     ],
   },

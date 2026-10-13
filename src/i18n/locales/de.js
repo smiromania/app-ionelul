@@ -2386,6 +2386,8 @@ export default {
       palette: 'Die Hauptfarben eines Bildes.',
       favicon: 'Favicon-Set, Manifest und Link-Tags aus deinem Logo.',
       gif: 'Ein animiertes GIF aus Bildern.',
+      videoConvert: 'Videos in MP4 oder WebM umwandeln und komprimieren oder den Ton als MP3 speichern. Braucht ffmpeg.',
+      videoToGif: 'Ein animiertes GIF aus einem Videoausschnitt. Braucht ffmpeg.',
       qr: 'QR-Codes für Links, WLAN, Kontakte und Termine, als SVG oder PNG.',
       barcode: 'EAN, Code 128, Data Matrix und andere Barcodes in Druckgröße.',
       codeRead: 'Alle QR-Codes und Barcodes in einem Bild lesen.',
@@ -2429,7 +2431,7 @@ export default {
       },
       {
         q: 'Was ist noch nicht verfügbar?',
-        a: 'Werkzeuge, die ein Browser-Canvas, Videocodecs oder große KI-Modelle brauchen: PDF-Komprimierung und Schwärzen, OCR gescannter PDFs, Hintergrund entfernen, Hochskalieren, Gesichter verpixeln, Sprache, Audio und Video. Nutze sie hier auf der Seite.',
+        a: 'Werkzeuge, die ein Browser-Canvas, ein Mikrofon oder große KI-Modelle brauchen: PDF-Komprimierung und Schwärzen, OCR gescannter PDFs, Hintergrund entfernen, Hochskalieren, Gesichter verpixeln, Sprache und Aufnahmen. Nutze sie hier auf der Seite.',
       },
     ],
   },

@@ -60,6 +60,13 @@ Requires Node.js 20 or newer.
 | `barcode_create` | EAN, UPC, ISBN, Code 128/39/93, ITF-14, GS1-128, Codabar, Data Matrix, PDF417, Aztec as SVG (mm) or PNG (DPI) |
 | `code_read` | Decode every QR code and barcode in an image and explain its content |
 
+### Video
+
+| Tool | What it does |
+| --- | --- |
+| `video_convert` | MP4, MOV, MKV (H.264) and WebM (VP9), or the sound to MP3, M4A, OGG, WAV; compress, shrink, trim, mute |
+| `video_to_gif` | Animated GIF from a clip of up to 60 s, with a palette made for that clip |
+
 ### Text and utilities
 
 | Tool | What it does |
@@ -83,6 +90,8 @@ Outputs never replace an existing file unless the call passes `overwrite: true`.
 
 `cv_to_pdf` needs a LaTeX engine: the first call downloads it (~21 MB) from app.ionelul.com, checks it against the sha256 in the server, and caches it in `~/.cache/app-ionelul-mcp/latex`. Only the engine is downloaded; your CV stays on your machine. Set `IONELUL_LATEX_ASSETS` to a folder or URL to load it from somewhere else.
 
+`video_convert` and `video_to_gif` use the `ffmpeg` installed on your machine (`brew install ffmpeg`, `sudo apt install ffmpeg` or `winget install ffmpeg`); set `FFMPEG_PATH` to use another binary. Nothing is bundled or downloaded for them.
+
 `ocr_image` downloads each language's model (2-15 MB) from app.ionelul.com on first use and caches it in `~/.cache/app-ionelul-mcp/tesseract`; set `IONELUL_TESSERACT_LANG` to load them from elsewhere.
 
-Not in the server, because they need a browser canvas, video codecs or large AI models: PDF compression, redaction, OCR of scanned PDFs (and scanned pages in `pdf_to_word`), background removal, upscaling, face blurring, watermark removal, speech, audio and video tools, and GIF/WebP/BMP pictures inside Office files (they show as placeholders).
+Not in the server, because they need a browser canvas, video codecs or large AI models: PDF compression, redaction, OCR of scanned PDFs (and scanned pages in `pdf_to_word`), background removal, upscaling, face blurring, watermark removal, speech and recording, and GIF/WebP/BMP pictures inside Office files (they show as placeholders).

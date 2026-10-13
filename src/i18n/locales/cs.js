@@ -2386,6 +2386,8 @@ export default {
       palette: 'Hlavní barvy obrázku.',
       favicon: 'Sada favicon, manifest a značky link z vašeho loga.',
       gif: 'Animovaný GIF z obrázků.',
+      videoConvert: 'Převod a komprese videa do MP4 nebo WebM, nebo extrakce zvuku do MP3. Vyžaduje ffmpeg.',
+      videoToGif: 'Animovaný GIF z úseku videa. Vyžaduje ffmpeg.',
       qr: 'QR kódy pro odkazy, Wi-Fi, kontakty a události, jako SVG nebo PNG.',
       barcode: 'EAN, Code 128, Data Matrix a další čárové kódy v tiskové velikosti.',
       codeRead: 'Přečte všechny QR a čárové kódy v obrázku.',
@@ -2429,7 +2431,7 @@ export default {
       },
       {
         q: 'Co zatím není k dispozici?',
-        a: 'Nástroje, které potřebují canvas prohlížeče, video kodeky nebo velké modely AI: komprese a začernění PDF, OCR naskenovaných PDF, odstranění pozadí, zvětšení, rozmazání obličejů, řeč, zvuk a video. Používejte je zde na webu.',
+        a: 'Nástroje, které potřebují canvas prohlížeče, mikrofon nebo velké modely AI: komprese a začernění PDF, OCR naskenovaných PDF, odstranění pozadí, zvětšení, rozmazání obličejů, řeč a nahrávání. Používejte je zde na webu.',
       },
     ],
   },

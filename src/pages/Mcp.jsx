@@ -34,6 +34,8 @@ const TOOLS = [
   { key: 'palette', names: ['image_palette'], tool: 'color-palette' },
   { key: 'favicon', names: ['favicon_create'], tool: 'favicon-generator' },
   { key: 'gif', names: ['gif_create'], tool: 'gif-maker' },
+  { key: 'videoConvert', names: ['video_convert'], tool: 'video-compressor' },
+  { key: 'videoToGif', names: ['video_to_gif'], tool: 'video-to-gif' },
   { key: 'qr', names: ['qr_create'], tool: 'qr-generator' },
   { key: 'barcode', names: ['barcode_create'], tool: 'barcode-generator' },
   { key: 'codeRead', names: ['code_read'], tool: 'qr-scanner' },

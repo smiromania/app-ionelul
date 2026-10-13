@@ -3715,6 +3715,8 @@ export default {
       palette: 'The main colours of an image.',
       favicon: 'A favicon set, manifest and link tags from your logo.',
       gif: 'An animated GIF from images.',
+      videoConvert: 'Convert and compress videos to MP4 or WebM, or extract the sound to MP3. Needs ffmpeg.',
+      videoToGif: 'An animated GIF from a video clip. Needs ffmpeg.',
       qr: 'QR codes for links, Wi-Fi, contacts and events, as SVG or PNG.',
       barcode: 'EAN, Code 128, Data Matrix and other barcodes, at print size.',
       codeRead: 'Read every QR code and barcode in an image.',
@@ -3758,7 +3760,7 @@ export default {
       },
       {
         q: 'What is not available yet?',
-        a: 'Tools that need a browser canvas, video codecs or large AI models: PDF compression and redaction, OCR of scanned PDFs, background removal, upscaling, face blurring, speech, audio and video. Use them here on the site.',
+        a: 'Tools that need a browser canvas, a microphone or large AI models: PDF compression and redaction, OCR of scanned PDFs, background removal, upscaling, face blurring, speech and recording. Use them here on the site.',
       },
     ],
   },
