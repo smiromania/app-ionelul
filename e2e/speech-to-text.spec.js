@@ -21,6 +21,16 @@ self.addEventListener('message', ({ data }) => {
   });
 });
 `;
+/** A "Whisper" that reports how loud the audio it got is (root mean square, ×1000). */
+const LOUDNESS_WHISPER = `
+self.addEventListener('message', ({ data }) => {
+  if (data.type !== 'transcribe') return;
+  let sum = 0;
+  for (const v of data.audio) sum += v * v;
+  const rms = Math.round(Math.sqrt(sum / data.audio.length) * 1000);
+  self.postMessage({ type: 'result', id: data.id, text: 'rms ' + rms, chunks: [{ text: 'rms ' + rms, timestamp: [0, 3] }] });
+});
+`;
 const FAKE_TRANSLATOR = `
 self.addEventListener('message', ({ data }) => {
   if (data.type !== 'translate') return;
@@ -50,11 +60,13 @@ function toneWav() {
 }
 
 test.describe('Speech to text', () => {
+  let whisper = FAKE_WHISPER;
   test.beforeEach(async ({ page }) => {
+    whisper = FAKE_WHISPER;
     await page.route(/\/assets\/worker-[^/]+\.js$/, async (route) => {
       const response = await route.fetch();
       const body = await response.text();
-      if (/\.type!==`transcribe`/.test(body)) await route.fulfill({ response, body: FAKE_WHISPER });
+      if (/\.type!==`transcribe`/.test(body)) await route.fulfill({ response, body: whisper });
       else if (/\.type===`translate`/.test(body)) await route.fulfill({ response, body: FAKE_TRANSLATOR });
       else await route.fulfill({ response, body });
     });
@@ -83,5 +95,25 @@ test.describe('Speech to text', () => {
     expect((await downloaded(file)).toString('utf8')).toBe(
       '1\n00:00:00,000 --> 00:00:01,500\nBUNĂ ZIUA TUTUROR.\n\n2\n00:00:01,500 --> 00:00:03,000\nASTĂZI VORBIM DESPRE MUNTE.\n',
     );
+  });
+
+  test('removes the background noise before transcribing', async ({ page }) => {
+    // Given a steady tone, which RNNoise treats as noise
+    whisper = LOUDNESS_WHISPER;
+    await page.goto('/speech-to-text');
+    await page.locator('input[type="file"]').first().setInputFiles(toneWav());
+
+    // When it is transcribed as it is, then with the noise removed first
+    await page.getByRole('button', { name: 'Transcribe', exact: true }).click();
+    await expect(page.getByLabel('Transcript')).toHaveValue(/^rms \d+$/);
+    const before = Number((await page.getByLabel('Transcript').inputValue()).slice(4));
+    await page.getByLabel('Remove background noise first').check();
+    await page.getByRole('button', { name: 'Transcribe again' }).click();
+    await expect(page.getByLabel('Transcript')).not.toHaveValue(`rms ${before}`);
+
+    // Then the model got much quieter audio
+    const after = Number((await page.getByLabel('Transcript').inputValue()).slice(4));
+    expect(before).toBeGreaterThan(100);
+    expect(after).toBeLessThan(before / 4);
   });
 });
