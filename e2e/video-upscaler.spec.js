@@ -27,4 +27,20 @@ test.describe('Video upscaler', () => {
     expect(mp4.includes('mp4a')).toBe(true);
   });
 
+  test('previews one frame side by side with the time the clip will take', async ({ page }) => {
+    // Given a one-second clip of 10 frames
+    await page.goto('/video-upscaler');
+    await page.locator('input[type="file"]').setInputFiles(media('tiny.mp4'));
+    await expect(page.getByText('0:01.0, 10 frames')).toBeVisible();
+
+    // When one frame is previewed at 4x
+    await page.getByLabel('Size', { exact: true }).selectOption('4');
+    await page.getByRole('button', { name: 'Preview this frame' }).click();
+
+    // Then the original and upscaled frames are shown with an estimate for the 10 frames
+    await expect(page.getByRole('slider', { name: 'Compare original and upscaled' })).toBeVisible({ timeout: 60_000 });
+    await expect(page.getByText(/s per frame: the selected part takes about \d+ (s|min)\./)).toBeVisible();
+    await expect(page.getByText('Upscaled', { exact: true })).toBeVisible();
+  });
+
 });
