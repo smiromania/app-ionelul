@@ -998,6 +998,19 @@ describe('video', { skip: !hasFfmpeg && 'ffmpeg is not installed' }, () => {
     assert.match(result.text, /hevc\.mp4: h264 320x240, aac, 3\.0 s,/);
   });
 
+  test('video_convert encodes H.265 into MP4 tagged hvc1 for Apple players', async () => {
+    // Given
+    sampleVideo(at('to-hevc.mp4'));
+
+    // When
+    const result = await call('video_convert', { file: at('to-hevc.mp4'), videoCodec: 'h265', quality: 'low' });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /to-hevc-converted\.mp4: hevc 320x240, aac,/);
+    assert.ok((await readFile(at('to-hevc-converted.mp4'))).includes('hvc1'));
+  });
+
   test('video_to_gif turns a clip into a looping GIF no wider than asked', async () => {
     // Given
     sampleVideo(at('moving.mp4'));
