@@ -41,6 +41,14 @@ const CREDITS = {
     { name: 'ONNX Runtime Web', url: 'https://github.com/microsoft/onnxruntime', license: 'MIT' },
     { name: 'libheif via heic-to', url: 'https://github.com/strukturag/libheif', license: 'LGPL-3.0' },
   ],
+  anonymizer: [
+    { name: 'BERT multilingual NER (Davlan)', url: 'https://huggingface.co/Davlan/bert-base-multilingual-cased-ner-hrl', license: 'AFL-3.0' },
+    { name: 'Transformers.js', url: 'https://github.com/huggingface/transformers.js', license: 'Apache-2.0' },
+    { name: 'PDF.js', url: 'https://github.com/mozilla/pdf.js', license: 'Apache-2.0' },
+    { name: 'pdf-lib', url: 'https://github.com/cantoo-scribe/pdf-lib', license: 'MIT' },
+    { name: 'Tesseract.js', url: 'https://github.com/naptha/tesseract.js', license: 'Apache-2.0' },
+    { name: 'fflate', url: 'https://github.com/101arrowz/fflate', license: 'MIT' },
+  ],
   inpaint: [
     { name: 'MI-GAN', url: 'https://github.com/Picsart-AI-Research/MI-GAN', license: 'MIT' },
     { name: 'ONNX Runtime Web', url: 'https://github.com/microsoft/onnxruntime', license: 'MIT' },

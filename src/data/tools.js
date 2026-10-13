@@ -15,7 +15,7 @@
  * `wide` gives the tool the whole row on desktop: its related tools go below
  * it instead of in a column beside it.
  */
-export const CATEGORIES = ['image', 'document', 'text', 'audio', 'utility'];
+export const CATEGORIES = ['image', 'document', 'legal', 'text', 'audio', 'utility'];
 
 /** Shown first on the home page, in this order; they stay in their own category too. */
 export const FEATURED = ['background-remover', 'document-scanner', 'ocr', 'pdf-tools', 'text-to-speech', 'behaviour-analysis'];
@@ -39,6 +39,7 @@ export const tools = [
   { id: 'image-upscaler', category: 'image', path: '/image-upscaler', version: '1.1.0', copy: 'upscaler', wide: true },
   { id: 'ocr', category: 'document', path: '/ocr', version: '1.1.2', copy: 'ocrTool', wide: true },
   { id: 'e-factura', category: 'document', path: '/e-factura', version: '1.0.1', copy: 'efactura', wide: true },
+  { id: 'document-anonymizer', category: 'legal', path: '/document-anonymizer', version: '1.0.0', copy: 'anonymizer', wide: true },
   { id: 'invoice-maker', category: 'document', path: '/invoice-maker', version: '1.0.1', copy: 'invoiceMaker', wide: true },
   { id: 'cv-maker', category: 'document', path: '/cv-maker', version: '1.1.1', copy: 'cvMaker', wide: true },
   { id: 'document-scanner', category: 'document', path: '/document-scanner', version: '1.3.1', copy: 'scanner', wide: true },

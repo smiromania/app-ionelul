@@ -16,6 +16,7 @@ const ALSO = {
   'pdf-tools': ['images-to-pdf', 'ocr', 'document-scanner'],
   ocr: ['document-scanner', 'pdf-tools', 'speech-to-text'],
   'e-factura': ['pdf-tools', 'ocr'],
+  'document-anonymizer': ['pdf-tools', 'ocr', 'image-metadata', 'blur-faces'],
   'online-ide': ['regex-tester', 'text-diff', 'base64-encoder'],
   'regex-tester': ['regex-generator', 'online-ide', 'text-diff'],
   'regex-generator': ['regex-tester', 'online-ide', 'text-diff'],

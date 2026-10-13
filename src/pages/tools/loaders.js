@@ -22,6 +22,7 @@ export const TOOL_PAGES = {
   'passport-photo': () => import('./PassportPhoto.jsx'),
   'images-to-pdf': () => import('./ImagesToPdf.jsx'),
   'ocr': () => import('./OcrTool.jsx'),
+  'document-anonymizer': () => import('./DocumentAnonymizer.jsx'),
   'pdf-tools': () => import('./PdfTools.jsx'),
   'qr-generator': () => import('./QrGenerator.jsx'),
   'qr-scanner': () => import('./QrScanner.jsx'),

@@ -5421,6 +5421,176 @@ del.diff-del {
   cursor: crosshair;
 }
 
+/* Document anonymizer */
+.anon-start {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.anon-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+}
+.anon-views {
+  grid-template-columns: repeat(2, 1fr);
+  min-width: 240px;
+}
+.anon-review {
+  max-height: 75vh;
+  overflow: auto;
+  padding: 1rem 1.2rem;
+  font-size: 0.92rem;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--surface-sunken);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-md);
+}
+.anon-mark,
+.anon-dot {
+  --mark: var(--lime);
+}
+.anon-mark--person, .anon-dot--person { --mark: #ffa45c; }
+.anon-mark--address, .anon-dot--address { --mark: var(--blue); }
+.anon-mark--idNumber, .anon-dot--idNumber { --mark: #ff7a8a; }
+.anon-mark--birthDate, .anon-dot--birthDate { --mark: #c9a2ff; }
+.anon-mark--email, .anon-dot--email { --mark: var(--lime); }
+.anon-mark--phone, .anon-dot--phone { --mark: #ffd166; }
+.anon-mark--bank, .anon-dot--bank { --mark: #ff9e80; }
+.anon-mark--plate, .anon-dot--plate { --mark: #8fb3ff; }
+.anon-mark--ip, .anon-dot--ip { --mark: #7fe0d0; }
+.anon-mark--organization, .anon-dot--organization { --mark: #d4e38a; }
+.anon-mark--location, .anon-dot--location { --mark: #b8c4bb; }
+.anon-mark--custom, .anon-dot--custom { --mark: #ffffff; }
+.anon-mark {
+  display: inline;
+  padding: 0 2px;
+  font: inherit;
+  line-height: inherit;
+  text-align: inherit;
+  color: var(--text-color);
+  background: color-mix(in srgb, var(--mark) 24%, transparent);
+  border: 0;
+  border-radius: 4px;
+  box-shadow: inset 0 -2px 0 var(--mark);
+  cursor: pointer;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.anon-mark:hover {
+  background: color-mix(in srgb, var(--mark) 38%, transparent);
+}
+.anon-mark:focus-visible {
+  outline: 2px solid var(--mark);
+  outline-offset: 1px;
+}
+.anon-mark--off {
+  color: var(--text-muted);
+  background: transparent;
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--mark) 60%, transparent);
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--mark) 70%, transparent);
+}
+.anon-dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--mark);
+}
+.anon-count {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-faint);
+}
+.anon-types {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.anon-ai {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--panel-border-soft);
+}
+.anon-selection {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.9rem;
+  background: var(--lime-wash);
+  border: 1px solid var(--lime-border-soft);
+  border-radius: var(--radius-md);
+}
+.anon-selection strong {
+  overflow-wrap: anywhere;
+}
+.anon-term {
+  display: flex;
+  gap: 0.5rem;
+}
+.anon-term input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-sm);
+}
+.anon-terms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+}
+.anon-terms li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding-left: 0.6rem;
+  font-size: 0.85rem;
+  background: var(--surface-2);
+  border: 1px solid var(--panel-border);
+  border-radius: 999px;
+}
+.anon-terms .icon-btn {
+  width: 26px;
+  height: 26px;
+  font-size: 0.9rem;
+  border: 0;
+  border-radius: 999px;
+}
+.anon-found summary {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.anon-found ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-height: 40vh;
+  overflow: auto;
+  list-style: none;
+}
+.anon-found__text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 /* Regex generator */
 .rxg-modes {
   grid-template-columns: repeat(2, 1fr);
