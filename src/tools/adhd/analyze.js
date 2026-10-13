@@ -162,7 +162,8 @@ export async function analyzeVideo(file, { onProgress, signal } = {}) {
   const scorer = await createScorer();
   const input = new mb.Input({ source: new mb.BlobSource(file), formats: mb.ALL_FORMATS });
   try {
-    const track = await input.getPrimaryVideoTrack();
+    // An unknown container (AVI, WMV...) throws here; an unknown codec just can't be decoded.
+    const track = await input.getPrimaryVideoTrack().catch(() => null);
     if (!track || !(await track.canDecode())) throw Object.assign(new Error('unreadable'), { code: 'unreadable' });
     const [duration, stats] = await Promise.all([input.computeDuration(), track.computePacketStats(120)]);
     const fps = stats.averagePacketRate || 30;

@@ -10,11 +10,12 @@ import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
 import { saveBlob } from '../../tools/image/codecs';
 import { EMA_ALPHA, nextStatus, summarize } from '../../tools/adhd/verdict';
-import { VIDEO_ACCEPT } from '../../tools/media/convert';
 
 const TOOL = tools.find((tool) => tool.id === 'adhd-demo');
 
 const load = () => import('../../tools/adhd/analyze');
+/** Anything ffmpeg reads: what the browser can't decode is converted first. */
+const ACCEPT = 'video/*,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp,.wmv,.flv,.mpg,.mpeg,.ts,.mts,.ogv';
 /** Camera frames are scored at about 15 per second: every second frame of the 30 fps training videos. */
 const LIVE_INTERVAL = 1000 / 15;
 const LIVE_WINDOW = 30;
@@ -140,7 +141,19 @@ function VideoMode({ s }) {
     abortRef.current = controller;
     try {
       const { analyzeVideo } = await load();
-      const result = await analyzeVideo(file, { signal: controller.signal, onProgress: (p) => setProgress(p) });
+      const options = { signal: controller.signal, onProgress: (p) => setProgress(p) };
+      let result;
+      try {
+        result = await analyzeVideo(file, options);
+      } catch (readError) {
+        if (readError.code !== 'unreadable') throw readError;
+        // A codec the browser lacks (e.g. OpenCV's mp4v): convert it locally, then analyse that.
+        setProgress({ stage: 'download', done: 0, total: 1 });
+        const { transcode } = await import('../../tools/adhd/transcode');
+        const converted = await transcode(file, { signal: controller.signal, onProgress: (stage, share) => setProgress({ stage, done: share, total: 1 }) });
+        setVideo({ file, url: URL.createObjectURL(converted) });
+        result = await analyzeVideo(converted, options);
+      }
       if (!result.points.length) setError(s.noFace);
       else setAnalysis(result);
     } catch (runError) {
@@ -168,7 +181,7 @@ function VideoMode({ s }) {
   }
 
   if (!video) {
-    return <FileDrop onFiles={open} accept={VIDEO_ACCEPT} title={s.drop} hint={s.dropHint} formats={s.formats} icon={TbVideo} error={error ?? undefined} />;
+    return <FileDrop onFiles={open} accept={ACCEPT} title={s.drop} hint={s.dropHint} formats={s.formats} icon={TbVideo} error={error ?? undefined} />;
   }
 
   const summary = analysis && summarize(analysis, threshold / 100);
@@ -185,7 +198,13 @@ function VideoMode({ s }) {
         {progress && (
           <div className="adhd-progress">
             <progress max={progress.total} value={progress.done} aria-label={s.analyzing} />
-            <span>{progress.loading ? s.loading : s.progress.replace('{pct}', Math.round((progress.done / progress.total) * 100)).replace('{n}', progress.points)}</span>
+            <span>
+              {progress.loading
+                ? s.loading
+                : (progress.stage === 'download' ? s.downloadingConverter : progress.stage === 'convert' ? s.converting : s.progress)
+                    .replace('{pct}', Math.round((progress.done / progress.total) * 100))
+                    .replace('{n}', progress.points)}
+            </span>
           </div>
         )}
         {analysis && (
