@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { TbClipboardCopy, TbDownload, TbFileMusic, TbMicrophone, TbPlayerStop, TbPlayerStopFilled, TbWaveSine } from 'react-icons/tb';
+import { TbClipboardCopy, TbDownload, TbFileMusic, TbLanguage, TbLoader2, TbMicrophone, TbPlayerStop, TbPlayerStopFilled, TbWaveSine } from 'react-icons/tb';
 import FileDrop from '../../components/tool/FileDrop';
 import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
@@ -11,6 +11,7 @@ import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
 import { copyText, saveText } from '../../tools/files';
 import { LANGUAGES, SPEECH_MODELS } from '../../tools/speech/models';
 import { clock, normalizeChunks, toSrt, toText, toTimestamped, toVtt } from '../../tools/speech/subtitles';
+import { LANGUAGES as TRANSLATE_LANGUAGES, M2M, detectLanguage, route, routeSize } from '../../tools/translate/languages';
 
 const TOOL = tools.find((tool) => tool.id === 'speech-to-text');
 const ACCEPT = 'audio/*,video/*,.mp3,.m4a,.aac,.wav,.ogg,.oga,.opus,.flac,.webm,.mp4,.mov,.mkv,.amr,.3gp';
@@ -40,6 +41,11 @@ export default function SpeechToText() {
   const [result, setResult] = useState(null); // { chunks, text }
   const [text, setText] = useState('');
   const [notice, setNotice] = useState(null);
+  const [subSource, setSubSource] = useState('');
+  const [subTarget, setSubTarget] = useState(() => (locale === 'en' ? 'ro' : locale));
+  const [translated, setTranslated] = useState(null); // { lang, chunks }
+  const [subStatus, setSubStatus] = useState(null); // null | { stage: 'download', pct } | { stage: 'running', done, total } | { stage: 'error' }
+  const translatorRef = useRef(null);
 
   const transcriberRef = useRef(null);
   const recorderRef = useRef(null);
@@ -49,6 +55,7 @@ export default function SpeechToText() {
   useEffect(
     () => () => {
       transcriberRef.current?.terminate();
+      translatorRef.current?.terminate();
       recorderRef.current?.stream.getTracks().forEach((track) => track.stop());
     },
     [],
@@ -141,7 +148,9 @@ export default function SpeechToText() {
         task: options.task,
       });
       const chunks = normalizeChunks(output.chunks, audio.duration);
-      setResult({ chunks, model: options.model });
+      setResult({ chunks, model: options.model, language: options.task === 'translate' ? 'en' : options.language });
+      setTranslated(null);
+      setSubSource('');
       setText(chunks.length ? toText(chunks) : output.text.trim());
       setStatus({ stage: 'done', seconds: (performance.now() - startRef.current) / 1000 });
     } catch (e) {
@@ -149,6 +158,37 @@ export default function SpeechToText() {
       console.error(e);
       setStatus({ stage: 'error' });
     }
+  }
+
+  /** The subtitles' text through the translator, segment by segment, so the timings stay. */
+  async function translateSubtitles(from) {
+    setTranslated(null);
+    setSubStatus({ stage: 'running', done: 0, total: 0 });
+    try {
+      if (!translatorRef.current) {
+        const { createTranslator } = await import('../../tools/translate/client');
+        translatorRef.current = createTranslator({
+          onDownload: ({ loaded, total }) => setSubStatus({ stage: 'download', pct: Math.round((loaded / total) * 100) }),
+          onProgress: ({ done, total }) => setSubStatus({ stage: 'running', done, total }),
+        });
+      }
+      const texts = await translatorRef.current.translate(
+        result.chunks.map((chunk) => chunk.text),
+        route(from, subTarget),
+      );
+      setTranslated({ lang: subTarget, chunks: result.chunks.map((chunk, i) => ({ ...chunk, text: texts[i] })) });
+      setSubStatus(null);
+    } catch (e) {
+      if (e.message === 'cancelled') return;
+      console.error(e);
+      setSubStatus({ stage: 'error' });
+    }
+  }
+
+  function stopTranslating() {
+    translatorRef.current?.terminate();
+    translatorRef.current = null;
+    setSubStatus(null);
   }
 
   function cancel() {
@@ -163,6 +203,10 @@ export default function SpeechToText() {
   };
 
   const busy = status.stage === 'download' || status.stage === 'running';
+  const subBusy = subStatus && subStatus.stage !== 'error';
+  const detectedSource = result ? (TRANSLATE_LANGUAGES.includes(result.language) ? result.language : detectLanguage(text)) : null;
+  const subFrom = subSource || detectedSource;
+  const subSteps = subFrom && subFrom !== subTarget ? route(subFrom, subTarget) : [];
   const base = (audio?.name ?? 'transcript').replace(/\.[^.]+$/, '');
   const exports = result
     ? [
@@ -289,6 +333,72 @@ export default function SpeechToText() {
                   </ol>
                 </div>
               )}
+
+              <div className="panel-group">
+                <h2 className="panel-group__title">{s.subtitles.heading}</h2>
+                <p className="field-hint">{s.subtitles.hint}</p>
+                <div className="field-row">
+                  <div className="field">
+                    <label htmlFor="stt-sub-from">{s.subtitles.from}</label>
+                    <select id="stt-sub-from" value={subFrom ?? ''} disabled={subBusy} onChange={(e) => setSubSource(e.target.value)}>
+                      {!subFrom && <option value="">{s.subtitles.pick}</option>}
+                      {TRANSLATE_LANGUAGES.map((code) => (
+                        <option key={code} value={code}>
+                          {languageNames?.of(code) ?? code}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="field">
+                    <label htmlFor="stt-sub-to">{s.subtitles.to}</label>
+                    <select id="stt-sub-to" value={subTarget} disabled={subBusy} onChange={(e) => setSubTarget(e.target.value)}>
+                      {TRANSLATE_LANGUAGES.map((code) => (
+                        <option key={code} value={code}>
+                          {languageNames?.of(code) ?? code}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+                {subSteps.length > 0 && <p className="field-hint">{(subSteps[0].model === M2M ? s.subtitles.sizeLarge : s.subtitles.size).replace('{mb}', routeSize(subSteps))}</p>}
+                {subBusy ? (
+                  <div className="up-progress" role="status">
+                    <p className="field-hint">
+                      <TbLoader2 className="spin" aria-hidden="true" />{' '}
+                      {subStatus.stage === 'download'
+                        ? s.subtitles.downloading.replace('{pct}', subStatus.pct)
+                        : s.subtitles.running.replace('{done}', subStatus.done).replace('{total}', subStatus.total || result.chunks.length)}
+                    </p>
+                    <button type="button" className="social-btn" onClick={stopTranslating}>
+                      <TbPlayerStop aria-hidden="true" /> {s.cancel}
+                    </button>
+                  </div>
+                ) : (
+                  <button type="button" className="contact-btn" onClick={() => translateSubtitles(subFrom)} disabled={!subSteps.length || !result.chunks.length}>
+                    <TbLanguage aria-hidden="true" /> {s.subtitles.run}
+                  </button>
+                )}
+                {subStatus?.stage === 'error' && <p className="form-status form-status--error">{s.subtitles.error}</p>}
+                {translated && (
+                  <>
+                    <div className="field">
+                      <label htmlFor="stt-translated">{s.subtitles.result.replace('{language}', languageNames?.of(translated.lang) ?? translated.lang)}</label>
+                      <textarea id="stt-translated" rows={8} value={toText(translated.chunks)} readOnly lang={translated.lang} />
+                    </div>
+                    <div className="tool-actions">
+                      {[
+                        ['txt', s.exports.txt, () => saveText(toText(translated.chunks), `${base}-${translated.lang}.txt`)],
+                        ['srt', s.exports.srt, () => saveText(toSrt(translated.chunks), `${base}-${translated.lang}.srt`, 'application/x-subrip')],
+                        ['vtt', s.exports.vtt, () => saveText(toVtt(translated.chunks), `${base}-${translated.lang}.vtt`, 'text/vtt')],
+                      ].map(([key, label, run]) => (
+                        <button key={key} type="button" className="social-btn" onClick={run}>
+                          <TbDownload aria-hidden="true" /> {label}
+                        </button>
+                      ))}
+                    </div>
+                  </>
+                )}
+              </div>
             </div>
           )}
         </div>
