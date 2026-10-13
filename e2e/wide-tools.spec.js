@@ -38,6 +38,7 @@ test.describe('Wide workspace tools', () => {
     ['Text on image', '/text-on-image'],
     ['Collage maker', '/collage-maker'],
     ['Image to SVG', '/image-to-svg'],
+    ['AI image upscaler', '/image-upscaler'],
     ['Markdown editor', '/markdown-editor'],
     ['Text diff', '/text-diff'],
   ]) {
