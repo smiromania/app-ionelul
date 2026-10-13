@@ -70,6 +70,11 @@ const CREDITS = {
   ],
   tracer: [{ name: 'imagetracerjs', url: 'https://github.com/jankovicsandras/imagetracerjs', license: 'Unlicense' }],
   mediabunny: [{ name: 'Mediabunny', url: 'https://github.com/Vanilagy/mediabunny', license: 'MPL-2.0' }],
+  videoConverter: [
+    { name: 'Mediabunny', url: 'https://github.com/Vanilagy/mediabunny', license: 'MPL-2.0' },
+    { name: 'ffmpeg.wasm', url: 'https://github.com/ffmpegwasm/ffmpeg.wasm', license: 'MIT' },
+    { name: 'FFmpeg (x264, x265, libvpx, LAME, Opus, Vorbis)', url: 'https://ffmpeg.org/legal.html', license: 'GPL-2.0-or-later' },
+  ],
   office: [
     { name: 'fflate', url: 'https://github.com/101arrowz/fflate', license: 'MIT' },
     { name: 'pdf-lib', url: 'https://github.com/cantoo-scribe/pdf-lib', license: 'MIT' },

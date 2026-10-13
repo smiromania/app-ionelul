@@ -5394,6 +5394,12 @@ del.diff-del {
   color: var(--text-muted);
 }
 
+/* Video converter */
+.vconv-info {
+  display: grid;
+  margin: 0.5rem 0 0;
+}
+
 /* Video compressor, video to audio */
 .vc-progress {
   width: 100%;

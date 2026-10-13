@@ -1,4 +1,5 @@
 import {
+  TbArrowsExchange,
   TbDropletOff,
   TbTerminal2,
   TbArrowsMinimize,
@@ -82,6 +83,7 @@ const ICONS = {
   'timestamp-converter': TbClockHour4,
   'favicon-generator': TbIcons,
   'image-to-svg': TbVectorBezier2,
+  'video-converter': TbArrowsExchange,
   'video-compressor': TbScissors,
   'video-to-audio': TbMusic,
   'office-to-pdf': TbFileTypeDocx,
