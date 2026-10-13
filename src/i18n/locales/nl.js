@@ -2386,7 +2386,7 @@ export default {
       palette: 'De hoofdkleuren van een afbeelding.',
       favicon: 'Faviconset, manifest en link-tags uit je logo.',
       gif: 'Een geanimeerde GIF uit afbeeldingen.',
-      videoConvert: 'Video’s omzetten en comprimeren naar MP4 of WebM, of het geluid opslaan als MP3. Vereist ffmpeg.',
+      videoConvert: 'Zet elke video om naar MP4, MKV, MOV, WebM, TS of AVI, wissel van codec (H.265 naar H.264, AV1, VP9…) of kopieer de sporen, of sla het geluid op. Vereist ffmpeg.',
       videoToGif: 'Een geanimeerde GIF uit een videofragment. Vereist ffmpeg.',
       qr: 'QR-codes voor links, wifi, contacten en afspraken, als SVG of PNG.',
       barcode: 'EAN, Code 128, Data Matrix en andere barcodes, op drukformaat.',

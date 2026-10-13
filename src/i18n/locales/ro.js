@@ -3721,7 +3721,7 @@ export default {
       palette: 'Culorile principale ale unei imagini.',
       favicon: 'Set de favicon, manifest și tag-uri link din logo-ul tău.',
       gif: 'GIF animat din imagini.',
-      videoConvert: 'Convertește și comprimă video în MP4 sau WebM, ori extrage sunetul în MP3. Necesită ffmpeg.',
+      videoConvert: 'Convertește orice video în MP4, MKV, MOV, WebM, TS sau AVI, schimbă codecul (H.265 în H.264, AV1, VP9…) sau copiază fluxurile, ori extrage sunetul. Necesită ffmpeg.',
       videoToGif: 'GIF animat dintr-un fragment video. Necesită ffmpeg.',
       qr: 'Coduri QR pentru linkuri, Wi-Fi, contacte și evenimente, ca SVG sau PNG.',
       barcode: 'EAN, Code 128, Data Matrix și alte coduri de bare, la mărimea de tipar.',

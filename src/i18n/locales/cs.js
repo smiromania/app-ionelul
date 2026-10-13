@@ -2386,7 +2386,7 @@ export default {
       palette: 'Hlavní barvy obrázku.',
       favicon: 'Sada favicon, manifest a značky link z vašeho loga.',
       gif: 'Animovaný GIF z obrázků.',
-      videoConvert: 'Převod a komprese videa do MP4 nebo WebM, nebo extrakce zvuku do MP3. Vyžaduje ffmpeg.',
+      videoConvert: 'Převod libovolného videa do MP4, MKV, MOV, WebM, TS nebo AVI, změna kodeku (H.265 na H.264, AV1, VP9…) nebo kopírování stop, případně extrakce zvuku. Vyžaduje ffmpeg.',
       videoToGif: 'Animovaný GIF z úseku videa. Vyžaduje ffmpeg.',
       qr: 'QR kódy pro odkazy, Wi-Fi, kontakty a události, jako SVG nebo PNG.',
       barcode: 'EAN, Code 128, Data Matrix a další čárové kódy v tiskové velikosti.',

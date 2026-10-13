@@ -64,7 +64,7 @@ Requires Node.js 20 or newer.
 
 | Tool | What it does |
 | --- | --- |
-| `video_convert` | MP4, MOV, MKV (H.264) and WebM (VP9), or the sound to MP3, M4A, OGG, WAV; compress, shrink, trim, mute |
+| `video_convert` | Any video ffmpeg reads (AVI, WMV, FLV, H.266/VVC with ffmpeg 7+…) to MP4, MOV, MKV, WebM, MPEG-TS or AVI with H.264, H.265, AV1, VP9 or VP8, or the streams copied as they are (MKV to MP4 in seconds); the sound to MP3, M4A, OGG, WAV; compress, shrink, trim, mute |
 | `video_to_gif` | Animated GIF from a clip of up to 60 s, with a palette made for that clip |
 
 ### Text and utilities

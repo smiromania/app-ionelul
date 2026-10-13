@@ -2383,7 +2383,7 @@ export default {
       palette: 'Egy kép fő színei.',
       favicon: 'Favicon-készlet, manifest és link tagek a logódból.',
       gif: 'Animált GIF képekből.',
-      videoConvert: 'Videók átalakítása és tömörítése MP4 vagy WebM formátumba, vagy a hang kimentése MP3-ba. ffmpeg szükséges.',
+      videoConvert: 'Bármilyen videó átalakítása MP4, MKV, MOV, WebM, TS vagy AVI formátumba, kodekcsere (H.265-ből H.264, AV1, VP9…) vagy a sávok másolása, illetve a hang kimentése. ffmpeg szükséges.',
       videoToGif: 'Animált GIF egy videórészletből. ffmpeg szükséges.',
       qr: 'QR-kódok linkekhez, Wi-Fihez, névjegyekhez és eseményekhez, SVG-ben vagy PNG-ben.',
       barcode: 'EAN, Code 128, Data Matrix és más vonalkódok nyomtatási méretben.',

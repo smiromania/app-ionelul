@@ -2386,7 +2386,7 @@ export default {
       palette: 'Bir görselin ana renkleri.',
       favicon: 'Logonuzdan favicon seti, manifest ve link etiketleri.',
       gif: 'Görsellerden hareketli GIF.',
-      videoConvert: 'Videoları MP4 veya WebM’e dönüştürme ve sıkıştırma ya da sesi MP3 olarak çıkarma. ffmpeg gerekir.',
+      videoConvert: 'Her videoyu MP4, MKV, MOV, WebM, TS veya AVI’ye dönüştürme, kodek değiştirme (H.265’ten H.264’e, AV1, VP9…) ya da izleri kopyalama veya sesi çıkarma. ffmpeg gerekir.',
       videoToGif: 'Bir video kesitinden hareketli GIF. ffmpeg gerekir.',
       qr: 'Bağlantı, Wi-Fi, kişi ve etkinlikler için QR kod, SVG veya PNG olarak.',
       barcode: 'EAN, Code 128, Data Matrix ve diğer barkodlar, baskı boyutunda.',

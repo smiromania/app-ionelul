@@ -3715,7 +3715,7 @@ export default {
       palette: 'The main colours of an image.',
       favicon: 'A favicon set, manifest and link tags from your logo.',
       gif: 'An animated GIF from images.',
-      videoConvert: 'Convert and compress videos to MP4 or WebM, or extract the sound to MP3. Needs ffmpeg.',
+      videoConvert: 'Convert any video to MP4, MKV, MOV, WebM, TS or AVI, change the codec (H.265 to H.264, AV1, VP9…) or copy the streams, or extract the sound. Needs ffmpeg.',
       videoToGif: 'An animated GIF from a video clip. Needs ffmpeg.',
       qr: 'QR codes for links, Wi-Fi, contacts and events, as SVG or PNG.',
       barcode: 'EAN, Code 128, Data Matrix and other barcodes, at print size.',
