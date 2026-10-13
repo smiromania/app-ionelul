@@ -49,6 +49,7 @@ export const TOOL_PAGES = {
   'word-counter': () => import('./WordCounter.jsx'),
   'case-converter': () => import('./CaseConverter.jsx'),
   'text-diff': () => import('./TextDiff.jsx'),
+  translator: () => import('./Translator.jsx'),
   'romanian-diacritics': () => import('./Diacritics.jsx'),
   'password-generator': () => import('./PasswordGenerator.jsx'),
   'file-checksum': () => import('./FileChecksum.jsx'),

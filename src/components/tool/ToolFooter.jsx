@@ -34,6 +34,13 @@ const CREDITS = {
     { name: 'Transformers.js', url: 'https://github.com/huggingface/transformers.js', license: 'Apache-2.0' },
     { name: 'Mediabunny', url: 'https://github.com/Vanilagy/mediabunny', license: 'MPL-2.0' },
   ],
+  translator: [
+    { name: 'OPUS-MT (Helsinki-NLP)', url: 'https://github.com/Helsinki-NLP/Opus-MT', license: 'CC-BY-4.0' },
+    { name: 'M2M100', url: 'https://huggingface.co/facebook/m2m100_418M', license: 'MIT' },
+    { name: 'Transformers.js', url: 'https://github.com/huggingface/transformers.js', license: 'Apache-2.0' },
+    { name: 'PDF.js', url: 'https://github.com/mozilla/pdf.js', license: 'Apache-2.0' },
+    { name: 'fflate', url: 'https://github.com/101arrowz/fflate', license: 'MIT' },
+  ],
   photoRestorer: [
     { name: 'DeOldify', url: 'https://github.com/jantic/DeOldify', license: 'MIT' },
     { name: 'GFPGAN', url: 'https://github.com/TencentARC/GFPGAN', license: 'Apache-2.0' },
