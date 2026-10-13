@@ -1130,4 +1130,15 @@ describe('upscale', () => {
     assert.equal(result.isError, false, result.text);
     assert.match(result.text, /tiny-2x\.mp4: 128x96, 10 frames, 1\.0 s, aac,/);
   });
+  test('video_upscale reads an OpenCV MPEG-4 video and upscales only the chosen part', { skip: !hasFfmpeg && 'ffmpeg is not installed' }, async () => {
+    // Given
+    sampleVideo(at('opencv.mp4'), { silent: true, codec: ['mpeg4', '-tag:v', 'mp4v'], size: '64x48', rate: 10, duration: 2 });
+
+    // When
+    const result = await call('video_upscale', { file: at('opencv.mp4'), model: 'anime', scale: 4, start: 0.5, end: 1, output: at('opencv-big.mp4') });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /opencv-big\.mp4: 256x192, 5 frames, 0\.5 s, no sound,/);
+  });
 });
