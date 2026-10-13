@@ -28,6 +28,12 @@ const CREDITS = {
     { name: 'Mediabunny', url: 'https://github.com/Vanilagy/mediabunny', license: 'MPL-2.0' },
     { name: 'FFmpeg via ffmpeg.wasm', url: 'https://github.com/ffmpegwasm/ffmpeg.wasm', license: 'GPL-2.0-or-later' },
   ],
+  videoBackground: [
+    { name: 'MediaPipe Selfie Segmentation', url: 'https://github.com/google-ai-edge/mediapipe', license: 'Apache-2.0' },
+    { name: 'ormbg', url: 'https://huggingface.co/schirrmacher/ormbg', license: 'Apache-2.0' },
+    { name: 'Transformers.js', url: 'https://github.com/huggingface/transformers.js', license: 'Apache-2.0' },
+    { name: 'Mediabunny', url: 'https://github.com/Vanilagy/mediabunny', license: 'MPL-2.0' },
+  ],
   inpaint: [
     { name: 'MI-GAN', url: 'https://github.com/Picsart-AI-Research/MI-GAN', license: 'MIT' },
     { name: 'ONNX Runtime Web', url: 'https://github.com/microsoft/onnxruntime', license: 'MIT' },

@@ -79,5 +79,6 @@ export const tools = [
   { id: 'screen-recorder', category: 'utility', path: '/screen-recorder', version: '1.0.0', copy: 'screenRecorder' },
   { id: 'video-to-gif', category: 'utility', path: '/video-to-gif', version: '1.0.0', copy: 'videoToGif' },
   { id: 'video-frame-extractor', category: 'utility', path: '/video-frame-extractor', version: '1.0.0', copy: 'videoFrames', wide: true },
+  { id: 'video-background-remover', category: 'utility', path: '/video-background-remover', version: '1.0.0', copy: 'videoBgRemover', wide: true },
   { id: 'behaviour-analysis', category: 'utility', path: '/behaviour-analysis', version: '1.0.0', copy: 'behaviourAnalysis', wide: true },
 ];

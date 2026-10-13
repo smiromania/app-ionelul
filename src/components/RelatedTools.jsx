@@ -4,7 +4,7 @@ import ToolCard from './ToolCard';
 
 /** Cross-category neighbours worth suggesting first; the rest comes from the tool's own category. */
 const ALSO = {
-  'background-remover': ['passport-photo', 'image-upscaler'],
+  'background-remover': ['passport-photo', 'image-upscaler', 'video-background-remover'],
   'passport-photo': ['background-remover', 'image-resizer'],
   'blur-faces': ['image-metadata', 'background-remover'],
   'behaviour-analysis': ['blur-faces', 'video-to-gif', 'screen-recorder'],
@@ -35,6 +35,7 @@ const ALSO = {
   'screen-recorder': ['voice-recorder', 'speech-to-text', 'image-metadata'],
   'video-to-gif': ['gif-maker', 'video-frame-extractor', 'screen-recorder'],
   'video-frame-extractor': ['video-to-gif', 'image-upscaler', 'video-converter'],
+  'video-background-remover': ['background-remover', 'video-converter', 'video-upscaler'],
   'video-upscaler': ['image-upscaler', 'video-compressor', 'video-to-gif'],
   'video-converter': ['video-compressor', 'video-to-audio', 'video-to-gif'],
   'text-to-speech': ['speech-to-text', 'word-counter', 'voice-recorder'],

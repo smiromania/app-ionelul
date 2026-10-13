@@ -5360,6 +5360,59 @@ del.diff-del {
   font-size: 0.78rem;
 }
 
+/* Video background remover */
+.vbg-views {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+.vbg-views figure {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+.vbg-views figcaption {
+  font-size: 0.8rem;
+  color: var(--text-faint);
+}
+.vbg-preview,
+.vbg-result {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #000;
+}
+.vbg-preview canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.vbg-preview--checker {
+  background: repeating-conic-gradient(#3a3a3a 0% 25%, #262626 0% 50%) 50% / 20px 20px;
+}
+.vbg-preview--picking canvas {
+  cursor: crosshair;
+}
+.vbg-result .sr-video {
+  background: transparent;
+}
+.vbg-preview__busy {
+  position: absolute;
+  inset: auto 8px 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  font-size: 0.8rem;
+  color: var(--text-color);
+  background: rgba(0, 0, 0, 0.7);
+  border-radius: var(--radius-sm);
+}
+.text-btn.active {
+  color: var(--lime);
+}
+
 /* Regex generator */
 .rxg-modes {
   grid-template-columns: repeat(2, 1fr);
