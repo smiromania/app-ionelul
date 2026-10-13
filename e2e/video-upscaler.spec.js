@@ -57,4 +57,25 @@ test.describe('Video upscaler', () => {
     await expect(size.locator('option[value="4"]')).toBeDisabled();
     await expect(size.locator('option[value="4"]')).toHaveText('4× – over 4K');
   });
+
+  test('upscales an OpenCV MPEG-4 video after converting it to H.264', async ({ page }) => {
+    // Given a 64 x 48 MP4 with MPEG-4 Part 2 ("mp4v") video, as OpenCV writes it
+    await page.goto('/video-upscaler');
+    await page.locator('input[type="file"]').setInputFiles(media('opencv.mp4'));
+    await expect(page.getByText('so it was first converted to H.264')).toBeVisible({ timeout: 60_000 });
+    await expect(page.getByText('0:01.0, 10 frames')).toBeVisible();
+
+    // When it is upscaled 2x
+    await page.getByLabel('Model', { exact: true }).selectOption('anime');
+    await page.getByRole('button', { name: 'Upscale video' }).click();
+    const download = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Download video' }).click({ timeout: 120_000 });
+    const file = await download;
+    const mp4 = await downloaded(file);
+
+    // Then the result is a 128 x 96 MP4 named after the original
+    expect(file.suggestedFilename()).toBe('opencv-2x.mp4');
+    expect(mp4.subarray(4, 8).toString('latin1')).toBe('ftyp');
+    await expect(page.getByText('128 × 96 px')).toBeVisible();
+  });
 });
