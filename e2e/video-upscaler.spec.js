@@ -43,4 +43,18 @@ test.describe('Video upscaler', () => {
     await expect(page.getByText('Upscaled', { exact: true })).toBeVisible();
   });
 
+  test('offers only 2x for a 720p video, so the result stays within 4K', async ({ page }) => {
+    // Given a 1280 x 720 video
+    await page.goto('/video-upscaler');
+    await page.locator('input[type="file"]').setInputFiles(media('hd.mp4'));
+
+    // When the sizes are listed
+    const size = page.getByLabel('Size', { exact: true });
+
+    // Then 2x gives 2560 x 1440 and 4x is not available
+    await expect(size).toHaveValue('2');
+    await expect(size.locator('option[value="2"]')).toHaveText('2× (2560 × 1440)');
+    await expect(size.locator('option[value="4"]')).toBeDisabled();
+    await expect(size.locator('option[value="4"]')).toHaveText('4× – over 4K');
+  });
 });
