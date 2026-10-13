@@ -18,6 +18,7 @@ export const TOOL_PAGES = {
   'blur-faces': () => import('./BlurFaces.jsx'),
   'behaviour-analysis': () => import('./BehaviourAnalysis.jsx'),
   'watermark-remover': () => import('./WatermarkRemover.jsx'),
+  'object-eraser': () => import('./ObjectEraser.jsx'),
   'passport-photo': () => import('./PassportPhoto.jsx'),
   'images-to-pdf': () => import('./ImagesToPdf.jsx'),
   'ocr': () => import('./OcrTool.jsx'),
