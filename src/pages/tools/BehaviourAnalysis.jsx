@@ -482,9 +482,13 @@ export default function BehaviourAnalysis() {
   return (
     <section className="tab-section tab-section--wide tab-section--xwide tool-page">
       <ToolHeader tool={TOOL} lead={s.lead} />
-      <p className="ba-disclaimer">
-        <TbAlertTriangle aria-hidden="true" /> {s.disclaimer}
-      </p>
+      <div className="ba-disclaimer">
+        <TbAlertTriangle aria-hidden="true" />
+        <div>
+          <p>{s.disclaimer}</p>
+          <p>{s.recording}</p>
+        </div>
+      </div>
 
       <div className="segmented scan-modes" role="tablist" aria-label={s.modeLabel}>
         {[

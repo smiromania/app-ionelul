@@ -5931,6 +5931,12 @@ html.a11y-focus :focus-visible {
   flex: none;
   margin-top: 2px;
 }
+.ba-disclaimer p {
+  margin: 0;
+}
+.ba-disclaimer p + p {
+  margin-top: 0.35rem;
+}
 .ba-progress {
   display: grid;
   gap: 6px;
