@@ -69,4 +69,13 @@ test.describe('ADHD demo', () => {
     await expect(page.getByText('Drop a video of a face here')).toBeVisible();
     await expect(page.getByRole('alert')).toHaveCount(0);
   });
+
+  test('shows the Romanian page', async ({ page }) => {
+    // Given the Romanian version of the demo
+    await page.goto('/ro/adhd-demo');
+
+    // Then the title and modes are translated
+    await expect(page.getByRole('heading', { level: 1, name: 'Demo detecție ADHD' })).toBeVisible();
+    await expect(page.getByRole('tab', { name: 'Cameră live' })).toBeVisible();
+  });
 });
