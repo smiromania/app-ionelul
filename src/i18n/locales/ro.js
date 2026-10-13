@@ -2760,7 +2760,7 @@ export default {
     faq: [
       { q: 'Diagnostichează ADHD?', a: 'Nu. E un prototip de cercetare studențesc, antrenat pe câteva înregistrări etichetate. Reacționează la mișcări precum întorsul capului sau agitația, care au multe cauze. ADHD-ul e diagnosticat de un specialist.' },
       { q: 'Videoclipul meu e încărcat pe un server?', a: 'Nu. Detectorul de repere faciale și rețeaua (un fișier ONNX de 1,7 MB) rulează în browser; videoclipul și imaginea camerei nu părăsesc dispozitivul tău.' },
-      { q: 'Cum a fost antrenat modelul?', a: 'În PyTorch, pe înregistrări scurte cu voluntari care urmăresc un desen animat și un documentar, etichetate secundă cu secundă pentru evenimente ca mișcări bruște ale capului, privit în altă parte și agitație. Câte cinci cadre au fost stivuite în 15 canale, ca primul strat să învețe mișcarea.' },
+      { q: 'Cum a fost antrenat modelul?', a: 'În PyTorch, pe înregistrări scurte cu voluntari care urmăresc un desen animat și un documentar, citesc un text și joacă un joc de răbdare, etichetate secundă cu secundă pentru evenimente ca mișcări bruște ale capului, privit în altă parte și agitație. Câte cinci cadre au fost stivuite în 15 canale, ca primul strat să învețe mișcarea.' },
       { q: 'De ce am scor mic când stau nemișcat?', a: 'Asta e ideea: modelul caută schimbări între cadre. Dacă stai nemișcat scorul scade; dacă te întorci sau te miști brusc, crește.' },
     ],
   },
