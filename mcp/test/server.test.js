@@ -1119,4 +1119,15 @@ describe('upscale', () => {
     assert.match(result.text, /big\/small-4x\.webp: 20x20 -> 80x80/);
     assert.equal((await readFile(at('big/small-4x.webp'))).subarray(8, 12).toString(), 'WEBP');
   });
+  test('video_upscale enlarges a short clip 2x and keeps the sound', { skip: !hasFfmpeg && 'ffmpeg is not installed' }, async () => {
+    // Given
+    sampleVideo(at('tiny.mp4'), { size: '64x48', rate: 10, duration: 1 });
+
+    // When
+    const result = await call('video_upscale', { file: at('tiny.mp4'), model: 'anime' });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /tiny-2x\.mp4: 128x96, 10 frames, 1\.0 s, aac,/);
+  });
 });
