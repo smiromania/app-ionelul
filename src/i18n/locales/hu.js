@@ -3025,6 +3025,8 @@ export default {
     threshold: 'Küszöb',
     thresholdShort: 'küszöb',
     rules: 'Jelez, ha az átlagos pontszám meghaladja a küszöböt, ha az idő több mint 20%-a atipikus, vagy ha a sorozatok több mint 15%-a 75% fölé ugrik és az atipikus idő több mint 10%.',
+    engine: 'Fut: arcfelismerés {face}, háló {model}',
+    engineNames: { gpu: 'GPU', cpu: 'CPU' },
     chartLabel: 'Az atipikus viselkedés pontszáma a videó során',
     chartHint: 'Kattints a grafikonra, hogy arra a pillanatra ugorj. A vonal szakadásai azok a pillanatok, amikor nem látszott arc.',
     csv: 'Pontszámok letöltése (CSV)',

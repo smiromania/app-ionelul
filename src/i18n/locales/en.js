@@ -2729,6 +2729,8 @@ export default {
     threshold: 'Threshold',
     thresholdShort: 'threshold',
     rules: 'Flagged when the mean score passes the threshold, when over 20% of the time is atypical, or when over 15% of sequences spike above 75% with over 10% atypical time.',
+    engine: 'Runs on: face detection {face}, network {model}',
+    engineNames: { gpu: 'GPU', cpu: 'CPU' },
     chartLabel: 'Atypical behaviour score over the video',
     chartHint: 'Click the chart to jump to that moment. Breaks in the line are moments without a visible face.',
     csv: 'Download scores (CSV)',

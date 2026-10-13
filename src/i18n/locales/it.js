@@ -3050,6 +3050,8 @@ export default {
     threshold: 'Soglia',
     thresholdShort: 'soglia',
     rules: 'Segnalato quando il punteggio medio supera la soglia, quando oltre il 20% del tempo è atipico o quando oltre il 15% delle sequenze supera il 75% con più del 10% di tempo atipico.',
+    engine: 'In esecuzione su: rilevamento del viso {face}, rete {model}',
+    engineNames: { gpu: 'GPU', cpu: 'CPU' },
     chartLabel: 'Punteggio di comportamento atipico lungo il video',
     chartHint: 'Fai clic sul grafico per saltare a quel momento. Le interruzioni della linea sono momenti senza un viso visibile.',
     csv: 'Scarica i punteggi (CSV)',

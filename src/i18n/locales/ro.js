@@ -2727,6 +2727,8 @@ export default {
     threshold: 'Prag',
     thresholdShort: 'prag',
     rules: 'Marcat când scorul mediu trece de prag, când peste 20% din timp e atipic sau când peste 15% din secvențe trec de 75% și timpul atipic e peste 10%.',
+    engine: 'Rulează pe: detecția feței {face}, rețeaua {model}',
+    engineNames: { gpu: 'GPU', cpu: 'CPU' },
     chartLabel: 'Scorul de comportament atipic de-a lungul videoclipului',
     chartHint: 'Apasă pe grafic ca să sari la acel moment. Întreruperile liniei sunt momente fără față vizibilă.',
     csv: 'Descarcă scorurile (CSV)',

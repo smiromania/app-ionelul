@@ -3031,6 +3031,8 @@ export default {
     threshold: 'Práh',
     thresholdShort: 'práh',
     rules: 'Označeno, když průměrné skóre překročí práh, když je přes 20 % času netypických, nebo když přes 15 % sekvencí přesáhne 75 % a netypický čas je přes 10 %.',
+    engine: 'Běží na: detekce obličeje {face}, síť {model}',
+    engineNames: { gpu: 'GPU', cpu: 'CPU' },
     chartLabel: 'Skóre netypického chování v průběhu videa',
     chartHint: 'Kliknutím do grafu přejdete na daný okamžik. Mezery v čáře jsou chvíle bez viditelného obličeje.',
     csv: 'Stáhnout skóre (CSV)',

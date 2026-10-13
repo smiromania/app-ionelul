@@ -3059,6 +3059,8 @@ export default {
     threshold: 'Schwelle',
     thresholdShort: 'Schwelle',
     rules: 'Markiert, wenn der mittlere Wert die Schwelle überschreitet, wenn über 20 % der Zeit auffällig sind oder wenn über 15 % der Sequenzen über 75 % liegen und die auffällige Zeit über 10 % beträgt.',
+    engine: 'Läuft auf: Gesichtserkennung {face}, Netz {model}',
+    engineNames: { gpu: 'GPU', cpu: 'CPU' },
     chartLabel: 'Wert für auffälliges Verhalten im Verlauf des Videos',
     chartHint: 'Klicken Sie ins Diagramm, um zu dieser Stelle zu springen. Lücken in der Linie sind Momente ohne sichtbares Gesicht.',
     csv: 'Werte herunterladen (CSV)',
