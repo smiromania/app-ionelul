@@ -49,6 +49,11 @@ const CREDITS = {
     { name: 'ONNX Runtime Web', url: 'https://github.com/microsoft/onnxruntime', license: 'MIT' },
     { name: 'libheif via heic-to', url: 'https://github.com/strukturag/libheif', license: 'LGPL-3.0' },
   ],
+  letters: [
+    { name: 'pdf-lib', url: 'https://github.com/cantoo-scribe/pdf-lib', license: 'MIT' },
+    { name: 'IBM Plex Sans', url: 'https://github.com/IBM/plex', license: 'OFL-1.1' },
+    { name: 'fflate', url: 'https://github.com/101arrowz/fflate', license: 'MIT' },
+  ],
   anonymizer: [
     { name: 'BERT multilingual NER (Davlan)', url: 'https://huggingface.co/Davlan/bert-base-multilingual-cased-ner-hrl', license: 'AFL-3.0' },
     { name: 'Transformers.js', url: 'https://github.com/huggingface/transformers.js', license: 'Apache-2.0' },

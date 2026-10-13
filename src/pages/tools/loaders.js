@@ -24,6 +24,7 @@ export const TOOL_PAGES = {
   'ocr': () => import('./OcrTool.jsx'),
   'document-anonymizer': () => import('./DocumentAnonymizer.jsx'),
   'deadline-calculator': () => import('./DeadlineCalculator.jsx'),
+  'letter-generator': () => import('./LetterGenerator.jsx'),
   'pdf-tools': () => import('./PdfTools.jsx'),
   'qr-generator': () => import('./QrGenerator.jsx'),
   'qr-scanner': () => import('./QrScanner.jsx'),
