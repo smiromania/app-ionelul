@@ -1,5 +1,30 @@
 import { expect, test } from './fixtures.js';
 
+async function facelessWebm(page) {
+  const bytes = await page.evaluate(async () => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 320;
+    canvas.height = 240;
+    const ctx = canvas.getContext('2d');
+    const recorder = new MediaRecorder(canvas.captureStream(30), { mimeType: 'video/webm;codecs=vp8' });
+    const chunks = [];
+    recorder.ondataavailable = (event) => chunks.push(event.data);
+    const stopped = new Promise((resolve) => (recorder.onstop = resolve));
+    recorder.start();
+    for (let i = 0; i < 45; i++) {
+      ctx.fillStyle = '#204060';
+      ctx.fillRect(0, 0, 320, 240);
+      ctx.fillStyle = '#e0c040';
+      ctx.fillRect(20 + i * 5, 90, 60, 60);
+      await new Promise((resolve) => setTimeout(resolve, 33));
+    }
+    recorder.stop();
+    await stopped;
+    return [...new Uint8Array(await new Blob(chunks).arrayBuffer())];
+  });
+  return { name: 'no-face.webm', mimeType: 'video/webm', buffer: Buffer.from(bytes) };
+}
+
 test.use({
   permissions: ['camera'],
   launchOptions: { args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] },
@@ -15,5 +40,19 @@ test.describe('ADHD demo', () => {
     await expect(page.getByRole('tab', { name: 'Video file' })).toHaveAttribute('aria-selected', 'true');
     await expect(page.getByRole('tab', { name: 'Live camera' })).toHaveAttribute('aria-selected', 'false');
     await expect(page.getByText('Drop a video of a face here')).toBeVisible();
+  });
+
+  test('reports a video without a face instead of a verdict', async ({ page }) => {
+    // Given a video in which no face ever appears
+    await page.goto('/adhd-demo');
+    const video = await facelessWebm(page);
+
+    // When it is analysed
+    await page.locator('input[type="file"]').first().setInputFiles(video);
+
+    // Then no verdict is given and the missing face is explained
+    await expect(page.getByRole('alert')).toHaveText(/No face was found long enough to score/, { timeout: 60_000 });
+    await expect(page.getByText('ADHD-like pattern')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Download scores (CSV)' })).toHaveCount(0);
   });
 });
