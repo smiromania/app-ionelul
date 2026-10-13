@@ -4,7 +4,7 @@ async function expectWholeRow(page, path) {
   // Given a workspace tool opened on a desktop screen
   await page.goto(path);
   const tool = page.locator('section.tool-page');
-  await expect(tool.locator('h1')).toBeVisible();
+  await expect(tool.locator('h1').first()).toBeVisible();
 
   // When its layout is measured
   const width = (await tool.boundingBox()).width;
@@ -24,4 +24,25 @@ test.describe('Wide workspace tools', () => {
   test('PDF tools takes the whole row, with related tools below', async ({ page }) => {
     await expectWholeRow(page, '/pdf-tools');
   });
+
+  for (const [name, path] of [
+    ['Images to PDF', '/images-to-pdf'],
+    ['Document scanner', '/document-scanner'],
+    ['OCR', '/ocr'],
+    ['e-Factura viewer', '/e-factura'],
+    ['Invoice maker', '/invoice-maker'],
+    ['CV maker', '/cv-maker'],
+    ['Photo editor', '/photo-editor'],
+    ['Background remover', '/background-remover'],
+    ['Blur faces', '/blur-faces'],
+    ['Text on image', '/text-on-image'],
+    ['Collage maker', '/collage-maker'],
+    ['Image to SVG', '/image-to-svg'],
+    ['Markdown editor', '/markdown-editor'],
+    ['Text diff', '/text-diff'],
+  ]) {
+    test(`${name} takes the whole row, with related tools below`, async ({ page }) => {
+      await expectWholeRow(page, path);
+    });
+  }
 });
