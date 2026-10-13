@@ -5306,6 +5306,60 @@ del.diff-del {
   color: var(--text-muted);
 }
 
+/* Video frame extractor */
+.vf-modes {
+  grid-template-columns: repeat(2, 1fr);
+}
+.vf-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.vf-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+}
+.vf-frame {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  padding: 4px;
+  font: inherit;
+  color: var(--text-muted);
+  background: var(--surface-sunken);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.vf-frame:hover,
+.vf-frame:focus-visible {
+  color: var(--lime);
+  border-color: var(--lime-border);
+}
+.vf-frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #000;
+  border-radius: 3px;
+}
+.vf-frame span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.78rem;
+}
+
 /* Regex generator */
 .rxg-modes {
   grid-template-columns: repeat(2, 1fr);

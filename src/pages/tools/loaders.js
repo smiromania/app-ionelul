@@ -57,6 +57,7 @@ export const TOOL_PAGES = {
   'logo-maker': () => import('./LogoMaker.jsx'),
   'text-to-speech': () => import('./TextToSpeech.jsx'),
   'video-to-gif': () => import('./VideoToGif.jsx'),
+  'video-frame-extractor': () => import('./VideoFrames.jsx'),
   'screen-recorder': () => import('./ScreenRecorder.jsx'),
   'voice-recorder': () => import('./VoiceRecorder.jsx'),
   'invoice-maker': () => import('./InvoiceMaker.jsx'),
