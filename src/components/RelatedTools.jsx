@@ -10,6 +10,8 @@ const ALSO = {
   'behaviour-analysis': ['blur-faces', 'video-to-gif', 'screen-recorder'],
   'watermark-remover': ['object-eraser', 'photo-editor', 'background-remover'],
   'object-eraser': ['watermark-remover', 'background-remover', 'photo-editor'],
+  'photo-restorer': ['image-upscaler', 'object-eraser', 'document-scanner'],
+  'image-upscaler': ['photo-restorer', 'background-remover', 'image-resizer'],
   'image-metadata': ['blur-faces', 'image-converter'],
   'document-scanner': ['images-to-pdf', 'ocr', 'pdf-tools'],
   'images-to-pdf': ['pdf-tools', 'document-scanner', 'image-compressor'],

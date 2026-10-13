@@ -54,6 +54,7 @@ export const TOOL_PAGES = {
   'contrast-checker': () => import('./ContrastChecker.jsx'),
   'color-palette': () => import('./ColorPalette.jsx'),
   'image-upscaler': () => import('./ImageUpscaler.jsx'),
+  'photo-restorer': () => import('./PhotoRestorer.jsx'),
   'speech-to-text': () => import('./SpeechToText.jsx'),
   'pptx-to-pdf': () => import('./PptxToPdf.jsx'),
   'logo-maker': () => import('./LogoMaker.jsx'),

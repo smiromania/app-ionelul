@@ -34,6 +34,14 @@ const CREDITS = {
     { name: 'Transformers.js', url: 'https://github.com/huggingface/transformers.js', license: 'Apache-2.0' },
     { name: 'Mediabunny', url: 'https://github.com/Vanilagy/mediabunny', license: 'MPL-2.0' },
   ],
+  photoRestorer: [
+    { name: 'DeOldify', url: 'https://github.com/jantic/DeOldify', license: 'MIT' },
+    { name: 'GFPGAN', url: 'https://github.com/TencentARC/GFPGAN', license: 'Apache-2.0' },
+    { name: 'MI-GAN', url: 'https://github.com/Picsart-AI-Research/MI-GAN', license: 'MIT' },
+    { name: 'MediaPipe', url: 'https://github.com/google-ai-edge/mediapipe', license: 'Apache-2.0' },
+    { name: 'ONNX Runtime Web', url: 'https://github.com/microsoft/onnxruntime', license: 'MIT' },
+    { name: 'libheif via heic-to', url: 'https://github.com/strukturag/libheif', license: 'LGPL-3.0' },
+  ],
   objectEraser: [
     { name: 'SlimSAM', url: 'https://github.com/czg1225/SlimSAM', license: 'Apache-2.0' },
     { name: 'MI-GAN', url: 'https://github.com/Picsart-AI-Research/MI-GAN', license: 'MIT' },
