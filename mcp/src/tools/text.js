@@ -10,6 +10,9 @@ import { addDiacritics, fixCedilla, removeDiacritics } from '../../../src/tools/
 import { lorem } from '../../../src/tools/text/lorem.js';
 import { base64ToBytes, bytesToBase64, decodeUrl, encodeUrl, formatBase64 } from '../../../src/tools/text/encode.js';
 import { textStats } from '../../../src/tools/text/stats.js';
+import { LIBRARY, fromExamples, fromMask, looksLikeMask, searchLibrary } from '../../../src/tools/regex/generate.js';
+import { detectLanguage } from '../../../src/tools/translate/languages.js';
+import { summarize } from '../../../src/tools/translate/summarize.js';
 import { NIL, formatUuid, inspectUuid, uuidV4, uuidV7 } from '../../../src/tools/text/uuid.js';
 import { besides, kb, read, write } from '../io.js';
 
@@ -315,6 +318,71 @@ export function register(server) {
       if (matches.length > limit) lines.push(`... ${matches.length - limit} more`);
       if (replace !== undefined) lines.push('', 'Replaced:', text.replace(new RegExp(regex.source, flags), replace));
       return reply(lines.join('\n'));
+    },
+  );
+
+  server.registerTool(
+    'regex_generate',
+    {
+      title: 'Write a regular expression',
+      description:
+        'Writes a JavaScript regular expression, without AI: from examples of what should (and optionally should not) match, worked out run by run and checked on every example; ' +
+        'or from a description, picked from a library of common patterns (email, URL, IP, IBAN, Romanian CNP/CUI/plates/phones, dates, times, money, UUID...); ' +
+        'or from a format such as "DD.MM.YYYY" or "AA 99 AAA" (9 a digit, A an upper-case letter, a lower-case, X letter or digit, DD/MM/YYYY/HH/mm date and time parts, \\ for a literal).',
+      inputSchema: {
+        examples: z.array(z.string()).optional().describe('Values that must match'),
+        counterExamples: z.array(z.string()).optional().describe('Values that must not match'),
+        whole: z.boolean().optional().describe('Match whole values with ^...$ (default true); false finds the pattern inside text'),
+        description: z.string().optional().describe('What to match, in words (any language) or as a format like DD.MM.YYYY'),
+      },
+      annotations: { readOnlyHint: true },
+    },
+    async ({ examples, counterExamples = [], whole = true, description }) => {
+      if (!examples?.length && !description) throw new Error('Pass examples or a description');
+      const lines = [];
+      if (examples?.length) {
+        const candidates = fromExamples(examples.join('\n'), counterExamples.join('\n'), { whole });
+        for (const c of candidates) {
+          const misses = examples.filter((_, i) => !c.matched[i]);
+          const leaks = counterExamples.filter((_, i) => c.leaked[i]);
+          lines.push(
+            `${c.recommended ? '* ' : '  '}${c.level.padEnd(8)} /${c.pattern}/${c.flags}` +
+              (c.ok ? '' : `  (${[misses.length && `misses ${misses.map((v) => JSON.stringify(v)).join(', ')}`, leaks.length && `also matches ${leaks.map((v) => JSON.stringify(v)).join(', ')}`].filter(Boolean).join('; ')})`),
+          );
+        }
+        lines.unshift('From the examples, strictest first (* recommended: keeps the kinds of characters; checked on every example):');
+      }
+      if (description) {
+        if (lines.length) lines.push('');
+        const before = lines.length;
+        if (looksLikeMask(description)) lines.push(`Format ${description.trim()}: /^${fromMask(description.trim())}$/`);
+        const names = Object.fromEntries(LIBRARY.map((entry) => [entry.id, entry.id.replace(/([A-Z])/g, ' $1')]));
+        const found = searchLibrary(description, names).slice(0, 8);
+        if (found.length && found.length < LIBRARY.length) for (const entry of found) lines.push(`${entry.id}: /${entry.pattern}/${entry.flags ?? ''}  e.g. ${JSON.stringify(entry.sample)}`);
+        if (lines.length === before) lines.push('No pattern found for that description; try other words, or the format (e.g. AA-999).');
+      }
+      return reply(lines.join('\n'));
+    },
+  );
+
+  server.registerTool(
+    'text_summarize',
+    {
+      title: 'Summarize a text',
+      description:
+        'Extractive summary in any language: the sentences that best stand for the whole text (TextRank on TF-IDF), word for word and in their original order. No AI model, nothing invented.',
+      inputSchema: {
+        ...textInput,
+        share: z.number().min(0.05).max(0.9).optional().describe('Share of the sentences to keep (default 0.25)'),
+        output: z.string().optional().describe('Write the summary to this file instead of returning it'),
+        overwrite: z.boolean().optional(),
+      },
+    },
+    async ({ share = 0.25, output, overwrite, ...input }) => {
+      const text = await readText(input);
+      const language = detectLanguage(text) ?? 'en';
+      const picked = summarize(text, { share, language });
+      return deliver(picked.map((sentence) => `- ${sentence}`).join('\n'), output, overwrite);
     },
   );
 

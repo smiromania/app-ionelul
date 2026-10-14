@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -172,6 +172,7 @@ describe('server', () => {
       'pdf_merge', 'pdf_organize', 'pdf_sign', 'pdf_split', 'pdf_to_excel', 'pdf_to_word', 'qr_create', 'regex_test',
       'romanian_diacritics', 'text_case', 'text_diff', 'text_stats', 'timestamp_convert', 'unit_convert', 'uuid',
       'video_convert', 'video_to_gif', 'image_upscale', 'video_upscale',
+      'regex_generate', 'text_summarize', 'video_frames', 'video_remove_background', 'audio_denoise',
     ].sort());
   });
 });
@@ -947,6 +948,40 @@ describe('more text', () => {
     assert.match(html, /<td>1<\/td>/);
   });
 
+  test('regex_generate works out a regex from examples and leaves the counter-examples out', async () => {
+    // When
+    const result = await call('regex_generate', { examples: ['12.05.2024', '1.1.2023', '31/12/1999'], counterExamples: ['12:30'] });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /^\* exact {4}\/\^\\d\{1,2\}\[\.\/\]\\d\{1,2\}\[\.\/\]\\d\{4\}\$\/$/m);
+  });
+
+  test('regex_generate builds a regex from a format and finds library patterns', async () => {
+    // When
+    const result = await call('regex_generate', { description: 'AA 99 AAA' });
+    const cnp = await call('regex_generate', { description: 'cnp' });
+
+    // Then
+    assert.match(result.text, /^Format AA 99 AAA: \/\^\[A-Z\]\{2\} \\d\{2\} \[A-Z\]\{3\}\$\/$/m);
+    assert.match(cnp.text, /^cnp: \/.+\/ {2}e\.g\. "1960101123456"$/m);
+  });
+
+  test('text_summarize keeps the key sentences in order', async () => {
+    // Given
+    const text =
+      'Romania is a country in Southeast Europe. Its capital is Bucharest, the largest city in Romania. The country has a population of about 19 million people. Romania joined the European Union in 2007. ' +
+      'The Carpathian Mountains cross the country from north to west. The Danube forms much of the border with Serbia and Bulgaria. Romanian is the official language of Romania. Tourism in the mountains and on the Black Sea coast is important for the economy.';
+
+    // When
+    const result = await call('text_summarize', { text, share: 0.25 });
+
+    // Then
+    const lines = result.text.split('\n');
+    assert.equal(lines.length, 2);
+    assert.equal(lines[0], '- Romania is a country in Southeast Europe.');
+  });
+
   test('regex_test lists matches with groups and applies a replacement', async () => {
     // When
     const result = await call('regex_test', { pattern: '(?<y>\\d{4})-(\\d{2})', text: 'from 2025-10 to 2026-01', replace: '$2/$<y>' });
@@ -1127,6 +1162,70 @@ describe('video', { skip: !hasFfmpeg && 'ffmpeg is not installed' }, () => {
     // Then
     assert.equal(result.isError, true);
     assert.match(result.text, /webm takes the video codecs vp9, av1, vp8, not h264/);
+  });
+
+  test('video_frames keeps one frame per scene, named by its time', async () => {
+    // Given 6 s in three 2 s shots: a test pattern, solid red, a Mandelbrot set
+    execFileSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', 'testsrc=size=320x240:rate=25:duration=2', '-f', 'lavfi', '-i', 'color=c=red:size=320x240:rate=25:duration=2', '-f', 'lavfi', '-i', 'mandelbrot=size=320x240:rate=25', '-filter_complex', '[2]trim=duration=2,setpts=PTS-STARTPTS[m];[0][1][m]concat=n=3:v=1[v]', '-map', '[v]', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-y', at('shots.mp4')]);
+
+    // When
+    const result = await call('video_frames', { file: at('shots.mp4'), mode: 'scenes', format: 'jpg' });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /Wrote 3 frame\(s\)/);
+    assert.match(result.text, /shots-00m00s000\.jpg\nshots-00m02s000\.jpg\nshots-00m04s000\.jpg/);
+    assert.deepEqual([...(await readFile(at('shots-frames/shots-00m02s000.jpg'))).subarray(0, 3)], [0xff, 0xd8, 0xff]);
+  });
+
+  test('video_frames spreads a set number of smaller frames over the clip', async () => {
+    // Given
+    sampleVideo(at('spread.mp4'), { silent: true });
+
+    // When
+    const result = await call('video_frames', { file: at('spread.mp4'), mode: 'count', count: 3, width: 160, folder: at('stills') });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /Wrote 3 frame\(s\) to .*stills/);
+    const png = await readFile(at('stills/spread-00m00s520.png'));
+    assert.equal(png.readUInt32BE(16), 160);
+  });
+
+  test('video_remove_background keys out a green screen into a transparent WebM', async () => {
+    // Given a test pattern sliding over green, with a tone
+    execFileSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', 'color=c=0x00b140:size=320x240:rate=25:duration=2', '-f', 'lavfi', '-i', 'testsrc=size=120x120:rate=25', '-f', 'lavfi', '-i', 'sine=frequency=440:duration=2', '-filter_complex', "[0][1]overlay=x='60+40*sin(t*3)':y=60:shortest=1[v]", '-map', '[v]', '-map', '2', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-shortest', '-y', at('green.mp4')]);
+
+    // When
+    const result = await call('video_remove_background', { file: at('green.mp4') });
+
+    // Then the green is found by itself and turned transparent, the subject stays, and the sound is kept
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /green-transparent\.webm: background #00[a-f][0-9a-f][0-6][0-9a-f] removed \(transparent VP9\)/);
+    const frame = execFileSync('ffmpeg', ['-v', 'error', '-c:v', 'libvpx-vp9', '-i', at('green-transparent.webm'), '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-']);
+    const alpha = (x, y) => frame[(y * 320 + x) * 4 + 3];
+    assert.ok(alpha(5, 5) < 10, `corner alpha ${alpha(5, 5)}`);
+    assert.ok(alpha(120, 120) > 245, `centre alpha ${alpha(120, 120)}`);
+    assert.match(spawnSync('ffmpeg', ['-hide_banner', '-i', at('green-transparent.webm')]).stderr.toString(), /Audio: opus/);
+  });
+
+  test('audio_denoise turns a noisy recording down and keeps its length', async () => {
+    // Given 2 s of loud white noise
+    execFileSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', 'anoisesrc=d=2:c=white:a=0.3:r=44100', '-y', at('noisy.wav')]);
+
+    // When
+    const result = await call('audio_denoise', { file: at('noisy.wav') });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /noisy-clean\.wav: 2\.0 s with the background noise removed/);
+    const rms = (wav) => {
+      const samples = new Int16Array(wav.buffer, wav.byteOffset + 44, Math.floor((wav.length - 44) / 2));
+      return Math.sqrt(samples.reduce((sum, v) => sum + (v / 32768) ** 2, 0) / samples.length);
+    };
+    const before = rms(execFileSync('ffmpeg', ['-v', 'error', '-i', at('noisy.wav'), '-ac', '1', '-f', 'wav', '-']));
+    const after = rms(await readFile(at('noisy-clean.wav')));
+    assert.ok(after < before / 10, `rms ${before} -> ${after}`);
   });
 
   test('video_to_gif turns a clip into a looping GIF no wider than asked', async () => {

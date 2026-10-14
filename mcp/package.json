@@ -1,7 +1,7 @@
 {
   "name": "app-ionelul-mcp",
-  "version": "0.8.0",
-  "description": "Local MCP server with the app.ionelul.com tools: PDF, Office to PDF, e-Factura, invoices, LaTeX CV, OCR, QR codes and barcodes, image conversion, AI image and video upscaling, video conversion and GIFs, and text utilities. Files never leave your machine.",
+  "version": "0.9.0",
+  "description": "Local MCP server with the app.ionelul.com tools: PDF, Office to PDF, e-Factura, invoices, LaTeX CV, OCR, QR codes and barcodes, image conversion, AI image and video upscaling, video conversion, frames, GIFs and background removal, noise removal, regex generation, summaries and text utilities. Files never leave your machine.",
   "type": "module",
   "bin": {
     "app-ionelul-mcp": "dist/index.js"
@@ -50,6 +50,7 @@
     "@jsquash/resize": "^2.1.1",
     "@jsquash/webp": "^1.5.0",
     "@modelcontextprotocol/sdk": "^1.32.1",
+    "@shiguredo/rnnoise-wasm": "^2025.1.5",
     "bwip-js": "^4.11.4",
     "pdfjs-dist": "^6.4.299",
     "tesseract.js": "^7.0.0",
