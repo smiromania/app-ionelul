@@ -1836,6 +1836,7 @@ export default {
     preparing: 'Prohlížím fotku…',
     selecting: 'Vybírám…',
     downloading: 'Stahuji model AI ({pct} %, asi 28 MB, jen poprvé)…',
+    downloadingLarge: 'Stahuji model AI pro velké plochy ({pct} %, asi 208 MB, jen poprvé)…',
     working: 'Mažu…',
     workingParts: 'Mažu… část {done} z {total}',
     error: 'Něco se pokazilo. Zkuste menší oblast nebo obnovte stránku.',
@@ -1860,7 +1861,7 @@ export default {
       { q: 'Co funguje nejlépe?', a: 'Lidé, auta, cedule, popelnice a další objekty před oblohou, trávou, zdí, pískem nebo vodou. Velké objekty před detailními scénami (dav, fasáda) jsou těžší a výplň může působit rozmazaně; mažte je po menších částech.' },
       { q: 'Stín tam pořád je. Co teď?', a: 'Zvyšte Rozšířit výběr nebo přepněte na Štětec a stín přemalujte, pak znovu smažte.' },
       { q: 'Čím se to liší od nástroje Odstranění vodoznaku?', a: 'Oba používají stejnou výplň. Tady vybíráte celé objekty kliknutím; Odstranění vodoznaku je určené pro tenký text a loga, které přemalujete.' },
-      { q: 'Nahrává se moje fotka?', a: 'Ne. Oba modely se stáhnou jednou (dohromady asi 46 MB) a běží ve vašem prohlížeči.' },
+      { q: 'Nahrává se moje fotka?', a: 'Ne. Oba modely se stáhnou jednou (dohromady asi 46 MB) a běží ve vašem prohlížeči. Na počítači velké objekty používají třetí model, určený pro velké plochy (asi 208 MB).' },
     ],
   },
   metadata: {

@@ -51,6 +51,7 @@ const CREDITS = {
     { name: 'DeOldify', url: 'https://github.com/jantic/DeOldify', license: 'MIT' },
     { name: 'GFPGAN', url: 'https://github.com/TencentARC/GFPGAN', license: 'Apache-2.0' },
     { name: 'MI-GAN', url: 'https://github.com/Picsart-AI-Research/MI-GAN', license: 'MIT' },
+    { name: 'LaMa', url: 'https://github.com/advimman/lama', license: 'Apache-2.0' },
     { name: 'MediaPipe', url: 'https://github.com/google-ai-edge/mediapipe', license: 'Apache-2.0' },
     { name: 'ONNX Runtime Web', url: 'https://github.com/microsoft/onnxruntime', license: 'MIT' },
     { name: 'libheif via heic-to', url: 'https://github.com/strukturag/libheif', license: 'LGPL-3.0' },
@@ -58,6 +59,7 @@ const CREDITS = {
   objectEraser: [
     { name: 'EdgeTAM', url: 'https://github.com/facebookresearch/EdgeTAM', license: 'Apache-2.0' },
     { name: 'MI-GAN', url: 'https://github.com/Picsart-AI-Research/MI-GAN', license: 'MIT' },
+    { name: 'LaMa', url: 'https://github.com/advimman/lama', license: 'Apache-2.0' },
     { name: 'Transformers.js', url: 'https://github.com/huggingface/transformers.js', license: 'Apache-2.0' },
     { name: 'ONNX Runtime Web', url: 'https://github.com/microsoft/onnxruntime', license: 'MIT' },
     { name: 'libheif via heic-to', url: 'https://github.com/strukturag/libheif', license: 'LGPL-3.0' },
@@ -77,6 +79,7 @@ const CREDITS = {
   ],
   inpaint: [
     { name: 'MI-GAN', url: 'https://github.com/Picsart-AI-Research/MI-GAN', license: 'MIT' },
+    { name: 'LaMa', url: 'https://github.com/advimman/lama', license: 'Apache-2.0' },
     { name: 'ONNX Runtime Web', url: 'https://github.com/microsoft/onnxruntime', license: 'MIT' },
     { name: 'libheif via heic-to', url: 'https://github.com/strukturag/libheif', license: 'LGPL-3.0' },
   ],

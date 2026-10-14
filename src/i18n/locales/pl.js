@@ -1834,6 +1834,7 @@ export default {
     preparing: 'Analizowanie zdjęcia…',
     selecting: 'Zaznaczanie…',
     downloading: 'Pobieranie modelu AI ({pct}%, ok. 28 MB, tylko za pierwszym razem)…',
+    downloadingLarge: 'Pobieranie modelu AI do dużych obszarów ({pct}%, ok. 208 MB, tylko za pierwszym razem)…',
     working: 'Usuwanie…',
     workingParts: 'Usuwanie… część {done} z {total}',
     error: 'Coś poszło nie tak. Spróbuj mniejszego obszaru lub odśwież stronę.',
@@ -1858,7 +1859,7 @@ export default {
       { q: 'Co działa najlepiej?', a: 'Ludzie, samochody, znaki, kosze i inne obiekty na tle nieba, trawy, ścian, piasku lub wody. Duże obiekty na tle szczegółowych scen (tłum, fasada) są trudniejsze, a wypełnienie może wyglądać na rozmazane; usuwaj je mniejszymi krokami.' },
       { q: 'Cień nadal jest widoczny. Co teraz?', a: 'Zwiększ Powiększ zaznaczenie albo przełącz na Pędzel i zamaluj cień, a potem usuń ponownie.' },
       { q: 'Czym to się różni od narzędzia Usuwanie znaku wodnego?', a: 'Oba używają tego samego wypełniania. Tutaj zaznaczasz całe obiekty jednym kliknięciem; Usuwanie znaku wodnego jest stworzone do cienkich napisów i logo, które zamalowujesz.' },
-      { q: 'Czy moje zdjęcie jest wysyłane?', a: 'Nie. Oba modele pobierają się raz (razem ok. 46 MB) i działają w przeglądarce.' },
+      { q: 'Czy moje zdjęcie jest wysyłane?', a: 'Nie. Oba modele pobierają się raz (razem ok. 46 MB) i działają w przeglądarce. Na komputerze duże obiekty korzystają z trzeciego modelu, stworzonego do dużych obszarów (ok. 208 MB).' },
     ],
   },
   metadata: {

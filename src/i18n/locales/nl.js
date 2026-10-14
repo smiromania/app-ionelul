@@ -1840,6 +1840,7 @@ export default {
     preparing: 'Foto bekijken…',
     selecting: 'Bezig met selecteren…',
     downloading: 'AI-model downloaden ({pct}%, ongeveer 28 MB, alleen de eerste keer)…',
+    downloadingLarge: 'AI-model voor grote vlakken downloaden ({pct}%, ongeveer 208 MB, alleen de eerste keer)…',
     working: 'Bezig met wissen…',
     workingParts: 'Bezig met wissen… deel {done} van {total}',
     error: 'Er ging iets mis. Probeer een kleiner gebied of laad de pagina opnieuw.',
@@ -1864,7 +1865,7 @@ export default {
       { q: 'Wat werkt het best?', a: 'Mensen, auto’s, borden, vuilnisbakken en andere objecten voor lucht, gras, muren, zand of water. Grote objecten voor gedetailleerde scènes (een menigte, een gevel) zijn lastiger, en de vulling kan vlekkerig lijken; wis ze in kleinere stappen.' },
       { q: 'De schaduw is er nog. Wat nu?', a: 'Zet Selectie vergroten hoger, of kies Penseel en schilder over de schaduw, en wis dan opnieuw.' },
       { q: 'Wat is het verschil met Watermerk verwijderen?', a: 'Beide gebruiken dezelfde vulling. Hier selecteer je hele objecten met één klik; Watermerk verwijderen is gemaakt voor dunne tekst en logo’s waar je overheen schildert.' },
-      { q: 'Wordt mijn foto geüpload?', a: 'Nee. Beide modellen worden één keer gedownload (samen ongeveer 46 MB) en draaien in je browser.' },
+      { q: 'Wordt mijn foto geüpload?', a: 'Nee. Beide modellen worden één keer gedownload (samen ongeveer 46 MB) en draaien in je browser. Op een computer gebruiken grote objecten een derde model, gemaakt voor grote vlakken (ongeveer 208 MB).' },
     ],
   },
   metadata: {

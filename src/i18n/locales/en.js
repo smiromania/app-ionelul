@@ -1911,6 +1911,7 @@ export default {
     preparing: 'Looking at the photo…',
     selecting: 'Selecting…',
     downloading: 'Downloading the AI model ({pct}%, about 28 MB, only the first time)…',
+    downloadingLarge: 'Downloading the AI model for large areas ({pct}%, about 208 MB, only the first time)…',
     working: 'Erasing…',
     workingParts: 'Erasing… part {done} of {total}',
     error: 'Something went wrong. Try a smaller area or reload the page.',
@@ -1935,7 +1936,7 @@ export default {
       { q: 'What works best?', a: 'People, cars, signs, bins and other objects in front of sky, grass, walls, sand or water. Large objects in front of detailed scenes (a crowd, a facade) are harder, and the fill can look smudged; erase them in smaller steps.' },
       { q: 'The shadow is still there. What now?', a: 'Raise Grow selection, or switch to Brush and paint over the shadow, then erase again.' },
       { q: 'How is this different from the Watermark Remover?', a: 'Both use the same fill. Here you select whole objects with a click; the Watermark Remover is made for thin text and logos that you paint over.' },
-      { q: 'Is my photo uploaded?', a: 'No. Both models are downloaded once (about 46 MB together) and run in your browser.' },
+      { q: 'Is my photo uploaded?', a: 'No. Both models are downloaded once (about 46 MB together) and run in your browser. On a computer, large objects use a third model, made for big areas (about 208 MB).' },
     ],
   },
   metadata: {

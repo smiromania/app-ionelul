@@ -1840,6 +1840,7 @@ export default {
     preparing: 'Analisi della foto…',
     selecting: 'Selezione…',
     downloading: 'Download del modello IA ({pct}%, circa 28 MB, solo la prima volta)…',
+    downloadingLarge: 'Download del modello IA per aree grandi ({pct}%, circa 208 MB, solo la prima volta)…',
     working: 'Cancellazione…',
     workingParts: 'Cancellazione… parte {done} di {total}',
     error: 'Qualcosa è andato storto. Prova un’area più piccola o ricarica la pagina.',
@@ -1864,7 +1865,7 @@ export default {
       { q: 'Cosa funziona meglio?', a: 'Persone, auto, cartelli, bidoni e altri oggetti davanti a cielo, erba, muri, sabbia o acqua. Oggetti grandi davanti a scene ricche di dettagli (una folla, una facciata) sono più difficili e il riempimento può sembrare sbavato; cancellali in passaggi più piccoli.' },
       { q: 'L’ombra è ancora lì. Che faccio?', a: 'Aumenta “Allarga selezione”, oppure passa a Pennello e dipingi sopra l’ombra, poi cancella di nuovo.' },
       { q: 'Che differenza c’è con Rimuovi filigrana?', a: 'Entrambi usano lo stesso riempimento. Qui selezioni oggetti interi con un clic; Rimuovi filigrana è pensato per testi sottili e loghi su cui dipingi.' },
-      { q: 'La mia foto viene caricata?', a: 'No. Entrambi i modelli si scaricano una volta (circa 46 MB in tutto) e funzionano nel browser.' },
+      { q: 'La mia foto viene caricata?', a: 'No. Entrambi i modelli si scaricano una volta (circa 46 MB in tutto) e funzionano nel browser. Su computer, gli oggetti grandi usano un terzo modello, fatto per aree grandi (circa 208 MB).' },
     ],
   },
   metadata: {

@@ -1,3 +1,5 @@
+import { isLowMemoryDevice } from '../device';
+
 /** Promise wrapper around the inpainting worker (imported dynamically by the page). */
 export function createInpainter({ onDownload, onProgress }) {
   const worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
@@ -28,7 +30,7 @@ export function createInpainter({ onDownload, onProgress }) {
       const id = nextId++;
       return new Promise((resolve, reject) => {
         pending.set(id, { resolve, reject });
-        worker.postMessage({ type: 'inpaint', id, width, height, rgba, mask }, [rgba.buffer, mask.buffer]);
+        worker.postMessage({ type: 'inpaint', id, width, height, rgba, mask, lowMemory: isLowMemoryDevice() }, [rgba.buffer, mask.buffer]);
       });
     },
     terminate() {

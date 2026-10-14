@@ -1836,6 +1836,7 @@ export default {
     preparing: 'Analizando la foto…',
     selecting: 'Seleccionando…',
     downloading: 'Descargando el modelo de IA ({pct} %, unos 28 MB, solo la primera vez)…',
+    downloadingLarge: 'Descargando el modelo de IA para zonas grandes ({pct} %, unos 208 MB, solo la primera vez)…',
     working: 'Borrando…',
     workingParts: 'Borrando… parte {done} de {total}',
     error: 'Algo salió mal. Prueba con una zona más pequeña o recarga la página.',
@@ -1860,7 +1861,7 @@ export default {
       { q: '¿Qué funciona mejor?', a: 'Personas, coches, carteles, contenedores y otros objetos delante de cielo, césped, paredes, arena o agua. Los objetos grandes delante de escenas detalladas (una multitud, una fachada) son más difíciles y el relleno puede verse borroso; bórralos en pasos más pequeños.' },
       { q: 'La sombra sigue ahí. ¿Qué hago?', a: 'Sube «Ampliar selección» o cambia a Pincel y pinta sobre la sombra; luego vuelve a borrar.' },
       { q: '¿En qué se diferencia de Quitar marca de agua?', a: 'Ambas usan el mismo relleno. Aquí seleccionas objetos enteros con un clic; Quitar marca de agua está pensada para textos finos y logotipos sobre los que pintas.' },
-      { q: '¿Se sube mi foto?', a: 'No. Ambos modelos se descargan una vez (unos 46 MB en total) y funcionan en tu navegador.' },
+      { q: '¿Se sube mi foto?', a: 'No. Ambos modelos se descargan una vez (unos 46 MB en total) y funcionan en tu navegador. En un ordenador, los objetos grandes usan un tercer modelo, hecho para zonas grandes (unos 208 MB).' },
     ],
   },
   metadata: {
