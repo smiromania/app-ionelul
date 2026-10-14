@@ -2362,6 +2362,7 @@ export default {
     routeEnglish: 'Překlad přes angličtinu dvěma modely AI (asi {mb} MB, stáhnou se jednou).',
     routeM2m: 'Tuto dvojici pokrývá vícejazyčný model AI (asi {mb} MB, stáhne se jednou, pomalejší).',
     same: 'Text už je v tomto jazyce.',
+    tooBigForPhone: 'Tato jazyková dvojice potřebuje AI model, který je pro telefony a tablety příliš velký. Použijte na ni počítač.',
     runTranslate: 'Přeložit',
     runSummarize: 'Shrnout',
     downloading: 'Stahuji model AI ({pct} %, jen poprvé)…',

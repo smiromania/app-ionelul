@@ -2359,6 +2359,7 @@ export default {
     routeEnglish: 'Fordítás angolon keresztül, két AI-modellel (kb. {mb} MB, egyszer töltődnek le).',
     routeM2m: 'Ezt a nyelvpárt egy többnyelvű AI-modell fedi le (kb. {mb} MB, egyszer töltődik le, lassabb).',
     same: 'A szöveg már ezen a nyelven van.',
+    tooBigForPhone: 'Ehhez a nyelvpárhoz olyan AI-modell kell, amely túl nagy a telefonokhoz és táblagépekhez. Használj hozzá számítógépet.',
     runTranslate: 'Fordítás',
     runSummarize: 'Összefoglalás',
     downloading: 'Az AI-modell letöltése ({pct}%, csak az első alkalommal)…',

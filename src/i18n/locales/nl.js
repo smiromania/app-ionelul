@@ -2366,6 +2366,7 @@ export default {
     routeEnglish: 'Vertaald via het Engels met twee AI-modellen (ongeveer {mb} MB, één keer gedownload).',
     routeM2m: 'Een meertalig AI-model dekt dit paar (ongeveer {mb} MB, één keer gedownload, trager).',
     same: 'De tekst is al in deze taal.',
+    tooBigForPhone: 'Dit talenpaar heeft een AI-model nodig dat te groot is voor telefoons en tablets. Gebruik er een computer voor.',
     runTranslate: 'Vertalen',
     runSummarize: 'Samenvatten',
     downloading: 'AI-model downloaden ({pct}%, alleen de eerste keer)…',

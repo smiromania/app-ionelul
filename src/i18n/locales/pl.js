@@ -2360,6 +2360,7 @@ export default {
     routeEnglish: 'Tłumaczenie przez angielski dwoma modelami AI (ok. {mb} MB, pobierane raz).',
     routeM2m: 'Tę parę obsługuje wielojęzyczny model AI (ok. {mb} MB, pobierany raz, wolniejszy).',
     same: 'Tekst jest już w tym języku.',
+    tooBigForPhone: 'Ta para języków wymaga modelu AI zbyt dużego dla telefonów i tabletów. Użyj do niej komputera.',
     runTranslate: 'Przetłumacz',
     runSummarize: 'Streść',
     downloading: 'Pobieranie modelu AI ({pct}%, tylko za pierwszym razem)…',

@@ -17,6 +17,11 @@ const DIRECT = new Set(['de-es', 'de-fr', 'es-de', 'es-fr', 'es-it', 'es-ru', 'f
  * text in them goes through M2M100 instead.
  */
 const TO_EN = { de: 'de-en', fr: 'fr-en', es: 'es-en', it: 'it-en', nl: 'nl-en', pl: 'pl-en', hu: 'hu-en', cs: 'cs-en', uk: 'uk-en', tr: 'tr-en', ru: 'ru-en' };
+/**
+ * Phones cannot hold M2M100 (~2.6 GB in use, the tab is closed), so there
+ * Romanian and Portuguese go into English with the shared Romance model.
+ */
+const TO_EN_PHONE = { ...TO_EN, ro: 'ROMANCE-en', pt: 'ROMANCE-en' };
 /** Out of English: language -> [model, target token the model needs first]. */
 const FROM_EN = { de: ['en-de'], fr: ['en-fr'], es: ['en-es'], it: ['en-it'], nl: ['en-nl'], hu: ['en-hu'], cs: ['en-cs'], uk: ['en-uk'], ru: ['en-ru'], ro: ['en-ro'], pt: ['en-ROMANCE', '>>pt<<'] };
 
@@ -25,12 +30,13 @@ export const SIZES = { opus: 113, m2m: 632 };
 
 /**
  * The steps from `source` to `target`: [{ model, prefix?, src?, tgt? }].
- * One OPUS model, two through English, or M2M100 for pairs OPUS lacks.
+ * One OPUS model, two through English, or M2M100 for pairs OPUS lacks;
+ * null on a `lowMemory` device when only M2M100 would do.
  */
-export function route(source, target) {
+export function route(source, target, { lowMemory = false } = {}) {
   if (source === target) return [];
   if (DIRECT.has(`${source}-${target}`) && source !== 'ro') return [{ model: `${OPUS}${source}-${target}` }];
-  const into = source === 'en' ? null : TO_EN[source];
+  const into = source === 'en' ? null : (lowMemory ? TO_EN_PHONE : TO_EN)[source];
   const out = target === 'en' ? null : FROM_EN[target];
   const intoOk = source === 'en' || into;
   const outOk = target === 'en' || out;
@@ -40,7 +46,7 @@ export function route(source, target) {
     if (out) steps.push({ model: `${OPUS}${out[0]}`, prefix: out[1] });
     return steps;
   }
-  return [{ model: M2M, src: source, tgt: target }];
+  return lowMemory ? null : [{ model: M2M, src: source, tgt: target }];
 }
 
 /** Total download for a route, MB (each model counted once). */

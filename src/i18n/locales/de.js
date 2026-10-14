@@ -2366,6 +2366,7 @@ export default {
     routeEnglish: 'Über Englisch übersetzt, mit zwei KI-Modellen (etwa {mb} MB, einmalig heruntergeladen).',
     routeM2m: 'Ein mehrsprachiges KI-Modell deckt dieses Sprachpaar ab (etwa {mb} MB, einmalig heruntergeladen, langsamer).',
     same: 'Der Text ist bereits in dieser Sprache.',
+    tooBigForPhone: 'Dieses Sprachpaar braucht ein KI-Modell, das für Smartphones und Tablets zu groß ist. Nutze dafür einen Computer.',
     runTranslate: 'Übersetzen',
     runSummarize: 'Zusammenfassen',
     downloading: 'KI-Modell wird heruntergeladen ({pct} %, nur beim ersten Mal)…',

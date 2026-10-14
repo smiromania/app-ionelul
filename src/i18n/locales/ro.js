@@ -2440,6 +2440,7 @@ export default {
     routeEnglish: 'Tradus prin engleză, cu două modele AI (cam {mb} MB, descărcate o singură dată).',
     routeM2m: 'Un model AI multilingv acoperă perechea asta (cam {mb} MB, descărcat o singură dată, mai lent).',
     same: 'Textul e deja în limba asta.',
+    tooBigForPhone: 'Perechea asta de limbi are nevoie de un model AI prea mare pentru telefoane și tablete. Folosește un calculator pentru ea.',
     runTranslate: 'Tradu',
     runSummarize: 'Rezumă',
     downloading: 'Se descarcă modelul AI ({pct}%, doar prima dată)…',

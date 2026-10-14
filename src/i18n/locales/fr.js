@@ -2367,6 +2367,7 @@ export default {
     routeEnglish: 'Traduit en passant par l’anglais, avec deux modèles d’IA (environ {mb} Mo, téléchargés une seule fois).',
     routeM2m: 'Un modèle d’IA multilingue couvre cette paire (environ {mb} Mo, téléchargé une seule fois, plus lent).',
     same: 'Le texte est déjà dans cette langue.',
+    tooBigForPhone: 'Cette paire de langues nécessite un modèle d’IA trop volumineux pour les téléphones et tablettes. Utilisez un ordinateur pour cela.',
     runTranslate: 'Traduire',
     runSummarize: 'Résumer',
     downloading: 'Téléchargement du modèle d’IA ({pct} %, uniquement la première fois)…',

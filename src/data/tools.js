@@ -70,7 +70,7 @@ export const tools = [
   { id: 'word-counter', category: 'text', path: '/word-counter', version: '1.0.0', copy: 'wordCounter' },
   { id: 'case-converter', category: 'text', path: '/case-converter', version: '1.0.0', copy: 'caseConverter' },
   { id: 'text-diff', category: 'text', path: '/text-diff', version: '1.0.1', copy: 'textDiff', wide: true },
-  { id: 'translator', category: 'text', path: '/translator', version: '1.0.0', copy: 'translator', wide: true },
+  { id: 'translator', category: 'text', path: '/translator', version: '1.0.1', copy: 'translator', wide: true },
   { id: 'romanian-diacritics', category: 'text', path: '/romanian-diacritics', version: '1.0.0', copy: 'diacritics' },
   { id: 'speech-to-text', category: 'audio', path: '/speech-to-text', version: '1.2.0', copy: 'speech' },
   { id: 'voice-recorder', category: 'audio', path: '/voice-recorder', version: '1.1.0', copy: 'voiceRecorder' },

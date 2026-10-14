@@ -2437,6 +2437,7 @@ export default {
     routeEnglish: 'Translated through English with two AI models (about {mb} MB, downloaded once).',
     routeM2m: 'A multilingual AI model covers this pair (about {mb} MB, downloaded once, slower).',
     same: 'The text is already in this language.',
+    tooBigForPhone: 'This language pair needs an AI model too large for phones and tablets. Use a computer for it.',
     runTranslate: 'Translate',
     runSummarize: 'Summarize',
     downloading: 'Downloading the AI model ({pct}%, only the first time)…',

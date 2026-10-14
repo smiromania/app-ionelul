@@ -2357,6 +2357,7 @@ export default {
     routeEnglish: 'İki yapay zekâ modeliyle İngilizce üzerinden çevrilir (yaklaşık {mb} MB, bir kez indirilir).',
     routeM2m: 'Bu çifti çok dilli bir yapay zekâ modeli karşılar (yaklaşık {mb} MB, bir kez indirilir, daha yavaş).',
     same: 'Metin zaten bu dilde.',
+    tooBigForPhone: 'Bu dil çifti, telefonlar ve tabletler için fazla büyük bir yapay zekâ modeli gerektirir. Bunun için bir bilgisayar kullanın.',
     runTranslate: 'Çevir',
     runSummarize: 'Özetle',
     downloading: 'Yapay zekâ modeli indiriliyor (%{pct}, yalnızca ilk seferde)…',
