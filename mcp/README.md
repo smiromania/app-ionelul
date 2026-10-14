@@ -107,3 +107,7 @@ Outputs never replace an existing file unless the call passes `overwrite: true`.
 `ocr_image` downloads each language's model (2-15 MB) from app.ionelul.com on first use and caches it in `~/.cache/app-ionelul-mcp/tesseract`; set `IONELUL_TESSERACT_LANG` to load them from elsewhere.
 
 Not in the server, because they need a browser canvas, video codecs or large AI models: PDF compression, redaction, OCR of scanned PDFs (and scanned pages in `pdf_to_word`), background removal, face blurring, watermark removal, speech and recording, and GIF/WebP/BMP pictures inside Office files (they show as placeholders).
+
+## License
+
+MIT. The bundled third-party code and data keep their own licenses, listed in `dist/THIRD-PARTY-NOTICES.txt`.
