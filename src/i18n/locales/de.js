@@ -1840,6 +1840,7 @@ export default {
     preparing: 'Foto wird analysiert…',
     selecting: 'Wird ausgewählt…',
     downloading: 'KI-Modell wird geladen ({pct}%, etwa 28 MB, nur beim ersten Mal)…',
+    downloadingLarge: 'KI-Modell für große Flächen wird geladen ({pct}%, etwa 208 MB, nur beim ersten Mal)…',
     working: 'Wird entfernt…',
     workingParts: 'Wird entfernt… Teil {done} von {total}',
     error: 'Etwas ist schiefgelaufen. Versuchen Sie einen kleineren Bereich oder laden Sie die Seite neu.',
@@ -1864,7 +1865,7 @@ export default {
       { q: 'Was funktioniert am besten?', a: 'Personen, Autos, Schilder, Mülltonnen und andere Objekte vor Himmel, Gras, Wänden, Sand oder Wasser. Große Objekte vor detailreichen Szenen (eine Menschenmenge, eine Fassade) sind schwieriger, die Füllung kann verschmiert wirken; entfernen Sie sie in kleineren Schritten.' },
       { q: 'Der Schatten ist noch da. Was nun?', a: 'Erhöhen Sie „Auswahl erweitern“ oder wechseln Sie zum Pinsel und übermalen Sie den Schatten, dann entfernen Sie erneut.' },
       { q: 'Was ist der Unterschied zu Wasserzeichen entfernen?', a: 'Beide nutzen dieselbe Füllung. Hier wählen Sie ganze Objekte per Klick aus; Wasserzeichen entfernen ist für dünnen Text und Logos gedacht, die Sie übermalen.' },
-      { q: 'Wird mein Foto hochgeladen?', a: 'Nein. Beide Modelle werden einmal geladen (zusammen etwa 46 MB) und laufen in Ihrem Browser.' },
+      { q: 'Wird mein Foto hochgeladen?', a: 'Nein. Beide Modelle werden einmal geladen (zusammen etwa 46 MB) und laufen in Ihrem Browser. Am Computer nutzen große Objekte ein drittes Modell für große Flächen (etwa 208 MB).' },
     ],
   },
   metadata: {

@@ -1914,6 +1914,7 @@ export default {
     preparing: 'Se analizează poza…',
     selecting: 'Se selectează…',
     downloading: 'Se descarcă modelul AI ({pct}%, cam 28 MB, doar prima dată)…',
+    downloadingLarge: 'Se descarcă modelul AI pentru zone mari ({pct}%, cam 208 MB, doar prima dată)…',
     working: 'Se șterge…',
     workingParts: 'Se șterge… partea {done} din {total}',
     error: 'Ceva n-a mers. Încearcă o zonă mai mică sau reîncarcă pagina.',
@@ -1938,7 +1939,7 @@ export default {
       { q: 'Ce merge cel mai bine?', a: 'Oameni, mașini, indicatoare, coșuri și alte obiecte în fața cerului, ierbii, pereților, nisipului sau apei. Obiectele mari în fața unor scene detaliate (o mulțime, o fațadă) sunt mai grele și umplerea poate părea pătată; șterge-le în pași mai mici.' },
       { q: 'Umbra a rămas. Ce fac?', a: 'Mărește selecția sau treci la Pensulă și pictează peste umbră, apoi șterge din nou.' },
       { q: 'Prin ce diferă de Watermark Remover?', a: 'Amândouă folosesc aceeași umplere. Aici selectezi obiecte întregi cu un clic; Watermark Remover e făcut pentru texte și logouri subțiri peste care pictezi.' },
-      { q: 'Poza mea e încărcată undeva?', a: 'Nu. Ambele modele sunt descărcate o singură dată (cam 46 MB împreună) și rulează în browser.' },
+      { q: 'Poza mea e încărcată undeva?', a: 'Nu. Ambele modele sunt descărcate o singură dată (cam 46 MB împreună) și rulează în browser. Pe calculator, obiectele mari folosesc un al treilea model, făcut pentru zone mari (cam 208 MB).' },
     ],
   },
   metadata: {

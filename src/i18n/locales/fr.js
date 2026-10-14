@@ -1841,6 +1841,7 @@ export default {
     preparing: 'Analyse de la photo…',
     selecting: 'Sélection…',
     downloading: 'Téléchargement du modèle d’IA ({pct} %, environ 28 Mo, la première fois seulement)…',
+    downloadingLarge: 'Téléchargement du modèle d’IA pour les grandes zones ({pct} %, environ 208 Mo, la première fois seulement)…',
     working: 'Effacement…',
     workingParts: 'Effacement… partie {done} sur {total}',
     error: 'Un problème est survenu. Essayez une zone plus petite ou rechargez la page.',
@@ -1865,7 +1866,7 @@ export default {
       { q: 'Qu’est-ce qui marche le mieux ?', a: 'Personnes, voitures, panneaux, poubelles et autres objets devant le ciel, l’herbe, un mur, du sable ou de l’eau. Les grands objets devant des scènes détaillées (une foule, une façade) sont plus difficiles, et le remplissage peut paraître flou ; effacez-les en plusieurs fois.' },
       { q: 'L’ombre est toujours là. Que faire ?', a: 'Augmentez « Agrandir la sélection », ou passez au Pinceau et peignez sur l’ombre, puis effacez à nouveau.' },
       { q: 'Quelle différence avec Supprimer un filigrane ?', a: 'Les deux utilisent le même remplissage. Ici, vous sélectionnez des objets entiers d’un clic ; Supprimer un filigrane est conçu pour les textes fins et les logos sur lesquels vous peignez.' },
-      { q: 'Ma photo est-elle envoyée ?', a: 'Non. Les deux modèles sont téléchargés une fois (environ 46 Mo au total) et fonctionnent dans votre navigateur.' },
+      { q: 'Ma photo est-elle envoyée ?', a: 'Non. Les deux modèles sont téléchargés une fois (environ 46 Mo au total) et fonctionnent dans votre navigateur. Sur ordinateur, les grands objets utilisent un troisième modèle, conçu pour les grandes zones (environ 208 Mo).' },
     ],
   },
   metadata: {

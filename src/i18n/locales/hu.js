@@ -1833,6 +1833,7 @@ export default {
     preparing: 'A fotó elemzése…',
     selecting: 'Kijelölés…',
     downloading: 'Az MI-modell letöltése ({pct}%, kb. 28 MB, csak először)…',
+    downloadingLarge: 'A nagy területekhez való MI-modell letöltése ({pct}%, kb. 208 MB, csak először)…',
     working: 'Törlés…',
     workingParts: 'Törlés… {done}. rész / {total}',
     error: 'Valami hiba történt. Próbálj kisebb területet, vagy töltsd újra az oldalt.',
@@ -1857,7 +1858,7 @@ export default {
       { q: 'Mi működik a legjobban?', a: 'Emberek, autók, táblák, kukák és más tárgyak ég, fű, falak, homok vagy víz előtt. Részletes jelenetek (tömeg, homlokzat) előtti nagy tárgyak nehezebbek, a kitöltés elmosódottnak tűnhet; töröld őket kisebb lépésekben.' },
       { q: 'Az árnyék még ott van. Most mi legyen?', a: 'Növeld a Kijelölés bővítése értékét, vagy válts Ecsetre, és fesd át az árnyékot, majd törölj újra.' },
       { q: 'Miben különbözik a Vízjel eltávolítótól?', a: 'Mindkettő ugyanazt a kitöltést használja. Itt egész tárgyakat jelölsz ki egy kattintással; a Vízjel eltávolító vékony szövegekhez és logókhoz készült, amelyeket átfestesz.' },
-      { q: 'Feltöltődik a fotóm?', a: 'Nem. Mindkét modell egyszer töltődik le (együtt kb. 46 MB) és a böngészőben fut.' },
+      { q: 'Feltöltődik a fotóm?', a: 'Nem. Mindkét modell egyszer töltődik le (együtt kb. 46 MB) és a böngészőben fut. Számítógépen a nagy tárgyakhoz egy harmadik, nagy területekre készült modell kell (kb. 208 MB).' },
     ],
   },
   metadata: {

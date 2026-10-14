@@ -79,7 +79,7 @@ export default function ObjectEraser() {
   const [split, setSplit] = useState(50);
   const [objects, setObjects] = useState([]); // [{ points: [{ x, y, label }], mask: { mask, width, height } }]
   const [painted, setPainted] = useState(0); // brush strokes, to redraw and enable Erase
-  const [status, setStatus] = useState(null); // null | { kind: 'model', pct } | { kind: 'embed' } | { kind: 'select' } | { kind: 'download', pct } | { kind: 'work', done, total } | { kind: 'error' }
+  const [status, setStatus] = useState(null); // null | { kind: 'model', pct } | { kind: 'embed' } | { kind: 'select' } | { kind: 'download', model, pct } | { kind: 'work', done, total } | { kind: 'error' }
   const [undoCount, setUndoCount] = useState(0);
   const [saving, setSaving] = useState(false);
 
@@ -316,7 +316,7 @@ export default function ObjectEraser() {
       if (!inpainter.current) {
         const { createInpainter } = await import('../../tools/inpaint/client');
         inpainter.current = createInpainter({
-          onDownload: ({ loaded, total }) => setStatus({ kind: 'download', pct: Math.round((loaded / total) * 100) }),
+          onDownload: ({ model, loaded, total }) => setStatus({ kind: 'download', model, pct: Math.round((loaded / total) * 100) }),
           onProgress: ({ done, total }) => setStatus({ kind: 'work', done, total }),
         });
       }
@@ -372,7 +372,7 @@ export default function ObjectEraser() {
     model: status?.pct !== undefined && s.modelDownloading.replace('{pct}', status.pct),
     embed: s.preparing,
     select: s.selecting,
-    download: status?.pct !== undefined && s.downloading.replace('{pct}', status.pct),
+    download: status?.pct !== undefined && (status.model === 'lama' ? s.downloadingLarge : s.downloading).replace('{pct}', status.pct),
     work: status?.total > 1 ? s.workingParts.replace('{done}', status.done).replace('{total}', status.total) : s.working,
     error: s.error,
   }[status?.kind];

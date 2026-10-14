@@ -1831,6 +1831,7 @@ export default {
     preparing: 'Fotoğraf inceleniyor…',
     selecting: 'Seçiliyor…',
     downloading: 'Yapay zekâ modeli indiriliyor (%{pct}, yaklaşık 28 MB, yalnızca ilk sefer)…',
+    downloadingLarge: 'Büyük alanlar için yapay zekâ modeli indiriliyor (%{pct}, yaklaşık 208 MB, yalnızca ilk sefer)…',
     working: 'Siliniyor…',
     workingParts: 'Siliniyor… {total} parçadan {done}.',
     error: 'Bir şeyler ters gitti. Daha küçük bir alan deneyin veya sayfayı yenileyin.',
@@ -1855,7 +1856,7 @@ export default {
       { q: 'En iyi ne işe yarar?', a: 'Gökyüzü, çimen, duvar, kum veya su önündeki kişiler, arabalar, tabelalar, çöp kutuları ve diğer nesneler. Ayrıntılı sahnelerin (bir kalabalık, bir cephe) önündeki büyük nesneler daha zordur ve dolgu lekeli görünebilir; bunları daha küçük adımlarla silin.' },
       { q: 'Gölge hâlâ orada. Ne yapmalıyım?', a: 'Seçimi genişlet değerini artırın ya da Fırça’ya geçip gölgenin üzerini boyayın, ardından yeniden silin.' },
       { q: 'Filigran Kaldırıcı’dan farkı ne?', a: 'İkisi de aynı dolguyu kullanır. Burada nesnelerin tamamını tek tıklamayla seçersiniz; Filigran Kaldırıcı ise üzerini boyadığınız ince yazılar ve logolar için yapılmıştır.' },
-      { q: 'Fotoğrafım yükleniyor mu?', a: 'Hayır. İki model de bir kez indirilir (toplam yaklaşık 46 MB) ve tarayıcınızda çalışır.' },
+      { q: 'Fotoğrafım yükleniyor mu?', a: 'Hayır. İki model de bir kez indirilir (toplam yaklaşık 46 MB) ve tarayıcınızda çalışır. Bilgisayarda büyük nesneler, büyük alanlar için yapılmış üçüncü bir model kullanır (yaklaşık 208 MB).' },
     ],
   },
   metadata: {
