@@ -1829,7 +1829,7 @@ export default {
     run: 'Apagar selecionados',
     ready: 'Objetos selecionados: {n}. Clique em Apagar selecionados para removê-los.',
     nothingSelected: 'Clique no que você quer remover.',
-    modelDownloading: 'Baixando o modelo de seleção ({pct}%, cerca de 14 MB, só na primeira vez)…',
+    modelDownloading: 'Baixando o modelo de seleção ({pct}%, cerca de 18 MB, só na primeira vez)…',
     preparing: 'Analisando a foto…',
     selecting: 'Selecionando…',
     downloading: 'Baixando o modelo de IA ({pct}%, cerca de 28 MB, só na primeira vez)…',
@@ -1853,11 +1853,11 @@ export default {
       { title: 'Apague e salve', text: 'Clique em Apagar selecionados; o espaço é preenchido a partir do entorno. Repita se precisar e baixe a imagem.' },
     ],
     faq: [
-      { q: 'Como funciona a seleção?', a: 'Um modelo Segment Anything (SlimSAM) analisa a foto inteira uma vez e transforma cada clique no contorno do objeto embaixo dele. Outro modelo (MI-GAN) pinta então o que mais provavelmente está por trás.' },
+      { q: 'Como funciona a seleção?', a: 'Um modelo Segment Anything (EdgeTAM) analisa a foto inteira uma vez e transforma cada clique no contorno do objeto embaixo dele. Outro modelo (MI-GAN) pinta então o que mais provavelmente está por trás.' },
       { q: 'O que funciona melhor?', a: 'Pessoas, carros, placas, lixeiras e outros objetos na frente de céu, grama, paredes, areia ou água. Objetos grandes na frente de cenas detalhadas (uma multidão, uma fachada) são mais difíceis, e o preenchimento pode parecer borrado; apague-os em etapas menores.' },
       { q: 'A sombra continua lá. E agora?', a: 'Aumente o Ampliar seleção ou mude para Pincel e pinte sobre a sombra, depois apague de novo.' },
       { q: 'Qual a diferença para o Remover marca d’água?', a: 'Os dois usam o mesmo preenchimento. Aqui você seleciona objetos inteiros com um clique; o Remover marca d’água foi feito para textos finos e logotipos que você pinta por cima.' },
-      { q: 'A minha foto é enviada?', a: 'Não. Os dois modelos são baixados uma vez (cerca de 42 MB no total) e funcionam no navegador.' },
+      { q: 'A minha foto é enviada?', a: 'Não. Os dois modelos são baixados uma vez (cerca de 46 MB no total) e funcionam no navegador.' },
     ],
   },
   metadata: {

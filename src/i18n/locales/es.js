@@ -1832,7 +1832,7 @@ export default {
     run: 'Borrar lo seleccionado',
     ready: 'Objetos seleccionados: {n}. Pulsa Borrar para quitarlos.',
     nothingSelected: 'Haz clic en lo que quieres quitar.',
-    modelDownloading: 'Descargando el modelo de selección ({pct} %, unos 14 MB, solo la primera vez)…',
+    modelDownloading: 'Descargando el modelo de selección ({pct} %, unos 18 MB, solo la primera vez)…',
     preparing: 'Analizando la foto…',
     selecting: 'Seleccionando…',
     downloading: 'Descargando el modelo de IA ({pct} %, unos 28 MB, solo la primera vez)…',
@@ -1856,11 +1856,11 @@ export default {
       { title: 'Borra y guarda', text: 'Pulsa Borrar; el hueco se rellena a partir del entorno. Repite si hace falta y descarga.' },
     ],
     faq: [
-      { q: '¿Cómo funciona la selección?', a: 'Un modelo Segment Anything (SlimSAM) analiza toda la foto una vez y luego convierte cada clic en el contorno del objeto que hay debajo. Otro modelo (MI-GAN) pinta después lo que con más probabilidad hay detrás.' },
+      { q: '¿Cómo funciona la selección?', a: 'Un modelo Segment Anything (EdgeTAM) analiza toda la foto una vez y luego convierte cada clic en el contorno del objeto que hay debajo. Otro modelo (MI-GAN) pinta después lo que con más probabilidad hay detrás.' },
       { q: '¿Qué funciona mejor?', a: 'Personas, coches, carteles, contenedores y otros objetos delante de cielo, césped, paredes, arena o agua. Los objetos grandes delante de escenas detalladas (una multitud, una fachada) son más difíciles y el relleno puede verse borroso; bórralos en pasos más pequeños.' },
       { q: 'La sombra sigue ahí. ¿Qué hago?', a: 'Sube «Ampliar selección» o cambia a Pincel y pinta sobre la sombra; luego vuelve a borrar.' },
       { q: '¿En qué se diferencia de Quitar marca de agua?', a: 'Ambas usan el mismo relleno. Aquí seleccionas objetos enteros con un clic; Quitar marca de agua está pensada para textos finos y logotipos sobre los que pintas.' },
-      { q: '¿Se sube mi foto?', a: 'No. Ambos modelos se descargan una vez (unos 42 MB en total) y funcionan en tu navegador.' },
+      { q: '¿Se sube mi foto?', a: 'No. Ambos modelos se descargan una vez (unos 46 MB en total) y funcionan en tu navegador.' },
     ],
   },
   metadata: {

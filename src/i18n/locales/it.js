@@ -1836,7 +1836,7 @@ export default {
     run: 'Cancella selezionati',
     ready: 'Oggetti selezionati: {n}. Premi Cancella per rimuoverli.',
     nothingSelected: 'Clicca su ciò che vuoi rimuovere.',
-    modelDownloading: 'Download del modello di selezione ({pct}%, circa 14 MB, solo la prima volta)…',
+    modelDownloading: 'Download del modello di selezione ({pct}%, circa 18 MB, solo la prima volta)…',
     preparing: 'Analisi della foto…',
     selecting: 'Selezione…',
     downloading: 'Download del modello IA ({pct}%, circa 28 MB, solo la prima volta)…',
@@ -1860,11 +1860,11 @@ export default {
       { title: 'Cancella e salva', text: 'Premi Cancella; lo spazio viene riempito a partire da ciò che c’è intorno. Ripeti se serve, poi scarica.' },
     ],
     faq: [
-      { q: 'Come funziona la selezione?', a: 'Un modello Segment Anything (SlimSAM) analizza l’intera foto una volta, poi trasforma ogni clic nel contorno dell’oggetto sottostante. Un altro modello (MI-GAN) dipinge poi ciò che più probabilmente c’è dietro.' },
+      { q: 'Come funziona la selezione?', a: 'Un modello Segment Anything (EdgeTAM) analizza l’intera foto una volta, poi trasforma ogni clic nel contorno dell’oggetto sottostante. Un altro modello (MI-GAN) dipinge poi ciò che più probabilmente c’è dietro.' },
       { q: 'Cosa funziona meglio?', a: 'Persone, auto, cartelli, bidoni e altri oggetti davanti a cielo, erba, muri, sabbia o acqua. Oggetti grandi davanti a scene ricche di dettagli (una folla, una facciata) sono più difficili e il riempimento può sembrare sbavato; cancellali in passaggi più piccoli.' },
       { q: 'L’ombra è ancora lì. Che faccio?', a: 'Aumenta “Allarga selezione”, oppure passa a Pennello e dipingi sopra l’ombra, poi cancella di nuovo.' },
       { q: 'Che differenza c’è con Rimuovi filigrana?', a: 'Entrambi usano lo stesso riempimento. Qui selezioni oggetti interi con un clic; Rimuovi filigrana è pensato per testi sottili e loghi su cui dipingi.' },
-      { q: 'La mia foto viene caricata?', a: 'No. Entrambi i modelli si scaricano una volta (circa 42 MB in tutto) e funzionano nel browser.' },
+      { q: 'La mia foto viene caricata?', a: 'No. Entrambi i modelli si scaricano una volta (circa 46 MB in tutto) e funzionano nel browser.' },
     ],
   },
   metadata: {

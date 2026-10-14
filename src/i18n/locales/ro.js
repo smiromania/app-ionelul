@@ -1910,7 +1910,7 @@ export default {
     run: 'Șterge selecția din poză',
     ready: 'Obiecte selectate: {n}. Apasă Șterge ca să le elimini.',
     nothingSelected: 'Dă clic pe ce vrei să elimini.',
-    modelDownloading: 'Se descarcă modelul de selecție ({pct}%, cam 14 MB, doar prima dată)…',
+    modelDownloading: 'Se descarcă modelul de selecție ({pct}%, cam 18 MB, doar prima dată)…',
     preparing: 'Se analizează poza…',
     selecting: 'Se selectează…',
     downloading: 'Se descarcă modelul AI ({pct}%, cam 28 MB, doar prima dată)…',
@@ -1934,11 +1934,11 @@ export default {
       { title: 'Șterge și salvează', text: 'Apasă Șterge; locul e completat din ce e în jur. Repetă dacă e nevoie, apoi descarcă.' },
     ],
     faq: [
-      { q: 'Cum funcționează selecția?', a: 'Un model Segment Anything (SlimSAM) analizează o dată toată poza, apoi transformă fiecare clic în conturul obiectului de sub el. Alt model (MI-GAN) pictează apoi ce se află cel mai probabil în spate.' },
+      { q: 'Cum funcționează selecția?', a: 'Un model Segment Anything (EdgeTAM) analizează o dată toată poza, apoi transformă fiecare clic în conturul obiectului de sub el. Alt model (MI-GAN) pictează apoi ce se află cel mai probabil în spate.' },
       { q: 'Ce merge cel mai bine?', a: 'Oameni, mașini, indicatoare, coșuri și alte obiecte în fața cerului, ierbii, pereților, nisipului sau apei. Obiectele mari în fața unor scene detaliate (o mulțime, o fațadă) sunt mai grele și umplerea poate părea pătată; șterge-le în pași mai mici.' },
       { q: 'Umbra a rămas. Ce fac?', a: 'Mărește selecția sau treci la Pensulă și pictează peste umbră, apoi șterge din nou.' },
       { q: 'Prin ce diferă de Watermark Remover?', a: 'Amândouă folosesc aceeași umplere. Aici selectezi obiecte întregi cu un clic; Watermark Remover e făcut pentru texte și logouri subțiri peste care pictezi.' },
-      { q: 'Poza mea e încărcată undeva?', a: 'Nu. Ambele modele sunt descărcate o singură dată (cam 42 MB împreună) și rulează în browser.' },
+      { q: 'Poza mea e încărcată undeva?', a: 'Nu. Ambele modele sunt descărcate o singură dată (cam 46 MB împreună) și rulează în browser.' },
     ],
   },
   metadata: {

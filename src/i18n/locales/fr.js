@@ -1837,7 +1837,7 @@ export default {
     run: 'Effacer les objets',
     ready: 'Objets sélectionnés : {n}. Appuyez sur Effacer pour les supprimer.',
     nothingSelected: 'Cliquez sur ce que vous voulez supprimer.',
-    modelDownloading: 'Téléchargement du modèle de sélection ({pct} %, environ 14 Mo, la première fois seulement)…',
+    modelDownloading: 'Téléchargement du modèle de sélection ({pct} %, environ 18 Mo, la première fois seulement)…',
     preparing: 'Analyse de la photo…',
     selecting: 'Sélection…',
     downloading: 'Téléchargement du modèle d’IA ({pct} %, environ 28 Mo, la première fois seulement)…',
@@ -1861,11 +1861,11 @@ export default {
       { title: 'Effacez et enregistrez', text: 'Appuyez sur Effacer ; l’espace est rempli à partir des alentours. Recommencez si besoin, puis téléchargez.' },
     ],
     faq: [
-      { q: 'Comment fonctionne la sélection ?', a: 'Un modèle Segment Anything (SlimSAM) analyse une fois toute la photo, puis transforme chaque clic en contour de l’objet situé dessous. Un autre modèle (MI-GAN) peint ensuite ce qui se trouve le plus probablement derrière.' },
+      { q: 'Comment fonctionne la sélection ?', a: 'Un modèle Segment Anything (EdgeTAM) analyse une fois toute la photo, puis transforme chaque clic en contour de l’objet situé dessous. Un autre modèle (MI-GAN) peint ensuite ce qui se trouve le plus probablement derrière.' },
       { q: 'Qu’est-ce qui marche le mieux ?', a: 'Personnes, voitures, panneaux, poubelles et autres objets devant le ciel, l’herbe, un mur, du sable ou de l’eau. Les grands objets devant des scènes détaillées (une foule, une façade) sont plus difficiles, et le remplissage peut paraître flou ; effacez-les en plusieurs fois.' },
       { q: 'L’ombre est toujours là. Que faire ?', a: 'Augmentez « Agrandir la sélection », ou passez au Pinceau et peignez sur l’ombre, puis effacez à nouveau.' },
       { q: 'Quelle différence avec Supprimer un filigrane ?', a: 'Les deux utilisent le même remplissage. Ici, vous sélectionnez des objets entiers d’un clic ; Supprimer un filigrane est conçu pour les textes fins et les logos sur lesquels vous peignez.' },
-      { q: 'Ma photo est-elle envoyée ?', a: 'Non. Les deux modèles sont téléchargés une fois (environ 42 Mo au total) et fonctionnent dans votre navigateur.' },
+      { q: 'Ma photo est-elle envoyée ?', a: 'Non. Les deux modèles sont téléchargés une fois (environ 46 Mo au total) et fonctionnent dans votre navigateur.' },
     ],
   },
   metadata: {

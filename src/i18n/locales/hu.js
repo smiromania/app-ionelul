@@ -1829,7 +1829,7 @@ export default {
     run: 'Kijelöltek törlése',
     ready: 'Kijelölt tárgyak: {n}. Nyomd meg a Kijelöltek törlése gombot az eltávolításukhoz.',
     nothingSelected: 'Kattints arra, amit el szeretnél távolítani.',
-    modelDownloading: 'A kijelölő modell letöltése ({pct}%, kb. 14 MB, csak először)…',
+    modelDownloading: 'A kijelölő modell letöltése ({pct}%, kb. 18 MB, csak először)…',
     preparing: 'A fotó elemzése…',
     selecting: 'Kijelölés…',
     downloading: 'Az MI-modell letöltése ({pct}%, kb. 28 MB, csak először)…',
@@ -1853,11 +1853,11 @@ export default {
       { title: 'Töröld és mentsd', text: 'Nyomd meg a Kijelöltek törlése gombot; a helyet a környezet alapján tölti ki. Ha kell, ismételd meg, majd töltsd le.' },
     ],
     faq: [
-      { q: 'Hogyan működik a kijelölés?', a: 'Egy Segment Anything modell (SlimSAM) egyszer megnézi az egész fotót, majd minden kattintást az alatta lévő tárgy körvonalává alakít. Egy másik modell (MI-GAN) ezután odafesti, ami valószínűleg mögötte van.' },
+      { q: 'Hogyan működik a kijelölés?', a: 'Egy Segment Anything modell (EdgeTAM) egyszer megnézi az egész fotót, majd minden kattintást az alatta lévő tárgy körvonalává alakít. Egy másik modell (MI-GAN) ezután odafesti, ami valószínűleg mögötte van.' },
       { q: 'Mi működik a legjobban?', a: 'Emberek, autók, táblák, kukák és más tárgyak ég, fű, falak, homok vagy víz előtt. Részletes jelenetek (tömeg, homlokzat) előtti nagy tárgyak nehezebbek, a kitöltés elmosódottnak tűnhet; töröld őket kisebb lépésekben.' },
       { q: 'Az árnyék még ott van. Most mi legyen?', a: 'Növeld a Kijelölés bővítése értékét, vagy válts Ecsetre, és fesd át az árnyékot, majd törölj újra.' },
       { q: 'Miben különbözik a Vízjel eltávolítótól?', a: 'Mindkettő ugyanazt a kitöltést használja. Itt egész tárgyakat jelölsz ki egy kattintással; a Vízjel eltávolító vékony szövegekhez és logókhoz készült, amelyeket átfestesz.' },
-      { q: 'Feltöltődik a fotóm?', a: 'Nem. Mindkét modell egyszer töltődik le (együtt kb. 42 MB) és a böngészőben fut.' },
+      { q: 'Feltöltődik a fotóm?', a: 'Nem. Mindkét modell egyszer töltődik le (együtt kb. 46 MB) és a böngészőben fut.' },
     ],
   },
   metadata: {

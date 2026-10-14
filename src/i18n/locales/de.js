@@ -1836,7 +1836,7 @@ export default {
     run: 'Auswahl entfernen',
     ready: 'Ausgewählte Objekte: {n}. Drücken Sie „Auswahl entfernen“, um sie zu löschen.',
     nothingSelected: 'Klicken Sie auf das, was Sie entfernen möchten.',
-    modelDownloading: 'Auswahlmodell wird geladen ({pct}%, etwa 14 MB, nur beim ersten Mal)…',
+    modelDownloading: 'Auswahlmodell wird geladen ({pct}%, etwa 18 MB, nur beim ersten Mal)…',
     preparing: 'Foto wird analysiert…',
     selecting: 'Wird ausgewählt…',
     downloading: 'KI-Modell wird geladen ({pct}%, etwa 28 MB, nur beim ersten Mal)…',
@@ -1860,11 +1860,11 @@ export default {
       { title: 'Entfernen und speichern', text: '„Auswahl entfernen“ drücken; die Stelle wird aus der Umgebung aufgefüllt. Bei Bedarf wiederholen, dann herunterladen.' },
     ],
     faq: [
-      { q: 'Wie funktioniert die Auswahl?', a: 'Ein Segment-Anything-Modell (SlimSAM) betrachtet das ganze Foto einmal und macht dann aus jedem Klick den Umriss des Objekts darunter. Ein zweites Modell (MI-GAN) malt anschließend hinein, was am wahrscheinlichsten dahinter liegt.' },
+      { q: 'Wie funktioniert die Auswahl?', a: 'Ein Segment-Anything-Modell (EdgeTAM) betrachtet das ganze Foto einmal und macht dann aus jedem Klick den Umriss des Objekts darunter. Ein zweites Modell (MI-GAN) malt anschließend hinein, was am wahrscheinlichsten dahinter liegt.' },
       { q: 'Was funktioniert am besten?', a: 'Personen, Autos, Schilder, Mülltonnen und andere Objekte vor Himmel, Gras, Wänden, Sand oder Wasser. Große Objekte vor detailreichen Szenen (eine Menschenmenge, eine Fassade) sind schwieriger, die Füllung kann verschmiert wirken; entfernen Sie sie in kleineren Schritten.' },
       { q: 'Der Schatten ist noch da. Was nun?', a: 'Erhöhen Sie „Auswahl erweitern“ oder wechseln Sie zum Pinsel und übermalen Sie den Schatten, dann entfernen Sie erneut.' },
       { q: 'Was ist der Unterschied zu Wasserzeichen entfernen?', a: 'Beide nutzen dieselbe Füllung. Hier wählen Sie ganze Objekte per Klick aus; Wasserzeichen entfernen ist für dünnen Text und Logos gedacht, die Sie übermalen.' },
-      { q: 'Wird mein Foto hochgeladen?', a: 'Nein. Beide Modelle werden einmal geladen (zusammen etwa 42 MB) und laufen in Ihrem Browser.' },
+      { q: 'Wird mein Foto hochgeladen?', a: 'Nein. Beide Modelle werden einmal geladen (zusammen etwa 46 MB) und laufen in Ihrem Browser.' },
     ],
   },
   metadata: {

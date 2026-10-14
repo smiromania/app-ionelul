@@ -1830,7 +1830,7 @@ export default {
     run: 'Usuń zaznaczone',
     ready: 'Zaznaczone obiekty: {n}. Naciśnij Usuń zaznaczone, aby je usunąć.',
     nothingSelected: 'Kliknij to, co chcesz usunąć.',
-    modelDownloading: 'Pobieranie modelu zaznaczania ({pct}%, ok. 14 MB, tylko za pierwszym razem)…',
+    modelDownloading: 'Pobieranie modelu zaznaczania ({pct}%, ok. 18 MB, tylko za pierwszym razem)…',
     preparing: 'Analizowanie zdjęcia…',
     selecting: 'Zaznaczanie…',
     downloading: 'Pobieranie modelu AI ({pct}%, ok. 28 MB, tylko za pierwszym razem)…',
@@ -1854,11 +1854,11 @@ export default {
       { title: 'Usuń i zapisz', text: 'Naciśnij Usuń zaznaczone; miejsce zostanie wypełnione na podstawie otoczenia. W razie potrzeby powtórz, a potem pobierz.' },
     ],
     faq: [
-      { q: 'Jak działa zaznaczanie?', a: 'Model Segment Anything (SlimSAM) raz analizuje całe zdjęcie, a potem zamienia każde kliknięcie w kontur obiektu pod nim. Drugi model (MI-GAN) domalowuje to, co najpewniej jest za nim.' },
+      { q: 'Jak działa zaznaczanie?', a: 'Model Segment Anything (EdgeTAM) raz analizuje całe zdjęcie, a potem zamienia każde kliknięcie w kontur obiektu pod nim. Drugi model (MI-GAN) domalowuje to, co najpewniej jest za nim.' },
       { q: 'Co działa najlepiej?', a: 'Ludzie, samochody, znaki, kosze i inne obiekty na tle nieba, trawy, ścian, piasku lub wody. Duże obiekty na tle szczegółowych scen (tłum, fasada) są trudniejsze, a wypełnienie może wyglądać na rozmazane; usuwaj je mniejszymi krokami.' },
       { q: 'Cień nadal jest widoczny. Co teraz?', a: 'Zwiększ Powiększ zaznaczenie albo przełącz na Pędzel i zamaluj cień, a potem usuń ponownie.' },
       { q: 'Czym to się różni od narzędzia Usuwanie znaku wodnego?', a: 'Oba używają tego samego wypełniania. Tutaj zaznaczasz całe obiekty jednym kliknięciem; Usuwanie znaku wodnego jest stworzone do cienkich napisów i logo, które zamalowujesz.' },
-      { q: 'Czy moje zdjęcie jest wysyłane?', a: 'Nie. Oba modele pobierają się raz (razem ok. 42 MB) i działają w przeglądarce.' },
+      { q: 'Czy moje zdjęcie jest wysyłane?', a: 'Nie. Oba modele pobierają się raz (razem ok. 46 MB) i działają w przeglądarce.' },
     ],
   },
   metadata: {

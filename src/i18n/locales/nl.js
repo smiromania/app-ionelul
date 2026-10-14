@@ -1836,7 +1836,7 @@ export default {
     run: 'Geselecteerde wissen',
     ready: 'Geselecteerde objecten: {n}. Druk op Geselecteerde wissen om ze te verwijderen.',
     nothingSelected: 'Klik op wat je wilt verwijderen.',
-    modelDownloading: 'Selectiemodel downloaden ({pct}%, ongeveer 14 MB, alleen de eerste keer)…',
+    modelDownloading: 'Selectiemodel downloaden ({pct}%, ongeveer 18 MB, alleen de eerste keer)…',
     preparing: 'Foto bekijken…',
     selecting: 'Bezig met selecteren…',
     downloading: 'AI-model downloaden ({pct}%, ongeveer 28 MB, alleen de eerste keer)…',
@@ -1860,11 +1860,11 @@ export default {
       { title: 'Wis en sla op', text: 'Druk op Geselecteerde wissen; de ruimte wordt ingevuld vanuit de omgeving. Herhaal zo nodig en download.' },
     ],
     faq: [
-      { q: 'Hoe werkt het selecteren?', a: 'Een Segment Anything-model (SlimSAM) bekijkt de hele foto één keer en maakt van elke klik de omtrek van het object eronder. Een ander model (MI-GAN) schildert daarna in wat er het waarschijnlijkst achter zit.' },
+      { q: 'Hoe werkt het selecteren?', a: 'Een Segment Anything-model (EdgeTAM) bekijkt de hele foto één keer en maakt van elke klik de omtrek van het object eronder. Een ander model (MI-GAN) schildert daarna in wat er het waarschijnlijkst achter zit.' },
       { q: 'Wat werkt het best?', a: 'Mensen, auto’s, borden, vuilnisbakken en andere objecten voor lucht, gras, muren, zand of water. Grote objecten voor gedetailleerde scènes (een menigte, een gevel) zijn lastiger, en de vulling kan vlekkerig lijken; wis ze in kleinere stappen.' },
       { q: 'De schaduw is er nog. Wat nu?', a: 'Zet Selectie vergroten hoger, of kies Penseel en schilder over de schaduw, en wis dan opnieuw.' },
       { q: 'Wat is het verschil met Watermerk verwijderen?', a: 'Beide gebruiken dezelfde vulling. Hier selecteer je hele objecten met één klik; Watermerk verwijderen is gemaakt voor dunne tekst en logo’s waar je overheen schildert.' },
-      { q: 'Wordt mijn foto geüpload?', a: 'Nee. Beide modellen worden één keer gedownload (samen ongeveer 42 MB) en draaien in je browser.' },
+      { q: 'Wordt mijn foto geüpload?', a: 'Nee. Beide modellen worden één keer gedownload (samen ongeveer 46 MB) en draaien in je browser.' },
     ],
   },
   metadata: {

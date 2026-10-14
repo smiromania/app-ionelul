@@ -1,9 +1,10 @@
 /**
- * Click-to-select in a Web Worker with SlimSAM (Apache-2.0), a pruned
- * Segment Anything: the image is encoded once (the slow part, about a
- * second), then each click is decoded into a mask in a few tens of
- * milliseconds. 8-bit weights, ~14 MB from the Hugging Face hub, cached by
- * the browser.
+ * Click-to-select in a Web Worker with EdgeTAM (Apache-2.0), a Segment
+ * Anything 2 made for phones: the image is encoded once (the slow part),
+ * then each click is decoded into a mask in a few tens of milliseconds.
+ * Its encoder peaks at ~0.5 GB; SlimSAM's global attention needed ~2 GB,
+ * and iOS silently reloaded the tab. The 8-bit encoder returns empty masks,
+ * so it is fp16 (~18 MB with the 8-bit decoder), cached by the browser.
  *
  * Messages in:  { type: 'embed', id, width, height, rgba: Uint8ClampedArray }
  *               { type: 'decode', id, points: [{ x, y, label }] }   x, y in 0-1; label 1 = object, 0 = not
@@ -11,9 +12,9 @@
  *               { type: 'result', id, width?, height?, mask?: Uint8Array (1 = selected) }
  *               { type: 'error', id, message }
  */
-import { AutoProcessor, RawImage, SamModel, Tensor, env } from '@huggingface/transformers';
+import { AutoProcessor, EdgeTamModel, RawImage, Tensor, env } from '@huggingface/transformers';
 
-const MODEL = 'Xenova/slimsam-77-uniform';
+const MODEL = 'onnx-community/EdgeTAM-ONNX';
 
 env.allowLocalModels = false;
 // See background-remover/worker.js: Hugging Face rejects workers.dev referrers.
@@ -35,7 +36,11 @@ const progress_callback = (event) => {
 let loading = null;
 function load() {
   loading ??= Promise.all([
-    SamModel.from_pretrained(MODEL, { dtype: 'q8', device: 'wasm', progress_callback }),
+    EdgeTamModel.from_pretrained(MODEL, {
+      dtype: { vision_encoder: 'fp16', prompt_encoder_mask_decoder: 'q8' },
+      device: 'wasm',
+      progress_callback,
+    }),
     AutoProcessor.from_pretrained(MODEL, { progress_callback }),
   ]).catch((error) => {
     loading = null;

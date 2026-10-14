@@ -27,7 +27,7 @@ export const tools = [
   { id: 'image-converter', category: 'image', path: '/image-converter', version: '1.0.0', copy: 'imageConverter' },
   { id: 'passport-photo', category: 'image', path: '/passport-photo', version: '1.0.0', copy: 'passport' },
   { id: 'watermark-remover', category: 'image', path: '/watermark-remover', version: '1.0.0', copy: 'watermarkRemover', wide: true },
-  { id: 'object-eraser', category: 'image', path: '/object-eraser', version: '1.0.0', copy: 'objectEraser', wide: true },
+  { id: 'object-eraser', category: 'image', path: '/object-eraser', version: '1.0.1', copy: 'objectEraser', wide: true },
   { id: 'blur-faces', category: 'image', path: '/blur-faces', version: '1.1.2', copy: 'blurFaces', wide: true },
   { id: 'image-metadata', category: 'image', path: '/image-metadata', version: '1.0.0', copy: 'metadata' },
   { id: 'alt-text-generator', category: 'image', path: '/alt-text-generator', version: '1.0.0', copy: 'altText', wide: true },

@@ -1827,7 +1827,7 @@ export default {
     run: 'Seçileni sil',
     ready: 'Seçilen nesne: {n}. Kaldırmak için Sil’e basın.',
     nothingSelected: 'Kaldırmak istediğiniz şeye tıklayın.',
-    modelDownloading: 'Seçim modeli indiriliyor (%{pct}, yaklaşık 14 MB, yalnızca ilk sefer)…',
+    modelDownloading: 'Seçim modeli indiriliyor (%{pct}, yaklaşık 18 MB, yalnızca ilk sefer)…',
     preparing: 'Fotoğraf inceleniyor…',
     selecting: 'Seçiliyor…',
     downloading: 'Yapay zekâ modeli indiriliyor (%{pct}, yaklaşık 28 MB, yalnızca ilk sefer)…',
@@ -1851,11 +1851,11 @@ export default {
       { title: 'Silin ve kaydedin', text: 'Sil’e basın; alan çevresine göre doldurulur. Gerekirse tekrarlayın, ardından indirin.' },
     ],
     faq: [
-      { q: 'Seçim nasıl çalışır?', a: 'Bir Segment Anything modeli (SlimSAM) fotoğrafın tamamına bir kez bakar, ardından her tıklamayı altındaki nesnenin dış hatlarına dönüştürür. Ardından başka bir model (MI-GAN) arkasında büyük olasılıkla ne varsa onu çizer.' },
+      { q: 'Seçim nasıl çalışır?', a: 'Bir Segment Anything modeli (EdgeTAM) fotoğrafın tamamına bir kez bakar, ardından her tıklamayı altındaki nesnenin dış hatlarına dönüştürür. Ardından başka bir model (MI-GAN) arkasında büyük olasılıkla ne varsa onu çizer.' },
       { q: 'En iyi ne işe yarar?', a: 'Gökyüzü, çimen, duvar, kum veya su önündeki kişiler, arabalar, tabelalar, çöp kutuları ve diğer nesneler. Ayrıntılı sahnelerin (bir kalabalık, bir cephe) önündeki büyük nesneler daha zordur ve dolgu lekeli görünebilir; bunları daha küçük adımlarla silin.' },
       { q: 'Gölge hâlâ orada. Ne yapmalıyım?', a: 'Seçimi genişlet değerini artırın ya da Fırça’ya geçip gölgenin üzerini boyayın, ardından yeniden silin.' },
       { q: 'Filigran Kaldırıcı’dan farkı ne?', a: 'İkisi de aynı dolguyu kullanır. Burada nesnelerin tamamını tek tıklamayla seçersiniz; Filigran Kaldırıcı ise üzerini boyadığınız ince yazılar ve logolar için yapılmıştır.' },
-      { q: 'Fotoğrafım yükleniyor mu?', a: 'Hayır. İki model de bir kez indirilir (toplam yaklaşık 42 MB) ve tarayıcınızda çalışır.' },
+      { q: 'Fotoğrafım yükleniyor mu?', a: 'Hayır. İki model de bir kez indirilir (toplam yaklaşık 46 MB) ve tarayıcınızda çalışır.' },
     ],
   },
   metadata: {
