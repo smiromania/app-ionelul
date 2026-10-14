@@ -1,4 +1,4 @@
-/** Promise wrapper around the SlimSAM worker (imported dynamically by the page). */
+/** Promise wrapper around the EdgeTAM worker (imported dynamically by the page). */
 export function createSelector({ onDownload }) {
   const worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
   const pending = new Map();

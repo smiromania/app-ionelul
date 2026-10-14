@@ -6,9 +6,11 @@ import RangeField from '../../components/tool/RangeField';
 import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
 import { tools } from '../../data/tools';
+import useIsClient from '../../hooks/useIsClient';
 import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
+import { isLowMemoryDevice } from '../../tools/device';
 import { INPUT_ACCEPT, canvasToBlob, decodeFile, isSupportedInput, saveBlob } from '../../tools/image/codecs';
 import { megabytes } from '../../tools/restore/models';
 
@@ -33,6 +35,8 @@ export default function PhotoRestorer() {
   const { locale, t } = useI18n();
   const s = t.photoRestorer;
   useSeo({ locale, ...pageMeta(locale, TOOL.id), basePath: TOOL.path, jsonLd: pageJsonLd(locale, TOOL.id) });
+  // GFPGAN and DeOldify need 1.6 GB or more, which phones close the tab over.
+  const lowMemory = useIsClient() && isLowMemoryDevice();
 
   const [photo, setPhoto] = useState(null); // { name, type, url, width, height }
   const [error, setError] = useState(null);
@@ -111,6 +115,9 @@ export default function PhotoRestorer() {
     });
   }
 
+  const facesOn = faces.on && !lowMemory;
+  const colourOn = colour.on && !lowMemory;
+
   async function restore() {
     const run = ++runRef.current;
     const alive = () => runRef.current === run;
@@ -121,7 +128,7 @@ export default function PhotoRestorer() {
     try {
       const { module, restorer: models } = await getRestorer();
       // Faces are found first: the scratch repair leaves them to the face step.
-      const found = scratches.on || faces.on ? await module.findFaces(work) : [];
+      const found = scratches.on || facesOn ? await module.findFaces(work) : [];
       if (!alive()) return;
       if (scratches.on) {
         setStatus({ step: 'scratches' });
@@ -140,7 +147,7 @@ export default function PhotoRestorer() {
           ctx.putImageData(new ImageData(filled, work.width, work.height), 0, 0);
         }
       }
-      if (faces.on) {
+      if (facesOn) {
         setStatus({ step: 'faces', done: 0, total: 0 });
         faceCount = await module.restoreFaces(work, models, {
           amount: faces.amount,
@@ -149,7 +156,7 @@ export default function PhotoRestorer() {
         });
         if (!alive()) return;
       }
-      if (colour.on) {
+      if (colourOn) {
         setStatus({ step: 'colour' });
         await models.colorize(work, colour.detail);
         if (!alive()) return;
@@ -189,7 +196,7 @@ export default function PhotoRestorer() {
             ? s.stepFaces.replace('{done}', Math.min(status.done + 1, status.total)).replace('{total}', status.total)
             : s.findingFaces
           : s.stepColour;
-  const nothing = !scratches.on && !faces.on && !colour.on;
+  const nothing = !scratches.on && !facesOn && !colourOn;
 
   return (
     <section className="tab-section tab-section--wide tab-section--xwide tool-page">
@@ -242,16 +249,16 @@ export default function PhotoRestorer() {
               )}
 
               <label className="check-field">
-                <input type="checkbox" checked={faces.on} disabled={busy} onChange={(event) => setFaces((c) => ({ ...c, on: event.target.checked }))} />
+                <input type="checkbox" checked={facesOn} disabled={busy || lowMemory} onChange={(event) => setFaces((c) => ({ ...c, on: event.target.checked }))} />
                 {s.faces}
               </label>
-              {faces.on && <RangeField label={s.amount} hint={s.amountHint} value={faces.amount} min={10} max={100} unit="%" onChange={(amount) => setFaces((c) => ({ ...c, amount }))} />}
+              {facesOn && <RangeField label={s.amount} hint={s.amountHint} value={faces.amount} min={10} max={100} unit="%" onChange={(amount) => setFaces((c) => ({ ...c, amount }))} />}
 
               <label className="check-field">
-                <input type="checkbox" checked={colour.on} disabled={busy} onChange={(event) => setColour((c) => ({ ...c, on: event.target.checked }))} />
+                <input type="checkbox" checked={colourOn} disabled={busy || lowMemory} onChange={(event) => setColour((c) => ({ ...c, on: event.target.checked }))} />
                 {s.colour}
               </label>
-              {colour.on && (
+              {colourOn && (
                 <div className="field">
                   <label htmlFor="prs-detail">{s.detail}</label>
                   <select id="prs-detail" value={colour.detail} disabled={busy} onChange={(event) => setColour((c) => ({ ...c, detail: Number(event.target.value) }))}>
@@ -266,7 +273,7 @@ export default function PhotoRestorer() {
               )}
 
               <p className="field-hint">
-                {s.sizes.replace('{faces}', megabytes('face')).replace('{colour}', megabytes('colorize'))}
+                {lowMemory ? s.phoneLimits : s.sizes.replace('{faces}', megabytes('face')).replace('{colour}', megabytes('colorize'))}
               </p>
 
               {busy ? (

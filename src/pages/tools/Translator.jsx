@@ -5,9 +5,11 @@ import TextEditor from '../../components/tool/TextEditor';
 import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
 import { tools } from '../../data/tools';
+import useIsClient from '../../hooks/useIsClient';
 import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
+import { isLowMemoryDevice } from '../../tools/device';
 import { saveText } from '../../tools/files';
 import { DOCUMENT_ACCEPT } from '../../tools/translate/extract';
 import { LANGUAGES, M2M, detectLanguage, route, routeSize } from '../../tools/translate/languages';
@@ -48,8 +50,10 @@ export default function Translator() {
   const detected = useMemo(() => detectLanguage(text), [text]);
   const from = source === 'auto' ? detected : source;
   const to = mode === 'translate' ? target : summaryTarget;
-  const steps = from && to && from !== to ? route(from, to) : [];
-  const viaEnglish = steps.length === 2;
+  const lowMemory = useIsClient() && isLowMemoryDevice();
+  // null: only M2M100 covers the pair, and this phone cannot hold it.
+  const steps = from && to && from !== to ? route(from, to, { lowMemory }) : [];
+  const viaEnglish = steps?.length === 2;
 
   async function openDocument(file) {
     if (!file) return;
@@ -232,12 +236,13 @@ export default function Translator() {
               </>
             )}
 
-            {steps.length > 0 && (
+            {steps?.length > 0 && (
               <p className="field-hint">
                 {(steps[0].model === M2M ? s.routeM2m : viaEnglish ? s.routeEnglish : s.routeDirect).replace('{mb}', routeSize(steps))}
               </p>
             )}
             {sameLanguage && <p className="field-hint">{s.same}</p>}
+            {!steps && <p className="field-hint">{s.tooBigForPhone}</p>}
 
             {busy ? (
               <div className="up-progress" role="status">
@@ -251,7 +256,7 @@ export default function Translator() {
                 )}
               </div>
             ) : (
-              <button type="button" className="contact-btn" onClick={run} disabled={!text.trim() || tooLong || sameLanguage}>
+              <button type="button" className="contact-btn" onClick={run} disabled={!text.trim() || tooLong || sameLanguage || !steps}>
                 <TbLanguage aria-hidden="true" /> {mode === 'translate' ? s.runTranslate : s.runSummarize}
               </button>
             )}

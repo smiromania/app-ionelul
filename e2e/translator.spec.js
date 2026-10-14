@@ -67,4 +67,29 @@ test.describe('Translate & Summarize', () => {
     // Then its text fills the editor, page by page
     await expect(page.getByLabel('Text', { exact: true })).toHaveValue('Chapter 1\n\nChapter 2');
   });
+
+  test.describe('on an iPhone', () => {
+    test.use({ userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1' });
+
+    test('goes through English instead of the large model, and turns down pairs only it covers', async ({ page }) => {
+      // Given a Romanian text
+      await page.getByLabel('Text', { exact: true }).fill('Bună ziua! Vă scriu pentru a confirma programarea de mâine.');
+      await expect(page.getByText('looks like Romanian')).toBeVisible();
+
+      // When German is picked
+      await page.getByLabel('To', { exact: true }).selectOption('de');
+
+      // Then it goes through English and can be translated
+      await expect(page.getByText('Translated through English with two AI models')).toBeVisible();
+      await page.getByRole('button', { name: 'Translate', exact: true }).click();
+      await expect(page.getByLabel('Translation')).toHaveValue('BUNĂ ZIUA! VĂ SCRIU PENTRU A CONFIRMA PROGRAMAREA DE MÂINE.');
+
+      // When Polish is picked, which only the large model covers
+      await page.getByLabel('To', { exact: true }).selectOption('pl');
+
+      // Then the phone is told to use a computer, and nothing can be started
+      await expect(page.getByText('This language pair needs an AI model too large for phones and tablets.')).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Translate', exact: true })).toBeDisabled();
+    });
+  });
 });
