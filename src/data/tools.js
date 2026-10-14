@@ -30,6 +30,7 @@ export const tools = [
   { id: 'object-eraser', category: 'image', path: '/object-eraser', version: '1.0.0', copy: 'objectEraser', wide: true },
   { id: 'blur-faces', category: 'image', path: '/blur-faces', version: '1.1.2', copy: 'blurFaces', wide: true },
   { id: 'image-metadata', category: 'image', path: '/image-metadata', version: '1.0.0', copy: 'metadata' },
+  { id: 'alt-text-generator', category: 'image', path: '/alt-text-generator', version: '1.0.0', copy: 'altText', wide: true },
   { id: 'image-watermark', category: 'image', path: '/image-watermark', version: '1.0.0', copy: 'watermark' },
   { id: 'photo-editor', category: 'image', path: '/photo-editor', version: '1.1.0', copy: 'photoEditor', wide: true },
   { id: 'text-on-image', category: 'image', path: '/text-on-image', version: '1.0.1', copy: 'textOnImage', wide: true },

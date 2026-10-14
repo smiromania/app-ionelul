@@ -128,6 +128,10 @@ export default {
       name: 'Metadate și GPS din poze',
       description: 'Vezi locația, camera și alte date ascunse din poze și elimină-le fără pierderi de calitate.',
     },
+    'alt-text-generator': {
+      name: 'Generator de text alternativ',
+      description: 'AI-ul scrie textul alternativ (alt) pentru imagini, în 15 limbi, pentru accesibilitate și SEO.',
+    },
     ocr: {
       name: 'OCR: imagine în text',
       description: 'Extrage text editabil din imagini și capturi de ecran, în română sau engleză.',
@@ -1976,6 +1980,60 @@ export default {
       { q: 'Rețelele sociale le elimină?', a: 'Majoritatea elimină GPS-ul din postările publice, dar multe aplicații de mesagerie, emailul și linkurile din cloud trimit fișierul original cu tot ce conține.' },
       { q: 'Eliminarea metadatelor scade calitatea?', a: 'Nu pentru JPG, PNG și WebP: sunt tăiate doar blocurile de metadate, iar datele imaginii sunt copiate octet cu octet.' },
       { q: 'Pozele mele sunt urcate?', a: 'Nu. Totul este citit și curățat în browser.' },
+    ],
+  },
+  altText: {
+    lead: 'Trage imaginile aici și AI-ul descrie fiecare imagine într-o propoziție pe care o poți folosi ca text alternativ, pentru cititoarele de ecran și pentru motoarele de căutare. Scurt, detaliat sau foarte detaliat, în română, engleză și încă 13 limbi. Editezi, copiezi sau exporți totul ca CSV ori HTML. Imaginile nu ies din browser.',
+    drop: 'Trage imaginile aici',
+    remove: 'Elimină {name}',
+    describing: 'Se descrie…',
+    itemError: 'Imaginea nu a putut fi descrisă.',
+    altFor: 'Text alternativ pentru {name}',
+    count: '{n} caractere',
+    long: 'peste {max}: cititoarele de ecran citesc tot, scurtează dacă poți',
+    copy: 'Copiază',
+    copyHtml: 'Copiază tagul <img>',
+    waiting: 'Așteaptă să fie descrisă.',
+    settings: 'Descriere',
+    detail: 'Lungime',
+    details: {
+      short: {
+        name: 'Scurt',
+        text: 'O propoziție: textul alternativ obișnuit.',
+      },
+      detailed: {
+        name: 'Detaliat',
+        text: 'Două-trei propoziții, cu fundalul.',
+      },
+      full: {
+        name: 'Foarte detaliat',
+        text: 'Un paragraf, pentru descrieri lungi și legende.',
+      },
+    },
+    language: 'Limba',
+    englishHint: 'AI-ul scrie în engleză.',
+    translateHint: 'AI-ul scrie în engleză; apoi un model de traducere o pune în limba aleasă.',
+    run: 'Scrie textul alternativ',
+    again: 'Scrie din nou',
+    stop: 'Oprește',
+    size: 'Modelul AI (cam 215 MB) se descarcă o singură dată și rulează pe dispozitivul tău.',
+    downloading: 'Se descarcă modelul AI ({pct}%, doar prima dată)…',
+    downloadingTranslation: 'Se descarcă modelul de traducere ({pct}%, doar prima dată)…',
+    running: 'Se descrie imaginea {done} din {total}…',
+    error: 'Ceva n-a mers. Reîncarcă pagina și încearcă din nou.',
+    exportHeading: 'Export',
+    copyAllHtml: 'Copiază toate tagurile <img>',
+    privacy: 'Imaginile tale rămân pe dispozitiv.',
+    how: [
+      { title: 'Adaugă imagini', text: 'Una sau mai multe: poze, produse, capturi de ecran. JPG, PNG, WebP, HEIC și altele.' },
+      { title: 'Alege lungimea și limba', text: 'Scurt pentru atributul alt, mai lung pentru legende. Alege limba site-ului tău.' },
+      { title: 'Editează și folosește', text: 'Verifică fiecare descriere, copiaz-o sau copiază tot tagul <img>, ori exportă totul ca CSV sau JSON.' },
+    ],
+    faq: [
+      { q: 'Ce e textul alternativ?', a: 'O descriere scurtă a unei imagini, în atributul alt al tagului <img>. Cititoarele de ecran o citesc vizitatorilor nevăzători sau cu vedere slabă, iar motoarele de căutare o folosesc ca să înțeleagă imaginea.' },
+      { q: 'Cât de bune sunt descrierile?', a: 'Vin de la Florence-2, modelul pentru imagini al Microsoft: de obicei corecte despre ce e în poză, dar simple. Adaugă ce știi doar tu, cum ar fi nume, locuri sau marca produsului.' },
+      { q: 'Cât de lung trebuie să fie textul alternativ?', a: 'De obicei o propoziție, sub aproximativ 125 de caractere. Descrie ce contează pentru pagină și lasă deoparte „imagine cu”: cititoarele de ecran spun deja că e o imagine.' },
+      { q: 'Imaginile mele sunt încărcate undeva?', a: 'Nu. Modelele se descarcă o singură dată și rulează în browser; imaginile nu ies de pe dispozitivul tău.' },
     ],
   },
   codeScanner: {
@@ -4572,6 +4630,10 @@ export default {
       'image-metadata': {
         title: 'Șterge metadate EXIF și locația GPS din poze',
         description: 'Vezi locația GPS, camera, numărul de serie și data ascunse în poze, apoi șterge metadatele EXIF fără pierderi. JPG, PNG, WebP, HEIC. Gratuit, fără upload.',
+      },
+      'alt-text-generator': {
+        title: 'Generator Alt Text – Descrieri de Imagini cu AI, Gratuit',
+        description: 'Generează textul alternativ (alt) pentru imagini cu AI, în 15 limbi: scurt sau detaliat, în masă, export CSV sau HTML. Gratuit, fără cont, fără upload.',
       },
       'image-upscaler': {
         title: 'Mărire poze cu AI – crește rezoluția 2x sau 4x gratis',

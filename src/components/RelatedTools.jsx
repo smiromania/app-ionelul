@@ -13,6 +13,7 @@ const ALSO = {
   'photo-restorer': ['image-upscaler', 'object-eraser', 'document-scanner'],
   'image-upscaler': ['photo-restorer', 'background-remover', 'image-resizer'],
   'image-metadata': ['blur-faces', 'image-converter'],
+  'alt-text-generator': ['image-compressor', 'image-metadata', 'translator'],
   'document-scanner': ['images-to-pdf', 'ocr', 'pdf-tools'],
   'images-to-pdf': ['pdf-tools', 'document-scanner', 'image-compressor'],
   'pdf-tools': ['images-to-pdf', 'ocr', 'document-scanner'],

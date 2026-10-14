@@ -15,6 +15,7 @@ export const TOOL_PAGES = {
   'image-converter': () => import('./ImageConverter.jsx'),
   'image-resizer': () => import('./ImageResizer.jsx'),
   'image-metadata': () => import('./ImageMetadata.jsx'),
+  'alt-text-generator': () => import('./AltTextGenerator.jsx'),
   'blur-faces': () => import('./BlurFaces.jsx'),
   'behaviour-analysis': () => import('./BehaviourAnalysis.jsx'),
   'watermark-remover': () => import('./WatermarkRemover.jsx'),

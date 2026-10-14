@@ -130,6 +130,10 @@ export default {
       name: 'Image Metadata & GPS',
       description: 'See the location, camera and other hidden data in photos, and remove it without losing quality.',
     },
+    'alt-text-generator': {
+      name: 'Alt Text Generator',
+      description: 'AI writes alt text for your images, in 15 languages, for accessibility and SEO.',
+    },
     ocr: {
       name: 'OCR: Image to Text',
       description: 'Extract editable text from images and screenshots, in English or Romanian.',
@@ -1973,6 +1977,60 @@ export default {
       { q: 'Do social networks remove this?', a: 'Most remove GPS from public posts, but many messaging apps, email and cloud links send the original file with everything in it.' },
       { q: 'Does removing metadata reduce quality?', a: 'Not for JPG, PNG and WebP: only the metadata blocks are cut out, the image data is copied byte for byte.' },
       { q: 'Are my photos uploaded?', a: 'No. Everything is read and cleaned in your browser.' },
+    ],
+  },
+  altText: {
+    lead: 'Drop your images and AI describes each one in a sentence you can use as alt text, for screen readers and for search engines. Short, detailed or very detailed, in English, Romanian and 13 more languages. Edit, copy, or export them all as CSV or HTML. The images never leave your browser.',
+    drop: 'Drop images here',
+    remove: 'Remove {name}',
+    describing: 'Describing…',
+    itemError: 'This image could not be described.',
+    altFor: 'Alt text for {name}',
+    count: '{n} characters',
+    long: 'over {max}: screen readers read it all, keep it short if you can',
+    copy: 'Copy',
+    copyHtml: 'Copy <img> tag',
+    waiting: 'Waiting to be described.',
+    settings: 'Description',
+    detail: 'Length',
+    details: {
+      short: {
+        name: 'Short',
+        text: 'One sentence: the usual alt text.',
+      },
+      detailed: {
+        name: 'Detailed',
+        text: 'Two or three sentences, with the background.',
+      },
+      full: {
+        name: 'Very detailed',
+        text: 'A paragraph, for long descriptions and captions.',
+      },
+    },
+    language: 'Language',
+    englishHint: 'The AI writes in English.',
+    translateHint: 'The AI writes in English; a translation model then puts it into this language.',
+    run: 'Write alt text',
+    again: 'Write again',
+    stop: 'Stop',
+    size: 'The AI model (about 215 MB) is downloaded once and runs on your device.',
+    downloading: 'Downloading the AI model ({pct}%, only the first time)…',
+    downloadingTranslation: 'Downloading the translation model ({pct}%, only the first time)…',
+    running: 'Describing image {done} of {total}…',
+    error: 'Something went wrong. Reload the page and try again.',
+    exportHeading: 'Export',
+    copyAllHtml: 'Copy all <img> tags',
+    privacy: 'Your images stay on your device.',
+    how: [
+      { title: 'Add images', text: 'Drop one or many: photos, product shots, screenshots. JPG, PNG, WebP, HEIC and more.' },
+      { title: 'Pick length and language', text: 'Short for alt attributes, longer for captions. Choose the language of your site.' },
+      { title: 'Edit and use', text: 'Check each description, copy it or the whole <img> tag, or export all as CSV or JSON.' },
+    ],
+    faq: [
+      { q: 'What is alt text?', a: 'A short text description of an image, in the alt attribute of the <img> tag. Screen readers read it to blind and low-vision visitors, and search engines use it to understand the image.' },
+      { q: 'How good are the descriptions?', a: 'They come from Florence-2, Microsoft’s image model: usually accurate about what is in the picture, but plain. Add what only you know, such as names, places or the product’s brand.' },
+      { q: 'How long should alt text be?', a: 'Usually one sentence, under about 125 characters. Describe what matters for the page, and leave out “image of”: screen readers already say it is an image.' },
+      { q: 'Are my images uploaded?', a: 'No. The models are downloaded once and run in your browser; the images never leave your device.' },
     ],
   },
   codeScanner: {
@@ -4566,6 +4624,10 @@ export default {
       'image-metadata': {
         title: 'Remove EXIF & GPS Location from Photos – Free',
         description: 'See the GPS location, camera, serial number and date hidden in your photos, then remove EXIF metadata losslessly. JPG, PNG, WebP, HEIC. Free, no upload.',
+      },
+      'alt-text-generator': {
+        title: 'Alt Text Generator – AI Image Descriptions, Free',
+        description: 'Generate alt text for images with AI, in 15 languages: short or detailed, bulk, CSV or HTML export. Free, no sign-up, images never uploaded.',
       },
       'image-upscaler': {
         title: 'AI Image Upscaler – Enlarge Photos 2x or 4x Free',
