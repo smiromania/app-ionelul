@@ -102,6 +102,10 @@ export default {
       name: 'Metadane zdjęć i GPS',
       description: 'Zobacz lokalizację, aparat i inne ukryte dane w zdjęciach i usuń je bez utraty jakości.',
     },
+    'alt-text-generator': {
+      name: 'Generator tekstu alternatywnego',
+      description: 'AI pisze tekst alternatywny do twoich obrazów, w 15 językach, dla dostępności i SEO.',
+    },
     ocr: {
       name: 'OCR: obraz na tekst',
       description: 'Wyciągnij edytowalny tekst ze zdjęć i zrzutów ekranu, po angielsku lub rumuńsku.',
@@ -1898,6 +1902,60 @@ export default {
       { q: 'Czy moje zdjęcia są przesyłane?', a: 'Nie. Wszystko jest odczytywane i czyszczone w przeglądarce.' },
     ],
   },
+  altText: {
+    lead: 'Upuść obrazy, a AI opisze każdy z nich jednym zdaniem, którego możesz użyć jako tekstu alternatywnego, dla czytników ekranu i wyszukiwarek. Krótko, szczegółowo albo bardzo szczegółowo, po polsku, angielsku i w 13 innych językach. Edytuj, kopiuj albo eksportuj wszystko do CSV lub HTML. Obrazy nigdy nie opuszczają przeglądarki.',
+    drop: 'Upuść tu obrazy',
+    remove: 'Usuń {name}',
+    describing: 'Opisuję…',
+    itemError: 'Nie udało się opisać tego obrazu.',
+    altFor: 'Tekst alternatywny dla {name}',
+    count: 'Znaki: {n}',
+    long: 'ponad {max}: czytniki ekranu czytają wszystko, skróć, jeśli możesz',
+    copy: 'Kopiuj',
+    copyHtml: 'Kopiuj znacznik <img>',
+    waiting: 'Czeka na opis.',
+    settings: 'Opis',
+    detail: 'Długość',
+    details: {
+      short: {
+        name: 'Krótko',
+        text: 'Jedno zdanie: zwykły tekst alternatywny.',
+      },
+      detailed: {
+        name: 'Szczegółowo',
+        text: 'Dwa, trzy zdania, z tłem.',
+      },
+      full: {
+        name: 'Bardzo szczegółowo',
+        text: 'Akapit, do długich opisów i podpisów.',
+      },
+    },
+    language: 'Język',
+    englishHint: 'AI pisze po angielsku.',
+    translateHint: 'AI pisze po angielsku; potem model tłumaczenia przekłada tekst na ten język.',
+    run: 'Napisz tekst alternatywny',
+    again: 'Napisz ponownie',
+    stop: 'Zatrzymaj',
+    size: 'Model AI (ok. 215 MB) pobiera się raz i działa na twoim urządzeniu.',
+    downloading: 'Pobieranie modelu AI ({pct}%, tylko za pierwszym razem)…',
+    downloadingTranslation: 'Pobieranie modelu tłumaczenia ({pct}%, tylko za pierwszym razem)…',
+    running: 'Opisuję obraz {done} z {total}…',
+    error: 'Coś poszło nie tak. Odśwież stronę i spróbuj ponownie.',
+    exportHeading: 'Eksport',
+    copyAllHtml: 'Kopiuj wszystkie znaczniki <img>',
+    privacy: 'Twoje obrazy zostają na twoim urządzeniu.',
+    how: [
+      { title: 'Dodaj obrazy', text: 'Jeden lub wiele: zdjęcia, produkty, zrzuty ekranu. JPG, PNG, WebP, HEIC i inne.' },
+      { title: 'Wybierz długość i język', text: 'Krótko do atrybutu alt, dłużej do podpisów. Wybierz język swojej strony.' },
+      { title: 'Edytuj i używaj', text: 'Sprawdź każdy opis, skopiuj go albo cały znacznik <img>, lub wyeksportuj wszystko do CSV lub JSON.' },
+    ],
+    faq: [
+      { q: 'Czym jest tekst alternatywny?', a: 'Krótkim opisem obrazu w atrybucie alt znacznika <img>. Czytniki ekranu odczytują go osobom niewidomym i słabowidzącym, a wyszukiwarki dzięki niemu rozumieją obraz.' },
+      { q: 'Jak dobre są opisy?', a: 'Pochodzą z Florence-2, modelu obrazów Microsoftu: zwykle trafnie mówią, co jest na zdjęciu, ale prosto. Dodaj to, co wiesz tylko ty, np. nazwiska, miejsca czy markę produktu.' },
+      { q: 'Jak długi powinien być?', a: 'Zwykle jedno zdanie, poniżej ok. 125 znaków. Opisz to, co ważne dla strony, i pomiń „obraz przedstawiający”: czytniki ekranu i tak mówią, że to obraz.' },
+      { q: 'Czy moje obrazy są wysyłane?', a: 'Nie. Modele pobierają się raz i działają w przeglądarce; obrazy nigdy nie opuszczają twojego urządzenia.' },
+    ],
+  },
   codeScanner: {
     lead: 'Skanuj kody QR i kody kreskowe aparatem lub ze zdjęć i zrzutów ekranu. Rozpoznaje linki, Wi-Fi, kontakty, wydarzenia, płatności i kody produktów, a nic nie opuszcza urządzenia.',
     modeLabel: 'Skanuj z',
@@ -2962,6 +3020,10 @@ export default {
       'image-metadata': {
         title: 'Usuń dane EXIF i lokalizację GPS ze zdjęć – za darmo',
         description: 'Zobacz lokalizację GPS, aparat, numer seryjny i datę ukryte w zdjęciach, a potem bezstratnie usuń metadane EXIF. JPG, PNG, WebP, HEIC. Bez przesyłania.',
+      },
+      'alt-text-generator': {
+        title: 'Generator tekstu alternatywnego – opisy obrazów AI',
+        description: 'Twórz tekst alternatywny do obrazów z AI, w 15 językach: krótki lub szczegółowy, wiele naraz, eksport CSV lub HTML. Za darmo, bez konta i wysyłania plików.',
       },
       'image-upscaler': {
         title: 'Powiększanie zdjęć AI – zwiększ jakość 2x lub 4x',

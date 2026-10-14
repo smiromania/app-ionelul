@@ -102,6 +102,10 @@ export default {
       name: 'Fotometadata en GPS',
       description: 'Bekijk de locatie, camera en andere verborgen gegevens in foto’s en verwijder ze zonder kwaliteitsverlies.',
     },
+    'alt-text-generator': {
+      name: 'Alt-tekstgenerator',
+      description: 'AI schrijft alt-tekst voor je afbeeldingen, in 15 talen, voor toegankelijkheid en SEO.',
+    },
     ocr: {
       name: 'OCR: afbeelding naar tekst',
       description: 'Haal bewerkbare tekst uit afbeeldingen en screenshots, in het Engels of Roemeens.',
@@ -1904,6 +1908,60 @@ export default {
       { q: 'Worden mijn foto’s geüpload?', a: 'Nee. Alles wordt in je browser gelezen en opgeschoond.' },
     ],
   },
+  altText: {
+    lead: 'Sleep je afbeeldingen hierheen en AI beschrijft elke afbeelding in een zin die je als alt-tekst kunt gebruiken, voor schermlezers en zoekmachines. Kort, uitgebreid of heel uitgebreid, in het Nederlands, Engels en nog 13 talen. Bewerk, kopieer of exporteer alles als CSV of HTML. Je afbeeldingen verlaten je browser nooit.',
+    drop: 'Sleep afbeeldingen hierheen',
+    remove: '{name} verwijderen',
+    describing: 'Bezig met beschrijven…',
+    itemError: 'Deze afbeelding kon niet worden beschreven.',
+    altFor: 'Alt-tekst voor {name}',
+    count: '{n} tekens',
+    long: 'meer dan {max}: schermlezers lezen alles voor, houd het kort als het kan',
+    copy: 'Kopiëren',
+    copyHtml: '<img>-tag kopiëren',
+    waiting: 'Wacht op beschrijving.',
+    settings: 'Beschrijving',
+    detail: 'Lengte',
+    details: {
+      short: {
+        name: 'Kort',
+        text: 'Eén zin: de gewone alt-tekst.',
+      },
+      detailed: {
+        name: 'Uitgebreid',
+        text: 'Twee of drie zinnen, met de achtergrond.',
+      },
+      full: {
+        name: 'Heel uitgebreid',
+        text: 'Een alinea, voor lange beschrijvingen en bijschriften.',
+      },
+    },
+    language: 'Taal',
+    englishHint: 'AI schrijft in het Engels.',
+    translateHint: 'AI schrijft in het Engels; daarna zet een vertaalmodel de tekst in deze taal.',
+    run: 'Alt-tekst schrijven',
+    again: 'Opnieuw schrijven',
+    stop: 'Stoppen',
+    size: 'Het AI-model (ongeveer 215 MB) wordt één keer gedownload en draait op je apparaat.',
+    downloading: 'AI-model downloaden ({pct}%, alleen de eerste keer)…',
+    downloadingTranslation: 'Vertaalmodel downloaden ({pct}%, alleen de eerste keer)…',
+    running: 'Afbeelding {done} van {total} beschrijven…',
+    error: 'Er ging iets mis. Laad de pagina opnieuw en probeer het nog eens.',
+    exportHeading: 'Exporteren',
+    copyAllHtml: 'Alle <img>-tags kopiëren',
+    privacy: 'Je afbeeldingen blijven op je apparaat.',
+    how: [
+      { title: 'Voeg afbeeldingen toe', text: 'Eén of veel: foto’s, productfoto’s, screenshots. JPG, PNG, WebP, HEIC en meer.' },
+      { title: 'Kies lengte en taal', text: 'Kort voor het alt-attribuut, langer voor bijschriften. Kies de taal van je website.' },
+      { title: 'Bewerk en gebruik', text: 'Controleer elke beschrijving, kopieer hem of de hele <img>-tag, of exporteer alles als CSV of JSON.' },
+    ],
+    faq: [
+      { q: 'Wat is alt-tekst?', a: 'Een korte tekstbeschrijving van een afbeelding, in het alt-attribuut van de <img>-tag. Schermlezers lezen hem voor aan blinde en slechtziende bezoekers, en zoekmachines gebruiken hem om de afbeelding te begrijpen.' },
+      { q: 'Hoe goed zijn de beschrijvingen?', a: 'Ze komen van Florence-2, het beeldmodel van Microsoft: meestal juist over wat er op de foto staat, maar eenvoudig. Vul aan wat alleen jij weet, zoals namen, plaatsen of het merk van een product.' },
+      { q: 'Hoe lang moet alt-tekst zijn?', a: 'Meestal één zin, onder de 125 tekens. Beschrijf wat voor de pagina telt en laat ’afbeelding van’ weg: schermlezers zeggen al dat het een afbeelding is.' },
+      { q: 'Worden mijn afbeeldingen geüpload?', a: 'Nee. De modellen worden één keer gedownload en draaien in je browser; de afbeeldingen verlaten je apparaat nooit.' },
+    ],
+  },
   codeScanner: {
     lead: 'Scan QR-codes en barcodes met je camera of uit foto’s en screenshots. Links, wifi, contacten, evenementen, betalingen en productcodes worden herkend, en niets verlaat je apparaat.',
     modeLabel: 'Scannen vanuit',
@@ -2968,6 +3026,10 @@ export default {
       'image-metadata': {
         title: 'EXIF en GPS-locatie verwijderen uit foto’s – gratis',
         description: 'Bekijk de GPS-locatie, camera, het serienummer en de datum in je foto’s en verwijder EXIF-metadata zonder kwaliteitsverlies. JPG, PNG, WebP, HEIC. Gratis.',
+      },
+      'alt-text-generator': {
+        title: 'Alt-tekstgenerator – Afbeeldingen beschrijven met AI',
+        description: 'Maak alt-tekst voor afbeeldingen met AI, in 15 talen: kort of uitgebreid, in bulk, export als CSV of HTML. Gratis, zonder account, niets geüpload.',
       },
       'image-upscaler': {
         title: 'Foto vergroten met AI – 2x of 4x upscalen gratis',

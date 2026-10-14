@@ -102,6 +102,10 @@ export default {
       name: 'Fotoğraf Meta Verisi ve GPS',
       description: 'Fotoğraflardaki konumu, kamerayı ve diğer gizli bilgileri görün, kalite kaybı olmadan silin.',
     },
+    'alt-text-generator': {
+      name: 'Alternatif Metin Oluşturucu',
+      description: 'Yapay zekâ, görselleriniz için 15 dilde alternatif metin yazar; erişilebilirlik ve SEO için.',
+    },
     ocr: {
       name: 'OCR: Resimden Metne',
       description: 'Resimlerden ve ekran görüntülerinden düzenlenebilir metin çıkarın (İngilizce veya Rumence).',
@@ -1895,6 +1899,60 @@ export default {
       { q: 'Fotoğraflarım yükleniyor mu?', a: 'Hayır. Her şey tarayıcınızda okunur ve temizlenir.' },
     ],
   },
+  altText: {
+    lead: 'Görsellerinizi bırakın; yapay zekâ her birini, ekran okuyucular ve arama motorları için alternatif metin olarak kullanabileceğiniz bir cümleyle tanımlasın. Kısa, ayrıntılı veya çok ayrıntılı; Türkçe, İngilizce ve 13 dilde daha. Düzenleyin, kopyalayın ya da tümünü CSV veya HTML olarak dışa aktarın. Görselleriniz tarayıcınızdan hiç çıkmaz.',
+    drop: 'Görselleri buraya bırakın',
+    remove: '{name} dosyasını kaldır',
+    describing: 'Tanımlanıyor…',
+    itemError: 'Bu görsel tanımlanamadı.',
+    altFor: '{name} için alternatif metin',
+    count: '{n} karakter',
+    long: '{max} karakteri aşıyor: ekran okuyucular tümünü okur, mümkünse kısaltın',
+    copy: 'Kopyala',
+    copyHtml: '<img> etiketini kopyala',
+    waiting: 'Tanımlanmayı bekliyor.',
+    settings: 'Tanım',
+    detail: 'Uzunluk',
+    details: {
+      short: {
+        name: 'Kısa',
+        text: 'Tek cümle: alışılmış alternatif metin.',
+      },
+      detailed: {
+        name: 'Ayrıntılı',
+        text: 'İki üç cümle, arka planla birlikte.',
+      },
+      full: {
+        name: 'Çok Ayrıntılı',
+        text: 'Bir paragraf; uzun açıklamalar ve görsel altyazıları için.',
+      },
+    },
+    language: 'Dil',
+    englishHint: 'Yapay zekâ İngilizce yazar.',
+    translateHint: 'Yapay zekâ İngilizce yazar; ardından bir çeviri modeli metni bu dile aktarır.',
+    run: 'Alternatif metni yaz',
+    again: 'Yeniden yaz',
+    stop: 'Durdur',
+    size: 'Yapay zekâ modeli (yaklaşık 215 MB) bir kez indirilir ve cihazınızda çalışır.',
+    downloading: 'Yapay zekâ modeli indiriliyor (%{pct}, yalnızca ilk seferde)…',
+    downloadingTranslation: 'Çeviri modeli indiriliyor (%{pct}, yalnızca ilk seferde)…',
+    running: 'Görsel {done}/{total} tanımlanıyor…',
+    error: 'Bir şeyler ters gitti. Sayfayı yenileyip tekrar deneyin.',
+    exportHeading: 'Dışa Aktar',
+    copyAllHtml: 'Tüm <img> etiketlerini kopyala',
+    privacy: 'Görselleriniz cihazınızda kalır.',
+    how: [
+      { title: 'Görsel ekleyin', text: 'Bir ya da birçok: fotoğraflar, ürün görselleri, ekran görüntüleri. JPG, PNG, WebP, HEIC ve daha fazlası.' },
+      { title: 'Uzunluğu ve dili seçin', text: 'alt özniteliği için kısa, altyazılar için daha uzun. Sitenizin dilini seçin.' },
+      { title: 'Düzenleyin ve kullanın', text: 'Her tanımı kontrol edin, kopyalayın veya tüm <img> etiketini alın ya da hepsini CSV veya JSON olarak dışa aktarın.' },
+    ],
+    faq: [
+      { q: 'Alternatif metin nedir?', a: 'Bir görselin <img> etiketinin alt özniteliğindeki kısa metin tanımıdır. Ekran okuyucular bunu görme engelli ziyaretçilere okur, arama motorları da görseli anlamak için kullanır.' },
+      { q: 'Tanımlar ne kadar iyi?', a: 'Microsoft’un görsel modeli Florence-2’den gelir: görselde ne olduğunu genelde doğru söyler, ama sadedir. Yalnızca sizin bildiklerinizi ekleyin; örneğin isimler, yerler ya da ürünün markası.' },
+      { q: 'Ne kadar uzun olmalı?', a: 'Genellikle tek cümle, yaklaşık 125 karakterin altında. Sayfa için önemli olanı anlatın, “şunun görseli” gibi başlangıçları atlayın: ekran okuyucular zaten görsel olduğunu söyler.' },
+      { q: 'Görsellerim yükleniyor mu?', a: 'Hayır. Modeller bir kez indirilir ve tarayıcınızda çalışır; görseller cihazınızdan hiç çıkmaz.' },
+    ],
+  },
   codeScanner: {
     lead: 'QR kodları ve barkodları kameranızla veya fotoğraflardan ve ekran görüntülerinden okuyun. Bağlantılar, Wi-Fi, kişiler, etkinlikler, ödemeler ve ürün kodları tanınır; hiçbir şey cihazınızdan çıkmaz.',
     modeLabel: 'Okuma kaynağı',
@@ -2959,6 +3017,10 @@ export default {
       'image-metadata': {
         title: 'Fotoğraftan EXIF ve GPS Konum Silme – Ücretsiz',
         description: 'Fotoğraflarınızdaki gizli GPS konumunu, kamerayı, seri numarasını ve tarihi görün, EXIF verisini kayıpsız silin. JPG, PNG, WebP, HEIC. Ücretsiz, yükleme yok.',
+      },
+      'alt-text-generator': {
+        title: 'Alternatif Metin Oluşturucu – Yapay Zekâ ile Görsel Tanımı',
+        description: 'Görseller için yapay zekâ ile 15 dilde alternatif metin oluşturun: kısa veya ayrıntılı, toplu, CSV veya HTML dışa aktarma. Ücretsiz, kayıt ve yükleme yok.',
       },
       'image-upscaler': {
         title: 'Yapay Zekâ ile Resim Büyütme – 2x, 4x Ücretsiz',

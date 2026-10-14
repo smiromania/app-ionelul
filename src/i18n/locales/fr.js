@@ -107,6 +107,10 @@ export default {
       name: 'Métadonnées photo et GPS',
       description: 'Voyez la position, l’appareil et les autres données cachées des photos, et supprimez-les sans perte de qualité.',
     },
+    'alt-text-generator': {
+      name: 'Générateur de texte alternatif',
+      description: 'L’IA rédige le texte alternatif de vos images, en 15 langues, pour l’accessibilité et le SEO.',
+    },
     ocr: {
       name: 'OCR : image en texte',
       description: 'Extrayez du texte modifiable d’images et de captures d’écran, en anglais ou en roumain.',
@@ -1905,6 +1909,60 @@ export default {
       { q: 'Mes photos sont-elles envoyées en ligne ?', a: 'Non. Tout est lu et nettoyé dans votre navigateur.' },
     ],
   },
+  altText: {
+    lead: 'Déposez vos images et l’IA décrit chacune en une phrase utilisable comme texte alternatif, pour les lecteurs d’écran et les moteurs de recherche. Courte, détaillée ou très détaillée, en français, anglais et 13 autres langues. Modifiez, copiez ou exportez tout en CSV ou HTML. Vos images ne quittent jamais votre navigateur.',
+    drop: 'Déposez vos images ici',
+    remove: 'Retirer {name}',
+    describing: 'Description en cours…',
+    itemError: 'Cette image n’a pas pu être décrite.',
+    altFor: 'Texte alternatif de {name}',
+    count: '{n} caractères',
+    long: 'plus de {max} : les lecteurs d’écran lisent tout, raccourcissez si possible',
+    copy: 'Copier',
+    copyHtml: 'Copier la balise <img>',
+    waiting: 'En attente de description.',
+    settings: 'Description',
+    detail: 'Longueur',
+    details: {
+      short: {
+        name: 'Courte',
+        text: 'Une phrase : le texte alternatif habituel.',
+      },
+      detailed: {
+        name: 'Détaillée',
+        text: 'Deux ou trois phrases, avec l’arrière-plan.',
+      },
+      full: {
+        name: 'Très détaillée',
+        text: 'Un paragraphe, pour les descriptions longues et les légendes.',
+      },
+    },
+    language: 'Langue',
+    englishHint: 'L’IA écrit en anglais.',
+    translateHint: 'L’IA écrit en anglais ; un modèle de traduction met ensuite le texte dans cette langue.',
+    run: 'Rédiger le texte alternatif',
+    again: 'Rédiger à nouveau',
+    stop: 'Arrêter',
+    size: 'Le modèle d’IA (environ 215 Mo) est téléchargé une seule fois et fonctionne sur votre appareil.',
+    downloading: 'Téléchargement du modèle d’IA ({pct} %, la première fois seulement)…',
+    downloadingTranslation: 'Téléchargement du modèle de traduction ({pct} %, la première fois seulement)…',
+    running: 'Description de l’image {done} sur {total}…',
+    error: 'Une erreur s’est produite. Rechargez la page et réessayez.',
+    exportHeading: 'Exporter',
+    copyAllHtml: 'Copier toutes les balises <img>',
+    privacy: 'Vos images restent sur votre appareil.',
+    how: [
+      { title: 'Ajoutez des images', text: 'Une ou plusieurs : photos, produits, captures d’écran. JPG, PNG, WebP, HEIC et plus.' },
+      { title: 'Choisissez la longueur et la langue', text: 'Courte pour l’attribut alt, plus longue pour les légendes. Choisissez la langue de votre site.' },
+      { title: 'Modifiez et utilisez', text: 'Vérifiez chaque description, copiez-la ou copiez toute la balise <img>, ou exportez tout en CSV ou JSON.' },
+    ],
+    faq: [
+      { q: 'Qu’est-ce que le texte alternatif ?', a: 'Une courte description d’une image, dans l’attribut alt de la balise <img>. Les lecteurs d’écran la lisent aux visiteurs aveugles et malvoyants, et les moteurs de recherche s’en servent pour comprendre l’image.' },
+      { q: 'Les descriptions sont-elles bonnes ?', a: 'Elles viennent de Florence-2, le modèle d’images de Microsoft : en général justes sur le contenu de l’image, mais simples. Ajoutez ce que vous seul savez, comme des noms, des lieux ou la marque d’un produit.' },
+      { q: 'Quelle longueur pour un texte alternatif ?', a: 'En général une phrase, moins de 125 caractères environ. Décrivez ce qui compte pour la page et évitez « image de » : les lecteurs d’écran annoncent déjà qu’il s’agit d’une image.' },
+      { q: 'Mes images sont-elles envoyées en ligne ?', a: 'Non. Les modèles sont téléchargés une fois et fonctionnent dans votre navigateur ; les images ne quittent jamais votre appareil.' },
+    ],
+  },
   codeScanner: {
     lead: 'Scannez QR codes et codes-barres avec votre caméra ou depuis des photos et captures d’écran. Liens, Wi-Fi, contacts, événements, paiements et codes produits sont reconnus, et rien ne quitte votre appareil.',
     modeLabel: 'Scanner depuis',
@@ -2969,6 +3027,10 @@ export default {
       'image-metadata': {
         title: 'Supprimer les données EXIF et GPS d’une photo',
         description: 'Voyez la position GPS, l’appareil, le numéro de série et la date cachés dans vos photos, puis supprimez les métadonnées EXIF sans perte. Gratuit, sans envoi.',
+      },
+      'alt-text-generator': {
+        title: 'Générateur de texte alternatif – Descriptions par IA',
+        description: 'Générez le texte alternatif de vos images avec l’IA, en 15 langues : court ou détaillé, en lot, export CSV ou HTML. Gratuit, sans inscription ni envoi.',
       },
       'image-upscaler': {
         title: 'Agrandir une image par IA – 2x ou 4x, gratuit',

@@ -102,6 +102,10 @@ export default {
       name: 'Metadata a GPS fotky',
       description: 'Zobrazte polohu, fotoaparát a další skrytá data ve fotkách a odstraňte je bez ztráty kvality.',
     },
+    'alt-text-generator': {
+      name: 'Generátor alternativního textu',
+      description: 'AI napíše alternativní text k vašim obrázkům, v 15 jazycích, pro přístupnost a SEO.',
+    },
     ocr: {
       name: 'OCR: obrázek na text',
       description: 'Získejte upravitelný text z obrázků a snímků obrazovky, v angličtině nebo rumunštině.',
@@ -1900,6 +1904,60 @@ export default {
       { q: 'Nahrávají se moje fotky?', a: 'Ne. Vše se čte a čistí ve vašem prohlížeči.' },
     ],
   },
+  altText: {
+    lead: 'Přetáhněte obrázky a AI každý popíše jednou větou, kterou můžete použít jako alternativní text pro čtečky obrazovky a vyhledávače. Stručně, podrobně nebo velmi podrobně, česky, anglicky a v dalších 13 jazycích. Upravte, zkopírujte nebo vše exportujte do CSV či HTML. Obrázky nikdy neopustí váš prohlížeč.',
+    drop: 'Přetáhněte sem obrázky',
+    remove: 'Odebrat {name}',
+    describing: 'Popisuji…',
+    itemError: 'Tento obrázek se nepodařilo popsat.',
+    altFor: 'Alternativní text pro {name}',
+    count: 'Znaky: {n}',
+    long: 'přes {max}: čtečky obrazovky čtou vše, zkraťte, pokud můžete',
+    copy: 'Kopírovat',
+    copyHtml: 'Kopírovat značku <img>',
+    waiting: 'Čeká na popis.',
+    settings: 'Popis',
+    detail: 'Délka',
+    details: {
+      short: {
+        name: 'Stručný',
+        text: 'Jedna věta: obvyklý alternativní text.',
+      },
+      detailed: {
+        name: 'Podrobný',
+        text: 'Dvě až tři věty, včetně pozadí.',
+      },
+      full: {
+        name: 'Velmi podrobný',
+        text: 'Odstavec pro dlouhé popisy a popisky.',
+      },
+    },
+    language: 'Jazyk',
+    englishHint: 'AI píše anglicky.',
+    translateHint: 'AI píše anglicky; překladový model pak text převede do tohoto jazyka.',
+    run: 'Napsat alternativní text',
+    again: 'Napsat znovu',
+    stop: 'Zastavit',
+    size: 'Model AI (asi 215 MB) se stáhne jednou a běží ve vašem zařízení.',
+    downloading: 'Stahuji model AI ({pct} %, jen poprvé)…',
+    downloadingTranslation: 'Stahuji překladový model ({pct} %, jen poprvé)…',
+    running: 'Popisuji obrázek {done} z {total}…',
+    error: 'Něco se pokazilo. Načtěte stránku znovu a zkuste to ještě jednou.',
+    exportHeading: 'Export',
+    copyAllHtml: 'Kopírovat všechny značky <img>',
+    privacy: 'Vaše obrázky zůstávají ve vašem zařízení.',
+    how: [
+      { title: 'Přidejte obrázky', text: 'Jeden nebo mnoho: fotky, produkty, snímky obrazovky. JPG, PNG, WebP, HEIC a další.' },
+      { title: 'Zvolte délku a jazyk', text: 'Stručný pro atribut alt, delší pro popisky. Zvolte jazyk svého webu.' },
+      { title: 'Upravte a použijte', text: 'Zkontrolujte každý popis, zkopírujte ho nebo celou značku <img>, případně vše exportujte do CSV nebo JSON.' },
+    ],
+    faq: [
+      { q: 'Co je alternativní text?', a: 'Krátký textový popis obrázku v atributu alt značky <img>. Čtečky obrazovky ho čtou nevidomým a slabozrakým návštěvníkům a vyhledávače z něj obrázku rozumějí.' },
+      { q: 'Jak dobré jsou popisy?', a: 'Pocházejí z Florence-2, obrazového modelu Microsoftu: obvykle správně říkají, co je na obrázku, ale jednoduše. Doplňte, co víte jen vy, třeba jména, místa nebo značku výrobku.' },
+      { q: 'Jak dlouhý má být?', a: 'Obvykle jedna věta, pod zhruba 125 znaků. Popište, co je pro stránku důležité, a vynechte „obrázek…“: čtečky obrazovky už oznamují, že jde o obrázek.' },
+      { q: 'Nahrávají se mé obrázky?', a: 'Ne. Modely se stáhnou jednou a běží ve vašem prohlížeči; obrázky nikdy neopustí vaše zařízení.' },
+    ],
+  },
   codeScanner: {
     lead: 'Skenujte QR kódy a čárové kódy fotoaparátem nebo z fotek a snímků obrazovky. Rozpozná odkazy, Wi-Fi, kontakty, události, platby i kódy produktů a nic neopustí vaše zařízení.',
     modeLabel: 'Skenovat z',
@@ -2964,6 +3022,10 @@ export default {
       'image-metadata': {
         title: 'Odstranění EXIF a GPS polohy z fotek – zdarma',
         description: 'Zjistěte GPS polohu, fotoaparát, sériové číslo a datum skryté ve fotkách a bezztrátově odstraňte metadata EXIF. JPG, PNG, WebP, HEIC. Zdarma, bez nahrávání.',
+      },
+      'alt-text-generator': {
+        title: 'Generátor alternativního textu – popisy obrázků AI',
+        description: 'Vytvořte alternativní text k obrázkům pomocí AI, v 15 jazycích: stručně či podrobně, hromadně, export do CSV nebo HTML. Zdarma, bez registrace a nahrávání.',
       },
       'image-upscaler': {
         title: 'Zvětšení obrázku pomocí AI – 2× nebo 4× zdarma',

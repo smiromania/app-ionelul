@@ -102,6 +102,10 @@ export default {
       name: 'Bild-Metadaten & GPS',
       description: 'Standort, Kamera und andere versteckte Daten in Fotos ansehen und ohne Qualitätsverlust entfernen.',
     },
+    'alt-text-generator': {
+      name: 'Alt-Text-Generator',
+      description: 'KI schreibt Alt-Texte für Ihre Bilder, in 15 Sprachen, für Barrierefreiheit und SEO.',
+    },
     ocr: {
       name: 'OCR: Bild zu Text',
       description: 'Bearbeitbaren Text aus Bildern und Screenshots extrahieren, auf Englisch oder Rumänisch.',
@@ -1904,6 +1908,60 @@ export default {
       { q: 'Werden meine Fotos hochgeladen?', a: 'Nein. Alles wird in Ihrem Browser gelesen und bereinigt.' },
     ],
   },
+  altText: {
+    lead: 'Legen Sie Ihre Bilder ab, und die KI beschreibt jedes in einem Satz, den Sie als Alt-Text verwenden können – für Screenreader und für Suchmaschinen. Kurz, ausführlich oder sehr ausführlich, auf Deutsch, Englisch und 13 weiteren Sprachen. Bearbeiten, kopieren oder alles als CSV oder HTML exportieren. Die Bilder verlassen Ihren Browser nie.',
+    drop: 'Bilder hier ablegen',
+    remove: '{name} entfernen',
+    describing: 'Wird beschrieben …',
+    itemError: 'Dieses Bild konnte nicht beschrieben werden.',
+    altFor: 'Alt-Text für {name}',
+    count: '{n} Zeichen',
+    long: 'über {max}: Screenreader lesen alles vor, kürzen Sie, wenn möglich',
+    copy: 'Kopieren',
+    copyHtml: '<img>-Tag kopieren',
+    waiting: 'Wartet auf die Beschreibung.',
+    settings: 'Beschreibung',
+    detail: 'Länge',
+    details: {
+      short: {
+        name: 'Kurz',
+        text: 'Ein Satz: der übliche Alt-Text.',
+      },
+      detailed: {
+        name: 'Ausführlich',
+        text: 'Zwei, drei Sätze, mit dem Hintergrund.',
+      },
+      full: {
+        name: 'Sehr ausführlich',
+        text: 'Ein Absatz, für lange Beschreibungen und Bildunterschriften.',
+      },
+    },
+    language: 'Sprache',
+    englishHint: 'Die KI schreibt auf Englisch.',
+    translateHint: 'Die KI schreibt auf Englisch; ein Übersetzungsmodell bringt den Text dann in diese Sprache.',
+    run: 'Alt-Text schreiben',
+    again: 'Neu schreiben',
+    stop: 'Stopp',
+    size: 'Das KI-Modell (etwa 215 MB) wird einmal heruntergeladen und läuft auf Ihrem Gerät.',
+    downloading: 'KI-Modell wird heruntergeladen ({pct} %, nur beim ersten Mal) …',
+    downloadingTranslation: 'Übersetzungsmodell wird heruntergeladen ({pct} %, nur beim ersten Mal) …',
+    running: 'Bild {done} von {total} wird beschrieben …',
+    error: 'Etwas ist schiefgelaufen. Laden Sie die Seite neu und versuchen Sie es noch einmal.',
+    exportHeading: 'Export',
+    copyAllHtml: 'Alle <img>-Tags kopieren',
+    privacy: 'Ihre Bilder bleiben auf Ihrem Gerät.',
+    how: [
+      { title: 'Bilder hinzufügen', text: 'Eines oder viele: Fotos, Produktbilder, Screenshots. JPG, PNG, WebP, HEIC und mehr.' },
+      { title: 'Länge und Sprache wählen', text: 'Kurz für das alt-Attribut, länger für Bildunterschriften. Wählen Sie die Sprache Ihrer Website.' },
+      { title: 'Bearbeiten und verwenden', text: 'Prüfen Sie jede Beschreibung, kopieren Sie sie oder das ganze <img>-Tag, oder exportieren Sie alles als CSV oder JSON.' },
+    ],
+    faq: [
+      { q: 'Was ist ein Alt-Text?', a: 'Eine kurze Textbeschreibung eines Bildes im alt-Attribut des <img>-Tags. Screenreader lesen ihn blinden und sehbehinderten Besuchern vor, und Suchmaschinen verstehen damit das Bild.' },
+      { q: 'Wie gut sind die Beschreibungen?', a: 'Sie stammen von Florence-2, dem Bildmodell von Microsoft: meist zutreffend, was auf dem Bild ist, aber schlicht. Ergänzen Sie, was nur Sie wissen, etwa Namen, Orte oder die Marke eines Produkts.' },
+      { q: 'Wie lang sollte ein Alt-Text sein?', a: 'Meist ein Satz, unter etwa 125 Zeichen. Beschreiben Sie, was für die Seite wichtig ist, und lassen Sie „Bild von“ weg: Screenreader sagen bereits, dass es ein Bild ist.' },
+      { q: 'Werden meine Bilder hochgeladen?', a: 'Nein. Die Modelle werden einmal heruntergeladen und laufen in Ihrem Browser; die Bilder verlassen Ihr Gerät nie.' },
+    ],
+  },
   codeScanner: {
     lead: 'QR-Codes und Barcodes mit der Kamera oder aus Fotos und Screenshots scannen. Links, WLAN, Kontakte, Termine, Zahlungen und Produktcodes werden erkannt, und nichts verlässt Ihr Gerät.',
     modeLabel: 'Scannen aus',
@@ -2968,6 +3026,10 @@ export default {
       'image-metadata': {
         title: 'EXIF-Daten & GPS-Standort aus Fotos entfernen',
         description: 'GPS-Standort, Kamera, Seriennummer und Datum in Fotos ansehen und EXIF-Metadaten verlustfrei entfernen. JPG, PNG, WebP, HEIC. Kostenlos, ohne Upload.',
+      },
+      'alt-text-generator': {
+        title: 'Alt-Text-Generator – Bildbeschreibungen mit KI, kostenlos',
+        description: 'Alt-Texte für Bilder mit KI erzeugen, in 15 Sprachen: kurz oder ausführlich, viele auf einmal, Export als CSV oder HTML. Kostenlos, ohne Upload.',
       },
       'image-upscaler': {
         title: 'Bild vergrößern mit KI – Foto hochskalieren gratis',

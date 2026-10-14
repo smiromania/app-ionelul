@@ -102,6 +102,10 @@ export default {
       name: 'Kép metaadatai és GPS',
       description: 'Nézd meg a fotók helyadatait, a fényképezőgépet és más rejtett adatokat, és töröld őket minőségromlás nélkül.',
     },
+    'alt-text-generator': {
+      name: 'Alternatív szöveg generátor',
+      description: 'Az AI megírja a képeid alternatív szövegét, 15 nyelven, akadálymentességhez és SEO-hoz.',
+    },
     ocr: {
       name: 'OCR: képből szöveg',
       description: 'Szerkeszthető szöveg kinyerése képekből és képernyőképekből, angolul vagy románul.',
@@ -1897,6 +1901,60 @@ export default {
       { q: 'Feltöltődnek a fotóim?', a: 'Nem. Minden a böngésződben kerül beolvasásra és megtisztításra.' },
     ],
   },
+  altText: {
+    lead: 'Húzd ide a képeidet, és az AI mindegyiket leírja egy mondatban, amit alternatív szövegként használhatsz a képernyőolvasókhoz és a keresőkhöz. Röviden, részletesen vagy nagyon részletesen, magyarul, angolul és még 13 nyelven. Szerkeszd, másold vagy exportáld az egészet CSV-be vagy HTML-be. A képek sosem hagyják el a böngészőt.',
+    drop: 'Húzd ide a képeket',
+    remove: '{name} eltávolítása',
+    describing: 'Leírás folyamatban…',
+    itemError: 'Ezt a képet nem sikerült leírni.',
+    altFor: 'Alternatív szöveg: {name}',
+    count: '{n} karakter',
+    long: 'több mint {max}: a képernyőolvasók mindent felolvasnak, rövidítsd, ha lehet',
+    copy: 'Másolás',
+    copyHtml: '<img> címke másolása',
+    waiting: 'Leírásra vár.',
+    settings: 'Leírás',
+    detail: 'Hossz',
+    details: {
+      short: {
+        name: 'Rövid',
+        text: 'Egy mondat: a szokásos alternatív szöveg.',
+      },
+      detailed: {
+        name: 'Részletes',
+        text: 'Két-három mondat, a háttérrel együtt.',
+      },
+      full: {
+        name: 'Nagyon részletes',
+        text: 'Egy bekezdés, hosszú leírásokhoz és képaláírásokhoz.',
+      },
+    },
+    language: 'Nyelv',
+    englishHint: 'Az AI angolul ír.',
+    translateHint: 'Az AI angolul ír; utána egy fordítómodell átülteti erre a nyelvre.',
+    run: 'Alternatív szöveg írása',
+    again: 'Újraírás',
+    stop: 'Leállítás',
+    size: 'Az AI-modell (kb. 215 MB) egyszer töltődik le, és az eszközödön fut.',
+    downloading: 'Az AI-modell letöltése ({pct}%, csak első alkalommal)…',
+    downloadingTranslation: 'A fordítómodell letöltése ({pct}%, csak első alkalommal)…',
+    running: '{done}. kép leírása ({total} közül)…',
+    error: 'Valami hiba történt. Töltsd újra az oldalt, és próbáld újra.',
+    exportHeading: 'Exportálás',
+    copyAllHtml: 'Az összes <img> címke másolása',
+    privacy: 'A képeid az eszközödön maradnak.',
+    how: [
+      { title: 'Adj hozzá képeket', text: 'Egyet vagy sokat: fotókat, termékképeket, képernyőképeket. JPG, PNG, WebP, HEIC és más.' },
+      { title: 'Válassz hosszt és nyelvet', text: 'Rövidet az alt attribútumhoz, hosszabbat a képaláírásokhoz. Válaszd a weboldalad nyelvét.' },
+      { title: 'Szerkeszd és használd', text: 'Ellenőrizd a leírásokat, másold őket vagy a teljes <img> címkét, vagy exportálj mindent CSV-be vagy JSON-ba.' },
+    ],
+    faq: [
+      { q: 'Mi az alternatív szöveg?', a: 'Egy kép rövid szöveges leírása az <img> címke alt attribútumában. A képernyőolvasók felolvassák a vak és gyengénlátó látogatóknak, a keresők pedig ebből értik meg a képet.' },
+      { q: 'Mennyire jók a leírások?', a: 'A Microsoft Florence-2 képmodelljétől származnak: általában pontosan leírják, mi van a képen, de egyszerűen. Egészítsd ki azzal, amit csak te tudsz, például nevekkel, helyekkel vagy a termék márkájával.' },
+      { q: 'Milyen hosszú legyen?', a: 'Általában egy mondat, kb. 125 karakter alatt. Írd le, ami az oldal szempontjából fontos, és hagyd el a „kép erről” kezdést: a képernyőolvasók úgyis jelzik, hogy kép.' },
+      { q: 'Feltöltődnek a képeim?', a: 'Nem. A modellek egyszer töltődnek le, és a böngésződben futnak; a képek sosem hagyják el az eszközödet.' },
+    ],
+  },
   codeScanner: {
     lead: 'Olvass be QR-kódokat és vonalkódokat a kamerával vagy fotókról és képernyőképekről. Felismeri a linkeket, a Wi-Fi-t, a névjegyeket, az eseményeket, a fizetési adatokat és a termékkódokat, és semmi nem hagyja el az eszközödet.',
     modeLabel: 'Beolvasás innen',
@@ -2961,6 +3019,10 @@ export default {
       'image-metadata': {
         title: 'EXIF és GPS adatok törlése fotóról – ingyen',
         description: 'Nézd meg a fotóidban rejlő GPS-helyet, fényképezőgépet, sorozatszámot és dátumot, majd töröld az EXIF metaadatokat veszteség nélkül. JPG, PNG, HEIC. Ingyenes.',
+      },
+      'alt-text-generator': {
+        title: 'Alternatív szöveg generátor – képleírás AI-jal',
+        description: 'Készíts alternatív szöveget a képeidhez AI-jal, 15 nyelven: röviden vagy részletesen, egyszerre többet, CSV vagy HTML exporttal. Ingyen, feltöltés nélkül.',
       },
       'image-upscaler': {
         title: 'AI képnagyító – fotó felbontás növelése 2x, 4x ingyen',

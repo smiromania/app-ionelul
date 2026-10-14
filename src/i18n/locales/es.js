@@ -102,6 +102,10 @@ export default {
       name: 'Metadatos de imagen y GPS',
       description: 'Consulta la ubicación, la cámara y otros datos ocultos de las fotos, y elimínalos sin perder calidad.',
     },
+    'alt-text-generator': {
+      name: 'Generador de texto alternativo',
+      description: 'La IA escribe el texto alternativo de tus imágenes, en 15 idiomas, para accesibilidad y SEO.',
+    },
     ocr: {
       name: 'OCR: imagen a texto',
       description: 'Extrae texto editable de imágenes y capturas de pantalla, en inglés o rumano.',
@@ -1900,6 +1904,60 @@ export default {
       { q: '¿Se suben mis fotos?', a: 'No. Todo se lee y se limpia en tu navegador.' },
     ],
   },
+  altText: {
+    lead: 'Suelta tus imágenes y la IA describe cada una en una frase que puedes usar como texto alternativo, para lectores de pantalla y buscadores. Corto, detallado o muy detallado, en español, inglés y 13 idiomas más. Edita, copia o exporta todo en CSV o HTML. Tus imágenes nunca salen del navegador.',
+    drop: 'Suelta las imágenes aquí',
+    remove: 'Quitar {name}',
+    describing: 'Describiendo…',
+    itemError: 'No se pudo describir esta imagen.',
+    altFor: 'Texto alternativo de {name}',
+    count: '{n} caracteres',
+    long: 'más de {max}: los lectores de pantalla lo leen entero, acórtalo si puedes',
+    copy: 'Copiar',
+    copyHtml: 'Copiar la etiqueta <img>',
+    waiting: 'Esperando su descripción.',
+    settings: 'Descripción',
+    detail: 'Longitud',
+    details: {
+      short: {
+        name: 'Corto',
+        text: 'Una frase: el texto alternativo habitual.',
+      },
+      detailed: {
+        name: 'Detallado',
+        text: 'Dos o tres frases, con el fondo.',
+      },
+      full: {
+        name: 'Muy detallado',
+        text: 'Un párrafo, para descripciones largas y pies de foto.',
+      },
+    },
+    language: 'Idioma',
+    englishHint: 'La IA escribe en inglés.',
+    translateHint: 'La IA escribe en inglés; después un modelo de traducción lo pasa a este idioma.',
+    run: 'Escribir texto alternativo',
+    again: 'Escribir de nuevo',
+    stop: 'Detener',
+    size: 'El modelo de IA (unos 215 MB) se descarga una sola vez y funciona en tu dispositivo.',
+    downloading: 'Descargando el modelo de IA ({pct} %, solo la primera vez)…',
+    downloadingTranslation: 'Descargando el modelo de traducción ({pct} %, solo la primera vez)…',
+    running: 'Describiendo la imagen {done} de {total}…',
+    error: 'Algo salió mal. Recarga la página e inténtalo de nuevo.',
+    exportHeading: 'Exportar',
+    copyAllHtml: 'Copiar todas las etiquetas <img>',
+    privacy: 'Tus imágenes se quedan en tu dispositivo.',
+    how: [
+      { title: 'Añade imágenes', text: 'Una o muchas: fotos, productos, capturas de pantalla. JPG, PNG, WebP, HEIC y más.' },
+      { title: 'Elige longitud e idioma', text: 'Corto para el atributo alt, más largo para pies de foto. Elige el idioma de tu web.' },
+      { title: 'Edita y usa', text: 'Revisa cada descripción, cópiala o copia la etiqueta <img> entera, o exporta todo en CSV o JSON.' },
+    ],
+    faq: [
+      { q: '¿Qué es el texto alternativo?', a: 'Una breve descripción de una imagen, en el atributo alt de la etiqueta <img>. Los lectores de pantalla la leen a las personas ciegas o con baja visión, y los buscadores la usan para entender la imagen.' },
+      { q: '¿Qué tan buenas son las descripciones?', a: 'Vienen de Florence-2, el modelo de imágenes de Microsoft: suelen acertar con lo que hay en la imagen, pero son sencillas. Añade lo que solo tú sabes, como nombres, lugares o la marca del producto.' },
+      { q: '¿Qué longitud debe tener?', a: 'Normalmente una frase, de menos de unos 125 caracteres. Describe lo que importa para la página y omite «imagen de»: los lectores de pantalla ya dicen que es una imagen.' },
+      { q: '¿Se suben mis imágenes?', a: 'No. Los modelos se descargan una vez y funcionan en tu navegador; las imágenes nunca salen de tu dispositivo.' },
+    ],
+  },
   codeScanner: {
     lead: 'Escanea códigos QR y de barras con la cámara o desde fotos y capturas de pantalla. Reconoce enlaces, wifi, contactos, eventos, pagos y códigos de producto, y nada sale de tu dispositivo.',
     modeLabel: 'Escanear desde',
@@ -2964,6 +3022,10 @@ export default {
       'image-metadata': {
         title: 'Borrar datos EXIF y ubicación GPS de fotos gratis',
         description: 'Mira la ubicación GPS, la cámara, el número de serie y la fecha ocultos en tus fotos y borra los metadatos EXIF sin perder calidad. JPG, PNG, WebP y HEIC.',
+      },
+      'alt-text-generator': {
+        title: 'Generador de texto alternativo – Descripciones con IA',
+        description: 'Genera el texto alternativo de tus imágenes con IA, en 15 idiomas: corto o detallado, en lote, exportación CSV o HTML. Gratis, sin registro ni subida.',
       },
       'image-upscaler': {
         title: 'Mejorar calidad de imagen con IA: ampliar 2x o 4x gratis',
