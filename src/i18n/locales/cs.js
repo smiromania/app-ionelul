@@ -2687,6 +2687,7 @@ export default {
     },
     detailHint: 'Jemný pracuje s menšími oblastmi, ale barvy mohou vyjít víc flekaté. Pokud barvy nevypadají dobře, zkuste jiné nastavení.',
     sizes: 'AI modely se stáhnou jednou: asi {faces} MB pro obličeje a {colour} MB pro barvy.',
+    phoneLimits: 'Obnova obličejů a vybarvení potřebují víc paměti, než telefony a tablety dovolí, takže se tu opravují jen škrábance a prach. Na zbytek použijte počítač.',
     run: 'Obnovit fotku',
     again: 'Obnovit znovu',
     cancel: 'Zrušit',

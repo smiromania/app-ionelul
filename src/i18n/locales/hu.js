@@ -2684,6 +2684,7 @@ export default {
     },
     detailHint: 'A finomabb beállítás kisebb területeket vizsgál, de a színek foltosabbak lehetnek. Ha a színek furcsák, próbálj ki egy másik beállítást.',
     sizes: 'Az AI-modellek egyszer töltődnek le: kb. {faces} MB az arcokhoz és {colour} MB a színezéshez.',
+    phoneLimits: 'Az arcok helyreállításához és a színezéshez több memória kell, mint amennyit a telefonok és táblagépek engednek, ezért itt csak a karcok és a por javítható. A többihez használj számítógépet.',
     run: 'Fotó felújítása',
     again: 'Felújítás újra',
     cancel: 'Mégse',

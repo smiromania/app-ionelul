@@ -2691,6 +2691,7 @@ export default {
     },
     detailHint: 'Fein betrachtet kleinere Bereiche, die Farben können dabei aber fleckiger werden. Probieren Sie eine andere Einstellung, wenn die Farben nicht stimmen.',
     sizes: 'Die KI-Modelle werden einmal heruntergeladen: etwa {faces} MB für Gesichter und {colour} MB für Farbe.',
+    phoneLimits: 'Gesichter wiederherstellen und Kolorieren brauchen mehr Speicher, als Smartphones und Tablets erlauben, daher werden hier nur Kratzer und Staub repariert. Nutze für den Rest einen Computer.',
     run: 'Foto restaurieren',
     again: 'Erneut restaurieren',
     cancel: 'Abbrechen',

@@ -98,4 +98,39 @@ test.describe('Old photo restorer', () => {
     expect(pixels.scratch[1]).toBeGreaterThan(200);
     expect(pixels.plain).toEqual([200, 140, 80, 255]);
   });
+
+  test.describe('on an iPhone', () => {
+    test.use({ userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1' });
+
+    test('repairs only the scratch, without faces or colour', async ({ page }) => {
+      // Given a scratched black-and-white photo opened on an iPhone
+      await page.goto('/photo-restorer');
+      await page.locator('input[type="file"]').first().setInputFiles(scratchedPng());
+
+      // Then restoring faces and colourising are off and cannot be switched on
+      for (const name of ['Restore faces', 'Colourise']) {
+        await expect(page.getByLabel(name)).not.toBeChecked();
+        await expect(page.getByLabel(name)).toBeDisabled();
+      }
+      await expect(page.getByText('so here only scratches and dust are repaired')).toBeVisible();
+
+      // When it is restored
+      await page.getByRole('button', { name: 'Restore photo' }).click();
+      const save = page.getByRole('button', { name: 'Download restored photo' });
+      await expect(save).toBeVisible({ timeout: 30_000 });
+
+      // Then the scratch is filled and the photo stays grey
+      const download = page.waitForEvent('download');
+      await save.click();
+      const pixels = await page.evaluate(async (base64) => {
+        const bitmap = await createImageBitmap(new Blob([Uint8Array.from(atob(base64), (c) => c.charCodeAt(0))]));
+        const ctx = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d');
+        ctx.drawImage(bitmap, 0, 0);
+        const at = (x, y) => [...ctx.getImageData(x, y, 1, 1).data];
+        return { scratch: at(101, 120), plain: at(250, 120) };
+      }, (await downloaded(await download)).toString('base64'));
+      expect(pixels.scratch[1]).toBeGreaterThan(200);
+      expect(pixels.plain).toEqual([140, 140, 140, 255]);
+    });
+  });
 });

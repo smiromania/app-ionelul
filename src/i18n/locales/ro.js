@@ -2765,6 +2765,7 @@ export default {
     },
     detailHint: 'Fin se uită la zone mai mici, dar culorile pot ieși mai pătate. Încearcă altă variantă dacă nu arată bine.',
     sizes: 'Modelele AI se descarcă o singură dată: cam {faces} MB pentru fețe și {colour} MB pentru culoare.',
+    phoneLimits: 'Restaurarea fețelor și colorarea au nevoie de mai multă memorie decât permit telefoanele și tabletele, așa că aici se repară doar zgârieturile și praful. Pentru restul, folosește un calculator.',
     run: 'Restaurează poza',
     again: 'Restaurează din nou',
     cancel: 'Anulează',

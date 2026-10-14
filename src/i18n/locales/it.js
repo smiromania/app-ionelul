@@ -2691,6 +2691,7 @@ export default {
     },
     detailHint: 'Fine analizza aree più piccole, ma i colori possono risultare più irregolari. Prova un’altra impostazione se i colori sembrano sbagliati.',
     sizes: 'I modelli IA vengono scaricati una sola volta: circa {faces} MB per i volti e {colour} MB per il colore.',
+    phoneLimits: 'Il restauro dei volti e la colorazione richiedono più memoria di quella consentita da telefoni e tablet, quindi qui si riparano solo graffi e polvere. Per il resto usa un computer.',
     run: 'Restaura foto',
     again: 'Restaura di nuovo',
     cancel: 'Annulla',

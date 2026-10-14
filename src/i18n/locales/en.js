@@ -2762,6 +2762,7 @@ export default {
     },
     detailHint: 'Finer looks at smaller areas, but colours can come out patchier. Try another setting if the colours look off.',
     sizes: 'The AI models are downloaded once: about {faces} MB for faces and {colour} MB for colour.',
+    phoneLimits: 'Restoring faces and colourising need more memory than phones and tablets allow, so here only scratches and dust are repaired. Use a computer for the rest.',
     run: 'Restore photo',
     again: 'Restore again',
     cancel: 'Cancel',

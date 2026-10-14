@@ -2684,6 +2684,7 @@ export default {
     },
     detailHint: 'O modo fino analisa áreas menores, mas as cores podem ficar mais irregulares. Se as cores parecerem estranhas, tente outra opção.',
     sizes: 'Os modelos de IA são baixados uma vez: cerca de {faces} MB para os rostos e {colour} MB para a cor.',
+    phoneLimits: 'Restaurar rostos e colorizar precisam de mais memória do que celulares e tablets permitem, então aqui só arranhões e poeira são reparados. Para o resto, use um computador.',
     run: 'Restaurar foto',
     again: 'Restaurar novamente',
     cancel: 'Cancelar',

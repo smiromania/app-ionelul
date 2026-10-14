@@ -2687,6 +2687,7 @@ export default {
     },
     detailHint: 'Fino analiza zonas más pequeñas, pero los colores pueden salir más irregulares. Prueba otro ajuste si los colores no se ven bien.',
     sizes: 'Los modelos de IA se descargan una sola vez: unos {faces} MB para caras y {colour} MB para el color.',
+    phoneLimits: 'Restaurar caras y colorear necesitan más memoria de la que permiten los móviles y las tabletas, así que aquí solo se reparan arañazos y polvo. Para lo demás, usa un ordenador.',
     run: 'Restaurar foto',
     again: 'Volver a restaurar',
     cancel: 'Cancelar',

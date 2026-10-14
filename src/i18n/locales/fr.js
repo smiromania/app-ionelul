@@ -2692,6 +2692,7 @@ export default {
     },
     detailHint: 'Le mode fin analyse des zones plus petites, mais les couleurs peuvent être plus inégales. Essayez un autre réglage si les couleurs semblent fausses.',
     sizes: 'Les modèles d’IA sont téléchargés une seule fois : environ {faces} Mo pour les visages et {colour} Mo pour la couleur.',
+    phoneLimits: 'La restauration des visages et la colorisation demandent plus de mémoire que n’en permettent les téléphones et tablettes : ici, seuls les rayures et la poussière sont réparées. Utilisez un ordinateur pour le reste.',
     run: 'Restaurer la photo',
     again: 'Restaurer à nouveau',
     cancel: 'Annuler',

@@ -2682,6 +2682,7 @@ export default {
     },
     detailHint: 'İnce ayar daha küçük alanlara bakar, ancak renkler daha lekeli çıkabilir. Renkler yanlış görünürse başka bir ayar deneyin.',
     sizes: 'Yapay zekâ modelleri bir kez indirilir: yüzler için yaklaşık {faces} MB, renk için {colour} MB.',
+    phoneLimits: 'Yüz onarımı ve renklendirme, telefonların ve tabletlerin izin verdiğinden fazla bellek gerektirir; bu yüzden burada yalnızca çizikler ve toz onarılır. Geri kalanı için bir bilgisayar kullanın.',
     run: 'Fotoğrafı onar',
     again: 'Yeniden onar',
     cancel: 'İptal',

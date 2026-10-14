@@ -2685,6 +2685,7 @@ export default {
     },
     detailHint: 'Dokładniejsze ustawienie analizuje mniejsze obszary, ale kolory mogą wyjść bardziej plamiste. Jeśli kolory wyglądają źle, spróbuj innego ustawienia.',
     sizes: 'Modele AI są pobierane raz: ok. {faces} MB dla twarzy i {colour} MB dla koloru.',
+    phoneLimits: 'Odnawianie twarzy i koloryzacja wymagają więcej pamięci, niż pozwalają telefony i tablety, więc tutaj naprawiane są tylko rysy i kurz. Do reszty użyj komputera.',
     run: 'Odnów zdjęcie',
     again: 'Odnów ponownie',
     cancel: 'Anuluj',

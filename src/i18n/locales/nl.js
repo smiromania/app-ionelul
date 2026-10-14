@@ -2691,6 +2691,7 @@ export default {
     },
     detailHint: 'Fijner kijkt naar kleinere gebieden, maar de kleuren kunnen vlekkeriger uitvallen. Kloppen de kleuren niet, probeer dan een andere instelling.',
     sizes: 'De AI-modellen worden één keer gedownload: ongeveer {faces} MB voor gezichten en {colour} MB voor kleur.',
+    phoneLimits: 'Gezichten herstellen en inkleuren hebben meer geheugen nodig dan telefoons en tablets toestaan, dus hier worden alleen krassen en stof hersteld. Gebruik voor de rest een computer.',
     run: 'Foto herstellen',
     again: 'Opnieuw herstellen',
     cancel: 'Annuleren',
