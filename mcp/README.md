@@ -38,6 +38,9 @@ Requires Node.js 20 or newer.
 | `pdf_to_excel` | Tables found from the text layout, to `.xlsx` or `.csv` |
 | `pdf_to_word` | Editable `.docx` rebuilt from the text layer |
 | `office_to_pdf` | `.docx`, `.xlsx`, `.pptx`, `.odp` to PDF without Office |
+| `document_anonymize` | Hide names, addresses, national ID numbers (CNP, PESEL, SSN…), phones, e-mails, IBANs in `.docx` or text; returns only counts, never the originals |
+| `legal_deadline` | Last day of a legal term: Romanian procedure codes, Civil Code, EU Regulation 1182/71 or plain days, with public holidays of 17 countries, explained step by step |
+| `legal_letter` | GDPR requests (access, rectification, erasure, objection, portability, withdrawal of consent), a formal notice to pay or a power of attorney, in 14 languages, as PDF, `.docx` or text |
 | `images_to_pdf` | Images to one PDF, A4/Letter or page per image size |
 | `efactura_read` | Read a Romanian e-Factura (XML or ANAF SPV `.zip`) and check its totals |
 | `efactura_to_pdf` | Readable A4 PDF of each invoice |
@@ -68,6 +71,9 @@ Requires Node.js 20 or newer.
 | `video_convert` | Any video ffmpeg reads (AVI, WMV, FLV, H.266/VVC with ffmpeg 7+…) to MP4, MOV, MKV, WebM, MPEG-TS or AVI with H.264, H.265, AV1, VP9 or VP8, or the streams copied as they are (MKV to MP4 in seconds); the sound to MP3, M4A, OGG, WAV; compress, shrink, trim, mute |
 | `video_to_gif` | Animated GIF from a clip of up to 60 s, with a palette made for that clip |
 | `video_upscale` | Enlarge a clip of up to 60 s 2× or 4× with Real-ESRGAN AI, frame by frame, up to 4K; sound kept, OpenCV `mp4v` read too |
+| `video_frames` | Still images every N seconds, a set number spread over the clip, one per scene change, or every frame, as PNG/JPG/WebP named by their time |
+| `video_remove_background` | Key out a green/blue screen or plain wall (colour found from the frame edges, or given) into a transparent WebM (VP9 alpha) or an MP4 on a new colour; sound kept |
+| `audio_denoise` | Remove background noise (fans, traffic, hum, keyboard) with RNNoise from any audio or video; WAV/MP3/M4A/FLAC/OGG, or the video with its sound cleaned |
 
 ### Text and utilities
 
@@ -79,6 +85,8 @@ Requires Node.js 20 or newer.
 | `text_diff` | Unified diff of two texts or files |
 | `markdown_to_html` | Markdown to a styled HTML page |
 | `regex_test` | Matches, groups and replacement for a regular expression |
+| `regex_generate` | A regular expression from examples (and counter-examples), a description (email, IBAN, CNP, dates…) or a format like `DD.MM.YYYY`, without AI |
+| `text_summarize` | Extractive summary in any language: the key sentences, word for word and in order |
 | `base64` | Base64 for text and files, URL encoding |
 | `password_generate` | Passwords, passphrases and PINs from a secure random source, with entropy |
 | `uuid` | UUID v4 / v7, or inspect one |
@@ -92,7 +100,7 @@ Outputs never replace an existing file unless the call passes `overwrite: true`.
 
 `cv_to_pdf` needs a LaTeX engine: the first call downloads it (~21 MB) from app.ionelul.com, checks it against the sha256 in the server, and caches it in `~/.cache/app-ionelul-mcp/latex`. Only the engine is downloaded; your CV stays on your machine. Set `IONELUL_LATEX_ASSETS` to a folder or URL to load it from somewhere else.
 
-`video_convert`, `video_to_gif` and `video_upscale` use the `ffmpeg` installed on your machine (`brew install ffmpeg`, `sudo apt install ffmpeg` or `winget install ffmpeg`); set `FFMPEG_PATH` to use another binary. ffmpeg itself is not bundled or downloaded.
+`video_convert`, `video_to_gif`, `video_upscale`, `video_frames`, `video_remove_background` and `audio_denoise` use the `ffmpeg` installed on your machine (`brew install ffmpeg`, `sudo apt install ffmpeg` or `winget install ffmpeg`); set `FFMPEG_PATH` to use another binary. ffmpeg itself is not bundled or downloaded.
 
 `image_upscale` and `video_upscale` run Real-ESRGAN on ONNX Runtime. To keep the server small, ONNX Runtime (about 113 MB) is not part of the package: the first upscale installs it with npm into `~/.cache/app-ionelul-mcp`, and the model (2.5 or 4.9 MB) is downloaded from app.ionelul.com, checked against its sha256 and cached there too. Set `IONELUL_UPSCALE_MODELS` to a folder or URL to load the models from somewhere else.
 

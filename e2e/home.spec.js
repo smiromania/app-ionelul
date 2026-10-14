@@ -30,6 +30,6 @@ test.describe('Home page', () => {
 
     // Then Featured is gone and Background Remover is listed once
     await expect(page.getByRole('region', { name: 'Featured' })).toHaveCount(0);
-    await expect(page.getByRole('link', { name: 'Background Remover' })).toHaveCount(1);
+    await expect(page.getByRole('link', { name: 'Background Remover', exact: true })).toHaveCount(1);
   });
 });

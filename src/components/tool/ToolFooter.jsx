@@ -28,6 +28,53 @@ const CREDITS = {
     { name: 'Mediabunny', url: 'https://github.com/Vanilagy/mediabunny', license: 'MPL-2.0' },
     { name: 'FFmpeg via ffmpeg.wasm', url: 'https://github.com/ffmpegwasm/ffmpeg.wasm', license: 'GPL-2.0-or-later' },
   ],
+  videoBackground: [
+    { name: 'MediaPipe Selfie Segmentation', url: 'https://github.com/google-ai-edge/mediapipe', license: 'Apache-2.0' },
+    { name: 'ormbg', url: 'https://huggingface.co/schirrmacher/ormbg', license: 'Apache-2.0' },
+    { name: 'Transformers.js', url: 'https://github.com/huggingface/transformers.js', license: 'Apache-2.0' },
+    { name: 'Mediabunny', url: 'https://github.com/Vanilagy/mediabunny', license: 'MPL-2.0' },
+  ],
+  altText: [
+    { name: 'Florence-2', url: 'https://huggingface.co/microsoft/Florence-2-base-ft', license: 'MIT' },
+    { name: 'OPUS-MT (Helsinki-NLP)', url: 'https://github.com/Helsinki-NLP/Opus-MT', license: 'CC-BY-4.0' },
+    { name: 'Transformers.js', url: 'https://github.com/huggingface/transformers.js', license: 'Apache-2.0' },
+    { name: 'libheif via heic-to', url: 'https://github.com/strukturag/libheif', license: 'LGPL-3.0' },
+  ],
+  translator: [
+    { name: 'OPUS-MT (Helsinki-NLP)', url: 'https://github.com/Helsinki-NLP/Opus-MT', license: 'CC-BY-4.0' },
+    { name: 'M2M100', url: 'https://huggingface.co/facebook/m2m100_418M', license: 'MIT' },
+    { name: 'Transformers.js', url: 'https://github.com/huggingface/transformers.js', license: 'Apache-2.0' },
+    { name: 'PDF.js', url: 'https://github.com/mozilla/pdf.js', license: 'Apache-2.0' },
+    { name: 'fflate', url: 'https://github.com/101arrowz/fflate', license: 'MIT' },
+  ],
+  photoRestorer: [
+    { name: 'DeOldify', url: 'https://github.com/jantic/DeOldify', license: 'MIT' },
+    { name: 'GFPGAN', url: 'https://github.com/TencentARC/GFPGAN', license: 'Apache-2.0' },
+    { name: 'MI-GAN', url: 'https://github.com/Picsart-AI-Research/MI-GAN', license: 'MIT' },
+    { name: 'MediaPipe', url: 'https://github.com/google-ai-edge/mediapipe', license: 'Apache-2.0' },
+    { name: 'ONNX Runtime Web', url: 'https://github.com/microsoft/onnxruntime', license: 'MIT' },
+    { name: 'libheif via heic-to', url: 'https://github.com/strukturag/libheif', license: 'LGPL-3.0' },
+  ],
+  objectEraser: [
+    { name: 'SlimSAM', url: 'https://github.com/czg1225/SlimSAM', license: 'Apache-2.0' },
+    { name: 'MI-GAN', url: 'https://github.com/Picsart-AI-Research/MI-GAN', license: 'MIT' },
+    { name: 'Transformers.js', url: 'https://github.com/huggingface/transformers.js', license: 'Apache-2.0' },
+    { name: 'ONNX Runtime Web', url: 'https://github.com/microsoft/onnxruntime', license: 'MIT' },
+    { name: 'libheif via heic-to', url: 'https://github.com/strukturag/libheif', license: 'LGPL-3.0' },
+  ],
+  letters: [
+    { name: 'pdf-lib', url: 'https://github.com/cantoo-scribe/pdf-lib', license: 'MIT' },
+    { name: 'IBM Plex Sans', url: 'https://github.com/IBM/plex', license: 'OFL-1.1' },
+    { name: 'fflate', url: 'https://github.com/101arrowz/fflate', license: 'MIT' },
+  ],
+  anonymizer: [
+    { name: 'BERT multilingual NER (Davlan)', url: 'https://huggingface.co/Davlan/bert-base-multilingual-cased-ner-hrl', license: 'AFL-3.0' },
+    { name: 'Transformers.js', url: 'https://github.com/huggingface/transformers.js', license: 'Apache-2.0' },
+    { name: 'PDF.js', url: 'https://github.com/mozilla/pdf.js', license: 'Apache-2.0' },
+    { name: 'pdf-lib', url: 'https://github.com/cantoo-scribe/pdf-lib', license: 'MIT' },
+    { name: 'Tesseract.js', url: 'https://github.com/naptha/tesseract.js', license: 'Apache-2.0' },
+    { name: 'fflate', url: 'https://github.com/101arrowz/fflate', license: 'MIT' },
+  ],
   inpaint: [
     { name: 'MI-GAN', url: 'https://github.com/Picsart-AI-Research/MI-GAN', license: 'MIT' },
     { name: 'ONNX Runtime Web', url: 'https://github.com/microsoft/onnxruntime', license: 'MIT' },
@@ -105,6 +152,14 @@ const CREDITS = {
   whisper: [
     { name: 'Whisper', url: 'https://github.com/openai/whisper', license: 'MIT' },
     { name: 'Transformers.js', url: 'https://github.com/huggingface/transformers.js', license: 'Apache-2.0' },
+    { name: 'OPUS-MT (Helsinki-NLP)', url: 'https://github.com/Helsinki-NLP/Opus-MT', license: 'CC-BY-4.0' },
+    { name: 'M2M100', url: 'https://huggingface.co/facebook/m2m100_418M', license: 'MIT' },
+    { name: 'RNNoise', url: 'https://github.com/xiph/rnnoise', license: 'BSD-3-Clause' },
+    { name: 'rnnoise-wasm', url: 'https://github.com/shiguredo/rnnoise-wasm', license: 'Apache-2.0' },
+  ],
+  rnnoise: [
+    { name: 'RNNoise', url: 'https://github.com/xiph/rnnoise', license: 'BSD-3-Clause' },
+    { name: 'rnnoise-wasm', url: 'https://github.com/shiguredo/rnnoise-wasm', license: 'Apache-2.0' },
   ],
   tesseract: [
     { name: 'Tesseract.js', url: 'https://github.com/naptha/tesseract.js', license: 'Apache-2.0' },

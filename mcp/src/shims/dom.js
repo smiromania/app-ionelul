@@ -1,5 +1,5 @@
 /** Browser globals the tool modules expect, in Node. Imported first. */
-import { DOMParser as XmlDOMParser } from '@xmldom/xmldom';
+import { DOMParser as XmlDOMParser, XMLSerializer } from '@xmldom/xmldom';
 
 class DOMParser {
   parseFromString(text, type) {
@@ -17,3 +17,4 @@ class DOMParser {
 }
 
 globalThis.DOMParser ??= DOMParser;
+globalThis.XMLSerializer ??= XMLSerializer;

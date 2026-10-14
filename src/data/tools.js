@@ -15,7 +15,7 @@
  * `wide` gives the tool the whole row on desktop: its related tools go below
  * it instead of in a column beside it.
  */
-export const CATEGORIES = ['image', 'document', 'text', 'audio', 'utility'];
+export const CATEGORIES = ['image', 'document', 'legal', 'text', 'audio', 'utility'];
 
 /** Shown first on the home page, in this order; they stay in their own category too. */
 export const FEATURED = ['background-remover', 'document-scanner', 'ocr', 'pdf-tools', 'text-to-speech', 'behaviour-analysis'];
@@ -27,17 +27,23 @@ export const tools = [
   { id: 'image-converter', category: 'image', path: '/image-converter', version: '1.0.0', copy: 'imageConverter' },
   { id: 'passport-photo', category: 'image', path: '/passport-photo', version: '1.0.0', copy: 'passport' },
   { id: 'watermark-remover', category: 'image', path: '/watermark-remover', version: '1.0.0', copy: 'watermarkRemover', wide: true },
+  { id: 'object-eraser', category: 'image', path: '/object-eraser', version: '1.0.0', copy: 'objectEraser', wide: true },
   { id: 'blur-faces', category: 'image', path: '/blur-faces', version: '1.1.2', copy: 'blurFaces', wide: true },
   { id: 'image-metadata', category: 'image', path: '/image-metadata', version: '1.0.0', copy: 'metadata' },
+  { id: 'alt-text-generator', category: 'image', path: '/alt-text-generator', version: '1.0.0', copy: 'altText', wide: true },
   { id: 'image-watermark', category: 'image', path: '/image-watermark', version: '1.0.0', copy: 'watermark' },
   { id: 'photo-editor', category: 'image', path: '/photo-editor', version: '1.1.0', copy: 'photoEditor', wide: true },
   { id: 'text-on-image', category: 'image', path: '/text-on-image', version: '1.0.1', copy: 'textOnImage', wide: true },
   { id: 'logo-maker', category: 'image', path: '/logo-maker', version: '1.0.0', copy: 'logoMaker' },
   { id: 'collage-maker', category: 'image', path: '/collage-maker', version: '1.0.1', copy: 'collage', wide: true },
   { id: 'gif-maker', category: 'image', path: '/gif-maker', version: '1.0.0', copy: 'gifMaker' },
-  { id: 'image-upscaler', category: 'image', path: '/image-upscaler', version: '1.1.0', copy: 'upscaler', wide: true },
+  { id: 'image-upscaler', category: 'image', path: '/image-upscaler', version: '1.2.0', copy: 'upscaler', wide: true },
+  { id: 'photo-restorer', category: 'image', path: '/photo-restorer', version: '1.0.0', copy: 'photoRestorer', wide: true },
   { id: 'ocr', category: 'document', path: '/ocr', version: '1.1.2', copy: 'ocrTool', wide: true },
   { id: 'e-factura', category: 'document', path: '/e-factura', version: '1.0.1', copy: 'efactura', wide: true },
+  { id: 'document-anonymizer', category: 'legal', path: '/document-anonymizer', version: '1.0.0', copy: 'anonymizer', wide: true },
+  { id: 'deadline-calculator', category: 'legal', path: '/deadline-calculator', version: '1.0.0', copy: 'deadlines', wide: true },
+  { id: 'letter-generator', category: 'legal', path: '/letter-generator', version: '1.0.0', copy: 'letters', wide: true },
   { id: 'invoice-maker', category: 'document', path: '/invoice-maker', version: '1.0.1', copy: 'invoiceMaker', wide: true },
   { id: 'cv-maker', category: 'document', path: '/cv-maker', version: '1.1.1', copy: 'cvMaker', wide: true },
   { id: 'document-scanner', category: 'document', path: '/document-scanner', version: '1.3.1', copy: 'scanner', wide: true },
@@ -45,7 +51,8 @@ export const tools = [
   { id: 'images-to-pdf', category: 'document', path: '/images-to-pdf', version: '1.0.1', copy: 'img2pdf', wide: true },
   { id: 'pptx-to-pdf', category: 'document', path: '/pptx-to-pdf', version: '1.0.0', copy: 'pptxToPdf' },
   { id: 'base64-encoder', category: 'text', path: '/base64-encoder', version: '1.0.0', copy: 'base64' },
-  { id: 'regex-tester', category: 'text', path: '/regex-tester', version: '1.0.0', copy: 'regex' },
+  { id: 'regex-tester', category: 'text', path: '/regex-tester', version: '1.1.0', copy: 'regex' },
+  { id: 'regex-generator', category: 'text', path: '/regex-generator', version: '1.0.0', copy: 'regexGen', wide: true },
   { id: 'online-ide', category: 'text', path: '/online-ide', version: '1.0.1', copy: 'ide', wide: true },
   { id: 'uuid-generator', category: 'text', path: '/uuid-generator', version: '1.0.0', copy: 'uuid' },
   { id: 'lorem-ipsum', category: 'text', path: '/lorem-ipsum', version: '1.0.0', copy: 'lorem' },
@@ -63,9 +70,10 @@ export const tools = [
   { id: 'word-counter', category: 'text', path: '/word-counter', version: '1.0.0', copy: 'wordCounter' },
   { id: 'case-converter', category: 'text', path: '/case-converter', version: '1.0.0', copy: 'caseConverter' },
   { id: 'text-diff', category: 'text', path: '/text-diff', version: '1.0.1', copy: 'textDiff', wide: true },
+  { id: 'translator', category: 'text', path: '/translator', version: '1.0.0', copy: 'translator', wide: true },
   { id: 'romanian-diacritics', category: 'text', path: '/romanian-diacritics', version: '1.0.0', copy: 'diacritics' },
-  { id: 'speech-to-text', category: 'audio', path: '/speech-to-text', version: '1.0.0', copy: 'speech' },
-  { id: 'voice-recorder', category: 'audio', path: '/voice-recorder', version: '1.0.0', copy: 'voiceRecorder' },
+  { id: 'speech-to-text', category: 'audio', path: '/speech-to-text', version: '1.2.0', copy: 'speech' },
+  { id: 'voice-recorder', category: 'audio', path: '/voice-recorder', version: '1.1.0', copy: 'voiceRecorder' },
   { id: 'text-to-speech', category: 'audio', path: '/text-to-speech', version: '1.0.0', copy: 'textToSpeech' },
   { id: 'qr-generator', category: 'utility', path: '/qr-generator', version: '1.0.0', copy: 'qr' },
   { id: 'qr-scanner', category: 'utility', path: '/qr-scanner', version: '1.0.0', copy: 'codeScanner' },
@@ -77,5 +85,7 @@ export const tools = [
   { id: 'color-palette', category: 'utility', path: '/color-palette', version: '1.1.0', copy: 'colorPalette' },
   { id: 'screen-recorder', category: 'utility', path: '/screen-recorder', version: '1.0.0', copy: 'screenRecorder' },
   { id: 'video-to-gif', category: 'utility', path: '/video-to-gif', version: '1.0.0', copy: 'videoToGif' },
+  { id: 'video-frame-extractor', category: 'utility', path: '/video-frame-extractor', version: '1.0.0', copy: 'videoFrames', wide: true },
+  { id: 'video-background-remover', category: 'utility', path: '/video-background-remover', version: '1.0.0', copy: 'videoBgRemover', wide: true },
   { id: 'behaviour-analysis', category: 'utility', path: '/behaviour-analysis', version: '1.0.0', copy: 'behaviourAnalysis', wide: true },
 ];

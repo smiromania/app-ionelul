@@ -82,6 +82,7 @@ export const OG_IMAGE = 'https://ionelul.com/og-image.png';
 const APP_CATEGORY = {
   image: 'MultimediaApplication',
   document: 'BusinessApplication',
+  legal: 'BusinessApplication',
   text: 'UtilitiesApplication',
   audio: 'MultimediaApplication',
   utility: 'UtilitiesApplication',

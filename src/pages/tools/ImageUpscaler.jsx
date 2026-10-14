@@ -12,6 +12,7 @@ import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
 import { saveBlob } from '../../tools/files';
 import { MODELS } from '../../tools/upscale/models';
+import { megabytes } from '../../tools/restore/models';
 import { canvasToBlob } from '../../tools/image/codecs';
 import { sharpenCanvas } from '../../tools/image/sharpen';
 
@@ -55,10 +56,18 @@ export default function ImageUpscaler() {
   const [sharpen, setSharpen] = useState(0);
   const [sharpenedUrl, setSharpenedUrl] = useState(null);
   const [loadError, setLoadError] = useState(null);
+  const [faces, setFaces] = useState(false);
   const upscalerRef = useRef(null);
+  const restorerRef = useRef(null);
   const startRef = useRef(0);
 
-  useEffect(() => () => upscalerRef.current?.terminate(), []);
+  useEffect(
+    () => () => {
+      upscalerRef.current?.terminate();
+      restorerRef.current?.terminate();
+    },
+    [],
+  );
 
   useEffect(() => {
     let alive = true;
@@ -156,10 +165,22 @@ export default function ImageUpscaler() {
         for (let i = 3; i < a.length; i += 4) image.data[i] = a[i];
       }
       ctx.putImageData(image, 0, 0);
+      let faceCount = null;
+      if (faces) {
+        // GFPGAN redraws each face at 512 px, so it runs on the enlarged picture.
+        const { createRestorer, restoreFaces } = await import('../../tools/restore/restore');
+        restorerRef.current ??= createRestorer({
+          onDownload: ({ loaded, total }) => setStatus({ stage: 'faceModel', pct: Math.round((loaded / total) * 100) }),
+        });
+        setStatus({ stage: 'faces', done: 0, total: 0 });
+        faceCount = await restoreFaces(canvas, restorerRef.current, {
+          onFace: (done, total) => setStatus((st) => (st.stage === 'faceModel' ? st : { stage: 'faces', done, total })),
+        });
+      }
       const blob = await canvasToBlob(canvas, 'image/png');
       setResult((current) => {
         if (current) URL.revokeObjectURL(current.url);
-        return { canvas, url: URL.createObjectURL(blob), width: out.width, height: out.height, model };
+        return { canvas, url: URL.createObjectURL(blob), width: out.width, height: out.height, model, faces: faceCount };
       });
       setStatus({ stage: 'done', seconds: (performance.now() - startRef.current) / 1000 });
     } catch (error) {
@@ -172,6 +193,8 @@ export default function ImageUpscaler() {
   function cancel() {
     upscalerRef.current?.terminate();
     upscalerRef.current = null;
+    restorerRef.current?.terminate();
+    restorerRef.current = null;
     setStatus({ stage: 'idle' });
   }
 
@@ -194,7 +217,7 @@ export default function ImageUpscaler() {
   }
 
   const size = source && inputSize(source, model);
-  const busy = status.stage === 'download' || status.stage === 'running';
+  const busy = ['download', 'running', 'faceModel', 'faces'].includes(status.stage);
   const tiles = size ? Math.ceil(size.width / TILE) * Math.ceil(size.height / TILE) : 0;
 
   return (
@@ -249,20 +272,41 @@ export default function ImageUpscaler() {
               </p>
               {size.reduced && <p className="field-hint up-warn">{s.reduced.replace('{max}', MODELS[model].maxInput)}</p>}
               {tiles > 40 && !busy && <p className="field-hint">{s.slow.replace('{n}', tiles)}</p>}
+              <label className="check-field">
+                <input type="checkbox" checked={faces} disabled={busy} onChange={(e) => setFaces(e.target.checked)} />
+                {s.faces}
+              </label>
+              <small className="field-hint">{s.facesHint.replace('{mb}', megabytes('face'))}</small>
 
               {busy ? (
                 <div className="up-progress" role="status">
                   <div className="wc-bar">
                     <span
                       style={{
-                        width: `${status.stage === 'download' ? (status.total ? (status.loaded / status.total) * 100 : 2) : (status.done / status.total) * 100}%`,
+                        width: `${
+                          status.stage === 'download'
+                            ? status.total
+                              ? (status.loaded / status.total) * 100
+                              : 2
+                            : status.stage === 'faceModel'
+                              ? status.pct
+                              : status.total
+                                ? (status.done / status.total) * 100
+                                : 2
+                        }%`,
                       }}
                     />
                   </div>
                   <p className="field-hint">
                     {status.stage === 'download'
                       ? s.downloading.replace('{mb}', Math.round(status.total / 1e6) || 20)
-                      : s.running
+                      : status.stage === 'faceModel'
+                        ? s.facesDownloading.replace('{pct}', status.pct)
+                        : status.stage === 'faces'
+                          ? status.total
+                            ? s.facesRunning.replace('{done}', Math.min(status.done + 1, status.total)).replace('{total}', status.total)
+                            : s.facesFinding
+                          : s.running
                           .replace('{done}', status.done)
                           .replace('{total}', status.total)
                           .replace('{eta}', formatTime(status.eta, s.time))}
@@ -278,6 +322,7 @@ export default function ImageUpscaler() {
               )}
               {status.stage === 'error' && <p className="form-status form-status--error">{s.failed}</p>}
               {status.stage === 'done' && <p className="field-hint">{s.doneIn.replace('{t}', formatTime(status.seconds, s.time))}</p>}
+              {status.stage === 'done' && result?.faces === 0 && <p className="field-hint">{s.facesNone}</p>}
             </fieldset>
 
             {result && (

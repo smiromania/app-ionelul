@@ -100,6 +100,42 @@ function spanFraction(text, start, end, fontFamily) {
 }
 
 /**
+ * The box around characters `start`-`end` of a PDF.js text item, in
+ * fractions of the page as displayed.
+ *
+ * @param {object} item        PDF.js text item (str, transform, width, height).
+ * @param {string} fontFamily  From the text content's styles, for measuring.
+ * @param {object} viewport    PDF.js viewport at scale 1 (rotation included).
+ */
+export function itemBox(item, fontFamily, viewport, start, end) {
+  const [a, b, , d, e, f] = item.transform;
+  const height = Math.hypot(item.transform[2], d) || item.height || 10;
+  const [from, to] = spanFraction(item.str, start, end, fontFamily);
+  const x0 = from * item.width;
+  const x1 = to * item.width;
+  // Along the text direction (handles rotated text as well).
+  const ux = Math.hypot(a, b) ? a / Math.hypot(a, b) : 1;
+  const uy = Math.hypot(a, b) ? b / Math.hypot(a, b) : 0;
+  const pad = height * 0.15;
+  // The match's four corners in PDF space: along the baseline from
+  // start to end, from just below it (descenders) to the ascender line.
+  const along = (t, up) => [e + ux * t - uy * up, f + uy * t + ux * up];
+  const corners = [along(x0 - pad, -height * 0.3), along(x1 + pad, -height * 0.3), along(x1 + pad, height), along(x0 - pad, height)].map(([x, y]) =>
+    viewport.convertToViewportPoint(x, y),
+  );
+  const xs = corners.map(([x]) => x);
+  const ys = corners.map(([, y]) => y);
+  const left = Math.min(...xs);
+  const top = Math.min(...ys);
+  return {
+    x: left / viewport.width,
+    y: top / viewport.height,
+    w: (Math.max(...xs) - left) / viewport.width,
+    h: (Math.max(...ys) - top) / viewport.height,
+  };
+}
+
+/**
  * @param {object} page       PDF.js page
  * @param {number} rotation   Extra clockwise rotation applied in the workspace.
  * @param {RegExp} matcher    Global regex.
@@ -114,35 +150,8 @@ export async function findOnPage(page, rotation, matcher) {
     matcher.lastIndex = 0;
     for (const match of item.str.matchAll(matcher)) {
       if (matcher.validate && !matcher.validate(match[0])) continue;
-      const [a, b, , d, e, f] = item.transform;
-      const height = Math.hypot(item.transform[2], d) || item.height || 10;
-      const [from, to] = spanFraction(item.str, match.index, match.index + match[0].length, content.styles[item.fontName]?.fontFamily);
-      const start = from * item.width;
-      const end = to * item.width;
-      // Along the text direction (handles rotated text as well).
-      const ux = Math.hypot(a, b) ? a / Math.hypot(a, b) : 1;
-      const uy = Math.hypot(a, b) ? b / Math.hypot(a, b) : 0;
-      const pad = height * 0.15;
-      // The match's four corners in PDF space: along the baseline from
-      // start to end, from just below it (descenders) to the ascender line.
-      const along = (t, up) => [e + ux * t - uy * up, f + uy * t + ux * up];
-      const corners = [
-        along(start - pad, -height * 0.3),
-        along(end + pad, -height * 0.3),
-        along(end + pad, height),
-        along(start - pad, height),
-      ].map(([x, y]) => viewport.convertToViewportPoint(x, y));
-      const xs = corners.map(([x]) => x);
-      const ys = corners.map(([, y]) => y);
-      const left = Math.min(...xs);
-      const top = Math.min(...ys);
-      boxes.push({
-        x: left / viewport.width,
-        y: top / viewport.height,
-        w: (Math.max(...xs) - left) / viewport.width,
-        h: (Math.max(...ys) - top) / viewport.height,
-        text: match[0],
-      });
+      const fontFamily = content.styles[item.fontName]?.fontFamily;
+      boxes.push({ ...itemBox(item, fontFamily, viewport, match.index, match.index + match[0].length), text: match[0] });
     }
   }
   return boxes;

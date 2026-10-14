@@ -157,10 +157,11 @@ function drawTextBox(page, font, { text, x, y, size, color }) {
  * (text, vectors, hidden layers) survives; other pages stay untouched.
  *
  * @param {Uint8Array} bytes  Unencrypted PDF.
- * @param {Map<number, Array<{x,y,w,h}>>} boxes  Page index -> boxes in visual fractions.
- * @param {{ dpi: number, color: string }} options
+ * @param {Map<number, Array<{x,y,w,h,label?}>>} boxes  Page index -> boxes in visual fractions;
+ *   a box with a `label` gets it written inside ("[Person 1]").
+ * @param {{ dpi: number, color: string, textColor?: string }} options
  */
-export async function redactPdf(bytes, boxes, { dpi = 200, color = '#000000' } = {}) {
+export async function redactPdf(bytes, boxes, { dpi = 200, color = '#000000', textColor = '#ffffff' } = {}) {
   const view = await openPdf(bytes);
   const doc = await PDFDocument.load(bytes, { updateMetadata: false });
   try {
@@ -172,6 +173,7 @@ export async function redactPdf(bytes, boxes, { dpi = 200, color = '#000000' } =
       for (const box of list) {
         ctx.fillRect(box.x * canvas.width, box.y * canvas.height, box.w * canvas.width, box.h * canvas.height);
       }
+      for (const box of list) if (box.label) drawLabel(ctx, box, canvas, textColor);
       const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
       const image = await doc.embedPng(new Uint8Array(await blob.arrayBuffer()));
       const frame = visualFrame(doc.getPage(index));
@@ -183,6 +185,25 @@ export async function redactPdf(bytes, boxes, { dpi = 200, color = '#000000' } =
     await closePdf(view);
   }
   return doc.save({ useObjectStreams: true });
+}
+
+/** Writes a box's label centred inside it, shrunk to fit its width. */
+function drawLabel(ctx, box, canvas, color) {
+  const x = box.x * canvas.width;
+  const y = box.y * canvas.height;
+  const w = box.w * canvas.width;
+  const h = box.h * canvas.height;
+  let size = h * 0.6;
+  ctx.font = `600 ${size}px sans-serif`;
+  const width = ctx.measureText(box.label).width;
+  if (width > w * 0.94) size *= (w * 0.94) / width;
+  ctx.save();
+  ctx.fillStyle = color;
+  ctx.font = `600 ${Math.max(4, size)}px sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(box.label, x + w / 2, y + h / 2);
+  ctx.restore();
 }
 
 /** Draws an image given in visual page fractions (top-left origin), upright as displayed. */

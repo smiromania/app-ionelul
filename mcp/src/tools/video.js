@@ -1,9 +1,11 @@
 import { spawn } from 'node:child_process';
-import { mkdir, rename, rm, stat } from 'node:fs/promises';
+import { mkdir, readdir, rename, rm, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { z } from 'zod';
 import { besides, exists, resolve } from '../io.js';
 import { SCALE, upscaler } from '../upscale.js';
+import { stamp } from '../../../src/tools/media/frames.js';
+import { detectKeyColor } from '../../../src/tools/video-background/key.js';
 
 const reply = (text) => ({ content: [{ type: 'text', text }] });
 
@@ -109,6 +111,8 @@ const list = (items) => items.join(', ');
 
 const time = z.number().min(0);
 const GIF_SECONDS = 60;
+/** Frames written by one video_frames call. */
+const MAX_FRAMES = 500;
 const UPSCALE_SECONDS = 60;
 /** H.264 encoders and players top out around 4K. */
 const MAX_UPSCALED = [3840, 2160];
@@ -317,6 +321,132 @@ export function register(server) {
       const out = await probe(target);
       const trimmed = cut.length > UPSCALE_SECONDS ? ` (the first ${UPSCALE_SECONDS} s of the clip)` : '';
       return reply(`Wrote ${target}: ${out.width}x${out.height}, ${done} frames, ${seconds(out.duration)}${trimmed}, ${out.audioCodec ?? 'no sound'}, ${kb((await stat(target)).size)}`);
+    },
+  );
+  server.registerTool(
+    'video_frames',
+    {
+      title: 'Frames from a video',
+      description:
+        `Saves still images from a video with ffmpeg on this machine: one every N seconds, a set number spread over the clip, one at each scene change, or every frame (at most ${MAX_FRAMES}). ` +
+        'Files are PNG, JPG or WebP named by their time (name-00m02s000.png), in a folder next to the video. Needs ffmpeg installed.',
+      inputSchema: {
+        file: z.string(),
+        mode: z.enum(['interval', 'count', 'scenes', 'all']).describe('interval: every `every` seconds; count: `count` frames spread evenly; scenes: the first frame of each shot; all: every frame'),
+        every: z.number().min(0.04).max(3600).optional().describe('Seconds between frames for interval (default 1)'),
+        count: z.number().int().min(1).max(MAX_FRAMES).optional().describe('Frames for count (default 12)'),
+        sensitivity: z.number().min(1).max(100).optional().describe('Scene detection, higher finds smaller changes (default 50)'),
+        format: z.enum(['png', 'jpg', 'webp']).optional().describe('Default png'),
+        width: z.number().int().min(16).max(7680).optional().describe('Shrink to this width (never enlarged)'),
+        start: time.optional().describe('Seconds'),
+        end: time.optional().describe('Seconds'),
+        folder: z.string().optional().describe('Default: <name>-frames next to the video'),
+        overwrite: z.boolean().optional().describe('Replace frames with the same names'),
+      },
+    },
+    async ({ file, mode, every = 1, count = 12, sensitivity = 50, format = 'png', width, start, end, folder, overwrite = false }) => {
+      const input = resolve(file);
+      const info = await probe(input);
+      if (!info.hasVideo) throw new Error(`${file} has no video track`);
+      const cut = clip(start, end, info.duration);
+      const length = cut.length || info.duration || 0;
+      const offset = start ?? 0;
+      let select = null;
+      if (mode === 'interval') select = `isnan(prev_selected_t)+gte(t-prev_selected_t\\,${every})`;
+      else if (mode === 'count') {
+        // The middle of `count` equal parts, so the first and last frames are not the black ones at the edges.
+        const step = length / count;
+        select = `gte(t\\,${(step / 2).toFixed(3)})*(isnan(prev_selected_t)+gte(t-prev_selected_t\\,${(step * 0.999).toFixed(3)}))`;
+      } else if (mode === 'scenes') select = `eq(n\\,0)+gt(scene\\,${(0.6 - sensitivity * 0.0055).toFixed(3)})`;
+      const filters = [select && `select='${select}'`, width && `scale='min(${width},iw)':-2:flags=lanczos`, 'showinfo'].filter(Boolean);
+      const target = folder ? resolve(folder) : besides(input, '-frames', '');
+      await mkdir(target, { recursive: true });
+      const temp = path.join(target, `.part-${process.pid}-${Date.now()}`);
+      await mkdir(temp);
+      const codec = { png: [], jpg: ['-q:v', '3'], webp: ['-quality', '90'] }[format];
+      try {
+        const { code, log } = await ffmpeg([...cut.before, '-i', input, ...cut.after, '-vf', filters.join(','), '-fps_mode', 'vfr', '-frames:v', String(MAX_FRAMES), '-an', ...codec, path.join(temp, `%06d.${format}`)]);
+        if (code !== 0) throw new Error(`ffmpeg could not read ${file}:\n${log.trim().split('\n').slice(-3).join('\n')}`);
+        // showinfo prints each written frame's time, in order.
+        const times = [...log.matchAll(/pts_time:([\d.]+)/g)].map((m) => offset + Number(m[1]));
+        const written = (await readdir(temp)).sort();
+        const base = path.parse(input).name;
+        const names = [];
+        for (let i = 0; i < written.length; i++) {
+          const name = `${base}-${stamp(times[i] ?? offset + i)}.${format}`;
+          const to = path.join(target, name);
+          if (!overwrite && (await exists(to))) throw new Error(`${to} already exists (pass overwrite: true to replace it)`);
+          await rename(path.join(temp, written[i]), to);
+          names.push(name);
+        }
+        return reply(`Wrote ${names.length} frame(s) to ${target}:\n${names.slice(0, 50).join('\n')}${names.length > 50 ? `\n... ${names.length - 50} more` : ''}`);
+      } finally {
+        await rm(temp, { recursive: true, force: true });
+      }
+    },
+  );
+
+  server.registerTool(
+    'video_remove_background',
+    {
+      title: 'Remove a video background by its colour',
+      description:
+        'Keys out a plain background (green screen, blue screen, a plain wall) with ffmpeg on this machine. The colour is found from the edges of the first frame, or given as hex. ' +
+        'Writes a transparent WebM (VP9 with alpha, for video editors and the web) or an MP4 on a new background colour; the sound is kept. ' +
+        'For people or objects in front of an ordinary background, use the AI version on app.ionelul.com/video-background-remover. Needs ffmpeg installed.',
+      inputSchema: {
+        file: z.string(),
+        color: z.string().regex(/^#?[0-9a-fA-F]{6}$/).optional().describe('Background colour to remove, e.g. "#00b140" (default: detected from the frame edges)'),
+        tolerance: z.number().min(1).max(100).optional().describe('How far from the colour still counts as background (default 30)'),
+        softness: z.number().min(0).max(100).optional().describe('Edge softness (default 10)'),
+        background: z.string().regex(/^#?[0-9a-fA-F]{6}$/).optional().describe('Put the subject on this colour and write MP4; omit for a transparent WebM'),
+        output: z.string().optional().describe('Default: <name>-transparent.webm or <name>-background.mp4 next to the video'),
+        start: time.optional().describe('Seconds'),
+        end: time.optional().describe('Seconds'),
+        overwrite: z.boolean().optional(),
+      },
+    },
+    async ({ file, color, tolerance = 30, softness = 10, background, output, start, end, overwrite }) => {
+      const input = resolve(file);
+      const info = await probe(input);
+      if (!info.hasVideo) throw new Error(`${file} has no video track`);
+      const cut = clip(start, end, info.duration);
+      let key = color?.replace('#', '').toLowerCase();
+      if (!key) {
+        // A small copy of the first frame, as raw RGBA, for the edge colour.
+        const w = 160;
+        const h = Math.max(2, Math.round((info.height / info.width) * w / 2) * 2);
+        const raw = await new Promise((done, fail) => {
+          const { child, closed } = pipeFfmpeg([...cut.before, '-i', input, '-frames:v', '1', '-vf', `scale=${w}:${h}`, '-f', 'rawvideo', '-pix_fmt', 'rgba', 'pipe:1'], 'ignore');
+          const chunks = [];
+          child.stdout.on('data', (chunk) => chunks.push(chunk));
+          closed.then(() => done(Buffer.concat(chunks)), fail);
+        });
+        const rgb = detectKeyColor({ data: raw, width: w, height: h });
+        key = rgb.map((v) => v.toString(16).padStart(2, '0')).join('');
+      }
+      const [r, g, b] = [0, 2, 4].map((i) => parseInt(key.slice(i, i + 2), 16));
+      // The background's tint on hair and edges is taken out for green and blue screens.
+      const despill = g > r && g > b ? ',despill=type=green' : b > r && b > g ? ',despill=type=blue' : '';
+      const keyer = `colorkey=0x${key}:${(tolerance / 200).toFixed(3)}:${(softness / 200).toFixed(3)}${despill}`;
+      const transparent = !background;
+      const target = output ? resolve(output) : besides(input, transparent ? '-transparent' : '-background', transparent ? '.webm' : '.mp4');
+      const sound = info.hasAudio ? ['-map', '0:a:0', ...(transparent ? AUDIO_CODEC.opus('medium') : AUDIO_CODEC.aac('medium'))] : [];
+      const args = transparent
+        ? [...cut.after, '-map', '0:v:0', '-vf', `format=rgba,${keyer},format=yuva420p`, '-c:v', 'libvpx-vp9', '-crf', '30', '-b:v', '0', '-auto-alt-ref', '0', '-row-mt', '1', '-deadline', 'good', '-cpu-used', '4', ...sound]
+        : [
+            ...cut.after,
+            '-filter_complex',
+            `[0:v]format=rgba,${keyer}[fg];color=c=0x${background.replace('#', '')}:s=${info.width}x${info.height}:r=${info.fps || 25}[bg];[bg][fg]overlay=shortest=1:format=auto,format=yuv420p[v]`,
+            '-map',
+            '[v]',
+            ...VIDEO_CODEC.h264('medium'),
+            ...sound,
+            '-movflags',
+            '+faststart',
+          ];
+      const size = await encode(input, target, { muxer: transparent ? 'webm' : 'mp4', before: cut.before, after: args, overwrite });
+      return reply(`Wrote ${target}: background #${key} removed${transparent ? ' (transparent VP9)' : ` and replaced with ${background}`}, ${seconds(cut.length || info.duration)}, ${kb(size)}`);
     },
   );
 }
