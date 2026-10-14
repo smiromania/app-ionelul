@@ -72,7 +72,7 @@ const { metafile } = await build({
   define: { __VERSION__: JSON.stringify(JSON.parse(await readFile(path.join(here, 'package.json'), 'utf8')).version) },
   loader: { '.txt': 'text' },
   plugins: [nodeVersions],
-  minify: true,
+  // Readable output: registries and scanners flag minified code.
   legalComments: 'none',
   metafile: true,
   logLevel: 'warning',
