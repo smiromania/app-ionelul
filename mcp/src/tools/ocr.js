@@ -32,7 +32,7 @@ export function register(server) {
     {
       title: 'OCR: text from images',
       description:
-        'Reads the text in JPEG, PNG, WebP or AVIF images (scans, screenshots, photos of documents) with Tesseract on this machine. ' +
+        'Reads the text in JPEG, PNG, WebP, AVIF or JPEG XL images (scans, screenshots, photos of documents) with Tesseract on this machine. ' +
         `Languages: ${LANGUAGES.join(', ')} (combine them, e.g. ["ron","eng"]). Low-confidence guesses are dropped; Romanian ş ţ become ș ț. ` +
         'The first use of a language downloads its model (2-15 MB) from app.ionelul.com and caches it; images never leave this machine.',
       inputSchema: {
