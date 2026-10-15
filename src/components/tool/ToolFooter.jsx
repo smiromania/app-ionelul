@@ -2,11 +2,12 @@ import { Link } from 'react-router-dom';
 import useI18n from '../../i18n/useI18n';
 import RelatedTools from '../RelatedTools';
 
-/** Open-source credits per tool; LGPL libheif is listed wherever HEIC input is accepted. */
+/** Open-source credits per tool; libheif and libjxl are listed wherever HEIC and JXL input is accepted. */
 const CREDITS = {
   jsquash: [
     { name: 'Squoosh codecs via jSquash', url: 'https://github.com/jamsinclair/jSquash', license: 'Apache-2.0' },
     { name: 'libheif via heic-to', url: 'https://github.com/strukturag/libheif', license: 'LGPL-3.0' },
+    { name: 'libjxl via jSquash', url: 'https://github.com/libjxl/libjxl', license: 'BSD-3-Clause' },
   ],
   efactura: [
     { name: 'pdf-lib', url: 'https://github.com/cantoo-scribe/pdf-lib', license: 'MIT' },
@@ -16,6 +17,7 @@ const CREDITS = {
     { name: 'MediaPipe', url: 'https://github.com/google-ai-edge/mediapipe', license: 'Apache-2.0' },
     { name: 'ormbg', url: 'https://huggingface.co/schirrmacher/ormbg', license: 'Apache-2.0' },
     { name: 'libheif via heic-to', url: 'https://github.com/strukturag/libheif', license: 'LGPL-3.0' },
+    { name: 'libjxl via jSquash', url: 'https://github.com/libjxl/libjxl', license: 'BSD-3-Clause' },
   ],
   blur: [
     { name: 'MediaPipe', url: 'https://github.com/google-ai-edge/mediapipe', license: 'Apache-2.0' },
@@ -39,6 +41,7 @@ const CREDITS = {
     { name: 'OPUS-MT (Helsinki-NLP)', url: 'https://github.com/Helsinki-NLP/Opus-MT', license: 'CC-BY-4.0' },
     { name: 'Transformers.js', url: 'https://github.com/huggingface/transformers.js', license: 'Apache-2.0' },
     { name: 'libheif via heic-to', url: 'https://github.com/strukturag/libheif', license: 'LGPL-3.0' },
+    { name: 'libjxl via jSquash', url: 'https://github.com/libjxl/libjxl', license: 'BSD-3-Clause' },
   ],
   translator: [
     { name: 'OPUS-MT (Helsinki-NLP)', url: 'https://github.com/Helsinki-NLP/Opus-MT', license: 'CC-BY-4.0' },
@@ -55,6 +58,7 @@ const CREDITS = {
     { name: 'MediaPipe', url: 'https://github.com/google-ai-edge/mediapipe', license: 'Apache-2.0' },
     { name: 'ONNX Runtime Web', url: 'https://github.com/microsoft/onnxruntime', license: 'MIT' },
     { name: 'libheif via heic-to', url: 'https://github.com/strukturag/libheif', license: 'LGPL-3.0' },
+    { name: 'libjxl via jSquash', url: 'https://github.com/libjxl/libjxl', license: 'BSD-3-Clause' },
   ],
   objectEraser: [
     { name: 'EdgeTAM', url: 'https://github.com/facebookresearch/EdgeTAM', license: 'Apache-2.0' },
@@ -63,6 +67,7 @@ const CREDITS = {
     { name: 'Transformers.js', url: 'https://github.com/huggingface/transformers.js', license: 'Apache-2.0' },
     { name: 'ONNX Runtime Web', url: 'https://github.com/microsoft/onnxruntime', license: 'MIT' },
     { name: 'libheif via heic-to', url: 'https://github.com/strukturag/libheif', license: 'LGPL-3.0' },
+    { name: 'libjxl via jSquash', url: 'https://github.com/libjxl/libjxl', license: 'BSD-3-Clause' },
   ],
   letters: [
     { name: 'pdf-lib', url: 'https://github.com/cantoo-scribe/pdf-lib', license: 'MIT' },
@@ -82,15 +87,18 @@ const CREDITS = {
     { name: 'LaMa', url: 'https://github.com/advimman/lama', license: 'Apache-2.0' },
     { name: 'ONNX Runtime Web', url: 'https://github.com/microsoft/onnxruntime', license: 'MIT' },
     { name: 'libheif via heic-to', url: 'https://github.com/strukturag/libheif', license: 'LGPL-3.0' },
+    { name: 'libjxl via jSquash', url: 'https://github.com/libjxl/libjxl', license: 'BSD-3-Clause' },
   ],
   exifr: [
     { name: 'exifr', url: 'https://github.com/MikeKovarik/exifr', license: 'MIT' },
     { name: 'libheif via heic-to', url: 'https://github.com/strukturag/libheif', license: 'LGPL-3.0' },
+    { name: 'libjxl via jSquash', url: 'https://github.com/libjxl/libjxl', license: 'BSD-3-Clause' },
   ],
   zxing: [
     { name: 'zxing-cpp', url: 'https://github.com/zxing-cpp/zxing-cpp', license: 'Apache-2.0' },
     { name: 'zxing-wasm', url: 'https://github.com/Sec-ant/zxing-wasm', license: 'MIT' },
     { name: 'libheif via heic-to', url: 'https://github.com/strukturag/libheif', license: 'LGPL-3.0' },
+    { name: 'libjxl via jSquash', url: 'https://github.com/libjxl/libjxl', license: 'BSD-3-Clause' },
   ],
   bwip: [
     { name: 'bwip-js', url: 'https://github.com/metafloor/bwip-js', license: 'MIT' },
@@ -107,6 +115,7 @@ const CREDITS = {
   gifencHeic: [
     { name: 'gifenc', url: 'https://github.com/mattdesl/gifenc', license: 'MIT' },
     { name: 'libheif via heic-to', url: 'https://github.com/strukturag/libheif', license: 'LGPL-3.0' },
+    { name: 'libjxl via jSquash', url: 'https://github.com/libjxl/libjxl', license: 'BSD-3-Clause' },
   ],
   pptx: [
     { name: 'fflate', url: 'https://github.com/101arrowz/fflate', license: 'MIT' },
@@ -141,7 +150,10 @@ const CREDITS = {
     { name: 'fflate', url: 'https://github.com/101arrowz/fflate', license: 'MIT' },
   ],
   hashwasm: [{ name: 'hash-wasm', url: 'https://github.com/Daninet/hash-wasm', license: 'MIT' }],
-  heic: [{ name: 'libheif via heic-to', url: 'https://github.com/strukturag/libheif', license: 'LGPL-3.0' }],
+  heic: [
+    { name: 'libheif via heic-to', url: 'https://github.com/strukturag/libheif', license: 'LGPL-3.0' },
+    { name: 'libjxl via jSquash', url: 'https://github.com/libjxl/libjxl', license: 'BSD-3-Clause' },
+  ],
   videoUpscaler: [
     { name: 'Real-ESRGAN', url: 'https://github.com/xinntao/Real-ESRGAN', license: 'BSD-3-Clause' },
     { name: 'ONNX Runtime Web', url: 'https://github.com/microsoft/onnxruntime', license: 'MIT' },
@@ -151,6 +163,7 @@ const CREDITS = {
     { name: 'Swin2SR', url: 'https://github.com/mv-lab/swin2sr', license: 'Apache-2.0' },
     { name: 'Transformers.js', url: 'https://github.com/huggingface/transformers.js', license: 'Apache-2.0' },
     { name: 'libheif via heic-to', url: 'https://github.com/strukturag/libheif', license: 'LGPL-3.0' },
+    { name: 'libjxl via jSquash', url: 'https://github.com/libjxl/libjxl', license: 'BSD-3-Clause' },
   ],
   whisper: [
     { name: 'Whisper', url: 'https://github.com/openai/whisper', license: 'MIT' },
@@ -167,6 +180,7 @@ const CREDITS = {
   tesseract: [
     { name: 'Tesseract.js', url: 'https://github.com/naptha/tesseract.js', license: 'Apache-2.0' },
     { name: 'libheif via heic-to', url: 'https://github.com/strukturag/libheif', license: 'LGPL-3.0' },
+    { name: 'libjxl via jSquash', url: 'https://github.com/libjxl/libjxl', license: 'BSD-3-Clause' },
   ],
 };
 

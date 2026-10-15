@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import SplitSlider from '../../components/tool/SplitSlider';
+import { needsConversion, toBrowserImage } from '../../components/tool/browserImage';
 
 /**
  * Before/after view: the result on the left, the original on the right,
@@ -13,12 +14,22 @@ import SplitSlider from '../../components/tool/SplitSlider';
  */
 export default function CompareView({ before, after, aspect, labels }) {
   const [split, setSplit] = useState(50);
+  // HEIC and JXL blobs are swapped for PNG copies where the browser can't show them.
+  const [shown, setShown] = useState({ before: null, after: null });
+  useEffect(() => {
+    let live = true;
+    const show = (blob) => (blob && needsConversion(blob) ? toBrowserImage(blob).catch(() => blob) : blob);
+    Promise.all([show(before), show(after)]).then(([b, a]) => live && setShown({ before: b, after: a }));
+    return () => {
+      live = false;
+    };
+  }, [before, after]);
   const urls = useMemo(
     () => ({
-      before: before ? URL.createObjectURL(before) : null,
-      after: after ? URL.createObjectURL(after) : null,
+      before: shown.before ? URL.createObjectURL(shown.before) : null,
+      after: shown.after ? URL.createObjectURL(shown.after) : null,
     }),
-    [before, after],
+    [shown],
   );
   // Free the previous pair once React has moved on to a new one.
   useEffect(

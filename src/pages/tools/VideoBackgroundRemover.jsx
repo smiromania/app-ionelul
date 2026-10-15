@@ -5,6 +5,7 @@ import HexColorField from '../../components/tool/HexColorField';
 import RangeField from '../../components/tool/RangeField';
 import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
+import { toBrowserImage } from '../../components/tool/browserImage';
 import { tools } from '../../data/tools';
 import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
@@ -162,7 +163,7 @@ export default function VideoBackgroundRemover() {
   async function chooseImage(file) {
     if (!file) return;
     try {
-      const bitmap = await createImageBitmap(file);
+      const bitmap = await createImageBitmap(await toBrowserImage(file));
       setBackground((current) => ({ ...current, kind: 'image', image: bitmap }));
     } catch {
       setError(t.imageTools.invalid.replace('{name}', file.name));
@@ -320,7 +321,7 @@ export default function VideoBackgroundRemover() {
                   <TbPhotoPlus aria-hidden="true" /> {background.image ? s.otherImage : s.chooseImage}
                   <input
                     type="file"
-                    accept="image/*"
+                    accept="image/*,.jxl"
                     className="visually-hidden"
                     onChange={(event) => {
                       chooseImage(event.target.files[0]);

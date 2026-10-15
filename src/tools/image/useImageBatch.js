@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { isHeicFile, toBrowserImage } from '../../components/tool/heic';
+import { isJxlFile, needsConversion, toBrowserImage } from '../../components/tool/browserImage';
 import { decodeFile, isSupportedInput, releaseCanvas, saveBlob } from './codecs';
 
 const THUMB_SIZE = 160;
@@ -40,7 +40,7 @@ export default function useImageBatch({ process, settingsKey, itemKey = () => ''
   const [selectedId, setSelectedId] = useState(null);
   const [errors, setErrors] = useState([]);
   const [loading, setLoading] = useState(false);
-  // Original files, and what the browser can decode (HEIC converted once).
+  // Original files, and what the browser can decode (HEIC and JXL converted once).
   const files = useRef(new Map());
   const sources = useRef(new Map());
   const processRef = useRef(process);
@@ -68,7 +68,7 @@ export default function useImageBatch({ process, settingsKey, itemKey = () => ''
           continue;
         }
         try {
-          const source = isHeicFile(file) ? await toBrowserImage(file) : file;
+          const source = needsConversion(file) ? await toBrowserImage(file) : file;
           const bitmap = await decodeFile(source);
           const id = nextId++;
           files.current.set(id, file);
@@ -76,7 +76,7 @@ export default function useImageBatch({ process, settingsKey, itemKey = () => ''
           added.push({
             id,
             name: file.name,
-            type: file.type,
+            type: isJxlFile(file) ? 'image/jxl' : file.type,
             size: file.size,
             width: bitmap.width,
             height: bitmap.height,

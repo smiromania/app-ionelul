@@ -4,7 +4,7 @@ import { TbArrowLeft, TbArrowRight, TbDownload, TbFilePlus, TbPhotoUp, TbRotate2
 import FileDrop from '../../components/tool/FileDrop';
 import ToolHeader from '../../components/tool/ToolHeader';
 import RelatedTools from '../../components/RelatedTools';
-import { isHeicFile, toBrowserImage } from '../../components/tool/heic';
+import { needsConversion, toBrowserImage } from '../../components/tool/browserImage';
 import { IMAGE_ACCEPT } from '../../components/tool/useImageFiles';
 import { tools } from '../../data/tools';
 import useSeo from '../../hooks/useSeo';
@@ -70,8 +70,8 @@ export default function ImagesToPdf() {
     const failed = [];
     const added = [];
     for (const file of files) {
-      const heic = isHeicFile(file);
-      if (!heic && !IMAGE_TYPES.includes(file.type)) {
+      const convert = needsConversion(file);
+      if (!convert && !IMAGE_TYPES.includes(file.type)) {
         failed.push(fill(p.drop.invalid, { name: file.name }));
         continue;
       }
@@ -86,7 +86,7 @@ export default function ImagesToPdf() {
             name: file.name,
             kind: 'image',
             mime: image.type,
-            photo: heic,
+            photo: convert,
             bytes: new Uint8Array(await image.arrayBuffer()),
             color: '#72c506',
           },

@@ -3,7 +3,7 @@ import HexColorField from '../../components/tool/HexColorField';
 import FileDrop from '../../components/tool/FileDrop';
 import PreviewDock from '../../components/tool/PreviewDock';
 import RangeField from '../../components/tool/RangeField';
-import { toBrowserImage } from '../../components/tool/heic';
+import { toBrowserImage } from '../../components/tool/browserImage';
 import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
 import { tools } from '../../data/tools';
@@ -155,7 +155,7 @@ export default function ImageWatermark() {
                   <input
                     id="wm-logo"
                     type="file"
-                    accept="image/*"
+                    accept="image/*,.jxl"
                     onChange={(event) => {
                       pickLogo(event.target.files?.[0]);
                       event.target.value = '';

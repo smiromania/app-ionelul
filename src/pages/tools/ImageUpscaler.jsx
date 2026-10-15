@@ -5,7 +5,7 @@ import FileDrop from '../../components/tool/FileDrop';
 import RangeField from '../../components/tool/RangeField';
 import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
-import { HEIC_ACCEPT, toBrowserImage } from '../../components/tool/heic';
+import { CONVERTED_ACCEPT, toBrowserImage } from '../../components/tool/browserImage';
 import { tools } from '../../data/tools';
 import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
@@ -17,7 +17,7 @@ import { canvasToBlob } from '../../tools/image/codecs';
 import { sharpenCanvas } from '../../tools/image/sharpen';
 
 const TOOL = tools.find((tool) => tool.id === 'image-upscaler');
-const ACCEPT = ['image/png', 'image/jpeg', 'image/webp', 'image/avif', 'image/gif', 'image/bmp', ...HEIC_ACCEPT].join(',');
+const ACCEPT = ['image/png', 'image/jpeg', 'image/webp', 'image/avif', 'image/gif', 'image/bmp', ...CONVERTED_ACCEPT].join(',');
 const FORMATS = { png: ['image/png', 'png'], jpeg: ['image/jpeg', 'jpg'], webp: ['image/webp', 'webp'] };
 const TILE = 112;
 

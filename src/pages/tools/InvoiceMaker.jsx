@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { TbDownload, TbEye, TbPlus, TbTrash, TbX } from 'react-icons/tb';
 import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
+import { toBrowserImage } from '../../components/tool/browserImage';
 import { tools } from '../../data/tools';
 import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
@@ -133,7 +134,7 @@ function InvoiceForm({ saved }) {
       let type = file.type;
       if (type !== 'image/png' && type !== 'image/jpeg') {
         // Anything else is re-drawn as PNG, which the PDF library can embed.
-        const bitmap = await createImageBitmap(file);
+        const bitmap = await createImageBitmap(await toBrowserImage(file));
         const canvas = document.createElement('canvas');
         canvas.width = bitmap.width;
         canvas.height = bitmap.height;
@@ -241,7 +242,7 @@ function InvoiceForm({ saved }) {
               <input
                 id="inv-logo"
                 type="file"
-                accept="image/*"
+                accept="image/*,.jxl"
                 onChange={(event) => {
                   pickLogo(event.target.files?.[0]);
                   event.target.value = '';

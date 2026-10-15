@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { TbArrowBackUp, TbDownload, TbPhotoPlus, TbRefresh } from 'react-icons/tb';
 import HexColorField from '../../components/tool/HexColorField';
 import Dropzone from '../../components/tool/Dropzone';
-import { toBrowserImage } from '../../components/tool/heic';
+import { toBrowserImage } from '../../components/tool/browserImage';
 import PreviewDock from '../../components/tool/PreviewDock';
 import RangeField from '../../components/tool/RangeField';
 import SplitSlider from '../../components/tool/SplitSlider';
@@ -510,7 +510,7 @@ export default function BackgroundRemover() {
                   <input
                     id="bgr-bg-image"
                     type="file"
-                    accept="image/*"
+                    accept="image/*,.jxl"
                     onChange={(event) => {
                       pickBackgroundImage(event.target.files?.[0]);
                       event.target.value = '';

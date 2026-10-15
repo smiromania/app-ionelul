@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import useI18n from '../../i18n/useI18n';
-import { HEIC_ACCEPT, isHeicFile, toBrowserImage } from './heic';
+import { CONVERTED_ACCEPT, isHeicFile, needsConversion, toBrowserImage } from './browserImage';
 
 const IMAGE_TYPES = ['image/png', 'image/jpeg', 'image/webp', 'image/avif', 'image/gif', 'image/bmp'];
 
 /** Value for an <input type="file" accept>. */
-export const IMAGE_ACCEPT = [...IMAGE_TYPES, ...HEIC_ACCEPT].join(',');
+export const IMAGE_ACCEPT = [...IMAGE_TYPES, ...CONVERTED_ACCEPT].join(',');
 
 /**
- * Validates picked/dropped/pasted files and converts HEIC ones, then hands
+ * Validates picked/dropped/pasted files and converts HEIC and JXL ones, then hands
  * each usable file to `onFile` in order. Shared by every image input so they
  * all accept the same formats and report the same errors.
  */
@@ -23,12 +23,12 @@ export default function useImageFiles(onFile) {
     setError(null);
 
     for (const file of files) {
-      const heic = isHeicFile(file);
-      if (!heic && !IMAGE_TYPES.includes(file.type)) {
+      const convert = needsConversion(file);
+      if (!convert && !IMAGE_TYPES.includes(file.type)) {
         setError(t.tool.drop.invalid);
         continue;
       }
-      if (!heic) {
+      if (!convert) {
         onFile(file);
         continue;
       }
@@ -37,7 +37,7 @@ export default function useImageFiles(onFile) {
         onFile(await toBrowserImage(file));
       } catch (conversionError) {
         console.error(conversionError);
-        setError(t.tool.drop.heicError);
+        setError(isHeicFile(file) ? t.tool.drop.heicError : t.tool.drop.jxlError);
       } finally {
         setConverting(false);
       }
