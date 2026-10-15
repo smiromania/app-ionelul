@@ -1,4 +1,4 @@
-import { pngFile } from './support/files.js';
+import { jxlFile, pngFile } from './support/files.js';
 import { expect, test } from './fixtures.js';
 
 test.describe('Colour palette', () => {
@@ -17,5 +17,17 @@ test.describe('Colour palette', () => {
     await expect(swatches.locator('span')).toHaveText(['50%', '50%']);
     const hexes = (await page.locator('.cp-code').first().innerText()).trim().split(/\s+/).sort();
     expect(hexes).toEqual(['#1e3cdc', '#dc1e1e']);
+  });
+
+  test('reads the colours of a JPEG XL image', async ({ page }) => {
+    // Given a solid blue JPEG XL image
+    await page.goto('/color-palette');
+    await page.locator('input[type="file"]').first().setInputFiles(jxlFile());
+
+    // When the palette is exported as a HEX list
+    await page.getByText('HEX list', { exact: true }).click();
+
+    // Then the image's blue is in it
+    await expect(page.locator('.cp-code').first()).toContainText('#2878c8');
   });
 });
