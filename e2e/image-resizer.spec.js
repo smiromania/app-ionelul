@@ -1,5 +1,5 @@
-import { pngFile } from './support/files.js';
-import { downloaded, imageInfo, near } from './support/images.js';
+import { jxlFile, pngFile } from './support/files.js';
+import { downloaded, imageInfo, jxlInfo, near } from './support/images.js';
 import { expect, test } from './fixtures.js';
 
 test.describe('Image resizer', () => {
@@ -47,5 +47,29 @@ test.describe('Image resizer', () => {
       expect(info.center[0]).toBeGreaterThan(200);
     }).toPass();
     expect(near(info.corner, [60, 60, 60, 255], 2)).toBe(true);
+  });
+
+  test('keeps a JPEG XL image in its own format', async ({ page }) => {
+    // Given a 300×200 JPEG XL image and the output left as the original format
+    await page.goto('/image-resizer');
+    await page.locator('input[type="file"]').first().setInputFiles(jxlFile('sky.jxl'));
+
+    // When only the width is set to 150 px
+    await page.getByLabel('Width (px)').fill('150');
+    await page.getByLabel('Height (px)').fill('');
+
+    // Then the result is a 150×100 JPEG XL of the same colour
+    const row = page.locator('.img-row');
+    await expect(row.locator('.img-row__meta')).toContainText('150×100');
+    let file;
+    await expect(async () => {
+      const download = page.waitForEvent('download');
+      await row.getByRole('button', { name: 'Download' }).click();
+      file = await download;
+      expect(file.suggestedFilename()).toBe('sky-150x100.jxl');
+    }).toPass();
+    const info = await jxlInfo(await downloaded(file));
+    expect(info).toMatchObject({ type: 'jxl', width: 150, height: 100 });
+    expect(near(info.center, [40, 120, 200])).toBe(true);
   });
 });

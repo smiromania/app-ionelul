@@ -15,7 +15,7 @@ import useImageBatch from '../../tools/image/useImageBatch';
 
 const TOOL = tools.find((tool) => tool.id === 'image-compressor');
 
-const OUTPUTS = ['same', 'jpeg', 'webp', 'avif', 'png'];
+const OUTPUTS = ['same', 'jpeg', 'webp', 'avif', 'jxl', 'png'];
 const MAX_SIZES = [0, 3840, 2560, 1920, 1280, 1024];
 /** Quality search for "under N kB": range and number of halvings. */
 const SEARCH = { min: 5, max: 95, steps: 7 };

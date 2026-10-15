@@ -24,7 +24,7 @@ import {
 import FileDrop from '../../components/tool/FileDrop';
 import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
-import { HEIC_ACCEPT, toBrowserImage } from '../../components/tool/heic';
+import { CONVERTED_ACCEPT, toBrowserImage } from '../../components/tool/browserImage';
 import { tools } from '../../data/tools';
 import useSeo from '../../hooks/useSeo';
 import { intlLocale } from '../../i18n/locales';
@@ -36,7 +36,7 @@ import { formatLabel, historyCsv, parseContent } from '../../tools/scan/parse';
 const reader = () => import('../../tools/scan/read');
 
 const TOOL = tools.find((tool) => tool.id === 'qr-scanner');
-const ACCEPT = ['image/png', 'image/jpeg', 'image/webp', 'image/avif', 'image/gif', 'image/bmp', ...HEIC_ACCEPT].join(',');
+const ACCEPT = ['image/png', 'image/jpeg', 'image/webp', 'image/avif', 'image/gif', 'image/bmp', ...CONVERTED_ACCEPT].join(',');
 
 /** Camera frames are decoded at most this wide; enough for codes, quick to scan. */
 const FRAME_MAX = 1280;

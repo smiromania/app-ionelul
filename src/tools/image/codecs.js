@@ -2,7 +2,7 @@
  * Main-thread side of the image tools: decoding any input, talking to the
  * codec worker, and the formats that need no codec (ICO, BMP).
  */
-import { isHeicFile, toBrowserImage } from '../../components/tool/heic';
+import { CONVERTED_ACCEPT, needsConversion, toBrowserImage } from '../../components/tool/browserImage';
 
 /** Output formats. `lossy`: has a quality setting; `alpha`: keeps transparency. */
 export const FORMATS = {
@@ -10,6 +10,7 @@ export const FORMATS = {
   png: { label: 'PNG', ext: 'png', mime: 'image/png', lossy: false, alpha: true },
   webp: { label: 'WebP', ext: 'webp', mime: 'image/webp', lossy: true, alpha: true },
   avif: { label: 'AVIF', ext: 'avif', mime: 'image/avif', lossy: true, alpha: true },
+  jxl: { label: 'JPEG XL', ext: 'jxl', mime: 'image/jxl', lossy: true, alpha: true },
   ico: { label: 'ICO', ext: 'ico', mime: 'image/x-icon', lossy: false, alpha: true },
   bmp: { label: 'BMP', ext: 'bmp', mime: 'image/bmp', lossy: false, alpha: false },
 };
@@ -19,6 +20,7 @@ export function sameFormat(mime) {
   if (mime === 'image/png' || mime === 'image/gif' || mime === 'image/svg+xml') return 'png';
   if (mime === 'image/webp') return 'webp';
   if (mime === 'image/avif') return 'avif';
+  if (mime === 'image/jxl') return 'jxl';
   if (mime === 'image/bmp') return 'bmp';
   if (mime === 'image/x-icon' || mime === 'image/vnd.microsoft.icon') return 'ico';
   return 'jpeg';
@@ -35,9 +37,9 @@ export const INPUT_TYPES = [
   'image/x-icon',
   'image/vnd.microsoft.icon',
 ];
-export const INPUT_ACCEPT = [...INPUT_TYPES, '.heic', '.heif', '.svg', '.ico', 'image/heic', 'image/heif'].join(',');
+export const INPUT_ACCEPT = [...INPUT_TYPES, ...CONVERTED_ACCEPT, '.svg', '.ico'].join(',');
 
-export const isSupportedInput = (file) => INPUT_TYPES.includes(file.type) || isHeicFile(file) || /\.(svg|ico)$/i.test(file.name);
+export const isSupportedInput = (file) => INPUT_TYPES.includes(file.type) || needsConversion(file) || /\.(svg|ico)$/i.test(file.name);
 
 /** SVG has no pixel size of its own when it lacks width/height; draw it at this. */
 const SVG_FALLBACK = 1024;
@@ -63,11 +65,11 @@ async function svgBitmap(file) {
 }
 
 /**
- * Any supported file -> ImageBitmap (EXIF orientation applied). HEIC goes
+ * Any supported file -> ImageBitmap (EXIF orientation applied). HEIC and JXL go
  * through the shared converter; SVG is rasterized at its own size.
  */
 export async function decodeFile(file) {
-  if (isHeicFile(file)) return createImageBitmap(await toBrowserImage(file));
+  if (needsConversion(file)) return createImageBitmap(await toBrowserImage(file));
   if (file.type === 'image/svg+xml' || /\.svg$/i.test(file.name)) return svgBitmap(file);
   return createImageBitmap(file);
 }
@@ -182,6 +184,12 @@ export async function resizeImageData(imageData, width, height, method = 'lanczo
   if (imageData.width === width && imageData.height === height) return imageData;
   const { message, transfer } = pack(imageData);
   const out = await call({ op: 'resize', image: message, width, height, method }, transfer);
+  return new ImageData(new Uint8ClampedArray(out.data.buffer ?? out.data), out.width, out.height);
+}
+
+/** JPEG XL file bytes -> ImageData, decoded in the worker. */
+export async function decodeJxl(buffer) {
+  const out = await call({ op: 'decode-jxl', buffer }, [buffer]);
   return new ImageData(new Uint8ClampedArray(out.data.buffer ?? out.data), out.width, out.height);
 }
 

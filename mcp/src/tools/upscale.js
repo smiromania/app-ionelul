@@ -5,7 +5,7 @@ import { besides, kb, read, resolve, write } from '../io.js';
 import { SCALE, upscaler } from '../upscale.js';
 
 const reply = (text) => ({ content: [{ type: 'text', text }] });
-const EXT = { jpeg: '.jpg', png: '.png', webp: '.webp', avif: '.avif' };
+const EXT = { jpeg: '.jpg', png: '.png', webp: '.webp', avif: '.avif', jxl: '.jxl' };
 /** Results above this many pixels would not fit comfortably in memory. */
 const MAX_OUTPUT_PIXELS = 64_000_000;
 
@@ -15,7 +15,7 @@ export function register(server) {
     {
       title: 'AI image upscaling',
       description:
-        'Enlarges JPEG, PNG, WebP or AVIF images 2x or 4x with Real-ESRGAN (AI that restores detail), on this machine. ' +
+        'Enlarges JPEG, PNG, WebP, AVIF or JPEG XL images 2x or 4x with Real-ESRGAN (AI that restores detail), on this machine. ' +
         'Transparency is kept. The first call installs ONNX Runtime (about 113 MB) and downloads the model (5 MB) into the cache.',
       inputSchema: {
         files: z.array(z.string()).min(1),

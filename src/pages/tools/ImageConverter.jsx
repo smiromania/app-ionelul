@@ -15,7 +15,7 @@ import useImageBatch from '../../tools/image/useImageBatch';
 
 const TOOL = tools.find((tool) => tool.id === 'image-converter');
 
-const TARGETS = ['png', 'jpeg', 'webp', 'avif', 'ico', 'bmp'];
+const TARGETS = ['png', 'jpeg', 'webp', 'avif', 'jxl', 'ico', 'bmp'];
 const ICO_SIZES = [16, 24, 32, 48, 64, 128, 256];
 /** AVIF encoder speed: lower is slower and smaller. */
 const EFFORT = { fast: 8, balanced: 6, small: 3 };
@@ -127,7 +127,7 @@ export default function ImageConverter() {
               {spec.lossy && (settings.format === 'jpeg' || !settings.lossless) && (
                 <RangeField label={common.quality} value={settings.quality} min={10} max={100} unit="%" onChange={set('quality')} />
               )}
-              {(settings.format === 'webp' || settings.format === 'avif') && (
+              {(settings.format === 'webp' || settings.format === 'avif' || settings.format === 'jxl') && (
                 <label className="check-field">
                   <input type="checkbox" checked={settings.lossless} onChange={(e) => set('lossless')(e.target.checked)} />
                   {s.lossless}

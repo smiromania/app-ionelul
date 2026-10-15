@@ -2,10 +2,12 @@
  * Image codecs in a Web Worker: Squoosh's encoders compiled to WebAssembly
  * (via jSquash, Apache-2.0), so encoding never blocks the page and gives
  * smaller files than the browser's own encoders (MozJPEG, libwebp, libavif,
- * OxiPNG). Each codec is imported only when first used.
+ * OxiPNG, libjxl). Each codec is imported only when first used. libjxl also
+ * decodes JPEG XL, which only Safari reads natively.
  *
  * In:  { id, op: 'encode', image: { data, width, height }, format, options }
  *      { id, op: 'resize', image, width, height, method }
+ *      { id, op: 'decode-jxl', buffer }
  * Out: { id, result } | { id, error }
  */
 
@@ -14,6 +16,8 @@ const loaders = {
   webp: () => import('@jsquash/webp/encode.js'),
   avif: () => import('@jsquash/avif/encode.js'),
   png: () => import('@jsquash/oxipng/optimise.js'),
+  jxl: () => import('@jsquash/jxl/encode.js'),
+  jxlDecode: () => import('@jsquash/jxl/decode.js'),
   resize: () => import('@jsquash/resize/index.js'),
 };
 const modules = {};
@@ -37,6 +41,8 @@ async function encode(image, format, options) {
         imageData,
         options.lossless ? { lossless: true } : { quality: Math.max(1, Math.round(options.quality * 0.68)), speed: options.speed ?? 6 },
       );
+    case 'jxl':
+      return run(imageData, options.lossless ? { lossless: true } : { quality: options.quality });
     case 'png':
       return run(imageData, { level: options.level ?? 2, interlace: false, optimiseAlpha: true });
     default:
@@ -50,6 +56,10 @@ self.addEventListener('message', async ({ data }) => {
     if (op === 'encode') {
       const buffer = await encode(data.image, data.format, data.options ?? {});
       self.postMessage({ id, result: buffer }, [buffer]);
+    } else if (op === 'decode-jxl') {
+      const decode = await load('jxlDecode');
+      const out = await decode(data.buffer);
+      self.postMessage({ id, result: { data: out.data, width: out.width, height: out.height } }, [out.data.buffer]);
     } else if (op === 'resize') {
       const resize = await load('resize');
       const out = await resize(toImageData(data.image), {

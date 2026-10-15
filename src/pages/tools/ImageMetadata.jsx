@@ -3,7 +3,7 @@ import { TbAlertTriangle, TbDownload, TbFileZip, TbMapPin, TbPhotoPlus, TbShield
 import FileDrop from '../../components/tool/FileDrop';
 import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
-import { HEIC_ACCEPT, isHeicFile, toBrowserImage } from '../../components/tool/heic';
+import { CONVERTED_ACCEPT, needsConversion, toBrowserImage } from '../../components/tool/browserImage';
 import { tools } from '../../data/tools';
 import useSeo from '../../hooks/useSeo';
 import { intlLocale } from '../../i18n/locales';
@@ -11,7 +11,7 @@ import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
 
 const TOOL = tools.find((tool) => tool.id === 'image-metadata');
-const ACCEPT = ['image/jpeg', 'image/png', 'image/webp', 'image/avif', 'image/tiff', 'image/gif', ...HEIC_ACCEPT].join(',');
+const ACCEPT = ['image/jpeg', 'image/png', 'image/webp', 'image/avif', 'image/tiff', 'image/gif', ...CONVERTED_ACCEPT].join(',');
 
 /** Tags shown in each section, in order. Everything else lands in "All tags". */
 const SECTIONS = {
@@ -84,7 +84,7 @@ export default function ImageMetadata() {
     for (const file of files) {
       try {
         const { tags, orientation } = await readMetadata(file);
-        const preview = isHeicFile(file) ? await toBrowserImage(file) : file;
+        const preview = needsConversion(file) ? await toBrowserImage(file) : file;
         added.push({ id: nextId++, file, name: file.name, tags, orientation, thumb: URL.createObjectURL(preview) });
       } catch (error) {
         console.error(error);
@@ -106,7 +106,7 @@ export default function ImageMetadata() {
       return { bytes: stripped, name: item.name.replace(/(\.[^.]+)?$/, '-clean$1'), type: item.file.type || 'image/jpeg' };
     }
     // HEIC, AVIF, TIFF...: draw the pixels and save a fresh JPEG with no metadata.
-    const source = isHeicFile(item.file) ? await toBrowserImage(item.file) : item.file;
+    const source = needsConversion(item.file) ? await toBrowserImage(item.file) : item.file;
     const bitmap = await createImageBitmap(source);
     const canvas = document.createElement('canvas');
     canvas.width = bitmap.width;

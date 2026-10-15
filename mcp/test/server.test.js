@@ -804,6 +804,19 @@ describe('images', () => {
     assert.deepEqual(pngSize(await readFile(at('half/square.png'))), [200, 100]);
   });
 
+  test('image_convert writes a JPEG XL and reads it back', async () => {
+    // When
+    const jxl = await call('image_convert', { files: [at('square.png')], format: 'jxl', lossless: true, outputDir: at('jxl') });
+    const png = await call('image_convert', { files: [at('jxl/square.jxl')], format: 'png', outputDir: at('jxl-back') });
+
+    // Then
+    assert.equal(jxl.isError, false, jxl.text);
+    assert.match(jxl.text, /jxl\/square\.jxl: 400x200, /);
+    assert.deepEqual([...(await readFile(at('jxl/square.jxl'))).subarray(0, 2)], [0xff, 0x0a]);
+    assert.equal(png.isError, false, png.text);
+    assert.deepEqual(pngSize(await readFile(at('jxl-back/square.png'))), [400, 200]);
+  });
+
   test('image_to_svg traces a square into an SVG path', async () => {
     // When
     const result = await call('image_to_svg', { file: at('square.png'), preset: 'mono' });

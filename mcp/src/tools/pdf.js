@@ -324,7 +324,7 @@ export function register(server) {
     {
       title: 'Sign or stamp a PDF',
       description:
-        'Places a signature, stamp or logo image (a transparent PNG works best; JPEG, WebP and AVIF too) on chosen pages, at a corner or at exact millimetres, keeping its proportions. ' +
+        'Places a signature, stamp or logo image (a transparent PNG works best; JPEG, WebP, AVIF and JPEG XL too) on chosen pages, at a corner or at exact millimetres, keeping its proportions. ' +
         'This is a visible signature, not a cryptographic (digital certificate) one.',
       inputSchema: {
         file: z.string().describe('Path to the PDF'),
@@ -345,7 +345,7 @@ export function register(server) {
       let bytes = await read(image);
       let type = sniff(bytes);
       if (type !== 'png' && type !== 'jpeg') {
-        if (!DECODABLE.includes(type)) throw new Error('The image must be PNG, JPEG, WebP or AVIF');
+        if (!DECODABLE.includes(type)) throw new Error('The image must be PNG, JPEG, WebP, AVIF or JPEG XL');
         bytes = await encode((await decode(bytes)).image, 'png');
         type = 'png';
       }

@@ -38,7 +38,7 @@ const PRESETS = {
 const RATIOS = { free: null, original: 'original', '1:1': 1, '4:3': 4 / 3, '3:2': 3 / 2, '16:9': 16 / 9, '9:16': 9 / 16, '4:5': 4 / 5 };
 /** hqx is left out: it only does whole-number upscales (2x, 3x, 4x). */
 const METHODS = ['lanczos3', 'magicKernelSharp2021', 'mitchell', 'catrom', 'triangle'];
-const OUTPUTS = ['same', 'jpeg', 'png', 'webp', 'avif'];
+const OUTPUTS = ['same', 'jpeg', 'png', 'webp', 'avif', 'jxl'];
 
 const DEFAULTS = {
   mode: 'pixels', // pixels | percent | preset

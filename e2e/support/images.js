@@ -5,14 +5,18 @@ const SIGNATURES = [
   ['jpeg', [0xff, 0xd8, 0xff]],
   ['webp', [0x52, 0x49, 0x46, 0x46]],
   ['ico', [0x00, 0x00, 0x01, 0x00]],
+  ['jxl', [0xff, 0x0a]],
+  ['jxl', [0x00, 0x00, 0x00, 0x0c, 0x4a, 0x58, 0x4c, 0x20]],
 ];
+
+const typeOf = (buffer) => SIGNATURES.find(([, magic]) => magic.every((byte, i) => buffer[i] === byte))?.[0] ?? 'unknown';
 
 /** Bytes of a finished download. */
 export const downloaded = async (download) => readFile(await download.path());
 
 /** Format, size, centre and top-left pixels of an image, decoded by the browser itself. */
 export async function imageInfo(page, buffer) {
-  const type = SIGNATURES.find(([, magic]) => magic.every((byte, i) => buffer[i] === byte))?.[0] ?? 'unknown';
+  const type = typeOf(buffer);
   const decoded = await page.evaluate(async (base64) => {
     const bytes = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
     const bitmap = await createImageBitmap(new Blob([bytes]));
@@ -23,6 +27,15 @@ export async function imageInfo(page, buffer) {
     return { width: bitmap.width, height: bitmap.height, center: pixel(bitmap.width >> 1, bitmap.height >> 1), corner: pixel(0, 0) };
   }, buffer.toString('base64'));
   return { type, size: buffer.length, ...decoded };
+}
+
+/** Format, size and centre pixel of a JPEG XL, decoded with libjxl since Chromium can't. */
+export async function jxlInfo(buffer) {
+  const { default: decode, init } = await import('@jsquash/jxl/decode.js');
+  await init(await WebAssembly.compile(await readFile(new URL('../../node_modules/@jsquash/jxl/codec/dec/jxl_dec.wasm', import.meta.url))));
+  const { width, height, data } = await decode(buffer.buffer.slice(buffer.byteOffset, buffer.byteOffset + buffer.length));
+  const i = ((height >> 1) * width + (width >> 1)) * 4;
+  return { type: typeOf(buffer), width, height, center: [...data.subarray(i, i + 4)] };
 }
 
 /** True when two RGB(A) colours differ by at most `tolerance` per channel. */

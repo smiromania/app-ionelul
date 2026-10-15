@@ -11,7 +11,7 @@ import { encodePng, hexToRgba } from '../png.js';
 import { besides, kb, read, resolve, write } from '../io.js';
 
 const reply = (text) => ({ content: [{ type: 'text', text }] });
-const EXT = { jpeg: '.jpg', png: '.png', webp: '.webp', avif: '.avif' };
+const EXT = { jpeg: '.jpg', png: '.png', webp: '.webp', avif: '.avif', jxl: '.jxl' };
 
 /** Size that fits inside the limits, never larger than the original. */
 function fitted(width, height, { maxWidth, maxHeight, scale }) {
@@ -31,13 +31,13 @@ export function register(server) {
     {
       title: 'Convert, compress and resize images',
       description:
-        'Re-encodes JPEG, PNG, WebP and AVIF images with the Squoosh codecs (MozJPEG, OxiPNG, libwebp, libavif): convert between formats, compress at a quality, ' +
+        'Re-encodes JPEG, PNG, WebP, AVIF and JPEG XL images with the Squoosh codecs (MozJPEG, OxiPNG, libwebp, libavif, libjxl): convert between formats, compress at a quality, ' +
         'and shrink to a maximum width/height or a percentage (Lanczos3, aspect kept, never enlarged). Metadata is not carried over.',
       inputSchema: {
         files: z.array(z.string()).min(1),
         format: z.enum([...ENCODABLE, 'same']).optional().describe('Default same as the input'),
         quality: z.number().int().min(1).max(100).optional().describe('Lossy formats (default 80)'),
-        lossless: z.boolean().optional().describe('WebP and AVIF'),
+        lossless: z.boolean().optional().describe('WebP, AVIF and JPEG XL'),
         maxWidth: z.number().int().min(1).optional(),
         maxHeight: z.number().int().min(1).optional(),
         scale: z.number().min(1).max(100).optional().describe('Percent of the original size'),
@@ -70,7 +70,7 @@ export function register(server) {
     {
       title: 'Image to SVG (vectorize)',
       description:
-        'Traces a JPEG, PNG, WebP or AVIF into an SVG of filled paths (imagetracerjs). Best for logos, icons, drawings and scans with few colours. ' +
+        'Traces a JPEG, PNG, WebP, AVIF or JPEG XL into an SVG of filled paths (imagetracerjs). Best for logos, icons, drawings and scans with few colours. ' +
         'Presets: logo (8 colours), detailed (48), mono (black and white), gray, smooth.',
       inputSchema: {
         file: z.string(),
@@ -99,7 +99,7 @@ export function register(server) {
       title: 'Images to PDF',
       description:
         'Puts images into one PDF, one per page, in the order given: A4 or Letter (orientation from each image, or fixed) with a margin, or pages the size of each image. ' +
-        'JPEG and PNG go in untouched; WebP and AVIF are converted to JPEG at quality 90.',
+        'JPEG and PNG go in untouched; WebP, AVIF and JPEG XL are converted to JPEG at quality 90.',
       inputSchema: {
         files: z.array(z.string()).min(1),
         output: z.string().describe('PDF path'),
@@ -119,7 +119,7 @@ export function register(server) {
         let bytes = await read(file);
         let type = sniff(bytes);
         if (type !== 'jpeg' && type !== 'png') {
-          if (!DECODABLE.includes(type)) throw new Error(`${file}: use JPEG, PNG, WebP or AVIF`);
+          if (!DECODABLE.includes(type)) throw new Error(`${file}: use JPEG, PNG, WebP, AVIF or JPEG XL`);
           bytes = await encode(flatten((await decode(bytes)).image), 'jpeg', { quality: 90 });
           type = 'jpeg';
         }
@@ -150,7 +150,7 @@ export function register(server) {
     {
       title: 'Favicon pack from an image',
       description:
-        'Makes the usual favicon set from a logo (JPEG, PNG, WebP or AVIF): favicon.ico (16, 32, 48 px), 16/32 px PNGs, apple-touch-icon, the Android 192/512 icons and site.webmanifest, ' +
+        'Makes the usual favicon set from a logo (JPEG, PNG, WebP, AVIF or JPEG XL): favicon.ico (16, 32, 48 px), 16/32 px PNGs, apple-touch-icon, the Android 192/512 icons and site.webmanifest, ' +
         'centred on a square with optional padding and background, plus the <link> tags to paste into <head>.',
       inputSchema: {
         file: z.string(),
@@ -200,7 +200,7 @@ export function register(server) {
     'gif_create',
     {
       title: 'Animated GIF from images',
-      description: 'Joins JPEG, PNG, WebP or AVIF images into an animated GIF, in the order given, each fitted (or cropped to fill) on a frame of one size.',
+      description: 'Joins JPEG, PNG, WebP, AVIF or JPEG XL images into an animated GIF, in the order given, each fitted (or cropped to fill) on a frame of one size.',
       inputSchema: {
         files: z.array(z.string()).min(2),
         output: z.string().describe('.gif path'),
@@ -252,7 +252,7 @@ export function register(server) {
     'image_palette',
     {
       title: 'Colour palette of an image',
-      description: 'The main colours of a JPEG, PNG, WebP or AVIF image (k-means in OKLab, transparent pixels ignored), largest share first, as hex, RGB and OKLCH.',
+      description: 'The main colours of a JPEG, PNG, WebP, AVIF or JPEG XL image (k-means in OKLab, transparent pixels ignored), largest share first, as hex, RGB and OKLCH.',
       inputSchema: {
         file: z.string(),
         colors: z.number().int().min(2).max(16).optional().describe('Default 6'),

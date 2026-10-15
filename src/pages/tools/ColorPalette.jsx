@@ -4,7 +4,7 @@ import FileDrop from '../../components/tool/FileDrop';
 import RangeField from '../../components/tool/RangeField';
 import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
-import { HEIC_ACCEPT, toBrowserImage } from '../../components/tool/heic';
+import { CONVERTED_ACCEPT, toBrowserImage } from '../../components/tool/browserImage';
 import { tools } from '../../data/tools';
 import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
@@ -13,7 +13,7 @@ import { contrast, extractPalette, formats, toHex, toOklch } from '../../tools/c
 import { copyText, saveBlob, saveText } from '../../tools/files';
 
 const TOOL = tools.find((tool) => tool.id === 'color-palette');
-const ACCEPT = ['image/png', 'image/jpeg', 'image/webp', 'image/avif', 'image/gif', 'image/bmp', 'image/svg+xml', ...HEIC_ACCEPT].join(',');
+const ACCEPT = ['image/png', 'image/jpeg', 'image/webp', 'image/avif', 'image/gif', 'image/bmp', 'image/svg+xml', ...CONVERTED_ACCEPT].join(',');
 /** The palette is computed on a copy at most this large: plenty for colour statistics. */
 const ANALYSIS_MAX = 400;
 const WHITE = { r: 255, g: 255, b: 255, a: 1 };

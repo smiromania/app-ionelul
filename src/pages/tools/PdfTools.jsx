@@ -38,7 +38,7 @@ import FileDrop from '../../components/tool/FileDrop';
 import RangeField from '../../components/tool/RangeField';
 import ToolHeader from '../../components/tool/ToolHeader';
 import RelatedTools from '../../components/RelatedTools';
-import { HEIC_ACCEPT, isHeicFile, toBrowserImage } from '../../components/tool/heic';
+import { CONVERTED_ACCEPT, needsConversion, toBrowserImage } from '../../components/tool/browserImage';
 import useImageFiles, { IMAGE_ACCEPT } from '../../components/tool/useImageFiles';
 import { tools } from '../../data/tools';
 import useSeo from '../../hooks/useSeo';
@@ -56,7 +56,7 @@ import { chunk, parseRanges } from '../../tools/pdf/ranges';
 const TOOL = tools.find((tool) => tool.id === 'pdf-tools');
 
 const IMAGE_TYPES = ['image/png', 'image/jpeg', 'image/webp', 'image/avif', 'image/gif', 'image/bmp'];
-const ACCEPT = ['application/pdf', '.pdf', ...IMAGE_TYPES, ...HEIC_ACCEPT].join(',');
+const ACCEPT = ['application/pdf', '.pdf', ...IMAGE_TYPES, ...CONVERTED_ACCEPT].join(',');
 /** One colour per file, so pages can be traced back to their source. */
 const FILE_COLORS = ['#72c506', '#5ccfff', '#ffb547', '#ff7aa8', '#b48cff', '#4fe0b0', '#ff8a5c'];
 const THUMB_SIZE = 240;
@@ -92,7 +92,7 @@ let nextId = 1;
 const newId = (prefix) => `${prefix}${nextId++}`;
 
 const isPdfFile = (file) => file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
-const isImageFile = (file) => IMAGE_TYPES.includes(file.type) || isHeicFile(file);
+const isImageFile = (file) => IMAGE_TYPES.includes(file.type) || needsConversion(file);
 const baseName = (name) => name.replace(/\.[^.]+$/, '');
 
 function formatBytes(bytes) {

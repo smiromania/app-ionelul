@@ -25,10 +25,12 @@ const CODECS = {
   'png-dec': ['@jsquash/png/decode.js', '@jsquash/png/codec/pkg/squoosh_png_bg.wasm'],
   'webp-dec': ['@jsquash/webp/decode.js', '@jsquash/webp/codec/dec/webp_dec.wasm'],
   'avif-dec': ['@jsquash/avif/decode.js', '@jsquash/avif/codec/dec/avif_dec.wasm'],
+  'jxl-dec': ['@jsquash/jxl/decode.js', '@jsquash/jxl/codec/dec/jxl_dec.wasm'],
   'jpeg-enc': ['@jsquash/jpeg/encode.js', '@jsquash/jpeg/codec/enc/mozjpeg_enc.wasm'],
   'png-enc': ['@jsquash/oxipng/optimise.js', '@jsquash/oxipng/codec/pkg/squoosh_oxipng_bg.wasm'],
   'webp-enc': ['@jsquash/webp/encode.js', '@jsquash/webp/codec/enc/webp_enc_simd.wasm'],
   'avif-enc': ['@jsquash/avif/encode.js', '@jsquash/avif/codec/enc/avif_enc.wasm'],
+  'jxl-enc': ['@jsquash/jxl/encode.js', '@jsquash/jxl/codec/enc/jxl_enc.wasm'],
 };
 const loaded = {};
 
@@ -52,25 +54,27 @@ function getResizer() {
   return resizer;
 }
 
-/** 'jpeg' | 'png' | 'webp' | 'avif' | 'gif' | 'bmp' | null, from the file's first bytes. */
+/** 'jpeg' | 'png' | 'webp' | 'avif' | 'jxl' | 'gif' | 'bmp' | null, from the file's first bytes. */
 export function sniff(bytes) {
   const b = bytes;
   if (b[0] === 0xff && b[1] === 0xd8) return 'jpeg';
   if (b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) return 'png';
   if (b[0] === 0x52 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x46 && b[8] === 0x57 && b[9] === 0x45) return 'webp';
   if (String.fromCharCode(...b.subarray(4, 12)).match(/^ftyp(avif|avis|mif1)/)) return 'avif';
+  // JPEG XL: a bare codestream, or the ISOBMFF container with its 'JXL ' box.
+  if ((b[0] === 0xff && b[1] === 0x0a) || String.fromCharCode(...b.subarray(4, 8)) === 'JXL ') return 'jxl';
   if (b[0] === 0x47 && b[1] === 0x49 && b[2] === 0x46) return 'gif';
   if (b[0] === 0x42 && b[1] === 0x4d) return 'bmp';
   return null;
 }
 
-export const DECODABLE = ['jpeg', 'png', 'webp', 'avif'];
-export const ENCODABLE = ['jpeg', 'png', 'webp', 'avif'];
+export const DECODABLE = ['jpeg', 'png', 'webp', 'avif', 'jxl'];
+export const ENCODABLE = ['jpeg', 'png', 'webp', 'avif', 'jxl'];
 
-/** Pixels of a JPEG, PNG, WebP or AVIF file. */
+/** Pixels of a JPEG, PNG, WebP, AVIF or JPEG XL file. */
 export async function decode(bytes) {
   const type = sniff(bytes);
-  if (!DECODABLE.includes(type)) throw new Error(`Unsupported image${type ? ` (${type})` : ''}: use JPEG, PNG, WebP or AVIF`);
+  if (!DECODABLE.includes(type)) throw new Error(`Unsupported image${type ? ` (${type})` : ''}: use JPEG, PNG, WebP, AVIF or JPEG XL`);
   const run = await codec(`${type}-dec`);
   const image = await run(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength));
   return { image, type };
@@ -83,6 +87,7 @@ export async function encode(image, format, { quality = 80, lossless = false } =
   if (format === 'jpeg') out = await run(image, { quality, progressive: true, optimize_coding: true });
   else if (format === 'webp') out = await run(image, lossless ? { lossless: 1, quality: 100, exact: 1 } : { quality, method: 4 });
   else if (format === 'avif') out = await run(image, lossless ? { lossless: true } : { quality: Math.max(1, Math.round(quality * 0.68)), speed: 6 });
+  else if (format === 'jxl') out = await run(image, lossless ? { lossless: true } : { quality });
   else {
     // oxipng optimises a PNG file, so the pixels go through the PNG encoder first.
     const png = await import('@jsquash/png/encode.js');
