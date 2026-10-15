@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { deflateSync } from 'node:zlib';
 import { PDFDocument, StandardFonts } from '@cantoo/pdf-lib';
@@ -54,6 +55,11 @@ export function pngFile(width, height, [r, g, b] = [200, 40, 40], name = 'image.
   const raw = Buffer.concat(Array.from({ length: height }, () => row));
   const png = Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', header), chunk('IDAT', deflateSync(raw)), chunk('IEND', Buffer.alloc(0))]);
   return { name, mimeType: 'image/png', buffer: png };
+}
+
+/** A 300×200 solid blue (40, 120, 200) JPEG XL, typed as browsers without JXL support report it. */
+export function jxlFile(name = 'blue.jxl') {
+  return { name, mimeType: 'application/octet-stream', buffer: readFileSync(new URL('./media/blue.jxl', import.meta.url)) };
 }
 
 /** Width and height of each page of a PDF, in points. */
