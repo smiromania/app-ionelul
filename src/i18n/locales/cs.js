@@ -3226,6 +3226,8 @@ export default {
     sending: 'Odesílám...',
     success: 'Díky! Vaše zpráva byla odeslána.',
     error: 'Něco se pokazilo. Zkuste to prosím znovu, nebo mi napište přímo na',
+    captchaLabel: 'Antispam: kolik je {a} + {b}?',
+    captchaError: 'Špatná odpověď. Vyřeš nový příklad.',
     sendAnother: 'Poslat další',
   },
   mcp: {

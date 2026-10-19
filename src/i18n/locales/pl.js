@@ -3224,6 +3224,8 @@ export default {
     sending: 'Wysyłanie...',
     success: 'Dzięki! Twoja wiadomość została wysłana.',
     error: 'Coś poszło nie tak. Spróbuj ponownie lub napisz do mnie bezpośrednio na',
+    captchaLabel: 'Antyspam: ile to {a} + {b}?',
+    captchaError: 'Zła odpowiedź. Rozwiąż nowe działanie.',
     sendAnother: 'Wyślij kolejną',
   },
   mcp: {

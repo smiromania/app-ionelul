@@ -3223,6 +3223,8 @@ export default {
     sending: 'Küldés...',
     success: 'Köszönöm! Az üzeneted elküldve.',
     error: 'Hiba történt. Próbáld újra, vagy írj nekem közvetlenül ide:',
+    captchaLabel: 'Spamszűrő: mennyi {a} + {b}?',
+    captchaError: 'Hibás válasz. Oldd meg az új összeadást.',
     sendAnother: 'Újabb küldése',
   },
   mcp: {

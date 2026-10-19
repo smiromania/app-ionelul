@@ -3223,6 +3223,8 @@ export default {
     sending: 'Enviando...',
     success: 'Obrigado! Sua mensagem foi enviada.',
     error: 'Algo deu errado. Tente novamente ou me mande um e-mail diretamente para',
+    captchaLabel: 'Antispam: quanto é {a} + {b}?',
+    captchaError: 'Resposta errada. Resolve a nova soma.',
     sendAnother: 'Enviar outra',
   },
   mcp: {

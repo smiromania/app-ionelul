@@ -4891,6 +4891,8 @@ export default {
     sending: 'Se trimite...',
     success: 'Mulțumesc! Mesajul a fost trimis.',
     error: 'Ceva n-a mers. Încearcă din nou sau scrie-mi direct la',
+    captchaLabel: 'Anti-spam: cât fac {a} + {b}?',
+    captchaError: 'Răspuns greșit. Rezolvă noua adunare.',
     sendAnother: 'Trimite altul',
   },
   mcp: {

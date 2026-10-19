@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { TbSend } from 'react-icons/tb';
 import { tools } from '../data/tools';
+import useIsClient from '../hooks/useIsClient';
 import useSeo from '../hooks/useSeo';
 import useI18n from '../i18n/useI18n';
 import { EMAIL, pageMeta } from '../seo/siteMeta';
@@ -12,6 +13,12 @@ import { EMAIL, pageMeta } from '../seo/siteMeta';
  * form was activated: it keeps the address out of the shipped JS.
  */
 const FEEDBACK_ENDPOINT = 'https://formsubmit.co/ajax/81fcba63687596446a247926b2dde6f6';
+
+/** A fresh sum on every load and after every wrong answer; held only in memory. */
+function newQuestion() {
+  const pick = () => 2 + Math.floor(Math.random() * 8);
+  return { a: pick(), b: pick() };
+}
 
 export default function Feedback() {
   const { locale, t } = useI18n();
@@ -24,6 +31,10 @@ export default function Feedback() {
     : '';
 
   const [status, setStatus] = useState('idle'); // idle | sending | sent | error
+  // Shown only after hydration: a random sum in the prerendered HTML would not match.
+  const isClient = useIsClient();
+  const [question, setQuestion] = useState(newQuestion);
+  const [captchaWrong, setCaptchaWrong] = useState(false);
   const f = t.feedback;
 
   async function handleSubmit(event) {
@@ -32,6 +43,18 @@ export default function Feedback() {
 
     // Honeypot: real people never see or fill this field.
     if (data._honey) return;
+
+    if (Number(data.captcha) !== question.a + question.b) {
+      setCaptchaWrong(true);
+      setQuestion(newQuestion());
+      const field = event.currentTarget.elements.captcha;
+      if (field) {
+        field.value = '';
+        field.focus();
+      }
+      return;
+    }
+    setCaptchaWrong(false);
 
     setStatus('sending');
     try {
@@ -127,6 +150,30 @@ export default function Feedback() {
               {f.emailHint}
             </small>
           </div>
+
+          {isClient && (
+            <div className="field">
+              <label htmlFor="fb-captcha">
+                {f.captchaLabel.replace('{a}', question.a).replace('{b}', question.b)}
+              </label>
+              <input
+                id="fb-captcha"
+                name="captcha"
+                type="text"
+                inputMode="numeric"
+                pattern="[0-9]*"
+                autoComplete="off"
+                required
+                aria-invalid={captchaWrong}
+                aria-describedby={captchaWrong ? 'fb-captcha-error' : undefined}
+              />
+              {captchaWrong && (
+                <small id="fb-captcha-error" className="field-hint field-error" role="alert">
+                  {f.captchaError}
+                </small>
+              )}
+            </div>
+          )}
 
           {/* display:none, not visually-hidden: autofill skips unrendered fields, so it cannot trip the honeypot. */}
           <input type="text" name="_honey" hidden tabIndex={-1} autoComplete="off" />
