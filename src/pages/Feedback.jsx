@@ -14,10 +14,13 @@ import { EMAIL, pageMeta } from '../seo/siteMeta';
  */
 const FEEDBACK_ENDPOINT = 'https://formsubmit.co/ajax/81fcba63687596446a247926b2dde6f6';
 
-/** A fresh sum on every load and after every wrong answer; held only in memory. */
-function newQuestion() {
+/** A fresh sum on every load, wrong answer and sent message; held only in memory. */
+function newQuestion(previous) {
   const pick = () => 2 + Math.floor(Math.random() * 8);
-  return { a: pick(), b: pick() };
+  let next;
+  do next = { a: pick(), b: pick() };
+  while (previous && next.a === previous.a && next.b === previous.b);
+  return next;
 }
 
 export default function Feedback() {
@@ -33,7 +36,7 @@ export default function Feedback() {
   const [status, setStatus] = useState('idle'); // idle | sending | sent | error
   // Shown only after hydration: a random sum in the prerendered HTML would not match.
   const isClient = useIsClient();
-  const [question, setQuestion] = useState(newQuestion);
+  const [question, setQuestion] = useState(() => newQuestion());
   const [captchaWrong, setCaptchaWrong] = useState(false);
   const f = t.feedback;
 
@@ -46,7 +49,7 @@ export default function Feedback() {
 
     if (Number(data.captcha) !== question.a + question.b) {
       setCaptchaWrong(true);
-      setQuestion(newQuestion());
+      setQuestion(newQuestion(question));
       const field = event.currentTarget.elements.captcha;
       if (field) {
         field.value = '';
@@ -79,6 +82,7 @@ export default function Feedback() {
       // FormSubmit reports rejections with HTTP 200 and success "false".
       const result = await response.json();
       if (String(result.success) !== 'true') throw new Error(result.message);
+      setQuestion(newQuestion(question));
       setStatus('sent');
     } catch {
       setStatus('error');

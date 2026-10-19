@@ -107,4 +107,25 @@ test.describe('Feedback form', () => {
     await expect(page.getByRole('status')).toContainText('Thanks! Your message was sent.');
     expect(Object.keys(posts[0])).not.toContain('captcha');
   });
+
+  test('asks a new sum after "Send another"', async ({ page }) => {
+    // Given a message already sent
+    await page.route(ENDPOINT, (route) =>
+      route.fulfill({ json: { success: 'true', message: 'The form was submitted successfully.' } }),
+    );
+    await page.goto('/feedback');
+    const label = page.locator('label[for="fb-captcha"]');
+    const first = await label.textContent();
+    await page.getByLabel('Message').fill('The PDF merge button does nothing.');
+    await solveCaptcha(page);
+    await page.getByRole('button', { name: 'Send feedback' }).click();
+    await expect(page.getByRole('status')).toContainText('Thanks! Your message was sent.');
+
+    // When another message is started
+    await page.getByRole('button', { name: 'Send another' }).click();
+
+    // Then the anti-spam sum is a different one
+    await expect(label).toHaveText(CAPTCHA);
+    await expect(label).not.toHaveText(first);
+  });
 });
