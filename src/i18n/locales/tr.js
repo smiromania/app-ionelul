@@ -3221,6 +3221,8 @@ export default {
     sending: 'Gönderiliyor...',
     success: 'Teşekkürler! Mesajınız gönderildi.',
     error: 'Bir sorun oluştu. Lütfen tekrar deneyin veya bana doğrudan e-posta gönderin:',
+    captchaLabel: 'Spam koruması: {a} + {b} kaç eder?',
+    captchaError: 'Yanlış cevap. Lütfen yeni toplamı çöz.',
     sendAnother: 'Bir tane daha gönder',
   },
   mcp: {

@@ -3230,6 +3230,8 @@ export default {
     sending: 'Wird gesendet...',
     success: 'Danke! Ihre Nachricht wurde gesendet.',
     error: 'Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut oder schreiben Sie mir direkt an',
+    captchaLabel: 'Anti-Spam: Wie viel ist {a} + {b}?',
+    captchaError: 'Falsche Antwort. Bitte löse die neue Aufgabe.',
     sendAnother: 'Weitere senden',
   },
   mcp: {

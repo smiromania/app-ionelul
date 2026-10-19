@@ -4880,6 +4880,8 @@ export default {
     sending: 'Sending...',
     success: 'Thanks! Your message was sent.',
     error: 'Something went wrong. Please try again, or email me directly at',
+    captchaLabel: 'Anti-spam: how much is {a} + {b}?',
+    captchaError: 'Wrong answer. Please solve the new sum.',
     sendAnother: 'Send another',
   },
   mcp: {

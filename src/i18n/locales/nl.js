@@ -3230,6 +3230,8 @@ export default {
     sending: 'Versturen...',
     success: 'Bedankt! Je bericht is verstuurd.',
     error: 'Er ging iets mis. Probeer het opnieuw, of mail me rechtstreeks op',
+    captchaLabel: 'Antispam: hoeveel is {a} + {b}?',
+    captchaError: 'Fout antwoord. Los de nieuwe som op.',
     sendAnother: 'Nog een sturen',
   },
   mcp: {

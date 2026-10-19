@@ -3231,6 +3231,8 @@ export default {
     sending: 'Envoi...',
     success: 'Merci ! Votre message a bien été envoyé.',
     error: 'Un problème est survenu. Réessayez, ou écrivez-moi directement à',
+    captchaLabel: 'Anti-spam : combien font {a} + {b} ?',
+    captchaError: 'Mauvaise réponse. Résous la nouvelle addition.',
     sendAnother: 'Envoyer un autre message',
   },
   mcp: {

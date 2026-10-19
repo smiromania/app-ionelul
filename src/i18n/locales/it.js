@@ -3230,6 +3230,8 @@ export default {
     sending: 'Invio...',
     success: 'Grazie! Il tuo messaggio è stato inviato.',
     error: 'Qualcosa è andato storto. Riprova, o scrivimi direttamente a',
+    captchaLabel: 'Anti-spam: quanto fa {a} + {b}?',
+    captchaError: 'Risposta sbagliata. Risolvi la nuova somma.',
     sendAnother: 'Invia un altro',
   },
   mcp: {
