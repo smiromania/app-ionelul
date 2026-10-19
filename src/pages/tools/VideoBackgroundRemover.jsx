@@ -223,7 +223,13 @@ export default function VideoBackgroundRemover() {
                   playsInline
                   muted
                   className="sr-video"
-                  onLoadedData={() => setFrameTick((n) => n + 1)}
+                  onLoadedData={(event) => {
+                    // Chrome fires loadeddata before the first frame is painted; drawn earlier, it is blank.
+                    const element = event.currentTarget;
+                    const tick = () => setFrameTick((n) => n + 1);
+                    if (element.requestVideoFrameCallback) element.requestVideoFrameCallback(tick);
+                    else tick();
+                  }}
                   onSeeked={() => setFrameTick((n) => n + 1)}
                   onPause={() => setFrameTick((n) => n + 1)}
                 />
