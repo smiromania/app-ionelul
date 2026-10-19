@@ -16,6 +16,8 @@ const TOOL = tools.find((tool) => tool.id === 'passport-photo');
 /** Working resolution: plenty for 600 DPI on a 35x45 mm photo. */
 const WORK_MAX = 2400;
 const PREVIEW_DPI = 150;
+/** Segmenter input size, as in the background remover. */
+const MODEL_INPUT = 1024;
 const SHEETS = { photo: { w: 152.4, h: 101.6 }, a4: { w: 210, h: 297 } };
 const DEFAULT_ADJUST = { scale: 1, offsetX: 0, offsetY: 0, straighten: true };
 
@@ -65,9 +67,11 @@ export default function PassportPhoto() {
       setStage('background');
       const { createSegmenter } = await import('../../tools/background-remover/segmenter');
       segmenterRef.current ??= createSegmenter({});
-      const blob = await new Promise((resolve) => source.toBlob(resolve, 'image/png'));
-      const result = await segmenterRef.current.segment(blob);
-      const { resizeMask } = await import('../../tools/background-remover/compose');
+      const { rasterize, release, resizeMask } = await import('../../tools/background-remover/compose');
+      const inputCanvas = rasterize(source, MODEL_INPUT, MODEL_INPUT);
+      const input = inputCanvas.getContext('2d').getImageData(0, 0, MODEL_INPUT, MODEL_INPUT);
+      release(inputCanvas);
+      const result = await segmenterRef.current.segment(input);
       const mask = resizeMask(result.mask, result.width, result.height, source.width, source.height);
       setWork({ source, mask, head: measureHead(landmarks, mask, source.width, source.height) });
       setStage('ready');
