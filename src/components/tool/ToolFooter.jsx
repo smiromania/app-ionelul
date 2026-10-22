@@ -100,6 +100,12 @@ const CREDITS = {
     { name: 'libheif via heic-to', url: 'https://github.com/strukturag/libheif', license: 'LGPL-3.0' },
     { name: 'libjxl via jSquash', url: 'https://github.com/libjxl/libjxl', license: 'BSD-3-Clause' },
   ],
+  nutrition: [
+    { name: 'Open Food Facts', url: 'https://world.openfoodfacts.org/data', license: 'ODbL 1.0 (database), DbCL (contents)' },
+    { name: 'USDA FoodData Central', url: 'https://fdc.nal.usda.gov/', license: 'CC0 1.0' },
+    { name: 'zxing-cpp', url: 'https://github.com/zxing-cpp/zxing-cpp', license: 'Apache-2.0' },
+    { name: 'zxing-wasm', url: 'https://github.com/Sec-ant/zxing-wasm', license: 'MIT' },
+  ],
   bwip: [
     { name: 'bwip-js', url: 'https://github.com/metafloor/bwip-js', license: 'MIT' },
     { name: 'zxing-cpp', url: 'https://github.com/zxing-cpp/zxing-cpp', license: 'Apache-2.0' },

@@ -47,6 +47,7 @@ export const TOOL_PAGES = {
   'office-to-pdf': () => import('./OfficeToPdf.jsx'),
   'pdf-to-excel': () => import('./PdfToExcel.jsx'),
   'unit-converter': () => import('./UnitConverter.jsx'),
+  'calorie-tracker': () => import('./CalorieTracker.jsx'),
   'word-counter': () => import('./WordCounter.jsx'),
   'case-converter': () => import('./CaseConverter.jsx'),
   'text-diff': () => import('./TextDiff.jsx'),
