@@ -4961,6 +4961,7 @@ export default {
       currency: 'Convertește sume între valute la cursurile de referință BCE ale zilei.',
       logo: 'Un logo simplu ca SVG: o formă cu inițiale, numele și un slogan.',
       imageBackground: 'Elimină fundalul unei fotografii cu AI: PNG transparent sau o culoare nouă.',
+      speech: 'Transcrie audio sau video cu AI (Whisper) în text sau subtitrări SRT și VTT. Necesită ffmpeg.',
     },
     examplesHeading: 'Încearcă să ceri',
     examples: [

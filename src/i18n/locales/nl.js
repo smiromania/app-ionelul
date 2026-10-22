@@ -3300,6 +3300,7 @@ export default {
       currency: 'Bedragen omrekenen tussen valuta tegen de dagelijkse ECB-referentiekoersen.',
       logo: 'Een eenvoudig SVG-logo maken: een vorm met initialen, de naam en een slogan.',
       imageBackground: 'De achtergrond van een foto verwijderen met AI: transparante PNG of een nieuwe kleur.',
+      speech: 'Audio of video met AI (Whisper) uitschrijven naar tekst of SRT- en VTT-ondertitels. Vereist ffmpeg.',
     },
     examplesHeading: 'Probeer eens',
     examples: [

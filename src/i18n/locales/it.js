@@ -3300,6 +3300,7 @@ export default {
       currency: 'Convertire importi tra valute ai tassi di riferimento giornalieri della BCE.',
       logo: 'Creare un logo SVG semplice: una forma con le iniziali, il nome e uno slogan.',
       imageBackground: 'Rimuovere lo sfondo di una foto con l’IA: PNG trasparente o un nuovo colore.',
+      speech: 'Trascrivere audio o video con l’IA (Whisper) in testo o sottotitoli SRT e VTT. Richiede ffmpeg.',
     },
     examplesHeading: 'Prova a chiedere',
     examples: [

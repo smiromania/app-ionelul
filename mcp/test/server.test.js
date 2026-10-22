@@ -173,7 +173,7 @@ describe('server', () => {
       'romanian_diacritics', 'text_case', 'text_diff', 'text_stats', 'timestamp_convert', 'unit_convert', 'uuid',
       'video_convert', 'video_to_gif', 'image_upscale', 'video_upscale',
       'regex_generate', 'text_summarize', 'video_frames', 'video_remove_background', 'audio_denoise',
-      'currency_convert', 'logo_create', 'image_remove_background',
+      'currency_convert', 'logo_create', 'image_remove_background', 'speech_to_text',
     ].sort());
   });
 });
@@ -1408,5 +1408,35 @@ describe('ai', () => {
     // Then
     assert.equal(result.isError, true);
     assert.match(result.text, /JPEG has no transparency/);
+  });
+});
+
+describe('speech', { skip: !hasFfmpeg && 'ffmpeg is not installed' }, () => {
+  const SPEECH = fileURLToPath(new URL('fixtures/speech-en.mp3', import.meta.url));
+
+  test('speech_to_text detects English and writes SRT subtitles', async () => {
+    // Given
+    await writeFile(at('speech.mp3'), await readFile(SPEECH));
+
+    // When
+    const result = await call('speech_to_text', { file: at('speech.mp3'), model: 'tiny', format: 'srt' });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /speech\.srt: 4\.2 s of audio in en \(detected\), 1 segments/);
+    const srt = await readFile(at('speech.srt'), 'utf8');
+    assert.match(srt, /^1\n00:00:00,000 --> 00:00:0\d,\d{3}\nThe invoice is due on Friday\. Please send the sign(ed)? contract to the office\.\n$/);
+  });
+
+  test('speech_to_text says when a file has no sound', async () => {
+    // Given
+    await writeFile(at('silent.png'), squarePng(40, 40));
+
+    // When
+    const result = await call('speech_to_text', { file: at('silent.png') });
+
+    // Then
+    assert.equal(result.isError, true);
+    assert.match(result.text, /ffmpeg found no sound to read/);
   });
 });

@@ -4950,6 +4950,7 @@ export default {
       currency: 'Convert amounts between currencies at the daily ECB reference rates.',
       logo: 'Make a simple SVG logo: a shape with initials, the name and a tagline.',
       imageBackground: 'Remove the background of a photo with AI: transparent PNG or a new colour.',
+      speech: 'Transcribe audio or video with AI (Whisper) into text or SRT and VTT subtitles. Needs ffmpeg.',
     },
     examplesHeading: 'Try asking',
     examples: [

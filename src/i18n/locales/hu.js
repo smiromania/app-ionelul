@@ -3293,6 +3293,7 @@ export default {
       currency: 'Összegek átváltása pénznemek között az EKB napi referencia-árfolyamain.',
       logo: 'Egyszerű SVG-logó készítése: forma monogrammal, a név és egy szlogen.',
       imageBackground: 'Fotó hátterének eltávolítása MI-vel: átlátszó PNG vagy új szín.',
+      speech: 'Hang vagy videó leiratozása MI-vel (Whisper) szöveggé vagy SRT és VTT feliratokká. ffmpeg szükséges.',
     },
     examplesHeading: 'Próbáld ki',
     examples: [

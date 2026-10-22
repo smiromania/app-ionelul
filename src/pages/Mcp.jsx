@@ -46,6 +46,7 @@ const TOOLS = [
   { key: 'videoFrames', names: ['video_frames'], tool: 'video-frame-extractor' },
   { key: 'videoBackground', names: ['video_remove_background'], tool: 'video-background-remover' },
   { key: 'audioDenoise', names: ['audio_denoise'], tool: 'voice-recorder' },
+  { key: 'speech', names: ['speech_to_text'], tool: 'speech-to-text' },
   { key: 'qr', names: ['qr_create'], tool: 'qr-generator' },
   { key: 'barcode', names: ['barcode_create'], tool: 'barcode-generator' },
   { key: 'codeRead', names: ['code_read'], tool: 'qr-scanner' },

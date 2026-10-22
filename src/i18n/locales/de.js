@@ -3300,6 +3300,7 @@ export default {
       currency: 'Beträge zu den täglichen EZB-Referenzkursen in andere Währungen umrechnen.',
       logo: 'Ein einfaches SVG-Logo erstellen: eine Form mit Initialen, Name und Slogan.',
       imageBackground: 'Den Hintergrund eines Fotos per KI entfernen: transparentes PNG oder eine neue Farbe.',
+      speech: 'Audio oder Video per KI (Whisper) in Text oder SRT- und VTT-Untertitel umwandeln. Braucht ffmpeg.',
     },
     examplesHeading: 'Beispiele',
     examples: [

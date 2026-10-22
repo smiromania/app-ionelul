@@ -3296,6 +3296,7 @@ export default {
       currency: 'Convertir importes entre divisas a los tipos de referencia diarios del BCE.',
       logo: 'Crear un logotipo SVG sencillo: una forma con iniciales, el nombre y un eslogan.',
       imageBackground: 'Quitar el fondo de una foto con IA: PNG transparente o un color nuevo.',
+      speech: 'Transcribir audio o vídeo con IA (Whisper) a texto o subtítulos SRT y VTT. Requiere ffmpeg.',
     },
     examplesHeading: 'Prueba a pedir',
     examples: [

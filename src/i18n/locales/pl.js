@@ -3294,6 +3294,7 @@ export default {
       currency: 'Przeliczanie kwot między walutami po dziennych kursach referencyjnych EBC.',
       logo: 'Tworzenie prostego logotypu SVG: kształt z inicjałami, nazwa i slogan.',
       imageBackground: 'Usuwanie tła ze zdjęcia z AI: przezroczysty PNG lub nowy kolor.',
+      speech: 'Transkrypcja audio lub wideo z AI (Whisper) do tekstu albo napisów SRT i VTT. Wymaga ffmpeg.',
     },
     examplesHeading: 'Spróbuj poprosić',
     examples: [

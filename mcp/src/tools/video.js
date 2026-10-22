@@ -10,8 +10,8 @@ import { detectKeyColor } from '../../../src/tools/video-background/key.js';
 const reply = (text) => ({ content: [{ type: 'text', text }] });
 
 // Node has no WebCodecs, so video goes through the ffmpeg already on the machine.
-const FFMPEG = process.env.FFMPEG_PATH || 'ffmpeg';
-const MISSING =
+export const FFMPEG = process.env.FFMPEG_PATH || 'ffmpeg';
+export const MISSING =
   'ffmpeg was not found. Install it (macOS: brew install ffmpeg, Debian/Ubuntu: sudo apt install ffmpeg, Windows: winget install ffmpeg) or set FFMPEG_PATH to its binary.';
 
 function ffmpeg(args) {
