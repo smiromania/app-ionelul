@@ -4979,7 +4979,7 @@ export default {
       },
       {
         q: 'What is not available yet?',
-        a: 'Tools that need a browser canvas, a microphone or large AI models: PDF compression and redaction, OCR of scanned PDFs, background removal, face blurring, speech and recording. Use them here on the site.',
+        a: 'Tools that need a browser canvas, a microphone or large AI models: PDF compression and redaction, OCR of scanned PDFs, face blurring, text to speech and recording. Use them here on the site.',
       },
     ],
   },

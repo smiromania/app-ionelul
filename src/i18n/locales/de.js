@@ -3329,7 +3329,7 @@ export default {
       },
       {
         q: 'Was ist noch nicht verfügbar?',
-        a: 'Werkzeuge, die ein Browser-Canvas, ein Mikrofon oder große KI-Modelle brauchen: PDF-Komprimierung und Schwärzen, OCR gescannter PDFs, Hintergrund entfernen, Gesichter verpixeln, Sprache und Aufnahmen. Nutze sie hier auf der Seite.',
+        a: 'Werkzeuge, die ein Browser-Canvas, ein Mikrofon oder große KI-Modelle brauchen: PDF-Komprimierung und Schwärzen, OCR gescannter PDFs, Gesichter verpixeln, Vorlesen und Aufnahmen. Nutze sie hier auf der Seite.',
       },
     ],
   },

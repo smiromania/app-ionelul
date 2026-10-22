@@ -3325,7 +3325,7 @@ export default {
       },
       {
         q: 'Co zatím není k dispozici?',
-        a: 'Nástroje, které potřebují canvas prohlížeče, mikrofon nebo velké modely AI: komprese a začernění PDF, OCR naskenovaných PDF, odstranění pozadí, rozmazání obličejů, řeč a nahrávání. Používejte je zde na webu.',
+        a: 'Nástroje, které potřebují canvas prohlížeče, mikrofon nebo velké modely AI: komprese a začernění PDF, OCR naskenovaných PDF, rozmazání obličejů, předčítání a nahrávání. Používejte je zde na webu.',
       },
     ],
   },

@@ -3330,7 +3330,7 @@ export default {
       },
       {
         q: 'Qu’est-ce qui n’est pas encore disponible ?',
-        a: 'Les outils qui demandent le canvas du navigateur, le micro ou de gros modèles d’IA : compression et caviardage de PDF, OCR de PDF scannés, détourage, floutage des visages, voix et enregistrement. Utilisez-les ici sur le site.',
+        a: 'Les outils qui demandent le canvas du navigateur, le micro ou de gros modèles d’IA : compression et caviardage de PDF, OCR de PDF scannés, floutage des visages, synthèse vocale et enregistrement. Utilisez-les ici sur le site.',
       },
     ],
   },

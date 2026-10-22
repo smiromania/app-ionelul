@@ -3322,7 +3322,7 @@ export default {
       },
       {
         q: 'Mi nem érhető el még?',
-        a: 'Azok az eszközök, amelyekhez böngészős canvas, mikrofon vagy nagy MI-modell kell: PDF-tömörítés és kitakarás, szkennelt PDF-ek OCR-je, háttér eltávolítása, arcok elmosása, beszéd és felvétel. Ezeket itt az oldalon használd.',
+        a: 'Azok az eszközök, amelyekhez böngészős canvas, mikrofon vagy nagy MI-modell kell: PDF-tömörítés és kitakarás, szkennelt PDF-ek OCR-je, arcok elmosása, felolvasás és felvétel. Ezeket itt az oldalon használd.',
       },
     ],
   },

@@ -3325,7 +3325,7 @@ export default {
       },
       {
         q: '¿Qué no está disponible todavía?',
-        a: 'Las herramientas que necesitan el canvas del navegador, el micrófono o modelos de IA grandes: compresión y censura de PDF, OCR de PDF escaneados, quitar fondos, difuminar caras, voz y grabación. Úsalas aquí en la web.',
+        a: 'Las herramientas que necesitan el canvas del navegador, el micrófono o modelos de IA grandes: compresión y censura de PDF, OCR de PDF escaneados, difuminar caras, lectura en voz alta y grabación. Úsalas aquí en la web.',
       },
     ],
   },

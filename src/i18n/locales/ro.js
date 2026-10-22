@@ -4990,7 +4990,7 @@ export default {
       },
       {
         q: 'Ce nu este disponibil încă?',
-        a: 'Uneltele care au nevoie de canvas-ul browserului, de microfon sau de modele AI mari: compresia și înnegrirea PDF, OCR pe PDF-uri scanate, eliminarea fundalului, blurarea fețelor, vorbire și înregistrare. Folosește-le aici, pe site.',
+        a: 'Uneltele care au nevoie de canvas-ul browserului, de microfon sau de modele AI mari: compresia și înnegrirea PDF, OCR pe PDF-uri scanate, blurarea fețelor, citirea cu voce și înregistrare. Folosește-le aici, pe site.',
       },
     ],
   },

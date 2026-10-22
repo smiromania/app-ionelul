@@ -3329,7 +3329,7 @@ export default {
       },
       {
         q: 'Cosa non è ancora disponibile?',
-        a: 'Gli strumenti che richiedono il canvas del browser, il microfono o grandi modelli di IA: compressione e oscuramento PDF, OCR di PDF scansionati, rimozione dello sfondo, sfocatura dei volti, voce e registrazione. Usali qui sul sito.',
+        a: 'Gli strumenti che richiedono il canvas del browser, il microfono o grandi modelli di IA: compressione e oscuramento PDF, OCR di PDF scansionati, sfocatura dei volti, sintesi vocale e registrazione. Usali qui sul sito.',
       },
     ],
   },

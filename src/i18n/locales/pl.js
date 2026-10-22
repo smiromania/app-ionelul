@@ -3323,7 +3323,7 @@ export default {
       },
       {
         q: 'Czego jeszcze nie ma?',
-        a: 'Narzędzia, które potrzebują canvasu przeglądarki, mikrofonu lub dużych modeli AI: kompresja i zaczernianie PDF, OCR zeskanowanych PDF, usuwanie tła, rozmywanie twarzy, mowa i nagrywanie. Używaj ich tutaj na stronie.',
+        a: 'Narzędzia, które potrzebują canvasu przeglądarki, mikrofonu lub dużych modeli AI: kompresja i zaczernianie PDF, OCR zeskanowanych PDF, rozmywanie twarzy, czytanie na głos i nagrywanie. Używaj ich tutaj na stronie.',
       },
     ],
   },

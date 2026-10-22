@@ -3320,7 +3320,7 @@ export default {
       },
       {
         q: 'Henüz neler yok?',
-        a: 'Tarayıcı canvas’ı, mikrofon veya büyük yapay zekâ modelleri gerektiren araçlar: PDF sıkıştırma ve karartma, taranmış PDF’lerde OCR, arka plan silme, yüz bulanıklaştırma, konuşma ve kayıt. Bunları burada, sitede kullanın.',
+        a: 'Tarayıcı canvas’ı, mikrofon veya büyük yapay zekâ modelleri gerektiren araçlar: PDF sıkıştırma ve karartma, taranmış PDF’lerde OCR, yüz bulanıklaştırma, sesli okuma ve kayıt. Bunları burada, sitede kullanın.',
       },
     ],
   },

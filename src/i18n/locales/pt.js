@@ -3322,7 +3322,7 @@ export default {
       },
       {
         q: 'O que ainda não está disponível?',
-        a: 'As ferramentas que precisam do canvas do navegador, do microfone ou de grandes modelos de IA: compressão e tarja de PDF, OCR de PDFs digitalizados, remoção de fundo, desfoque de rostos, voz e gravação. Use-as aqui no site.',
+        a: 'As ferramentas que precisam do canvas do navegador, do microfone ou de grandes modelos de IA: compressão e tarja de PDF, OCR de PDFs digitalizados, desfoque de rostos, leitura em voz alta e gravação. Use-as aqui no site.',
       },
     ],
   },

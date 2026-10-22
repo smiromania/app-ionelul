@@ -3329,7 +3329,7 @@ export default {
       },
       {
         q: 'Wat is nog niet beschikbaar?',
-        a: 'De tools die een browsercanvas, een microfoon of grote AI-modellen nodig hebben: PDF comprimeren en zwartlakken, OCR van gescande PDF’s, achtergrond verwijderen, gezichten vervagen, spraak en opnemen. Gebruik ze hier op de site.',
+        a: 'De tools die een browsercanvas, een microfoon of grote AI-modellen nodig hebben: PDF comprimeren en zwartlakken, OCR van gescande PDF’s, gezichten vervagen, voorlezen en opnemen. Gebruik ze hier op de site.',
       },
     ],
   },
