@@ -10,10 +10,12 @@
  * Messages out: { type: 'download', loaded, total }
  *               { type: 'progress', id, done, total }   30-second windows
  *               { type: 'partial', id, text }           text of the window in progress
- *               { type: 'result', id, text, chunks: [{ text, timestamp: [start, end] }] }
+ *               { type: 'result', id, text, chunks: [{ text, timestamp: [start, end] }], language }
+ *                 language: the one given, or the one Whisper detected
  *               { type: 'error', id, message }
  */
-import { WhisperTextStreamer, env, pipeline } from '@huggingface/transformers';
+import { Tensor, WhisperTextStreamer, env, pipeline } from '@huggingface/transformers';
+import { detectSpokenLanguage } from './detect';
 import { SPEECH_MODELS } from './models';
 
 const CHUNK = 30;
@@ -65,6 +67,7 @@ self.addEventListener('message', async ({ data }) => {
   const { id, model, audio, language, task } = data;
   try {
     const transcriber = await getPipeline(model);
+    const spoken = language || (await detectSpokenLanguage(transcriber, audio, Tensor, RATE));
     const total = windowCount(audio.length);
     let done = 0;
     let partial = '';
@@ -90,14 +93,14 @@ self.addEventListener('message', async ({ data }) => {
 
     try {
       const output = await transcriber(audio, {
-        language: language || null,
+        language: spoken,
         task,
         return_timestamps: true,
         chunk_length_s: CHUNK,
         stride_length_s: STRIDE,
         streamer,
       });
-      self.postMessage({ type: 'result', id, text: output.text, chunks: output.chunks ?? [] });
+      self.postMessage({ type: 'result', id, text: output.text, chunks: output.chunks ?? [], language: spoken });
     } finally {
       transcriber.model.generate = generate;
     }
