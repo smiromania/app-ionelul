@@ -3477,6 +3477,7 @@ export default {
       imageBackground: 'Fotó hátterének eltávolítása MI-vel: átlátszó PNG vagy új szín.',
       speech: 'Hang vagy videó leiratozása MI-vel (Whisper) szöveggé vagy SRT és VTT feliratokká. ffmpeg szükséges.',
       translate: 'Szövegek és feliratok offline fordítása 15 nyelv között MI-vel, a tagolás megtartásával.',
+      nutrition: 'Napi kalória és makrók kiszámítása, étkezések összesítése, vonalkód-keresés és receptötletek.',
     },
     examplesHeading: 'Próbáld ki',
     examples: [

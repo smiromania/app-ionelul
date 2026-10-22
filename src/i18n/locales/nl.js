@@ -3484,6 +3484,7 @@ export default {
       imageBackground: 'De achtergrond van een foto verwijderen met AI: transparante PNG of een nieuwe kleur.',
       speech: 'Audio of video met AI (Whisper) uitschrijven naar tekst of SRT- en VTT-ondertitels. Vereist ffmpeg.',
       translate: 'Teksten en ondertitels offline met AI vertalen tussen 15 talen, met behoud van de opmaak.',
+      nutrition: 'Dagelijkse calorieën en macro’s berekenen, maaltijden optellen, barcodes opzoeken en receptideeën krijgen.',
     },
     examplesHeading: 'Probeer eens',
     examples: [

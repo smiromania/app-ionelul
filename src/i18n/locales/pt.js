@@ -3477,6 +3477,7 @@ export default {
       imageBackground: 'Remover o fundo de uma fotografia com IA: PNG transparente ou uma cor nova.',
       speech: 'Transcrever áudio ou vídeo com IA (Whisper) para texto ou legendas SRT e VTT. Requer ffmpeg.',
       translate: 'Traduzir offline textos e legendas entre 15 idiomas com IA, mantendo a formatação.',
+      nutrition: 'Calcular calorias e macros diários, somar refeições, procurar códigos de barras e receber ideias de receitas.',
     },
     examplesHeading: 'Experimente pedir',
     examples: [

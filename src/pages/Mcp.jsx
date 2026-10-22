@@ -65,6 +65,7 @@ const TOOLS = [
   { key: 'lorem', names: ['lorem_ipsum'], tool: 'lorem-ipsum' },
   { key: 'units', names: ['unit_convert'], tool: 'unit-converter' },
   { key: 'currency', names: ['currency_convert'], tool: 'unit-converter' },
+  { key: 'nutrition', names: ['nutrition_targets', 'food_search', 'meal_nutrition', 'food_barcode', 'recipe_suggest'], tool: 'calorie-tracker' },
   { key: 'timestamp', names: ['timestamp_convert'], tool: 'timestamp-converter' },
   { key: 'color', names: ['color_convert'], tool: 'color-converter' },
   { key: 'checksum', names: ['file_checksum'], tool: 'file-checksum' },

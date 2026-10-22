@@ -3480,6 +3480,7 @@ export default {
       imageBackground: 'Odstranění pozadí fotografie pomocí AI: průhledné PNG nebo nová barva.',
       speech: 'Přepis zvuku nebo videa pomocí AI (Whisper) do textu nebo titulků SRT a VTT. Vyžaduje ffmpeg.',
       translate: 'Offline překlad textů a titulků mezi 15 jazyky pomocí AI se zachováním rozvržení.',
+      nutrition: 'Výpočet denních kalorií a maker, součet jídel, vyhledání čárových kódů a nápady na recepty.',
     },
     examplesHeading: 'Zkuste požádat',
     examples: [

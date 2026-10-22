@@ -16,6 +16,7 @@ import { register as files } from './tools/files.js';
 import { register as images } from './tools/images.js';
 import { register as invoice } from './tools/invoice.js';
 import { register as letters } from './tools/letters.js';
+import { register as nutrition } from './tools/nutrition.js';
 import { register as ocr } from './tools/ocr.js';
 import { register as office } from './tools/office.js';
 import { register as pdf } from './tools/pdf.js';
@@ -31,6 +32,6 @@ console.log = console.info = console.warn = console.debug = console.error;
 
 /* global __VERSION__ -- set by build.mjs */
 const server = new McpServer({ name: 'app-ionelul', version: __VERSION__ });
-for (const register of [pdf, office, anonymize, deadline, letters, efactura, cv, files, text, translate, utility, codes, images, background, invoice, ocr, video, audio, speech, upscale]) register(server);
+for (const register of [pdf, office, anonymize, deadline, letters, efactura, cv, files, text, translate, utility, nutrition, codes, images, background, invoice, ocr, video, audio, speech, upscale]) register(server);
 
 await server.connect(new StdioServerTransport());

@@ -5145,6 +5145,7 @@ export default {
       imageBackground: 'Elimină fundalul unei fotografii cu AI: PNG transparent sau o culoare nouă.',
       speech: 'Transcrie audio sau video cu AI (Whisper) în text sau subtitrări SRT și VTT. Necesită ffmpeg.',
       translate: 'Traduce offline texte și subtitrări între 15 limbi cu AI, păstrând aranjarea.',
+      nutrition: 'Calculează caloriile și macronutrienții zilnici, totalul unei mese, valorile după codul de bare și idei de rețete.',
     },
     examplesHeading: 'Încearcă să ceri',
     examples: [

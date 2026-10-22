@@ -5134,6 +5134,7 @@ export default {
       imageBackground: 'Remove the background of a photo with AI: transparent PNG or a new colour.',
       speech: 'Transcribe audio or video with AI (Whisper) into text or SRT and VTT subtitles. Needs ffmpeg.',
       translate: 'Translate text and subtitles offline between 15 languages with AI, keeping the layout.',
+      nutrition: 'Work out daily calories and macros, total up meals, look up barcodes and get recipe ideas.',
     },
     examplesHeading: 'Try asking',
     examples: [
