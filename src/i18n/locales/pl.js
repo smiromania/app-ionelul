@@ -3478,6 +3478,7 @@ export default {
       imageBackground: 'Usuwanie tła ze zdjęcia z AI: przezroczysty PNG lub nowy kolor.',
       speech: 'Transkrypcja audio lub wideo z AI (Whisper) do tekstu albo napisów SRT i VTT. Wymaga ffmpeg.',
       translate: 'Tłumaczenie offline tekstów i napisów między 15 językami z AI, z zachowaniem układu.',
+      nutrition: 'Obliczanie dziennych kalorii i makro, sumowanie posiłków, wyszukiwanie kodów kreskowych i pomysły na przepisy.',
     },
     examplesHeading: 'Spróbuj poprosić',
     examples: [

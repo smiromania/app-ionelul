@@ -7,7 +7,7 @@ The file tools from [app.ionelul.com](https://app.ionelul.com) as a local [MCP](
 Claude Code:
 
 ```sh
-claude mcp add ionelul -- npx -y app-ionelul-mcp
+claude mcp add ionelul -- npx -y app-ionelul-mcp@latest
 ```
 
 Claude Desktop, Cursor and other clients (`mcpServers` in their config):
@@ -15,12 +15,12 @@ Claude Desktop, Cursor and other clients (`mcpServers` in their config):
 ```json
 {
   "mcpServers": {
-    "ionelul": { "command": "npx", "args": ["-y", "app-ionelul-mcp"] }
+    "ionelul": { "command": "npx", "args": ["-y", "app-ionelul-mcp@latest"] }
   }
 }
 ```
 
-Requires Node.js 20 or newer.
+Requires Node.js 20 or newer. `@latest` makes npx check for a new version each time the client starts the server.
 
 ## Tools
 
@@ -78,6 +78,16 @@ Requires Node.js 20 or newer.
 | `audio_denoise` | Remove background noise (fans, traffic, hum, keyboard) with RNNoise from any audio or video; WAV/MP3/M4A/FLAC/OGG, or the video with its sound cleaned |
 | `speech_to_text` | Transcribe any audio or video with Whisper AI into text, SRT or WebVTT subtitles; about 100 languages detected automatically, or translated into English |
 
+### Nutrition
+
+| Tool | What it does |
+| --- | --- |
+| `nutrition_targets` | Daily calories, protein, carbs, fat, fibre and water from age, height, weight, activity and goal (Mifflin-St Jeor), plus BMI |
+| `food_search` | About 170 everyday foods and Romanian dishes, per 100 g and per usual portion, named in 14 languages |
+| `meal_nutrition` | Totals for a meal from those foods (grams or portions) and your own items |
+| `food_barcode` | A packaged product's nutrition from its EAN/UPC barcode, from Open Food Facts |
+| `recipe_suggest` | Built-in recipes that fit the calories and protein left in the day, with steps in 14 languages |
+
 ### Text and utilities
 
 | Tool | What it does |
@@ -110,6 +120,8 @@ Outputs never replace an existing file unless the call passes `overwrite: true`.
 `image_upscale` and `video_upscale` run Real-ESRGAN on ONNX Runtime. To keep the server small, ONNX Runtime (about 113 MB) is not part of the package: the first upscale installs it with npm into `~/.cache/app-ionelul-mcp`, and the model (2.5 or 4.9 MB) is downloaded from app.ionelul.com, checked against its sha256 and cached there too. Set `IONELUL_UPSCALE_MODELS` to a folder or URL to load the models from somewhere else.
 
 `image_remove_background`, `speech_to_text` and `translate` run the web app's AI models (ormbg, Whisper, OPUS-MT and M2M100) with Transformers.js on ONNX Runtime. Like ONNX Runtime for upscaling, Transformers.js (about 450 MB with ONNX Runtime) is not part of the package: the first call installs it with npm into `~/.cache/app-ionelul-mcp`, and each model is downloaded from the Hugging Face hub into `~/.cache/app-ionelul-mcp/huggingface`. Your files stay on your machine.
+
+`food_barcode` and `currency_convert` make one public request each (the barcode to Open Food Facts, the rate list from the ECB via Frankfurter); nothing else about you is sent.
 
 `ocr_image` downloads each language's model (2-15 MB) from app.ionelul.com on first use and caches it in `~/.cache/app-ionelul-mcp/tesseract`; set `IONELUL_TESSERACT_LANG` to load them from elsewhere.
 

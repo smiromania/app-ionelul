@@ -3484,6 +3484,7 @@ export default {
       imageBackground: 'Den Hintergrund eines Fotos per KI entfernen: transparentes PNG oder eine neue Farbe.',
       speech: 'Audio oder Video per KI (Whisper) in Text oder SRT- und VTT-Untertitel umwandeln. Braucht ffmpeg.',
       translate: 'Texte und Untertitel offline per KI zwischen 15 Sprachen übersetzen, mit erhaltenem Layout.',
+      nutrition: 'Tageskalorien und Makros berechnen, Mahlzeiten aufsummieren, Barcodes nachschlagen und Rezeptideen bekommen.',
     },
     examplesHeading: 'Beispiele',
     examples: [

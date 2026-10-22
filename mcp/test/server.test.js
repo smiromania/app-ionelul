@@ -188,6 +188,7 @@ describe('server', () => {
       'video_convert', 'video_to_gif', 'image_upscale', 'video_upscale',
       'regex_generate', 'text_summarize', 'video_frames', 'video_remove_background', 'audio_denoise',
       'currency_convert', 'logo_create', 'image_remove_background', 'speech_to_text', 'translate',
+      'nutrition_targets', 'food_search', 'meal_nutrition', 'food_barcode', 'recipe_suggest',
     ].sort());
   });
 });
@@ -1422,6 +1423,60 @@ describe('ai', () => {
     // Then
     assert.equal(result.isError, true);
     assert.match(result.text, /JPEG has no transparency/);
+  });
+});
+
+describe('nutrition', () => {
+  test('nutrition_targets gives the Mifflin-St Jeor target and macros', async () => {
+    // When
+    const result = await call('nutrition_targets', { sex: 'female', age: 30, height: 165, weight: 65, activity: 'light' });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /^Daily target: 1884 kcal\nProtein 104 g, carbs 225 g, fat 63 g, fibre 26 g/);
+    assert.match(result.text, /BMR\): 1370 kcal; with activity \(TDEE\): 1884 kcal\nBMI 23\.9 \(normal\)/);
+  });
+
+  test('food_search finds foods in the chosen language with a portion', async () => {
+    // When
+    const result = await call('food_search', { query: 'mar', language: 'ro', limit: 1 });
+
+    // Then
+    assert.equal(result.text, '- Măr [apple]: per 100 g 52 kcal, protein 0.3 g, carbs 13.8 g, fat 0.2 g, fibre 2.4 g; 1 piece = 182 g (95 kcal)');
+  });
+
+  test('meal_nutrition adds up list foods and a custom item', async () => {
+    // When
+    const result = await call('meal_nutrition', {
+      items: [{ food: 'banana' }, { food: 'oats', grams: 50 }, { name: 'Cola', per100: { kcal: 42, protein: 0, carbs: 10.6, fat: 0 }, grams: 330 }],
+    });
+    const unknown = await call('meal_nutrition', { items: [{ food: 'unicorn' }] });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /^- Banana, 118 g: 105 kcal/);
+    assert.match(result.text, /\n\nTotal: 438 kcal, protein 9\.7 g, carbs 94\.9 g, fat 3\.8 g, fibre 8\.4 g$/);
+    assert.equal(unknown.isError, true);
+    assert.match(unknown.text, /Unknown food id "unicorn"/);
+  });
+
+  test('food_barcode refuses a code that is not a food barcode', async () => {
+    // When
+    const result = await call('food_barcode', { code: '12345' });
+
+    // Then
+    assert.equal(result.isError, true);
+    assert.match(result.text, /8, 12, 13 or 14 digits/);
+  });
+
+  test('recipe_suggest fits the calories left and speaks the chosen language', async () => {
+    // When
+    const result = await call('recipe_suggest', { kcal: 500, protein: 35, meal: 'dinner', language: 'ro', limit: 1 });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /^## Cod la cuptor cu roșii și cartofi \(dinner, 35 min, serves 2\)\nPer serving: 380 kcal/);
+    assert.match(result.text, /\n1\. Taie cartofii/);
   });
 });
 
