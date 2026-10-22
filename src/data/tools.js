@@ -72,7 +72,7 @@ export const tools = [
   { id: 'text-diff', category: 'text', path: '/text-diff', version: '1.0.1', copy: 'textDiff', wide: true },
   { id: 'translator', category: 'text', path: '/translator', version: '1.0.1', copy: 'translator', wide: true },
   { id: 'romanian-diacritics', category: 'text', path: '/romanian-diacritics', version: '1.0.0', copy: 'diacritics' },
-  { id: 'speech-to-text', category: 'audio', path: '/speech-to-text', version: '1.2.0', copy: 'speech' },
+  { id: 'speech-to-text', category: 'audio', path: '/speech-to-text', version: '1.2.1', copy: 'speech' },
   { id: 'voice-recorder', category: 'audio', path: '/voice-recorder', version: '1.1.0', copy: 'voiceRecorder' },
   { id: 'text-to-speech', category: 'audio', path: '/text-to-speech', version: '1.0.0', copy: 'textToSpeech' },
   { id: 'qr-generator', category: 'utility', path: '/qr-generator', version: '1.1.0', copy: 'qr' },
