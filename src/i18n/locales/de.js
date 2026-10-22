@@ -3301,6 +3301,7 @@ export default {
       logo: 'Ein einfaches SVG-Logo erstellen: eine Form mit Initialen, Name und Slogan.',
       imageBackground: 'Den Hintergrund eines Fotos per KI entfernen: transparentes PNG oder eine neue Farbe.',
       speech: 'Audio oder Video per KI (Whisper) in Text oder SRT- und VTT-Untertitel umwandeln. Braucht ffmpeg.',
+      translate: 'Texte und Untertitel offline per KI zwischen 15 Sprachen übersetzen, mit erhaltenem Layout.',
     },
     examplesHeading: 'Beispiele',
     examples: [

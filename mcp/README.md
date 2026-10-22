@@ -90,6 +90,7 @@ Requires Node.js 20 or newer.
 | `regex_test` | Matches, groups and replacement for a regular expression |
 | `regex_generate` | A regular expression from examples (and counter-examples), a description (email, IBAN, CNP, dates…) or a format like `DD.MM.YYYY`, without AI |
 | `text_summarize` | Extractive summary in any language: the key sentences, word for word and in order |
+| `translate` | Offline translation between 15 languages (OPUS-MT, M2M100) of text or `.txt`, `.md`, `.srt`, `.vtt`, `.csv` files, keeping lines and subtitle timings |
 | `base64` | Base64 for text and files, URL encoding |
 | `password_generate` | Passwords, passphrases and PINs from a secure random source, with entropy |
 | `uuid` | UUID v4 / v7, or inspect one |
@@ -108,7 +109,7 @@ Outputs never replace an existing file unless the call passes `overwrite: true`.
 
 `image_upscale` and `video_upscale` run Real-ESRGAN on ONNX Runtime. To keep the server small, ONNX Runtime (about 113 MB) is not part of the package: the first upscale installs it with npm into `~/.cache/app-ionelul-mcp`, and the model (2.5 or 4.9 MB) is downloaded from app.ionelul.com, checked against its sha256 and cached there too. Set `IONELUL_UPSCALE_MODELS` to a folder or URL to load the models from somewhere else.
 
-`image_remove_background` and `speech_to_text` run the web app's AI models (ormbg, Whisper) with Transformers.js on ONNX Runtime. Like ONNX Runtime for upscaling, Transformers.js (about 450 MB with ONNX Runtime) is not part of the package: the first call installs it with npm into `~/.cache/app-ionelul-mcp`, and each model is downloaded from the Hugging Face hub into `~/.cache/app-ionelul-mcp/huggingface`. Your files stay on your machine.
+`image_remove_background`, `speech_to_text` and `translate` run the web app's AI models (ormbg, Whisper, OPUS-MT and M2M100) with Transformers.js on ONNX Runtime. Like ONNX Runtime for upscaling, Transformers.js (about 450 MB with ONNX Runtime) is not part of the package: the first call installs it with npm into `~/.cache/app-ionelul-mcp`, and each model is downloaded from the Hugging Face hub into `~/.cache/app-ionelul-mcp/huggingface`. Your files stay on your machine.
 
 `ocr_image` downloads each language's model (2-15 MB) from app.ionelul.com on first use and caches it in `~/.cache/app-ionelul-mcp/tesseract`; set `IONELUL_TESSERACT_LANG` to load them from elsewhere.
 

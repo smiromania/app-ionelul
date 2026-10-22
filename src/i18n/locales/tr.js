@@ -3292,6 +3292,7 @@ export default {
       logo: 'Basit bir SVG logo oluşturma: baş harfli bir şekil, ad ve slogan.',
       imageBackground: 'Bir fotoğrafın arka planını yapay zekâ ile kaldırma: şeffaf PNG veya yeni bir renk.',
       speech: 'Ses veya videoyu yapay zekâ (Whisper) ile metne ya da SRT ve VTT altyazıya dökme. ffmpeg gerekir.',
+      translate: 'Metinleri ve altyazıları yapay zekâ ile 15 dil arasında çevrimdışı, düzeni koruyarak çevirme.',
     },
     examplesHeading: 'Şunu isteyin',
     examples: [

@@ -58,6 +58,7 @@ const TOOLS = [
   { key: 'regex', names: ['regex_test'], tool: 'regex-tester' },
   { key: 'regexGenerate', names: ['regex_generate'], tool: 'regex-generator' },
   { key: 'summarize', names: ['text_summarize'], tool: 'translator' },
+  { key: 'translate', names: ['translate'], tool: 'translator' },
   { key: 'base64', names: ['base64'], tool: 'base64-encoder' },
   { key: 'password', names: ['password_generate'], tool: 'password-generator' },
   { key: 'uuid', names: ['uuid'], tool: 'uuid-generator' },

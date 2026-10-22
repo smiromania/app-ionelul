@@ -3294,6 +3294,7 @@ export default {
       logo: 'Criar um logótipo SVG simples: uma forma com iniciais, o nome e um slogan.',
       imageBackground: 'Remover o fundo de uma fotografia com IA: PNG transparente ou uma cor nova.',
       speech: 'Transcrever áudio ou vídeo com IA (Whisper) para texto ou legendas SRT e VTT. Requer ffmpeg.',
+      translate: 'Traduzir offline textos e legendas entre 15 idiomas com IA, mantendo a formatação.',
     },
     examplesHeading: 'Experimente pedir',
     examples: [

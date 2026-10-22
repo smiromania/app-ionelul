@@ -3295,6 +3295,7 @@ export default {
       logo: 'Tworzenie prostego logotypu SVG: kształt z inicjałami, nazwa i slogan.',
       imageBackground: 'Usuwanie tła ze zdjęcia z AI: przezroczysty PNG lub nowy kolor.',
       speech: 'Transkrypcja audio lub wideo z AI (Whisper) do tekstu albo napisów SRT i VTT. Wymaga ffmpeg.',
+      translate: 'Tłumaczenie offline tekstów i napisów między 15 językami z AI, z zachowaniem układu.',
     },
     examplesHeading: 'Spróbuj poprosić',
     examples: [

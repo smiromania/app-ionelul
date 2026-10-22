@@ -173,7 +173,7 @@ describe('server', () => {
       'romanian_diacritics', 'text_case', 'text_diff', 'text_stats', 'timestamp_convert', 'unit_convert', 'uuid',
       'video_convert', 'video_to_gif', 'image_upscale', 'video_upscale',
       'regex_generate', 'text_summarize', 'video_frames', 'video_remove_background', 'audio_denoise',
-      'currency_convert', 'logo_create', 'image_remove_background', 'speech_to_text',
+      'currency_convert', 'logo_create', 'image_remove_background', 'speech_to_text', 'translate',
     ].sort());
   });
 });
@@ -1408,6 +1408,36 @@ describe('ai', () => {
     // Then
     assert.equal(result.isError, true);
     assert.match(result.text, /JPEG has no transparency/);
+  });
+});
+
+describe('translate', () => {
+  test('translate detects English and keeps the subtitle numbers, timings and blank lines', async () => {
+    // Given
+    await writeFile(at('talk.srt'), '1\n00:00:01,000 --> 00:00:03,000\nThe invoice is due on Friday.\n\n2\n00:00:03,500 --> 00:00:06,000\nPlease send the signed contract to the office.\n');
+
+    // When
+    const result = await call('translate', { file: at('talk.srt'), to: 'de' });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /talk\.de\.srt: en \(detected\) to de with opus-mt-en-de \(113 MB of models\)/);
+    assert.equal(
+      await readFile(at('talk.de.srt'), 'utf8'),
+      '1\n00:00:01,000 --> 00:00:03,000\nDie Rechnung ist am Freitag fällig.\n\n2\n00:00:03,500 --> 00:00:06,000\nBitte senden Sie den unterschriebenen Vertrag an das Büro.\n',
+    );
+  });
+
+  test('translate refuses text already in the target language and unknown file types', async () => {
+    // When
+    const same = await call('translate', { text: 'The invoice is due on Friday and the contract is ready.', to: 'en' });
+    const binary = await call('translate', { file: at('talk.pdf'), to: 'ro' });
+
+    // Then
+    assert.equal(same.isError, true);
+    assert.match(same.text, /already in en \(detected\)/);
+    assert.equal(binary.isError, true);
+    assert.match(binary.text, /Only \.txt, \.md, \.srt, \.vtt, \.csv files/);
   });
 });
 

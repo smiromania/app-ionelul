@@ -3301,6 +3301,7 @@ export default {
       logo: 'Een eenvoudig SVG-logo maken: een vorm met initialen, de naam en een slogan.',
       imageBackground: 'De achtergrond van een foto verwijderen met AI: transparante PNG of een nieuwe kleur.',
       speech: 'Audio of video met AI (Whisper) uitschrijven naar tekst of SRT- en VTT-ondertitels. Vereist ffmpeg.',
+      translate: 'Teksten en ondertitels offline met AI vertalen tussen 15 talen, met behoud van de opmaak.',
     },
     examplesHeading: 'Probeer eens',
     examples: [

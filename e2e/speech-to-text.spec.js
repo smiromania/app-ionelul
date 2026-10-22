@@ -67,7 +67,7 @@ test.describe('Speech to text', () => {
       const response = await route.fetch();
       const body = await response.text();
       if (/\.type!==`transcribe`/.test(body)) await route.fulfill({ response, body: whisper });
-      else if (/\.type===`translate`/.test(body)) await route.fulfill({ response, body: FAKE_TRANSLATOR });
+      else if (/\.type[!=]==`translate`/.test(body)) await route.fulfill({ response, body: FAKE_TRANSLATOR });
       else await route.fulfill({ response, body });
     });
   });
