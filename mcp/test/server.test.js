@@ -159,6 +159,20 @@ describe('server', () => {
     assert.equal(info.version, version);
   });
 
+  test('server.json matches the npm package for the MCP registry', async () => {
+    // Given
+    const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
+
+    // When
+    const registry = JSON.parse(await readFile(new URL('../server.json', import.meta.url), 'utf8'));
+
+    // Then
+    assert.equal(registry.name, pkg.mcpName);
+    assert.equal(registry.version, pkg.version);
+    assert.deepEqual(registry.packages.map(({ identifier, version }) => [identifier, version]), [[pkg.name, pkg.version]]);
+    assert.ok(registry.description.length <= 100, registry.description);
+  });
+
   test('lists the tools', async () => {
     // When
     const { tools } = await client.listTools();
