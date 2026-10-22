@@ -155,7 +155,7 @@ export default function SpeechToText() {
         task: options.task,
       });
       const chunks = normalizeChunks(output.chunks, audio.duration);
-      setResult({ chunks, model: options.model, language: options.task === 'translate' ? 'en' : options.language });
+      setResult({ chunks, model: options.model, language: options.task === 'translate' ? 'en' : output.language || options.language });
       setTranslated(null);
       setSubSource('');
       setText(chunks.length ? toText(chunks) : output.text.trim());
@@ -299,7 +299,7 @@ export default function SpeechToText() {
             <div className="stt-result">
               <div className="field">
                 <label htmlFor="stt-text">{s.transcript}</label>
-                <textarea id="stt-text" rows={10} value={text} onChange={(e) => setText(e.target.value)} lang={options.language || undefined} />
+                <textarea id="stt-text" rows={10} value={text} onChange={(e) => setText(e.target.value)} lang={result.language || undefined} />
                 <small className="field-hint">{s.editHint}</small>
               </div>
               <div className="tool-actions">

@@ -21,6 +21,19 @@ self.addEventListener('message', ({ data }) => {
   });
 });
 `;
+/** A "Whisper" that detects German in a clip too short for the page to recognise from the text. */
+const GERMAN_WHISPER = `
+self.addEventListener('message', ({ data }) => {
+  if (data.type !== 'transcribe') return;
+  self.postMessage({
+    type: 'result',
+    id: data.id,
+    text: 'Guten Morgen.',
+    chunks: [{ text: ' Guten Morgen.', timestamp: [0, 1.5] }],
+    language: data.language || 'de',
+  });
+});
+`;
 /** A "Whisper" that reports how loud the audio it got is (root mean square, ×1000). */
 const LOUDNESS_WHISPER = `
 self.addEventListener('message', ({ data }) => {
@@ -95,6 +108,21 @@ test.describe('Speech to text', () => {
     expect((await downloaded(file)).toString('utf8')).toBe(
       '1\n00:00:00,000 --> 00:00:01,500\nBUNĂ ZIUA TUTUROR.\n\n2\n00:00:01,500 --> 00:00:03,000\nASTĂZI VORBIM DESPRE MUNTE.\n',
     );
+  });
+
+  test('takes the spoken language from Whisper when it is detected automatically', async ({ page }) => {
+    // Given a clip whose language Whisper detects as German
+    whisper = GERMAN_WHISPER;
+    await page.goto('/speech-to-text');
+    await expect(page.locator('#stt-lang')).toHaveValue('');
+
+    // When it is transcribed
+    await page.locator('input[type="file"]').first().setInputFiles(toneWav());
+    await page.getByRole('button', { name: 'Transcribe', exact: true }).click();
+    await expect(page.getByLabel('Transcript')).toHaveValue('Guten Morgen.');
+
+    // Then the detected language is the one offered for translation
+    await expect(page.getByLabel('Spoken language')).toHaveValue('de');
   });
 
   test('removes the background noise before transcribing', async ({ page }) => {

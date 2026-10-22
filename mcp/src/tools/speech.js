@@ -1,5 +1,6 @@
 import { spawn } from 'node:child_process';
 import { z } from 'zod';
+import { detectSpokenLanguage } from '../../../src/tools/speech/detect.js';
 import { SPEECH_MODELS } from '../../../src/tools/speech/models.js';
 import { normalizeChunks, toSrt, toText, toTimestamped, toVtt } from '../../../src/tools/speech/subtitles.js';
 import { besides, resolve, write } from '../io.js';
@@ -32,20 +33,6 @@ function decodeAudio(file) {
   });
 }
 
-/**
- * Whisper's own guess from the first 30 seconds: the likeliest language token
- * after <|startoftranscript|>. Transformers.js skips this and assumes English.
- */
-async function detectLanguage(transcriber, samples) {
-  const { Tensor } = await transformers();
-  const config = transcriber.model.generation_config;
-  const { input_features } = await transcriber.processor(samples.subarray(0, 30 * RATE));
-  const { logits } = await transcriber.model({ input_features, decoder_input_ids: new Tensor('int64', [BigInt(config.decoder_start_token_id)], [1, 1]) });
-  let best = null;
-  for (const [token, id] of Object.entries(config.lang_to_id)) if (!best || logits.data[id] > logits.data[best.id]) best = { token, id };
-  return best.token.slice(2, -2);
-}
-
 export function register(server) {
   server.registerTool(
     'speech_to_text',
@@ -74,7 +61,7 @@ export function register(server) {
       const transcriber = await pipeline('automatic-speech-recognition', SPEECH_MODELS[model].id, {
         dtype: { encoder_model: 'q8', decoder_model_merged: 'q8' },
       });
-      const spoken = language?.toLowerCase() || (await detectLanguage(transcriber, samples));
+      const spoken = language?.toLowerCase() || (await detectSpokenLanguage(transcriber, samples, (await transformers()).Tensor, RATE));
       // 30-second windows with 5 seconds of overlap, as in the app.
       const result = await transcriber(samples, { language: spoken, task, return_timestamps: true, chunk_length_s: 30, stride_length_s: 5 });
       const chunks = normalizeChunks(result.chunks ?? [{ text: result.text, timestamp: [0, duration] }], duration);
