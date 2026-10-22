@@ -7,6 +7,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { register as anonymize } from './tools/anonymize.js';
 import { register as audio } from './tools/audio.js';
+import { register as background } from './tools/background.js';
 import { register as codes } from './tools/codes.js';
 import { register as deadline } from './tools/deadline.js';
 import { register as cv } from './tools/cv.js';
@@ -28,6 +29,6 @@ console.log = console.info = console.warn = console.debug = console.error;
 
 /* global __VERSION__ -- set by build.mjs */
 const server = new McpServer({ name: 'app-ionelul', version: __VERSION__ });
-for (const register of [pdf, office, anonymize, deadline, letters, efactura, cv, files, text, utility, codes, images, invoice, ocr, video, audio, upscale]) register(server);
+for (const register of [pdf, office, anonymize, deadline, letters, efactura, cv, files, text, utility, codes, images, background, invoice, ocr, video, audio, upscale]) register(server);
 
 await server.connect(new StdioServerTransport());

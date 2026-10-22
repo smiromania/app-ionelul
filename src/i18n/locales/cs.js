@@ -3295,6 +3295,7 @@ export default {
       color: 'Formáty barev a kontrast WCAG, s barvou, která vyhoví.',
       currency: 'Převod částek mezi měnami podle denních referenčních kurzů ECB.',
       logo: 'Vytvoření jednoduchého loga SVG: tvar s iniciálami, název a slogan.',
+      imageBackground: 'Odstranění pozadí fotografie pomocí AI: průhledné PNG nebo nová barva.',
     },
     examplesHeading: 'Zkuste požádat',
     examples: [

@@ -4949,6 +4949,7 @@ export default {
       color: 'Colour formats and WCAG contrast, with a colour that passes.',
       currency: 'Convert amounts between currencies at the daily ECB reference rates.',
       logo: 'Make a simple SVG logo: a shape with initials, the name and a tagline.',
+      imageBackground: 'Remove the background of a photo with AI: transparent PNG or a new colour.',
     },
     examplesHeading: 'Try asking',
     examples: [

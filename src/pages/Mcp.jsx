@@ -41,6 +41,7 @@ const TOOLS = [
   { key: 'videoConvert', names: ['video_convert'], tool: 'video-converter' },
   { key: 'videoToGif', names: ['video_to_gif'], tool: 'video-to-gif' },
   { key: 'imageUpscale', names: ['image_upscale'], tool: 'image-upscaler' },
+  { key: 'imageBackground', names: ['image_remove_background'], tool: 'background-remover' },
   { key: 'videoUpscale', names: ['video_upscale'], tool: 'video-upscaler' },
   { key: 'videoFrames', names: ['video_frames'], tool: 'video-frame-extractor' },
   { key: 'videoBackground', names: ['video_remove_background'], tool: 'video-background-remover' },

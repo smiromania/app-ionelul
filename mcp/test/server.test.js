@@ -173,7 +173,7 @@ describe('server', () => {
       'romanian_diacritics', 'text_case', 'text_diff', 'text_stats', 'timestamp_convert', 'unit_convert', 'uuid',
       'video_convert', 'video_to_gif', 'image_upscale', 'video_upscale',
       'regex_generate', 'text_summarize', 'video_frames', 'video_remove_background', 'audio_denoise',
-      'currency_convert', 'logo_create',
+      'currency_convert', 'logo_create', 'image_remove_background',
     ].sort());
   });
 });
@@ -1370,5 +1370,43 @@ describe('upscale', () => {
     // Then
     assert.equal(result.isError, true);
     assert.match(result.text, /1280x720 at 4x would pass 4K/);
+  });
+});
+
+describe('ai', () => {
+  const PORTRAIT = fileURLToPath(new URL('../../e2e/support/media/portrait.jpg', import.meta.url));
+
+  test('image_remove_background cuts the subject out into a transparent PNG', async () => {
+    // Given
+    await writeFile(at('portrait.jpg'), await readFile(PORTRAIT));
+
+    // When
+    const result = await call('image_remove_background', { files: [at('portrait.jpg')] });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /portrait-no-bg\.png: 480x600, \d+ kB, subject [3-5]\d% of the photo/);
+    const png = await readFile(at('portrait-no-bg.png'));
+    assert.deepEqual(pngSize(png), [480, 600]);
+    assert.equal(png[25], 6, 'colour type RGBA');
+  });
+
+  test('image_remove_background crops to the subject on white as JPEG', async () => {
+    // When
+    const result = await call('image_remove_background', { files: [at('portrait.jpg')], background: '#ffffff', crop: true, format: 'jpeg', outputDir: at('cut') });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    const [, width, height] = result.text.match(/cut\/portrait-no-bg\.jpg: (\d+)x(\d+)/).map(Number);
+    assert.ok(width < 480 && height <= 600, `${width}x${height}`);
+  });
+
+  test('image_remove_background refuses a transparent JPEG', async () => {
+    // When
+    const result = await call('image_remove_background', { files: [at('portrait.jpg')], format: 'jpeg' });
+
+    // Then
+    assert.equal(result.isError, true);
+    assert.match(result.text, /JPEG has no transparency/);
   });
 });

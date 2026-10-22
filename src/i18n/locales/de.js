@@ -3299,6 +3299,7 @@ export default {
       color: 'Farbformate und WCAG-Kontrast, mit einer Farbe, die besteht.',
       currency: 'Beträge zu den täglichen EZB-Referenzkursen in andere Währungen umrechnen.',
       logo: 'Ein einfaches SVG-Logo erstellen: eine Form mit Initialen, Name und Slogan.',
+      imageBackground: 'Den Hintergrund eines Fotos per KI entfernen: transparentes PNG oder eine neue Farbe.',
     },
     examplesHeading: 'Beispiele',
     examples: [

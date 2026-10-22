@@ -3292,6 +3292,7 @@ export default {
       color: 'Színformátumok és WCAG-kontraszt, egy megfelelő színnel.',
       currency: 'Összegek átváltása pénznemek között az EKB napi referencia-árfolyamain.',
       logo: 'Egyszerű SVG-logó készítése: forma monogrammal, a név és egy szlogen.',
+      imageBackground: 'Fotó hátterének eltávolítása MI-vel: átlátszó PNG vagy új szín.',
     },
     examplesHeading: 'Próbáld ki',
     examples: [

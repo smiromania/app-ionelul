@@ -3292,6 +3292,7 @@ export default {
       color: 'Formatos de cor e contraste WCAG, com uma cor que passa.',
       currency: 'Converter valores entre moedas às taxas de referência diárias do BCE.',
       logo: 'Criar um logótipo SVG simples: uma forma com iniciais, o nome e um slogan.',
+      imageBackground: 'Remover o fundo de uma fotografia com IA: PNG transparente ou uma cor nova.',
     },
     examplesHeading: 'Experimente pedir',
     examples: [

@@ -3290,6 +3290,7 @@ export default {
       color: 'Renk biçimleri ve WCAG kontrastı, geçen bir renkle.',
       currency: 'Tutarları ECB’nin günlük referans kurlarıyla dövizler arasında çevirme.',
       logo: 'Basit bir SVG logo oluşturma: baş harfli bir şekil, ad ve slogan.',
+      imageBackground: 'Bir fotoğrafın arka planını yapay zekâ ile kaldırma: şeffaf PNG veya yeni bir renk.',
     },
     examplesHeading: 'Şunu isteyin',
     examples: [

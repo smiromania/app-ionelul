@@ -4960,6 +4960,7 @@ export default {
       color: 'Formate de culoare și contrast WCAG, cu o culoare care trece.',
       currency: 'Convertește sume între valute la cursurile de referință BCE ale zilei.',
       logo: 'Un logo simplu ca SVG: o formă cu inițiale, numele și un slogan.',
+      imageBackground: 'Elimină fundalul unei fotografii cu AI: PNG transparent sau o culoare nouă.',
     },
     examplesHeading: 'Încearcă să ceri',
     examples: [

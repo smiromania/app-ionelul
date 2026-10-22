@@ -3293,6 +3293,7 @@ export default {
       color: 'Formaty kolorów i kontrast WCAG z kolorem, który spełnia wymogi.',
       currency: 'Przeliczanie kwot między walutami po dziennych kursach referencyjnych EBC.',
       logo: 'Tworzenie prostego logotypu SVG: kształt z inicjałami, nazwa i slogan.',
+      imageBackground: 'Usuwanie tła ze zdjęcia z AI: przezroczysty PNG lub nowy kolor.',
     },
     examplesHeading: 'Spróbuj poprosić',
     examples: [

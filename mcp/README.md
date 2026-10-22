@@ -61,6 +61,7 @@ Requires Node.js 20 or newer.
 | `logo_create` | Simple SVG logo: a shape with initials, the name and a tagline, in colour presets or your own colours |
 | `gif_create` | Animated GIF from images |
 | `image_upscale` | Enlarge 2× or 4× with Real-ESRGAN AI, transparency kept |
+| `image_remove_background` | Cut out the subject with the ormbg AI model: transparent PNG/WebP/AVIF or a new colour, optionally cropped to the subject |
 | `qr_create` | QR code (SVG with styles, or PNG) for text, links, Wi-Fi, contacts, events and more |
 | `barcode_create` | EAN, UPC, ISBN, Code 128/39/93, ITF-14, GS1-128, Codabar, Data Matrix, PDF417, Aztec as SVG (mm) or PNG (DPI) |
 | `code_read` | Decode every QR code and barcode in an image and explain its content |
@@ -106,9 +107,11 @@ Outputs never replace an existing file unless the call passes `overwrite: true`.
 
 `image_upscale` and `video_upscale` run Real-ESRGAN on ONNX Runtime. To keep the server small, ONNX Runtime (about 113 MB) is not part of the package: the first upscale installs it with npm into `~/.cache/app-ionelul-mcp`, and the model (2.5 or 4.9 MB) is downloaded from app.ionelul.com, checked against its sha256 and cached there too. Set `IONELUL_UPSCALE_MODELS` to a folder or URL to load the models from somewhere else.
 
+`image_remove_background` runs the web app's ormbg model with Transformers.js on ONNX Runtime. Like ONNX Runtime for upscaling, Transformers.js (about 450 MB with ONNX Runtime) is not part of the package: the first call installs it with npm into `~/.cache/app-ionelul-mcp`, and the model is downloaded from the Hugging Face hub into `~/.cache/app-ionelul-mcp/huggingface`. Your images stay on your machine.
+
 `ocr_image` downloads each language's model (2-15 MB) from app.ionelul.com on first use and caches it in `~/.cache/app-ionelul-mcp/tesseract`; set `IONELUL_TESSERACT_LANG` to load them from elsewhere.
 
-Not in the server, because they need a browser canvas, video codecs or large AI models: PDF compression, redaction, OCR of scanned PDFs (and scanned pages in `pdf_to_word`), background removal, face blurring, watermark removal, speech and recording, and GIF/WebP/BMP pictures inside Office files (they show as placeholders).
+Not in the server, because they need a browser canvas, video codecs or large AI models: PDF compression, redaction, OCR of scanned PDFs (and scanned pages in `pdf_to_word`), face blurring, watermark removal, speech and recording, and GIF/WebP/BMP pictures inside Office files (they show as placeholders).
 
 ## License
 
