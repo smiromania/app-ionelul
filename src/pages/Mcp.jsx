@@ -8,8 +8,9 @@ import { pageMeta } from '../seo/siteMeta';
 const PACKAGE = 'app-ionelul-mcp';
 const NPM_URL = `https://www.npmjs.com/package/${PACKAGE}`;
 
-const CLAUDE_CODE = `claude mcp add ionelul -- npx -y ${PACKAGE}`;
-const CONFIG = JSON.stringify({ mcpServers: { ionelul: { command: 'npx', args: ['-y', PACKAGE] } } }, null, 2);
+// @latest: npx otherwise keeps running the copy it cached first.
+const CLAUDE_CODE = `claude mcp add ionelul -- npx -y ${PACKAGE}@latest`;
+const CONFIG = JSON.stringify({ mcpServers: { ionelul: { command: 'npx', args: ['-y', `${PACKAGE}@latest`] } } }, null, 2);
 
 /** Server tools (see mcp/src/tools) and the web tool each one mirrors. */
 const TOOLS = [

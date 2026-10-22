@@ -7,7 +7,7 @@ The file tools from [app.ionelul.com](https://app.ionelul.com) as a local [MCP](
 Claude Code:
 
 ```sh
-claude mcp add ionelul -- npx -y app-ionelul-mcp
+claude mcp add ionelul -- npx -y app-ionelul-mcp@latest
 ```
 
 Claude Desktop, Cursor and other clients (`mcpServers` in their config):
@@ -15,12 +15,12 @@ Claude Desktop, Cursor and other clients (`mcpServers` in their config):
 ```json
 {
   "mcpServers": {
-    "ionelul": { "command": "npx", "args": ["-y", "app-ionelul-mcp"] }
+    "ionelul": { "command": "npx", "args": ["-y", "app-ionelul-mcp@latest"] }
   }
 }
 ```
 
-Requires Node.js 20 or newer.
+Requires Node.js 20 or newer. `@latest` makes npx check for a new version each time the client starts the server.
 
 ## Tools
 
