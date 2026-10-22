@@ -3289,6 +3289,7 @@ export default {
       timestamp: 'Unix zaman damgaları ve diğer saat dilimlerindeki saatler.',
       color: 'Renk biçimleri ve WCAG kontrastı, geçen bir renkle.',
       currency: 'Tutarları ECB’nin günlük referans kurlarıyla dövizler arasında çevirme.',
+      logo: 'Basit bir SVG logo oluşturma: baş harfli bir şekil, ad ve slogan.',
     },
     examplesHeading: 'Şunu isteyin',
     examples: [

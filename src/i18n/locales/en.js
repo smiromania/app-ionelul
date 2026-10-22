@@ -4948,6 +4948,7 @@ export default {
       timestamp: 'Unix timestamps and times across time zones.',
       color: 'Colour formats and WCAG contrast, with a colour that passes.',
       currency: 'Convert amounts between currencies at the daily ECB reference rates.',
+      logo: 'Make a simple SVG logo: a shape with initials, the name and a tagline.',
     },
     examplesHeading: 'Try asking',
     examples: [

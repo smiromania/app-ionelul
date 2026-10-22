@@ -3299,6 +3299,7 @@ export default {
       timestamp: 'Horodatages Unix et heures dans d’autres fuseaux.',
       color: 'Formats de couleur et contraste WCAG, avec une couleur conforme.',
       currency: 'Convertir des montants entre devises aux taux de référence quotidiens de la BCE.',
+      logo: 'Créer un logo SVG simple : une forme avec des initiales, le nom et un slogan.',
     },
     examplesHeading: 'Exemples de demandes',
     examples: [

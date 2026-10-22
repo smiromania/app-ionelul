@@ -3292,6 +3292,7 @@ export default {
       timestamp: 'Znaczniki czasu Unix i godziny w innych strefach.',
       color: 'Formaty kolorów i kontrast WCAG z kolorem, który spełnia wymogi.',
       currency: 'Przeliczanie kwot między walutami po dziennych kursach referencyjnych EBC.',
+      logo: 'Tworzenie prostego logotypu SVG: kształt z inicjałami, nazwa i slogan.',
     },
     examplesHeading: 'Spróbuj poprosić',
     examples: [

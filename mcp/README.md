@@ -58,6 +58,7 @@ Requires Node.js 20 or newer.
 | `image_metadata_read` | GPS position, camera, dates and author from EXIF, XMP and IPTC |
 | `image_strip_metadata` | Lossless removal of EXIF, GPS, XMP and IPTC from JPEG, PNG, WebP |
 | `favicon_create` | `favicon.ico`, PNG icons, `site.webmanifest` and the `<link>` tags |
+| `logo_create` | Simple SVG logo: a shape with initials, the name and a tagline, in colour presets or your own colours |
 | `gif_create` | Animated GIF from images |
 | `image_upscale` | Enlarge 2× or 4× with Real-ESRGAN AI, transparency kept |
 | `qr_create` | QR code (SVG with styles, or PNG) for text, links, Wi-Fi, contacts, events and more |

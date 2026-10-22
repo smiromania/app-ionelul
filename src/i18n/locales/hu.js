@@ -3291,6 +3291,7 @@ export default {
       timestamp: 'Unix-időbélyegek és időpontok más időzónákban.',
       color: 'Színformátumok és WCAG-kontraszt, egy megfelelő színnel.',
       currency: 'Összegek átváltása pénznemek között az EKB napi referencia-árfolyamain.',
+      logo: 'Egyszerű SVG-logó készítése: forma monogrammal, a név és egy szlogen.',
     },
     examplesHeading: 'Próbáld ki',
     examples: [

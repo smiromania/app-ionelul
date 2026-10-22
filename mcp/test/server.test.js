@@ -173,7 +173,7 @@ describe('server', () => {
       'romanian_diacritics', 'text_case', 'text_diff', 'text_stats', 'timestamp_convert', 'unit_convert', 'uuid',
       'video_convert', 'video_to_gif', 'image_upscale', 'video_upscale',
       'regex_generate', 'text_summarize', 'video_frames', 'video_remove_background', 'audio_denoise',
-      'currency_convert',
+      'currency_convert', 'logo_create',
     ].sort());
   });
 });
@@ -920,6 +920,23 @@ describe('more images', () => {
     const ico = await readFile(at('icons/favicon.ico'));
     assert.deepEqual([ico.readUInt16LE(2), ico.readUInt16LE(4)], [1, 3]);
     assert.equal(JSON.parse(await readFile(at('icons/site.webmanifest'), 'utf8')).name, 'Demo');
+  });
+
+  test('logo_create writes an SVG logo with the initials and rejects a non-hex colour', async () => {
+    // When
+    const result = await call('logo_create', { name: 'Ionel & Co', tagline: 'Unelte', preset: 'ocean', textColor: '#123456', output: at('logo.svg') });
+    const wrong = await call('logo_create', { name: 'X', textColor: 'red"/><script>', output: at('bad.svg') });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /^Wrote .*logo\.svg: \d+x\d+ SVG/);
+    const svg = await readFile(at('logo.svg'), 'utf8');
+    assert.match(svg, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg"/);
+    assert.match(svg, />I&amp;<\/text>/);
+    assert.match(svg, />Ionel &amp; Co<\/text>/);
+    assert.match(svg, /stop-color="#0b3d91"/);
+    assert.match(svg, /fill="#123456">Ionel/);
+    assert.equal(wrong.isError, true);
   });
 
   test('gif_create joins images into a looping GIF', async () => {

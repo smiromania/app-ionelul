@@ -3298,6 +3298,7 @@ export default {
       timestamp: 'Unix-Zeitstempel und Uhrzeiten in anderen Zeitzonen.',
       color: 'Farbformate und WCAG-Kontrast, mit einer Farbe, die besteht.',
       currency: 'Beträge zu den täglichen EZB-Referenzkursen in andere Währungen umrechnen.',
+      logo: 'Ein einfaches SVG-Logo erstellen: eine Form mit Initialen, Name und Slogan.',
     },
     examplesHeading: 'Beispiele',
     examples: [

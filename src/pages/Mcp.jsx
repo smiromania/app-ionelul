@@ -36,6 +36,7 @@ const TOOLS = [
   { key: 'metadata', names: ['image_metadata_read', 'image_strip_metadata'], tool: 'image-metadata' },
   { key: 'palette', names: ['image_palette'], tool: 'color-palette' },
   { key: 'favicon', names: ['favicon_create'], tool: 'favicon-generator' },
+  { key: 'logo', names: ['logo_create'], tool: 'logo-maker' },
   { key: 'gif', names: ['gif_create'], tool: 'gif-maker' },
   { key: 'videoConvert', names: ['video_convert'], tool: 'video-converter' },
   { key: 'videoToGif', names: ['video_to_gif'], tool: 'video-to-gif' },

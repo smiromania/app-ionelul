@@ -3294,6 +3294,7 @@ export default {
       timestamp: 'Unixová časová razítka a časy v jiných pásmech.',
       color: 'Formáty barev a kontrast WCAG, s barvou, která vyhoví.',
       currency: 'Převod částek mezi měnami podle denních referenčních kurzů ECB.',
+      logo: 'Vytvoření jednoduchého loga SVG: tvar s iniciálami, název a slogan.',
     },
     examplesHeading: 'Zkuste požádat',
     examples: [

@@ -5,12 +5,15 @@ import ImageTracer from 'imagetracerjs';
 import { z } from 'zod';
 import { extractPalette, formats } from '../../../src/tools/color.js';
 import { SIZES, SNIPPET, buildIco, manifest } from '../../../src/tools/favicon/favicon.js';
+import { DEFAULT_LOGO, FONTS, LAYOUTS, PRESETS as LOGO_PRESETS, SHAPES, buildLogo } from '../../../src/tools/logo/logo.js';
 import { PRESETS, tracerOptions } from '../../../src/tools/vector/presets.js';
 import { DECODABLE, ENCODABLE, decode, encode, flatten, resize, sniff } from '../images.js';
 import { encodePng, hexToRgba } from '../png.js';
 import { besides, kb, read, resolve, write } from '../io.js';
 
 const reply = (text) => ({ content: [{ type: 'text', text }] });
+// Colours go into SVG attributes as they are.
+const HEX = z.string().regex(/^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i, 'a hex colour such as #2f6b1a');
 const EXT = { jpeg: '.jpg', png: '.png', webp: '.webp', avif: '.avif', jxl: '.jxl' };
 
 /** Size that fits inside the limits, never larger than the original. */
@@ -193,6 +196,44 @@ export function register(server) {
       await save('favicon.ico', buildIco(frames));
       await save('site.webmanifest', enc.encode(manifest(name, themeColor ?? background ?? '#ffffff')));
       return reply(`Wrote ${written.length} files to ${resolve(outputDir)}:\n${written.map((f) => `  ${path.basename(f)}`).join('\n')}\n\nAdd to <head>:\n${SNIPPET}`);
+    },
+  );
+
+  server.registerTool(
+    'logo_create',
+    {
+      title: 'Simple logo as SVG',
+      description:
+        'Builds a text logo as SVG: a shape with initials (circle, rounded, square, hexagon, diamond, shield) beside or above the name and tagline, or the text alone. ' +
+        `Colour presets: ${Object.keys(LOGO_PRESETS).join(', ')}; any colour can be overridden. The text uses common system fonts, so it may look slightly different on other machines.`,
+      inputSchema: {
+        name: z.string().min(1),
+        tagline: z.string().optional(),
+        letters: z.string().max(3).optional().describe('Mark inside the shape (default the initials of the name)'),
+        layout: z.enum(LAYOUTS).optional().describe('Default stacked'),
+        shape: z.enum(SHAPES).optional().describe('Default circle'),
+        font: z.enum(Object.keys(FONTS)).optional().describe('Default sans'),
+        bold: z.boolean().optional().describe('Default true'),
+        letterSpacing: z.number().min(-10).max(50).optional().describe('Percent of the font size (default 0)'),
+        preset: z.enum(Object.keys(LOGO_PRESETS)).optional().describe('Default forest'),
+        shapeColor: HEX.optional(),
+        shapeColor2: HEX.optional().describe('End of the gradient'),
+        gradient: z.boolean().optional().describe('Default true'),
+        markColor: HEX.optional(),
+        textColor: HEX.optional(),
+        taglineColor: HEX.optional(),
+        background: HEX.optional().describe('Default transparent'),
+        output: z.string().describe('.svg file'),
+        overwrite: z.boolean().optional(),
+      },
+    },
+    async ({ name, tagline = '', letters = '', layout = 'stacked', shape = 'circle', font = 'sans', bold = true, letterSpacing = 0, preset = 'forest', shapeColor, shapeColor2, gradient = true, markColor, textColor, taglineColor, background = '', output, overwrite }) => {
+      const colors = { ...LOGO_PRESETS[preset] };
+      for (const [key, value] of Object.entries({ shape: shapeColor, shape2: shapeColor2, markColor, textColor, taglineColor })) if (value) colors[key] = value;
+      const { svg, width, height } = buildLogo({ ...DEFAULT_LOGO, ...colors, name, tagline, letters, layout, shapeKind: shape, font, bold, spacing: letterSpacing, gradient, background });
+      const bytes = new TextEncoder().encode(svg);
+      const target = await write(output, bytes, { overwrite });
+      return reply(`Wrote ${target}: ${width}x${height} SVG, ${kb(bytes)}`);
     },
   );
 

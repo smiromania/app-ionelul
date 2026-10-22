@@ -4959,6 +4959,7 @@ export default {
       timestamp: 'Timestamp-uri Unix și ore în alte fusuri orare.',
       color: 'Formate de culoare și contrast WCAG, cu o culoare care trece.',
       currency: 'Convertește sume între valute la cursurile de referință BCE ale zilei.',
+      logo: 'Un logo simplu ca SVG: o formă cu inițiale, numele și un slogan.',
     },
     examplesHeading: 'Încearcă să ceri',
     examples: [
