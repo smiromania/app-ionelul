@@ -3288,6 +3288,11 @@ export default {
       units: 'Uzunluk, kütle, sıcaklık, veri ve diğer birimler.',
       timestamp: 'Unix zaman damgaları ve diğer saat dilimlerindeki saatler.',
       color: 'Renk biçimleri ve WCAG kontrastı, geçen bir renkle.',
+      currency: 'Tutarları ECB’nin günlük referans kurlarıyla dövizler arasında çevirme.',
+      logo: 'Basit bir SVG logo oluşturma: baş harfli bir şekil, ad ve slogan.',
+      imageBackground: 'Bir fotoğrafın arka planını yapay zekâ ile kaldırma: şeffaf PNG veya yeni bir renk.',
+      speech: 'Ses veya videoyu yapay zekâ (Whisper) ile metne ya da SRT ve VTT altyazıya dökme. ffmpeg gerekir.',
+      translate: 'Metinleri ve altyazıları yapay zekâ ile 15 dil arasında çevrimdışı, düzeni koruyarak çevirme.',
     },
     examplesHeading: 'Şunu isteyin',
     examples: [
@@ -3315,7 +3320,7 @@ export default {
       },
       {
         q: 'Henüz neler yok?',
-        a: 'Tarayıcı canvas’ı, mikrofon veya büyük yapay zekâ modelleri gerektiren araçlar: PDF sıkıştırma ve karartma, taranmış PDF’lerde OCR, arka plan silme, yüz bulanıklaştırma, konuşma ve kayıt. Bunları burada, sitede kullanın.',
+        a: 'Tarayıcı canvas’ı, mikrofon veya büyük yapay zekâ modelleri gerektiren araçlar: PDF sıkıştırma ve karartma, taranmış PDF’lerde OCR, yüz bulanıklaştırma, sesli okuma ve kayıt. Bunları burada, sitede kullanın.',
       },
     ],
   },

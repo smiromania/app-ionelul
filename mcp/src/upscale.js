@@ -7,12 +7,10 @@
  * The models (2.5 and 4.9 MB) come from app.ionelul.com (or
  * IONELUL_UPSCALE_MODELS), are checked against their sha256 and cached.
  */
-import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, rename, stat, writeFile } from 'node:fs/promises';
-import { createRequire } from 'node:module';
-import os from 'node:os';
 import path from 'node:path';
+import { CACHE, installed } from './install.js';
 
 export const SCALE = 4;
 export const MODELS = {
@@ -21,40 +19,11 @@ export const MODELS = {
 };
 const ORT_VERSION = '1.30.0';
 const SOURCE = process.env.IONELUL_UPSCALE_MODELS ?? 'https://app.ionelul.com/models/upscale/';
-const CACHE = path.join(process.env.XDG_CACHE_HOME ?? path.join(os.homedir(), '.cache'), 'app-ionelul-mcp');
 /** Kept part of each tile and the context around it, in input pixels (as in the app). */
 const CORE = 256;
 const PAD = 24;
 
-function npmInstall(prefix) {
-  return new Promise((done, fail) => {
-    const args = ['install', '--prefix', prefix, '--no-save', '--no-audit', '--no-fund', '--loglevel=error', `onnxruntime-node@${ORT_VERSION}`];
-    const child = spawn(process.platform === 'win32' ? 'npm.cmd' : 'npm', args, { stdio: ['ignore', 'ignore', 'pipe'], shell: process.platform === 'win32' });
-    let log = '';
-    child.stderr.on('data', (chunk) => (log += chunk));
-    child.on('error', (error) => fail(new Error(`Could not run npm to install onnxruntime-node: ${error.message}`)));
-    child.on('close', (code) => (code === 0 ? done() : fail(new Error(`Installing onnxruntime-node failed:\n${log.trim().slice(-1000)}`))));
-  });
-}
-
-let ortPromise;
-/** onnxruntime-node: the package's own copy when there is one (development), else the cached install. */
-function loadOrt() {
-  ortPromise ??= (async () => {
-    try {
-      return await import('onnxruntime-node');
-    } catch {
-      const prefix = path.join(CACHE, `onnxruntime-node-${ORT_VERSION}`);
-      const entry = path.join(prefix, 'node_modules', 'onnxruntime-node', 'package.json');
-      if (!(await stat(entry).catch(() => null))) await npmInstall(prefix);
-      return createRequire(entry)('onnxruntime-node');
-    }
-  })().catch((error) => {
-    ortPromise = null;
-    throw error;
-  });
-  return ortPromise;
-}
+const loadOrt = () => installed('onnxruntime-node', ORT_VERSION, () => import('onnxruntime-node'));
 
 async function model(key) {
   const { file, sha256 } = MODELS[key];

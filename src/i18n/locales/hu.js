@@ -3290,6 +3290,11 @@ export default {
       units: 'Hossz, tömeg, hőmérséklet, adat és más mértékegységek.',
       timestamp: 'Unix-időbélyegek és időpontok más időzónákban.',
       color: 'Színformátumok és WCAG-kontraszt, egy megfelelő színnel.',
+      currency: 'Összegek átváltása pénznemek között az EKB napi referencia-árfolyamain.',
+      logo: 'Egyszerű SVG-logó készítése: forma monogrammal, a név és egy szlogen.',
+      imageBackground: 'Fotó hátterének eltávolítása MI-vel: átlátszó PNG vagy új szín.',
+      speech: 'Hang vagy videó leiratozása MI-vel (Whisper) szöveggé vagy SRT és VTT feliratokká. ffmpeg szükséges.',
+      translate: 'Szövegek és feliratok offline fordítása 15 nyelv között MI-vel, a tagolás megtartásával.',
     },
     examplesHeading: 'Próbáld ki',
     examples: [
@@ -3317,7 +3322,7 @@ export default {
       },
       {
         q: 'Mi nem érhető el még?',
-        a: 'Azok az eszközök, amelyekhez böngészős canvas, mikrofon vagy nagy MI-modell kell: PDF-tömörítés és kitakarás, szkennelt PDF-ek OCR-je, háttér eltávolítása, arcok elmosása, beszéd és felvétel. Ezeket itt az oldalon használd.',
+        a: 'Azok az eszközök, amelyekhez böngészős canvas, mikrofon vagy nagy MI-modell kell: PDF-tömörítés és kitakarás, szkennelt PDF-ek OCR-je, arcok elmosása, felolvasás és felvétel. Ezeket itt az oldalon használd.',
       },
     ],
   },

@@ -3293,6 +3293,11 @@ export default {
       units: 'Délka, hmotnost, teplota, data a další jednotky.',
       timestamp: 'Unixová časová razítka a časy v jiných pásmech.',
       color: 'Formáty barev a kontrast WCAG, s barvou, která vyhoví.',
+      currency: 'Převod částek mezi měnami podle denních referenčních kurzů ECB.',
+      logo: 'Vytvoření jednoduchého loga SVG: tvar s iniciálami, název a slogan.',
+      imageBackground: 'Odstranění pozadí fotografie pomocí AI: průhledné PNG nebo nová barva.',
+      speech: 'Přepis zvuku nebo videa pomocí AI (Whisper) do textu nebo titulků SRT a VTT. Vyžaduje ffmpeg.',
+      translate: 'Offline překlad textů a titulků mezi 15 jazyky pomocí AI se zachováním rozvržení.',
     },
     examplesHeading: 'Zkuste požádat',
     examples: [
@@ -3320,7 +3325,7 @@ export default {
       },
       {
         q: 'Co zatím není k dispozici?',
-        a: 'Nástroje, které potřebují canvas prohlížeče, mikrofon nebo velké modely AI: komprese a začernění PDF, OCR naskenovaných PDF, odstranění pozadí, rozmazání obličejů, řeč a nahrávání. Používejte je zde na webu.',
+        a: 'Nástroje, které potřebují canvas prohlížeče, mikrofon nebo velké modely AI: komprese a začernění PDF, OCR naskenovaných PDF, rozmazání obličejů, předčítání a nahrávání. Používejte je zde na webu.',
       },
     ],
   },

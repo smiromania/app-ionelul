@@ -26,7 +26,7 @@ test.describe('Alt text generator', () => {
       const response = await route.fetch();
       const body = await response.text();
       if (/\.type===`caption`/.test(body)) await route.fulfill({ response, body: FAKE_CAPTION });
-      else if (/\.type===`translate`/.test(body)) await route.fulfill({ response, body: FAKE_TRANSLATOR });
+      else if (/\.type[!=]==`translate`/.test(body)) await route.fulfill({ response, body: FAKE_TRANSLATOR });
       else await route.fulfill({ response, body });
     });
     await page.goto('/alt-text-generator');

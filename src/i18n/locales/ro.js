@@ -4958,6 +4958,11 @@ export default {
       units: 'Lungime, masă, temperatură, date și alte unități.',
       timestamp: 'Timestamp-uri Unix și ore în alte fusuri orare.',
       color: 'Formate de culoare și contrast WCAG, cu o culoare care trece.',
+      currency: 'Convertește sume între valute la cursurile de referință BCE ale zilei.',
+      logo: 'Un logo simplu ca SVG: o formă cu inițiale, numele și un slogan.',
+      imageBackground: 'Elimină fundalul unei fotografii cu AI: PNG transparent sau o culoare nouă.',
+      speech: 'Transcrie audio sau video cu AI (Whisper) în text sau subtitrări SRT și VTT. Necesită ffmpeg.',
+      translate: 'Traduce offline texte și subtitrări între 15 limbi cu AI, păstrând aranjarea.',
     },
     examplesHeading: 'Încearcă să ceri',
     examples: [
@@ -4985,7 +4990,7 @@ export default {
       },
       {
         q: 'Ce nu este disponibil încă?',
-        a: 'Uneltele care au nevoie de canvas-ul browserului, de microfon sau de modele AI mari: compresia și înnegrirea PDF, OCR pe PDF-uri scanate, eliminarea fundalului, blurarea fețelor, vorbire și înregistrare. Folosește-le aici, pe site.',
+        a: 'Uneltele care au nevoie de canvas-ul browserului, de microfon sau de modele AI mari: compresia și înnegrirea PDF, OCR pe PDF-uri scanate, blurarea fețelor, citirea cu voce și înregistrare. Folosește-le aici, pe site.',
       },
     ],
   },

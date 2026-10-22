@@ -66,7 +66,7 @@ const { metafile } = await build({
   format: 'esm',
   target: 'node20',
   // pdf.js loads its worker and data files from its own package folder.
-  external: ['pdfjs-dist', 'bwip-js', 'zxing-wasm', '@jsquash/*', 'tesseract.js', 'onnxruntime-node', 'mediabunny', '@shiguredo/rnnoise-wasm'],
+  external: ['pdfjs-dist', 'bwip-js', 'zxing-wasm', '@jsquash/*', 'tesseract.js', 'onnxruntime-node', '@huggingface/transformers', 'mediabunny', '@shiguredo/rnnoise-wasm'],
   banner: { js: '#!/usr/bin/env node\nimport { createRequire as __createRequire } from "node:module"; const require = __createRequire(import.meta.url);' },
   // npm_package_version is unset under npx, so the version is baked in.
   define: { __VERSION__: JSON.stringify(JSON.parse(await readFile(path.join(here, 'package.json'), 'utf8')).version) },

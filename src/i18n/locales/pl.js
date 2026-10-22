@@ -3291,6 +3291,11 @@ export default {
       units: 'Długość, masa, temperatura, dane i inne jednostki.',
       timestamp: 'Znaczniki czasu Unix i godziny w innych strefach.',
       color: 'Formaty kolorów i kontrast WCAG z kolorem, który spełnia wymogi.',
+      currency: 'Przeliczanie kwot między walutami po dziennych kursach referencyjnych EBC.',
+      logo: 'Tworzenie prostego logotypu SVG: kształt z inicjałami, nazwa i slogan.',
+      imageBackground: 'Usuwanie tła ze zdjęcia z AI: przezroczysty PNG lub nowy kolor.',
+      speech: 'Transkrypcja audio lub wideo z AI (Whisper) do tekstu albo napisów SRT i VTT. Wymaga ffmpeg.',
+      translate: 'Tłumaczenie offline tekstów i napisów między 15 językami z AI, z zachowaniem układu.',
     },
     examplesHeading: 'Spróbuj poprosić',
     examples: [
@@ -3318,7 +3323,7 @@ export default {
       },
       {
         q: 'Czego jeszcze nie ma?',
-        a: 'Narzędzia, które potrzebują canvasu przeglądarki, mikrofonu lub dużych modeli AI: kompresja i zaczernianie PDF, OCR zeskanowanych PDF, usuwanie tła, rozmywanie twarzy, mowa i nagrywanie. Używaj ich tutaj na stronie.',
+        a: 'Narzędzia, które potrzebują canvasu przeglądarki, mikrofonu lub dużych modeli AI: kompresja i zaczernianie PDF, OCR zeskanowanych PDF, rozmywanie twarzy, czytanie na głos i nagrywanie. Używaj ich tutaj na stronie.',
       },
     ],
   },

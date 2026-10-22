@@ -4947,6 +4947,11 @@ export default {
       units: 'Length, mass, temperature, data and other units.',
       timestamp: 'Unix timestamps and times across time zones.',
       color: 'Colour formats and WCAG contrast, with a colour that passes.',
+      currency: 'Convert amounts between currencies at the daily ECB reference rates.',
+      logo: 'Make a simple SVG logo: a shape with initials, the name and a tagline.',
+      imageBackground: 'Remove the background of a photo with AI: transparent PNG or a new colour.',
+      speech: 'Transcribe audio or video with AI (Whisper) into text or SRT and VTT subtitles. Needs ffmpeg.',
+      translate: 'Translate text and subtitles offline between 15 languages with AI, keeping the layout.',
     },
     examplesHeading: 'Try asking',
     examples: [
@@ -4974,7 +4979,7 @@ export default {
       },
       {
         q: 'What is not available yet?',
-        a: 'Tools that need a browser canvas, a microphone or large AI models: PDF compression and redaction, OCR of scanned PDFs, background removal, face blurring, speech and recording. Use them here on the site.',
+        a: 'Tools that need a browser canvas, a microphone or large AI models: PDF compression and redaction, OCR of scanned PDFs, face blurring, text to speech and recording. Use them here on the site.',
       },
     ],
   },

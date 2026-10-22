@@ -58,8 +58,10 @@ Requires Node.js 20 or newer.
 | `image_metadata_read` | GPS position, camera, dates and author from EXIF, XMP and IPTC |
 | `image_strip_metadata` | Lossless removal of EXIF, GPS, XMP and IPTC from JPEG, PNG, WebP |
 | `favicon_create` | `favicon.ico`, PNG icons, `site.webmanifest` and the `<link>` tags |
+| `logo_create` | Simple SVG logo: a shape with initials, the name and a tagline, in colour presets or your own colours |
 | `gif_create` | Animated GIF from images |
 | `image_upscale` | Enlarge 2× or 4× with Real-ESRGAN AI, transparency kept |
+| `image_remove_background` | Cut out the subject with the ormbg AI model: transparent PNG/WebP/AVIF or a new colour, optionally cropped to the subject |
 | `qr_create` | QR code (SVG with styles, or PNG) for text, links, Wi-Fi, contacts, events and more |
 | `barcode_create` | EAN, UPC, ISBN, Code 128/39/93, ITF-14, GS1-128, Codabar, Data Matrix, PDF417, Aztec as SVG (mm) or PNG (DPI) |
 | `code_read` | Decode every QR code and barcode in an image and explain its content |
@@ -74,6 +76,7 @@ Requires Node.js 20 or newer.
 | `video_frames` | Still images every N seconds, a set number spread over the clip, one per scene change, or every frame, as PNG/JPG/WebP named by their time |
 | `video_remove_background` | Key out a green/blue screen or plain wall (colour found from the frame edges, or given) into a transparent WebM (VP9 alpha) or an MP4 on a new colour; sound kept |
 | `audio_denoise` | Remove background noise (fans, traffic, hum, keyboard) with RNNoise from any audio or video; WAV/MP3/M4A/FLAC/OGG, or the video with its sound cleaned |
+| `speech_to_text` | Transcribe any audio or video with Whisper AI into text, SRT or WebVTT subtitles; about 100 languages detected automatically, or translated into English |
 
 ### Text and utilities
 
@@ -87,11 +90,13 @@ Requires Node.js 20 or newer.
 | `regex_test` | Matches, groups and replacement for a regular expression |
 | `regex_generate` | A regular expression from examples (and counter-examples), a description (email, IBAN, CNP, dates…) or a format like `DD.MM.YYYY`, without AI |
 | `text_summarize` | Extractive summary in any language: the key sentences, word for word and in order |
+| `translate` | Offline translation between 15 languages (OPUS-MT, M2M100) of text or `.txt`, `.md`, `.srt`, `.vtt`, `.csv` files, keeping lines and subtitle timings |
 | `base64` | Base64 for text and files, URL encoding |
 | `password_generate` | Passwords, passphrases and PINs from a secure random source, with entropy |
 | `uuid` | UUID v4 / v7, or inspect one |
 | `lorem_ipsum` | Placeholder text |
 | `unit_convert` | Length, mass, volume, temperature, speed, data, energy and more |
+| `currency_convert` | Amounts between currencies at the daily ECB reference rates |
 | `timestamp_convert` | Unix timestamps and wall times across time zones |
 | `color_convert` | Colour formats, WCAG contrast and the nearest passing colour |
 | `file_checksum` | MD5, SHA-1/2/3, BLAKE3, CRC32, xxHash64; verify against a hash or `SHA256SUMS` |
@@ -100,13 +105,15 @@ Outputs never replace an existing file unless the call passes `overwrite: true`.
 
 `cv_to_pdf` needs a LaTeX engine: the first call downloads it (~21 MB) from app.ionelul.com, checks it against the sha256 in the server, and caches it in `~/.cache/app-ionelul-mcp/latex`. Only the engine is downloaded; your CV stays on your machine. Set `IONELUL_LATEX_ASSETS` to a folder or URL to load it from somewhere else.
 
-`video_convert`, `video_to_gif`, `video_upscale`, `video_frames`, `video_remove_background` and `audio_denoise` use the `ffmpeg` installed on your machine (`brew install ffmpeg`, `sudo apt install ffmpeg` or `winget install ffmpeg`); set `FFMPEG_PATH` to use another binary. ffmpeg itself is not bundled or downloaded.
+`video_convert`, `video_to_gif`, `video_upscale`, `video_frames`, `video_remove_background`, `audio_denoise` and `speech_to_text` use the `ffmpeg` installed on your machine (`brew install ffmpeg`, `sudo apt install ffmpeg` or `winget install ffmpeg`); set `FFMPEG_PATH` to use another binary. ffmpeg itself is not bundled or downloaded.
 
 `image_upscale` and `video_upscale` run Real-ESRGAN on ONNX Runtime. To keep the server small, ONNX Runtime (about 113 MB) is not part of the package: the first upscale installs it with npm into `~/.cache/app-ionelul-mcp`, and the model (2.5 or 4.9 MB) is downloaded from app.ionelul.com, checked against its sha256 and cached there too. Set `IONELUL_UPSCALE_MODELS` to a folder or URL to load the models from somewhere else.
 
+`image_remove_background`, `speech_to_text` and `translate` run the web app's AI models (ormbg, Whisper, OPUS-MT and M2M100) with Transformers.js on ONNX Runtime. Like ONNX Runtime for upscaling, Transformers.js (about 450 MB with ONNX Runtime) is not part of the package: the first call installs it with npm into `~/.cache/app-ionelul-mcp`, and each model is downloaded from the Hugging Face hub into `~/.cache/app-ionelul-mcp/huggingface`. Your files stay on your machine.
+
 `ocr_image` downloads each language's model (2-15 MB) from app.ionelul.com on first use and caches it in `~/.cache/app-ionelul-mcp/tesseract`; set `IONELUL_TESSERACT_LANG` to load them from elsewhere.
 
-Not in the server, because they need a browser canvas, video codecs or large AI models: PDF compression, redaction, OCR of scanned PDFs (and scanned pages in `pdf_to_word`), background removal, face blurring, watermark removal, speech and recording, and GIF/WebP/BMP pictures inside Office files (they show as placeholders).
+Not in the server, because they need a browser canvas, video codecs or large AI models: PDF compression, redaction, OCR of scanned PDFs (and scanned pages in `pdf_to_word`), face blurring, watermark removal, text to speech and recording, and GIF/WebP/BMP pictures inside Office files (they show as placeholders).
 
 ## License
 

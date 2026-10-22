@@ -3297,6 +3297,11 @@ export default {
       units: 'Lengte, massa, temperatuur, data en andere eenheden.',
       timestamp: 'Unix-tijdstempels en tijden in andere tijdzones.',
       color: 'Kleurformaten en WCAG-contrast, met een kleur die slaagt.',
+      currency: 'Bedragen omrekenen tussen valuta tegen de dagelijkse ECB-referentiekoersen.',
+      logo: 'Een eenvoudig SVG-logo maken: een vorm met initialen, de naam en een slogan.',
+      imageBackground: 'De achtergrond van een foto verwijderen met AI: transparante PNG of een nieuwe kleur.',
+      speech: 'Audio of video met AI (Whisper) uitschrijven naar tekst of SRT- en VTT-ondertitels. Vereist ffmpeg.',
+      translate: 'Teksten en ondertitels offline met AI vertalen tussen 15 talen, met behoud van de opmaak.',
     },
     examplesHeading: 'Probeer eens',
     examples: [
@@ -3324,7 +3329,7 @@ export default {
       },
       {
         q: 'Wat is nog niet beschikbaar?',
-        a: 'De tools die een browsercanvas, een microfoon of grote AI-modellen nodig hebben: PDF comprimeren en zwartlakken, OCR van gescande PDF’s, achtergrond verwijderen, gezichten vervagen, spraak en opnemen. Gebruik ze hier op de site.',
+        a: 'De tools die een browsercanvas, een microfoon of grote AI-modellen nodig hebben: PDF comprimeren en zwartlakken, OCR van gescande PDF’s, gezichten vervagen, voorlezen en opnemen. Gebruik ze hier op de site.',
       },
     ],
   },

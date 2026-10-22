@@ -159,6 +159,20 @@ describe('server', () => {
     assert.equal(info.version, version);
   });
 
+  test('server.json matches the npm package for the MCP registry', async () => {
+    // Given
+    const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
+
+    // When
+    const registry = JSON.parse(await readFile(new URL('../server.json', import.meta.url), 'utf8'));
+
+    // Then
+    assert.equal(registry.name, pkg.mcpName);
+    assert.equal(registry.version, pkg.version);
+    assert.deepEqual(registry.packages.map(({ identifier, version }) => [identifier, version]), [[pkg.name, pkg.version]]);
+    assert.ok(registry.description.length <= 100, registry.description);
+  });
+
   test('lists the tools', async () => {
     // When
     const { tools } = await client.listTools();
@@ -173,6 +187,7 @@ describe('server', () => {
       'romanian_diacritics', 'text_case', 'text_diff', 'text_stats', 'timestamp_convert', 'unit_convert', 'uuid',
       'video_convert', 'video_to_gif', 'image_upscale', 'video_upscale',
       'regex_generate', 'text_summarize', 'video_frames', 'video_remove_background', 'audio_denoise',
+      'currency_convert', 'logo_create', 'image_remove_background', 'speech_to_text', 'translate',
     ].sort());
   });
 });
@@ -713,6 +728,18 @@ describe('utility', () => {
     assert.match(result.text, /Contrast on #ffffff: 4\.48:1\nAA normal text \(4\.5\): fail, AA large text \(3\): pass/);
     assert.match(result.text, /Nearest colour reaching 4\.5:1: #747474 \(4\.67:1\)/);
   });
+
+  test('currency_convert converts at the ECB rates and names unknown codes', async () => {
+    // When
+    const result = await call('currency_convert', { amount: 100, from: 'eur', to: ['RON', 'USD'] });
+    const wrong = await call('currency_convert', { amount: 1, from: 'EUR', to: ['XYZ'] });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /^100 EUR = [\d,]+(\.\d+)? RON\n100 EUR = [\d,]+(\.\d+)? USD\n\nECB reference rates of \d{4}-\d{2}-\d{2}$/);
+    assert.equal(wrong.isError, true);
+    assert.match(wrong.text, /No ECB rate for XYZ/);
+  });
 });
 
 describe('codes', () => {
@@ -907,6 +934,23 @@ describe('more images', () => {
     const ico = await readFile(at('icons/favicon.ico'));
     assert.deepEqual([ico.readUInt16LE(2), ico.readUInt16LE(4)], [1, 3]);
     assert.equal(JSON.parse(await readFile(at('icons/site.webmanifest'), 'utf8')).name, 'Demo');
+  });
+
+  test('logo_create writes an SVG logo with the initials and rejects a non-hex colour', async () => {
+    // When
+    const result = await call('logo_create', { name: 'Ionel & Co', tagline: 'Unelte', preset: 'ocean', textColor: '#123456', output: at('logo.svg') });
+    const wrong = await call('logo_create', { name: 'X', textColor: 'red"/><script>', output: at('bad.svg') });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /^Wrote .*logo\.svg: \d+x\d+ SVG/);
+    const svg = await readFile(at('logo.svg'), 'utf8');
+    assert.match(svg, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg"/);
+    assert.match(svg, />I&amp;<\/text>/);
+    assert.match(svg, />Ionel &amp; Co<\/text>/);
+    assert.match(svg, /stop-color="#0b3d91"/);
+    assert.match(svg, /fill="#123456">Ionel/);
+    assert.equal(wrong.isError, true);
   });
 
   test('gif_create joins images into a looping GIF', async () => {
@@ -1340,5 +1384,103 @@ describe('upscale', () => {
     // Then
     assert.equal(result.isError, true);
     assert.match(result.text, /1280x720 at 4x would pass 4K/);
+  });
+});
+
+describe('ai', () => {
+  const PORTRAIT = fileURLToPath(new URL('../../e2e/support/media/portrait.jpg', import.meta.url));
+
+  test('image_remove_background cuts the subject out into a transparent PNG', async () => {
+    // Given
+    await writeFile(at('portrait.jpg'), await readFile(PORTRAIT));
+
+    // When
+    const result = await call('image_remove_background', { files: [at('portrait.jpg')] });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /portrait-no-bg\.png: 480x600, \d+ kB, subject [3-5]\d% of the photo/);
+    const png = await readFile(at('portrait-no-bg.png'));
+    assert.deepEqual(pngSize(png), [480, 600]);
+    assert.equal(png[25], 6, 'colour type RGBA');
+  });
+
+  test('image_remove_background crops to the subject on white as JPEG', async () => {
+    // When
+    const result = await call('image_remove_background', { files: [at('portrait.jpg')], background: '#ffffff', crop: true, format: 'jpeg', outputDir: at('cut') });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    const [, width, height] = result.text.match(/cut\/portrait-no-bg\.jpg: (\d+)x(\d+)/).map(Number);
+    assert.ok(width < 480 && height <= 600, `${width}x${height}`);
+  });
+
+  test('image_remove_background refuses a transparent JPEG', async () => {
+    // When
+    const result = await call('image_remove_background', { files: [at('portrait.jpg')], format: 'jpeg' });
+
+    // Then
+    assert.equal(result.isError, true);
+    assert.match(result.text, /JPEG has no transparency/);
+  });
+});
+
+describe('translate', () => {
+  test('translate detects English and keeps the subtitle numbers, timings and blank lines', async () => {
+    // Given
+    await writeFile(at('talk.srt'), '1\n00:00:01,000 --> 00:00:03,000\nThe invoice is due on Friday.\n\n2\n00:00:03,500 --> 00:00:06,000\nPlease send the signed contract to the office.\n');
+
+    // When
+    const result = await call('translate', { file: at('talk.srt'), to: 'de' });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /talk\.de\.srt: en \(detected\) to de with opus-mt-en-de \(113 MB of models\)/);
+    assert.equal(
+      await readFile(at('talk.de.srt'), 'utf8'),
+      '1\n00:00:01,000 --> 00:00:03,000\nDie Rechnung ist am Freitag fällig.\n\n2\n00:00:03,500 --> 00:00:06,000\nBitte senden Sie den unterschriebenen Vertrag an das Büro.\n',
+    );
+  });
+
+  test('translate refuses text already in the target language and unknown file types', async () => {
+    // When
+    const same = await call('translate', { text: 'The invoice is due on Friday and the contract is ready.', to: 'en' });
+    const binary = await call('translate', { file: at('talk.pdf'), to: 'ro' });
+
+    // Then
+    assert.equal(same.isError, true);
+    assert.match(same.text, /already in en \(detected\)/);
+    assert.equal(binary.isError, true);
+    assert.match(binary.text, /Only \.txt, \.md, \.srt, \.vtt, \.csv files/);
+  });
+});
+
+describe('speech', { skip: !hasFfmpeg && 'ffmpeg is not installed' }, () => {
+  const SPEECH = fileURLToPath(new URL('fixtures/speech-en.mp3', import.meta.url));
+
+  test('speech_to_text detects English and writes SRT subtitles', async () => {
+    // Given
+    await writeFile(at('speech.mp3'), await readFile(SPEECH));
+
+    // When
+    const result = await call('speech_to_text', { file: at('speech.mp3'), model: 'tiny', format: 'srt' });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /speech\.srt: 4\.2 s of audio in en \(detected\), 1 segments/);
+    const srt = await readFile(at('speech.srt'), 'utf8');
+    assert.match(srt, /^1\n00:00:00,000 --> 00:00:0\d,\d{3}\nThe invoice is due on Friday\. Please send the sign(ed)? contract to the office\.\n$/);
+  });
+
+  test('speech_to_text says when a file has no sound', async () => {
+    // Given
+    await writeFile(at('silent.png'), squarePng(40, 40));
+
+    // When
+    const result = await call('speech_to_text', { file: at('silent.png') });
+
+    // Then
+    assert.equal(result.isError, true);
+    assert.match(result.text, /ffmpeg found no sound to read/);
   });
 });

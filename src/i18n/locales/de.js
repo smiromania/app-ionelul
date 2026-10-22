@@ -3297,6 +3297,11 @@ export default {
       units: 'Länge, Masse, Temperatur, Daten und weitere Einheiten.',
       timestamp: 'Unix-Zeitstempel und Uhrzeiten in anderen Zeitzonen.',
       color: 'Farbformate und WCAG-Kontrast, mit einer Farbe, die besteht.',
+      currency: 'Beträge zu den täglichen EZB-Referenzkursen in andere Währungen umrechnen.',
+      logo: 'Ein einfaches SVG-Logo erstellen: eine Form mit Initialen, Name und Slogan.',
+      imageBackground: 'Den Hintergrund eines Fotos per KI entfernen: transparentes PNG oder eine neue Farbe.',
+      speech: 'Audio oder Video per KI (Whisper) in Text oder SRT- und VTT-Untertitel umwandeln. Braucht ffmpeg.',
+      translate: 'Texte und Untertitel offline per KI zwischen 15 Sprachen übersetzen, mit erhaltenem Layout.',
     },
     examplesHeading: 'Beispiele',
     examples: [
@@ -3324,7 +3329,7 @@ export default {
       },
       {
         q: 'Was ist noch nicht verfügbar?',
-        a: 'Werkzeuge, die ein Browser-Canvas, ein Mikrofon oder große KI-Modelle brauchen: PDF-Komprimierung und Schwärzen, OCR gescannter PDFs, Hintergrund entfernen, Gesichter verpixeln, Sprache und Aufnahmen. Nutze sie hier auf der Seite.',
+        a: 'Werkzeuge, die ein Browser-Canvas, ein Mikrofon oder große KI-Modelle brauchen: PDF-Komprimierung und Schwärzen, OCR gescannter PDFs, Gesichter verpixeln, Vorlesen und Aufnahmen. Nutze sie hier auf der Seite.',
       },
     ],
   },
