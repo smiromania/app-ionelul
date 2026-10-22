@@ -3298,6 +3298,7 @@ export default {
       units: 'Longueur, masse, température, données et autres unités.',
       timestamp: 'Horodatages Unix et heures dans d’autres fuseaux.',
       color: 'Formats de couleur et contraste WCAG, avec une couleur conforme.',
+      currency: 'Convertir des montants entre devises aux taux de référence quotidiens de la BCE.',
     },
     examplesHeading: 'Exemples de demandes',
     examples: [

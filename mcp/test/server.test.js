@@ -173,6 +173,7 @@ describe('server', () => {
       'romanian_diacritics', 'text_case', 'text_diff', 'text_stats', 'timestamp_convert', 'unit_convert', 'uuid',
       'video_convert', 'video_to_gif', 'image_upscale', 'video_upscale',
       'regex_generate', 'text_summarize', 'video_frames', 'video_remove_background', 'audio_denoise',
+      'currency_convert',
     ].sort());
   });
 });
@@ -712,6 +713,18 @@ describe('utility', () => {
     assert.match(result.text, /^hex: #777777\nrgb: rgb\(119 119 119\)\nhsl: hsl\(0 0% 47%\)/);
     assert.match(result.text, /Contrast on #ffffff: 4\.48:1\nAA normal text \(4\.5\): fail, AA large text \(3\): pass/);
     assert.match(result.text, /Nearest colour reaching 4\.5:1: #747474 \(4\.67:1\)/);
+  });
+
+  test('currency_convert converts at the ECB rates and names unknown codes', async () => {
+    // When
+    const result = await call('currency_convert', { amount: 100, from: 'eur', to: ['RON', 'USD'] });
+    const wrong = await call('currency_convert', { amount: 1, from: 'EUR', to: ['XYZ'] });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /^100 EUR = [\d,]+(\.\d+)? RON\n100 EUR = [\d,]+(\.\d+)? USD\n\nECB reference rates of \d{4}-\d{2}-\d{2}$/);
+    assert.equal(wrong.isError, true);
+    assert.match(wrong.text, /No ECB rate for XYZ/);
   });
 });
 

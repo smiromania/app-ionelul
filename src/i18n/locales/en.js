@@ -4947,6 +4947,7 @@ export default {
       units: 'Length, mass, temperature, data and other units.',
       timestamp: 'Unix timestamps and times across time zones.',
       color: 'Colour formats and WCAG contrast, with a colour that passes.',
+      currency: 'Convert amounts between currencies at the daily ECB reference rates.',
     },
     examplesHeading: 'Try asking',
     examples: [

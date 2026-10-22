@@ -4958,6 +4958,7 @@ export default {
       units: 'Lungime, masă, temperatură, date și alte unități.',
       timestamp: 'Timestamp-uri Unix și ore în alte fusuri orare.',
       color: 'Formate de culoare și contrast WCAG, cu o culoare care trece.',
+      currency: 'Convertește sume între valute la cursurile de referință BCE ale zilei.',
     },
     examplesHeading: 'Încearcă să ceri',
     examples: [

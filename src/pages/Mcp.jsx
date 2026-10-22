@@ -60,6 +60,7 @@ const TOOLS = [
   { key: 'uuid', names: ['uuid'], tool: 'uuid-generator' },
   { key: 'lorem', names: ['lorem_ipsum'], tool: 'lorem-ipsum' },
   { key: 'units', names: ['unit_convert'], tool: 'unit-converter' },
+  { key: 'currency', names: ['currency_convert'], tool: 'unit-converter' },
   { key: 'timestamp', names: ['timestamp_convert'], tool: 'timestamp-converter' },
   { key: 'color', names: ['color_convert'], tool: 'color-converter' },
   { key: 'checksum', names: ['file_checksum'], tool: 'file-checksum' },

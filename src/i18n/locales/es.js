@@ -3293,6 +3293,7 @@ export default {
       units: 'Longitud, masa, temperatura, datos y otras unidades.',
       timestamp: 'Marcas de tiempo Unix y horas en otras zonas horarias.',
       color: 'Formatos de color y contraste WCAG, con un color que cumple.',
+      currency: 'Convertir importes entre divisas a los tipos de referencia diarios del BCE.',
     },
     examplesHeading: 'Prueba a pedir',
     examples: [

@@ -3297,6 +3297,7 @@ export default {
       units: 'Lunghezza, massa, temperatura, dati e altre unità.',
       timestamp: 'Timestamp Unix e orari in altri fusi.',
       color: 'Formati colore e contrasto WCAG, con un colore che passa.',
+      currency: 'Convertire importi tra valute ai tassi di riferimento giornalieri della BCE.',
     },
     examplesHeading: 'Prova a chiedere',
     examples: [

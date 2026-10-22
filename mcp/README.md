@@ -92,6 +92,7 @@ Requires Node.js 20 or newer.
 | `uuid` | UUID v4 / v7, or inspect one |
 | `lorem_ipsum` | Placeholder text |
 | `unit_convert` | Length, mass, volume, temperature, speed, data, energy and more |
+| `currency_convert` | Amounts between currencies at the daily ECB reference rates |
 | `timestamp_convert` | Unix timestamps and wall times across time zones |
 | `color_convert` | Colour formats, WCAG contrast and the nearest passing colour |
 | `file_checksum` | MD5, SHA-1/2/3, BLAKE3, CRC32, xxHash64; verify against a hash or `SHA256SUMS` |

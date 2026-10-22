@@ -3297,6 +3297,7 @@ export default {
       units: 'Länge, Masse, Temperatur, Daten und weitere Einheiten.',
       timestamp: 'Unix-Zeitstempel und Uhrzeiten in anderen Zeitzonen.',
       color: 'Farbformate und WCAG-Kontrast, mit einer Farbe, die besteht.',
+      currency: 'Beträge zu den täglichen EZB-Referenzkursen in andere Währungen umrechnen.',
     },
     examplesHeading: 'Beispiele',
     examples: [

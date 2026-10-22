@@ -3288,6 +3288,7 @@ export default {
       units: 'Uzunluk, kütle, sıcaklık, veri ve diğer birimler.',
       timestamp: 'Unix zaman damgaları ve diğer saat dilimlerindeki saatler.',
       color: 'Renk biçimleri ve WCAG kontrastı, geçen bir renkle.',
+      currency: 'Tutarları ECB’nin günlük referans kurlarıyla dövizler arasında çevirme.',
     },
     examplesHeading: 'Şunu isteyin',
     examples: [

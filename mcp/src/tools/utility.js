@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { contrast, fixContrast, formats, harmonies, parse, scale, toHex } from '../../../src/tools/color.js';
+import { POPULAR, loadRates } from '../../../src/tools/currency.js';
 import { localZone, offsetLabel, offsetMinutes, formatWall, fromInputValue, supportedZones, timestampToMs } from '../../../src/tools/time.js';
 import { CATEGORIES, convert, formatValue } from '../../../src/tools/units.js';
 
@@ -29,6 +30,34 @@ export function register(server) {
       if (!targets.length) throw new Error(`"${to}" is not a ${category} unit (${CATEGORIES[category].map((unit) => unit.id).join(', ')})`);
       const symbol = (id) => CATEGORIES[category].find((unit) => unit.id === id).symbol;
       return reply(targets.map((unit) => `${formatValue(value, 'en')} ${symbol(from)} = ${formatValue(convert(category, from, unit.id, value), 'en')} ${unit.symbol}`).join('\n'));
+    },
+  );
+
+  server.registerTool(
+    'currency_convert',
+    {
+      title: 'Convert currencies',
+      description:
+        'Converts an amount between currencies at the European Central Bank reference rates (published each working day, via the Frankfurter API). ' +
+        'Only the rate list is fetched; the amount stays on this machine.',
+      inputSchema: {
+        amount: z.number(),
+        from: z.string().describe('ISO code, e.g. "EUR"'),
+        to: z.array(z.string()).optional().describe(`ISO codes; leave out for ${POPULAR.join(', ')}`),
+      },
+      annotations: { readOnlyHint: true, openWorldHint: true },
+    },
+    async ({ amount, from, to }) => {
+      const { rates, date } = await loadRates();
+      const codes = [from, ...(to ?? [])].map((code) => code.trim().toUpperCase());
+      const unknown = codes.filter((code) => !rates[code]);
+      if (unknown.length) throw new Error(`No ECB rate for ${unknown.join(', ')} (known: ${Object.keys(rates).sort().join(', ')})`);
+      const [base, ...targets] = codes;
+      const money = new Intl.NumberFormat('en', { maximumFractionDigits: 4 });
+      const lines = (targets.length ? targets : POPULAR.filter((code) => code !== base && rates[code])).map(
+        (code) => `${money.format(amount)} ${base} = ${money.format((amount * rates[code]) / rates[base])} ${code}`,
+      );
+      return reply([...lines, '', `ECB reference rates of ${date}`].join('\n'));
     },
   );
 

@@ -3291,6 +3291,7 @@ export default {
       units: 'Długość, masa, temperatura, dane i inne jednostki.',
       timestamp: 'Znaczniki czasu Unix i godziny w innych strefach.',
       color: 'Formaty kolorów i kontrast WCAG z kolorem, który spełnia wymogi.',
+      currency: 'Przeliczanie kwot między walutami po dziennych kursach referencyjnych EBC.',
     },
     examplesHeading: 'Spróbuj poprosić',
     examples: [

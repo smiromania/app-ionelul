@@ -3290,6 +3290,7 @@ export default {
       units: 'Comprimento, massa, temperatura, dados e outras unidades.',
       timestamp: 'Timestamps Unix e horários em outros fusos.',
       color: 'Formatos de cor e contraste WCAG, com uma cor que passa.',
+      currency: 'Converter valores entre moedas às taxas de referência diárias do BCE.',
     },
     examplesHeading: 'Experimente pedir',
     examples: [

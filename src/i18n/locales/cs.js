@@ -3293,6 +3293,7 @@ export default {
       units: 'Délka, hmotnost, teplota, data a další jednotky.',
       timestamp: 'Unixová časová razítka a časy v jiných pásmech.',
       color: 'Formáty barev a kontrast WCAG, s barvou, která vyhoví.',
+      currency: 'Převod částek mezi měnami podle denních referenčních kurzů ECB.',
     },
     examplesHeading: 'Zkuste požádat',
     examples: [

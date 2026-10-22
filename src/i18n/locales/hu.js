@@ -3290,6 +3290,7 @@ export default {
       units: 'Hossz, tömeg, hőmérséklet, adat és más mértékegységek.',
       timestamp: 'Unix-időbélyegek és időpontok más időzónákban.',
       color: 'Színformátumok és WCAG-kontraszt, egy megfelelő színnel.',
+      currency: 'Összegek átváltása pénznemek között az EKB napi referencia-árfolyamain.',
     },
     examplesHeading: 'Próbáld ki',
     examples: [

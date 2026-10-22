@@ -3297,6 +3297,7 @@ export default {
       units: 'Lengte, massa, temperatuur, data en andere eenheden.',
       timestamp: 'Unix-tijdstempels en tijden in andere tijdzones.',
       color: 'Kleurformaten en WCAG-contrast, met een kleur die slaagt.',
+      currency: 'Bedragen omrekenen tussen valuta tegen de dagelijkse ECB-referentiekoersen.',
     },
     examplesHeading: 'Probeer eens',
     examples: [
