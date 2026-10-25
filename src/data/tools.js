@@ -56,7 +56,7 @@ export const tools = [
   { id: 'online-ide', category: 'text', path: '/online-ide', version: '1.0.1', copy: 'ide', wide: true },
   { id: 'uuid-generator', category: 'text', path: '/uuid-generator', version: '1.0.0', copy: 'uuid' },
   { id: 'lorem-ipsum', category: 'text', path: '/lorem-ipsum', version: '1.0.0', copy: 'lorem' },
-  { id: 'markdown-editor', category: 'text', path: '/markdown-editor', version: '1.0.1', copy: 'markdown', wide: true },
+  { id: 'markdown-editor', category: 'text', path: '/markdown-editor', version: '1.0.2', copy: 'markdown', wide: true },
   { id: 'timestamp-converter', category: 'utility', path: '/timestamp-converter', version: '1.0.0', copy: 'timestamp' },
   { id: 'favicon-generator', category: 'image', path: '/favicon-generator', version: '1.1.0', copy: 'favicon' },
   { id: 'image-to-svg', category: 'image', path: '/image-to-svg', version: '1.1.0', copy: 'svg', wide: true },
