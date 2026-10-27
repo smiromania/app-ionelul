@@ -81,7 +81,7 @@ export async function invoicePdf(data, L, fmt, date) {
   newPage();
 
   // Header: logo or seller name on the left, title and number on the right.
-  let headerBottom = y;
+  let headerBottom;
   if (data.logo) {
     const image = data.logo.type === 'image/png' ? await doc.embedPng(data.logo.bytes) : await doc.embedJpg(data.logo.bytes);
     const k = Math.min(150 / image.width, 56 / image.height);

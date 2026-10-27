@@ -48,7 +48,7 @@ ort.env.wasm.wasmPaths = { wasm: new URL('/onnxruntime/ort-wasm-simd-threaded.wa
 
 async function fetchModel(model) {
   const { url, bytes: expected } = MODELS[model];
-  let cache = null;
+  let cache;
   try {
     cache = await caches.open(CACHE);
     const hit = await cache.match(url);

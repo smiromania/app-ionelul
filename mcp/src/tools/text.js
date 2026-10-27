@@ -306,7 +306,7 @@ export function register(server) {
       try {
         regex = new RegExp(pattern, flags.includes('g') ? flags : `${flags}g`);
       } catch (error) {
-        throw new Error(`Invalid regular expression: ${error.message}`);
+        throw new Error(`Invalid regular expression: ${error.message}`, { cause: error });
       }
       const matches = [...text.matchAll(regex)];
       const lines = [`${matches.length} match(es)`];

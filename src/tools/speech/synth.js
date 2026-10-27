@@ -12,7 +12,6 @@ export function chunkText(text, max = 200) {
         continue;
       }
       if (current.trim()) pieces.push(current.trim());
-      current = '';
       // A very long sentence is cut at word boundaries.
       let rest = sentence;
       while (rest.length > max) {
