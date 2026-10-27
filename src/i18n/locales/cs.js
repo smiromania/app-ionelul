@@ -1834,6 +1834,12 @@ export default {
     size: 'Velikost štětce',
     grow: 'Rozšířit výběr',
     growHint: 'Zahrne i okraj kolem objektů, kvůli měkkým hranám a stínům.',
+    removeMode: 'Na jeho místě',
+    modes: { fill: 'Vyplnit', transparent: 'Průhledné' },
+    modeHint: {
+      fill: 'Doplní to, co bylo nejspíš za objektem.',
+      transparent: 'Objekt vyřízne a nechá průhledné místo. Uloží se jako PNG.',
+    },
     undoObject: 'Vrátit poslední objekt',
     clear: 'Zrušit výběr',
     run: 'Smazat vybrané',

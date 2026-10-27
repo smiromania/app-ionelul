@@ -1909,6 +1909,12 @@ export default {
     size: 'Brush size',
     grow: 'Grow selection',
     growHint: 'Takes in a margin around the objects, for soft edges and shadows.',
+    removeMode: 'In its place',
+    modes: { fill: 'Fill in', transparent: 'Transparent' },
+    modeHint: {
+      fill: 'Paint in what was most likely behind the object.',
+      transparent: 'Cut the object out and leave a transparent hole. Saved as PNG.',
+    },
     undoObject: 'Undo last object',
     clear: 'Clear selection',
     run: 'Erase selected',

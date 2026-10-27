@@ -1838,6 +1838,12 @@ export default {
     size: 'Penseelgrootte',
     grow: 'Selectie vergroten',
     growHint: 'Neemt een rand rond de objecten mee, voor zachte randen en schaduwen.',
+    removeMode: 'Op die plek',
+    modes: { fill: 'Opvullen', transparent: 'Transparant' },
+    modeHint: {
+      fill: 'Vult in wat er waarschijnlijk achter zat.',
+      transparent: 'Knipt het object weg en laat een transparant gat achter. Opgeslagen als PNG.',
+    },
     undoObject: 'Laatste object ongedaan maken',
     clear: 'Selectie opheffen',
     run: 'Geselecteerde wissen',

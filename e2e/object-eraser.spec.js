@@ -56,8 +56,11 @@ test.describe('Object eraser', () => {
 
     // When its centre is clicked
     const stage = page.getByTestId('oer-stage');
-    const box = await stage.boundingBox();
-    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    const clickCentre = async () => {
+      const box = await stage.boundingBox();
+      await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    };
+    await clickCentre();
 
     // Then one object is selected, and undoing it leaves nothing to erase
     await expect(page.getByText('Objects selected: 1.')).toBeVisible();
@@ -65,7 +68,7 @@ test.describe('Object eraser', () => {
     await expect(erase).toBeDisabled();
 
     // When it is selected again and erased
-    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    await clickCentre();
     await expect(erase).toBeEnabled();
     await erase.click();
     await expect(page.getByRole('button', { name: 'Undo last erase' })).toBeEnabled();
@@ -78,6 +81,32 @@ test.describe('Object eraser', () => {
     const info = await imageInfo(page, await downloaded(file));
     expect(info).toMatchObject({ type: 'png', width: 640, height: 480 });
     expect(near(info.center, [255, 255, 255, 255])).toBe(true);
+    expect(near(info.corner, [40, 90, 160, 255])).toBe(true);
+  });
+
+  test('cuts the selection to transparency and saves a PNG', async ({ page }) => {
+    // Given a photo opened in the eraser with the Transparent mode chosen
+    await page.goto('/object-eraser');
+    await page.locator('input[type="file"]').first().setInputFiles(pngFile(640, 480, [40, 90, 160], 'street.png'));
+    await page.getByText('Transparent', { exact: true }).click();
+
+    // When its centre is selected and erased
+    const stage = page.getByTestId('oer-stage');
+    const box = await stage.boundingBox();
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    const erase = page.getByRole('button', { name: 'Erase selected' });
+    await expect(erase).toBeEnabled();
+    await erase.click();
+    await expect(page.getByRole('button', { name: 'Undo last erase' })).toBeEnabled();
+
+    // Then the download is a PNG with a transparent centre and the rest untouched
+    const download = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Download image' }).click();
+    const file = await download;
+    expect(file.suggestedFilename()).toBe('street-erased.png');
+    const info = await imageInfo(page, await downloaded(file));
+    expect(info).toMatchObject({ type: 'png', width: 640, height: 480 });
+    expect(info.center[3]).toBe(0);
     expect(near(info.corner, [40, 90, 160, 255])).toBe(true);
   });
 });

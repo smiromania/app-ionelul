@@ -1839,6 +1839,12 @@ export default {
     size: 'Taille du pinceau',
     grow: 'Agrandir la sélection',
     growHint: 'Inclut une marge autour des objets, pour les bords flous et les ombres.',
+    removeMode: 'À la place',
+    modes: { fill: 'Remplir', transparent: 'Transparent' },
+    modeHint: {
+      fill: 'Reconstitue ce qui se trouvait probablement derrière.',
+      transparent: 'Découpe l’objet et laisse un trou transparent. Enregistré en PNG.',
+    },
     undoObject: 'Annuler le dernier objet',
     clear: 'Tout désélectionner',
     run: 'Effacer les objets',

@@ -1838,6 +1838,12 @@ export default {
     size: 'Pinselgröße',
     grow: 'Auswahl erweitern',
     growHint: 'Nimmt einen Rand um die Objekte mit, für weiche Kanten und Schatten.',
+    removeMode: 'An seiner Stelle',
+    modes: { fill: 'Auffüllen', transparent: 'Transparent' },
+    modeHint: {
+      fill: 'Füllt auf, was höchstwahrscheinlich dahinter war.',
+      transparent: 'Schneidet das Objekt aus und lässt ein transparentes Loch. Wird als PNG gespeichert.',
+    },
     undoObject: 'Letztes Objekt rückgängig',
     clear: 'Auswahl aufheben',
     run: 'Auswahl entfernen',

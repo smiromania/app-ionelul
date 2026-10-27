@@ -5506,6 +5506,13 @@ del.diff-del {
 .oer-stage--click .bgr-stage__paint {
   cursor: crosshair;
 }
+.oer-modes {
+  grid-template-columns: repeat(2, 1fr);
+}
+/* Cut-out result: hide the original so the stage checkerboard shows through holes. */
+.oer-stage--cut.bgr-stage--paint .bgr-stage__original {
+  opacity: 0;
+}
 
 /* Document anonymizer */
 .anon-start {
