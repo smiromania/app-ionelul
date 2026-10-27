@@ -1838,6 +1838,12 @@ export default {
     size: 'Dimensione pennello',
     grow: 'Allarga selezione',
     growHint: 'Include un margine attorno agli oggetti, per bordi morbidi e ombre.',
+    removeMode: 'Al suo posto',
+    modes: { fill: 'Riempi', transparent: 'Trasparente' },
+    modeHint: {
+      fill: 'Ricostruisce ciò che era probabilmente dietro.',
+      transparent: 'Ritaglia l’oggetto e lascia un buco trasparente. Salvato in PNG.',
+    },
     undoObject: 'Annulla l’ultimo oggetto',
     clear: 'Deseleziona tutto',
     run: 'Cancella selezionati',

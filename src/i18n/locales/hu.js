@@ -1831,6 +1831,12 @@ export default {
     size: 'Ecsetméret',
     grow: 'Kijelölés bővítése',
     growHint: 'Egy sávot is bevesz a tárgyak körül, a lágy szélekhez és árnyékokhoz.',
+    removeMode: 'A helyére',
+    modes: { fill: 'Kitöltés', transparent: 'Átlátszó' },
+    modeHint: {
+      fill: 'Kitölti azt, ami valószínűleg mögötte volt.',
+      transparent: 'Kivágja a tárgyat, és átlátszó helyet hagy. PNG-ként menti.',
+    },
     undoObject: 'Utolsó tárgy visszavonása',
     clear: 'Kijelölés megszüntetése',
     run: 'Kijelöltek törlése',

@@ -1829,6 +1829,12 @@ export default {
     size: 'Fırça boyutu',
     grow: 'Seçimi genişlet',
     growHint: 'Yumuşak kenarlar ve gölgeler için nesnelerin çevresinden bir pay da alır.',
+    removeMode: 'Yerine',
+    modes: { fill: 'Doldur', transparent: 'Saydam' },
+    modeHint: {
+      fill: 'Arkasında büyük olasılıkla ne varsa onu doldurur.',
+      transparent: 'Nesneyi keser ve saydam bir boşluk bırakır. PNG olarak kaydedilir.',
+    },
     undoObject: 'Son nesneyi geri al',
     clear: 'Seçimi temizle',
     run: 'Seçileni sil',

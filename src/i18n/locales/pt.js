@@ -1831,6 +1831,12 @@ export default {
     size: 'Tamanho do pincel',
     grow: 'Ampliar seleção',
     growHint: 'Inclui uma margem em volta dos objetos, para bordas suaves e sombras.',
+    removeMode: 'No lugar dele',
+    modes: { fill: 'Preencher', transparent: 'Transparente' },
+    modeHint: {
+      fill: 'Preenche o que provavelmente estava atrás.',
+      transparent: 'Recorta o objeto e deixa um buraco transparente. Salvo em PNG.',
+    },
     undoObject: 'Desfazer último objeto',
     clear: 'Limpar seleção',
     run: 'Apagar selecionados',

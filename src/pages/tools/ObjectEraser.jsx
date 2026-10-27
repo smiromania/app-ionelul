@@ -20,6 +20,7 @@ const PREVIEW_MAX = 1400;
 const EMBED_MAX = 1024;
 const MAX_UNDO = 3;
 const TOOLS = ['select', 'unselect', 'paint', 'erase', 'compare'];
+const MODES = ['fill', 'transparent'];
 const MARK = '#ff2d55';
 
 function sizedCanvas(source, max) {
@@ -74,6 +75,8 @@ export default function ObjectEraser() {
   const [image, setImage] = useState(null); // { name, type, width, height, previewWidth, previewHeight }
   const [error, setError] = useState(null);
   const [tool, setTool] = useState('select');
+  const [mode, setMode] = useState('fill'); // fill: inpaint; transparent: cut to alpha
+  const [transparent, setTransparent] = useState(false); // result has alpha holes: force PNG, show checkerboard
   const [brush, setBrush] = useState(30);
   const [grow, setGrow] = useState(6);
   const [split, setSplit] = useState(50);
@@ -147,6 +150,7 @@ export default function ObjectEraser() {
       dropRef.current = blankCanvas(preview.width, preview.height);
       historyRef.current = [];
       setUndoCount(0);
+      setTransparent(false);
       setObjects([]);
       setPainted(0);
       setStatus(null);
@@ -310,6 +314,21 @@ export default function ObjectEraser() {
       }
     }
     if (!any) return;
+    if (mode === 'transparent') {
+      // Cut the selection to transparency, feathered by the grown marks' alpha.
+      historyRef.current.push(sizedCanvas(current, WORK_MAX));
+      if (historyRef.current.length > MAX_UNDO) historyRef.current.shift();
+      setUndoCount(historyRef.current.length);
+      const ctx = current.getContext('2d');
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.drawImage(scaled, 0, 0);
+      ctx.globalCompositeOperation = 'source-over';
+      setTransparent(true);
+      clearSelection();
+      redraw();
+      embedCurrent();
+      return;
+    }
     const rgba = current.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, width, height).data;
     setStatus({ kind: 'work', done: 0, total: 0 });
     try {
@@ -346,9 +365,11 @@ export default function ObjectEraser() {
   }
 
   function startOver() {
+    currentRef.current.getContext('2d').clearRect(0, 0, currentRef.current.width, currentRef.current.height);
     currentRef.current.getContext('2d').drawImage(originalRef.current, 0, 0);
     historyRef.current = [];
     setUndoCount(0);
+    setTransparent(false);
     clearSelection();
     redraw();
     embedCurrent();
@@ -357,7 +378,7 @@ export default function ObjectEraser() {
   async function download() {
     setSaving(true);
     try {
-      const type = image.type === 'image/png' || image.type === 'image/webp' ? image.type : 'image/jpeg';
+      const type = transparent ? 'image/png' : image.type === 'image/png' || image.type === 'image/webp' ? image.type : 'image/jpeg';
       const blob = await canvasToBlob(currentRef.current, type, 0.92);
       const ext = { 'image/png': 'png', 'image/webp': 'webp' }[type] ?? 'jpg';
       saveBlob(blob, `${image.name.replace(/\.[^.]+$/, '')}-erased.${ext}`);
@@ -397,7 +418,7 @@ export default function ObjectEraser() {
         <div className="bgr-workspace">
           <div className="bgr-stage-wrap">
             <PreviewDock
-              className={`bgr-stage wmr-stage${tool === 'compare' ? '' : ' bgr-stage--paint'}${tool === 'select' || tool === 'unselect' ? ' oer-stage--click' : ''}`}
+              className={`bgr-stage wmr-stage${tool === 'compare' ? '' : ' bgr-stage--paint'}${tool === 'select' || tool === 'unselect' ? ' oer-stage--click' : ''}${transparent ? ' oer-stage--cut' : ''}`}
               style={{ '--split': `${split}%`, '--aspect': image.previewWidth / image.previewHeight, aspectRatio: `${image.previewWidth} / ${image.previewHeight}` }}
             >
               <canvas ref={originalView} className="bgr-stage__original" aria-label={s.view.original} />
@@ -462,6 +483,18 @@ export default function ObjectEraser() {
               </div>
               {painting && <RangeField label={s.size} value={brush} min={5} max={120} unit=" px" onChange={setBrush} />}
               <RangeField label={s.grow} hint={s.growHint} value={grow} min={0} max={30} onChange={setGrow} />
+              <div className="range-field">
+                <span className="field-label">{s.removeMode}</span>
+                <div className="segmented segmented--wrap oer-modes" role="radiogroup" aria-label={s.removeMode}>
+                  {MODES.map((key) => (
+                    <label key={key} className={mode === key ? 'active' : ''}>
+                      <input type="radio" name="oer-mode" value={key} checked={mode === key} onChange={() => setMode(key)} className="visually-hidden" />
+                      {s.modes[key]}
+                    </label>
+                  ))}
+                </div>
+                <small className="field-hint">{s.modeHint[mode]}</small>
+              </div>
               <div className="text-btn-row">
                 <button type="button" className="text-btn" onClick={() => setObjects((current) => current.slice(0, -1))} disabled={!objects.length || working}>
                   <TbArrowBackUp aria-hidden="true" /> {s.undoObject}

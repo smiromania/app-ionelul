@@ -1832,6 +1832,12 @@ export default {
     size: 'Rozmiar pędzla',
     grow: 'Powiększ zaznaczenie',
     growHint: 'Obejmuje margines wokół obiektów, dla miękkich krawędzi i cieni.',
+    removeMode: 'W jego miejscu',
+    modes: { fill: 'Wypełnij', transparent: 'Przezroczyste' },
+    modeHint: {
+      fill: 'Uzupełnia to, co najprawdopodobniej było z tyłu.',
+      transparent: 'Wycina obiekt i zostawia przezroczyste miejsce. Zapis jako PNG.',
+    },
     undoObject: 'Cofnij ostatni obiekt',
     clear: 'Wyczyść zaznaczenie',
     run: 'Usuń zaznaczone',

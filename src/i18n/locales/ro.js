@@ -1912,6 +1912,12 @@ export default {
     size: 'Mărimea pensulei',
     grow: 'Mărește selecția',
     growHint: 'Ia și o margine în jurul obiectelor, pentru contururi moi și umbre.',
+    removeMode: 'În locul obiectului',
+    modes: { fill: 'Umple fundalul', transparent: 'Transparent' },
+    modeHint: {
+      fill: 'Completează ce era cel mai probabil în spate.',
+      transparent: 'Decupează obiectul și lasă un gol transparent. Se salvează ca PNG.',
+    },
     undoObject: 'Anulează ultimul obiect',
     clear: 'Șterge selecția',
     run: 'Șterge selecția din poză',
