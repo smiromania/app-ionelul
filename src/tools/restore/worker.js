@@ -56,7 +56,7 @@ function getRuntime() {
 
 async function fetchModel(key) {
   const { url, bytes: expected } = MODELS[key];
-  let cache = null;
+  let cache;
   try {
     cache = await caches.open(CACHE);
     const hit = await cache.match(url);

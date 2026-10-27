@@ -138,7 +138,7 @@ export function register(server) {
           size = `${dpi} DPI`;
         }
       } catch (error) {
-        throw new Error(`Not a valid ${type} value: ${errorText(error)}`);
+        throw new Error(`Not a valid ${type} value: ${errorText(error)}`, { cause: error });
       }
       const target = await write(output, bytes, { overwrite });
       return reply(`Wrote ${target}, ${kb(bytes)}, ${size}`);
