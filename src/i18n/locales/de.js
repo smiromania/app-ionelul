@@ -4433,6 +4433,15 @@ export default {
     stopTracking: 'Verfolgung beenden',
     removePart: 'Diesen Teil entfernen',
     movesHint: 'Bewegtes oder springendes Wasserzeichen: auf einem Bild markieren und Verfolgen drücken. Oder die Zeitleiste dort teilen, wo es den Platz wechselt, und jeden Teil markieren.',
+    guide: {
+      title: 'So entfernst du ein Wasserzeichen, das den Platz wechselt',
+      steps: [
+        'Stell „Angezeigtes Bild“ auf den Moment, in dem das Wasserzeichen den Platz wechselt (oder ab dem es entfernt werden soll).',
+        'Drück „Neuer Bereich ab …“: Die Zeitleiste wird dort geteilt, der neue Teil beginnt mit einer Kopie der Markierungen.',
+        'Drück Markierungen löschen und zieh einen Rahmen dorthin, wo das Wasserzeichen in diesem Teil ist. Lass einen Teil leer, damit dort nichts bereinigt wird.',
+        'Klick auf einen Block der Zeitleiste, um seine Markierungen zu prüfen: Sie gelten, bis der nächste Teil beginnt.',
+      ],
+    },
     timeline: 'Zeitleiste: Teile mit eigenen Markierungen',
     part: 'Teil {n}: {from} bis {to}',
     methodHeading: 'Wie entfernen',

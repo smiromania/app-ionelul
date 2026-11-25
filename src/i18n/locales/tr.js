@@ -4402,6 +4402,15 @@ export default {
     stopTracking: 'Takibi durdur',
     removePart: 'Bu bölümü kaldır',
     movesHint: 'Hareket eden veya atlayan filigran: bir karede işaretleyip Takip et’e basın. Ya da yer değiştirdiği yerde zaman çizelgesini bölüp her bölümü işaretleyin.',
+    guide: {
+      title: 'Yer değiştiren bir filigran nasıl temizlenir',
+      steps: [
+        '“Gösterilen kare”yi filigranın yer değiştirdiği (ya da kaldırmanın başlayacağı) ana getirin.',
+        '“… itibarıyla yeni alan”a basın: zaman çizelgesi orada bölünür ve yeni bölüm işaretlerin bir kopyasıyla başlar.',
+        'İşaretleri temizle’ye basın ve bu bölümde filigranın olduğu yere bir kutu çizin. Hiçbir şey temizlenmesin istiyorsanız bölümü boş bırakın.',
+        'İşaretlerini kontrol etmek için zaman çizelgesindeki bir bloğa tıklayın: bir bölümün işaretleri bir sonraki başlayana kadar geçerlidir.',
+      ],
+    },
     timeline: 'Zaman çizelgesi: kendi işaretleri olan bölümler',
     part: '{n}. bölüm: {from} – {to}',
     methodHeading: 'Nasıl kaldırılsın',

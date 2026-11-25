@@ -4401,6 +4401,15 @@ export default {
     stopTracking: 'Přestat sledovat',
     removePart: 'Odstranit tuto část',
     movesHint: 'Pohyblivý nebo přeskakující vodoznak: označte ho na jednom snímku a stiskněte Sledovat. Nebo rozdělte časovou osu tam, kde mění místo, a označte každou část.',
+    guide: {
+      title: 'Jak vyčistit vodoznak, který mění místo',
+      steps: [
+        'Posuňte „Zobrazený snímek“ na okamžik, kdy vodoznak mění místo (nebo odkud ho chcete odstraňovat).',
+        'Stiskněte „Nová oblast od …“: časová osa se tam rozdělí a nová část začne kopií označení.',
+        'Stiskněte Smazat označení a nakreslete obdélník tam, kde je vodoznak v této části. Nechte část prázdnou, aby se v ní nic nečistilo.',
+        'Klikněte na blok časové osy a zkontrolujte jeho označení: označení části platí, dokud nezačne další.',
+      ],
+    },
     timeline: 'Časová osa: části s vlastním označením',
     part: 'Část {n}: {from} až {to}',
     methodHeading: 'Jak odstranit',

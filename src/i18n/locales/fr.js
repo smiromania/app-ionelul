@@ -4430,6 +4430,15 @@ export default {
     stopTracking: 'Arrêter le suivi',
     removePart: 'Supprimer cette partie',
     movesHint: 'Filigrane qui bouge ou saute : marquez-le sur une image et appuyez sur Suivre. Ou découpez la timeline là où il change de place et marquez chaque partie.',
+    guide: {
+      title: 'Comment nettoyer un filigrane qui change de place',
+      steps: [
+        'Placez « Image affichée » au moment où le filigrane change de place (ou où la suppression doit commencer).',
+        'Appuyez sur « Nouvelle zone à partir de … » : la timeline est découpée là et la nouvelle partie commence avec une copie des marques.',
+        'Appuyez sur Effacer les marques et tracez un cadre là où se trouve le filigrane dans cette partie. Laissez une partie vide pour ne rien y nettoyer.',
+        'Cliquez sur un bloc de la timeline pour vérifier ses marques : celles d’une partie s’appliquent jusqu’au début de la suivante.',
+      ],
+    },
     timeline: 'Timeline : parties avec leurs propres marques',
     part: 'Partie {n} : {from} à {to}',
     methodHeading: 'Comment le supprimer',

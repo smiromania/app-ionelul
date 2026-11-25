@@ -4411,6 +4411,15 @@ export default {
     stopTracking: 'Stoppen met volgen',
     removePart: 'Dit deel verwijderen',
     movesHint: 'Bewegend of springend watermerk: markeer het op één beeld en druk op Volgen. Of splits de tijdlijn waar het van plek wisselt en markeer elk deel.',
+    guide: {
+      title: 'Zo verwijder je een watermerk dat van plek wisselt',
+      steps: [
+        'Zet „Getoond beeld” op het moment dat het watermerk van plek wisselt (of waar het verwijderen moet beginnen).',
+        'Druk op „Nieuw gebied vanaf …”: de tijdlijn wordt daar gesplitst en het nieuwe deel begint met een kopie van de markeringen.',
+        'Druk op Markeringen wissen en teken een kader waar het watermerk in dit deel staat. Laat een deel leeg om daar niets schoon te maken.',
+        'Klik op een blok van de tijdlijn om de markeringen te controleren: die van een deel gelden tot het volgende begint.',
+      ],
+    },
     timeline: 'Tijdlijn: delen met hun eigen markeringen',
     part: 'Deel {n}: {from} tot {to}',
     methodHeading: 'Hoe verwijderen',

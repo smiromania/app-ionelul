@@ -4414,6 +4414,15 @@ export default {
     stopTracking: 'Przestań śledzić',
     removePart: 'Usuń tę część',
     movesHint: 'Znak, który się porusza lub przeskakuje: zaznacz go na jednej klatce i naciśnij Śledź. Albo podziel oś czasu tam, gdzie zmienia miejsce, i zaznacz każdą część.',
+    guide: {
+      title: 'Jak usunąć znak wodny, który zmienia miejsce',
+      steps: [
+        'Ustaw „Pokazana klatka” na moment, w którym znak wodny zmienia miejsce (albo od którego ma być usuwany).',
+        'Naciśnij „Nowy obszar od …”: oś czasu zostanie tam podzielona, a nowa część zacznie się od kopii zaznaczeń.',
+        'Naciśnij Wyczyść zaznaczenia i narysuj prostokąt tam, gdzie jest znak wodny w tej części. Zostaw część pustą, by nic w niej nie czyścić.',
+        'Kliknij blok na osi czasu, aby sprawdzić jego zaznaczenia: zaznaczenia części obowiązują do początku następnej.',
+      ],
+    },
     timeline: 'Oś czasu: części z własnym zaznaczeniem',
     part: 'Część {n}: {from} – {to}',
     methodHeading: 'Jak usunąć',

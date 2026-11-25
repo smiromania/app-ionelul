@@ -511,7 +511,25 @@ export default function VideoWatermarkRemover() {
                 })}
                 <span className="vwr-timeline__head" style={{ left: `${(time / duration) * 100}%` }} aria-hidden="true" />
               </div>
+              <div className="tool-actions vwr-timeline-actions">
+                <button type="button" className="contact-btn" onClick={splitHere} disabled={busy || !canSplit}>
+                  <TbCut aria-hidden="true" /> {s.splitHere.replace('{time}', clock(time))}
+                </button>
+                {index > 0 && (
+                  <button type="button" className="social-btn" onClick={removeSegment} disabled={busy}>
+                    <TbTrash aria-hidden="true" /> {s.removePart}
+                  </button>
+                )}
+              </div>
               <p className="field-hint">{s.hints[tool]}</p>
+              <details className="vwr-guide" open>
+                <summary>{s.guide.title}</summary>
+                <ol>
+                  {s.guide.steps.map((step) => (
+                    <li key={step}>{step}</li>
+                  ))}
+                </ol>
+              </details>
             </div>
 
             {result && (
@@ -575,21 +593,13 @@ export default function VideoWatermarkRemover() {
                   {s.trackError}
                 </p>
               )}
-              <div className="text-btn-row">
-                <button type="button" className="text-btn" onClick={splitHere} disabled={busy || !canSplit}>
-                  <TbCut aria-hidden="true" /> {s.splitHere.replace('{time}', clock(time))}
-                </button>
-                {segment.track && (
+              {segment.track && (
+                <div className="text-btn-row">
                   <button type="button" className="text-btn" onClick={stopTracking} disabled={busy}>
                     <TbX aria-hidden="true" /> {s.stopTracking}
                   </button>
-                )}
-                {index > 0 && (
-                  <button type="button" className="text-btn" onClick={removeSegment} disabled={busy}>
-                    <TbTrash aria-hidden="true" /> {s.removePart}
-                  </button>
-                )}
-              </div>
+                </div>
+              )}
               <small className="field-hint">{s.movesHint}</small>
             </fieldset>
 

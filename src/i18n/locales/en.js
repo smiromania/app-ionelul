@@ -3586,6 +3586,15 @@ export default {
     stopTracking: 'Stop following',
     removePart: 'Remove this part',
     movesHint: 'Moving or jumping watermark: mark it on one frame and press Follow. Or split the timeline where it changes place and mark each part.',
+    guide: {
+      title: 'How to clean a watermark that changes place',
+      steps: [
+        'Move “Frame shown” to the moment the watermark changes place (or should start being removed).',
+        'Press “New area from …”: the timeline is cut there and the new part starts with a copy of the marks.',
+        'Press Clear marks and draw a box where the watermark is in this part. Leave a part empty to clean nothing there.',
+        'Click a block on the timeline to check its marks: each part’s marks apply until the next part starts.',
+      ],
+    },
     timeline: 'Timeline: parts with their own marks',
     part: 'Part {n}: {from} to {to}',
     methodHeading: 'How to remove it',
