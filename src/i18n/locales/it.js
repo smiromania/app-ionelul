@@ -3474,6 +3474,7 @@ export default {
       videoUpscale: 'Ingrandisci uno spezzone video 2× o 4× con l’IA, fotogramma per fotogramma, con l’audio. Richiede ffmpeg.',
       videoFrames: 'Fotogrammi da un video ogni pochi secondi, in numero scelto, per scena o tutti. Richiede ffmpeg.',
       videoBackground: 'Rimuovi un green screen o uno sfondo uniforme da un video: WebM trasparente o un nuovo colore. Richiede ffmpeg.',
+      videoWatermark: 'Rimuovi da un video un logo, una filigrana o una data fissa: aree indicate o trovate in automatico, riempite o sfocate. Richiede ffmpeg.',
       audioDenoise: 'Rimuovi il rumore di fondo da una registrazione o dall’audio di un video. Richiede ffmpeg.',
       qr: 'Codici QR per link, Wi-Fi, contatti ed eventi, in SVG o PNG.',
       barcode: 'EAN, Code 128, Data Matrix e altri codici a barre, a misura di stampa.',

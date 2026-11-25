@@ -75,6 +75,7 @@ Requires Node.js 20 or newer. `@latest` makes npx check for a new version each t
 | `video_upscale` | Enlarge a clip of up to 60 s 2× or 4× with Real-ESRGAN AI, frame by frame, up to 4K; sound kept, OpenCV `mp4v` read too |
 | `video_frames` | Still images every N seconds, a set number spread over the clip, one per scene change, or every frame, as PNG/JPG/WebP named by their time |
 | `video_remove_background` | Key out a green/blue screen or plain wall (colour found from the frame edges, or given) into a transparent WebM (VP9 alpha) or an MP4 on a new colour; sound kept |
+| `video_remove_watermark` | Remove a logo, channel watermark, date stamp or burnt-in text that stays in place: areas given in pixels or found automatically by comparing frames, filled from around them (delogo) or blurred; MP4, sound kept |
 | `audio_denoise` | Remove background noise (fans, traffic, hum, keyboard) with RNNoise from any audio or video; WAV/MP3/M4A/FLAC/OGG, or the video with its sound cleaned |
 | `speech_to_text` | Transcribe any audio or video with Whisper AI into text, SRT or WebVTT subtitles; about 100 languages detected automatically, or translated into English |
 
@@ -115,7 +116,7 @@ Outputs never replace an existing file unless the call passes `overwrite: true`.
 
 `cv_to_pdf` needs a LaTeX engine: the first call downloads it (~21 MB) from app.ionelul.com, checks it against the sha256 in the server, and caches it in `~/.cache/app-ionelul-mcp/latex`. Only the engine is downloaded; your CV stays on your machine. Set `IONELUL_LATEX_ASSETS` to a folder or URL to load it from somewhere else.
 
-`video_convert`, `video_to_gif`, `video_upscale`, `video_frames`, `video_remove_background`, `audio_denoise` and `speech_to_text` use the `ffmpeg` installed on your machine (`brew install ffmpeg`, `sudo apt install ffmpeg` or `winget install ffmpeg`); set `FFMPEG_PATH` to use another binary. ffmpeg itself is not bundled or downloaded.
+`video_convert`, `video_to_gif`, `video_upscale`, `video_frames`, `video_remove_background`, `video_remove_watermark`, `audio_denoise` and `speech_to_text` use the `ffmpeg` installed on your machine (`brew install ffmpeg`, `sudo apt install ffmpeg` or `winget install ffmpeg`); set `FFMPEG_PATH` to use another binary. ffmpeg itself is not bundled or downloaded.
 
 `image_upscale` and `video_upscale` run Real-ESRGAN on ONNX Runtime. To keep the server small, ONNX Runtime (about 113 MB) is not part of the package: the first upscale installs it with npm into `~/.cache/app-ionelul-mcp`, and the model (2.5 or 4.9 MB) is downloaded from app.ionelul.com, checked against its sha256 and cached there too. Set `IONELUL_UPSCALE_MODELS` to a folder or URL to load the models from somewhere else.
 

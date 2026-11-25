@@ -3465,6 +3465,7 @@ export default {
       videoUpscale: 'Bir video kesitini yapay zekâ ile kare kare 2× veya 4× büyütme, sesiyle. ffmpeg gerekir.',
       videoFrames: 'Bir videodan birkaç saniyede bir, belirli sayıda, her sahneden ya da tüm kareler. ffmpeg gerekir.',
       videoBackground: 'Bir videodan yeşil perdeyi veya düz arka planı kaldırın: şeffaf WebM ya da yeni renk. ffmpeg gerekir.',
+      videoWatermark: 'Videodan yerinde duran logo, filigran veya tarih damgasını kaldırın: verilen ya da otomatik bulunan alanlar, doldurulur veya bulanıklaştırılır. ffmpeg gerekir.',
       audioDenoise: 'Bir kayıttan ya da videonun sesinden arka plan gürültüsünü kaldırın. ffmpeg gerekir.',
       qr: 'Bağlantı, Wi-Fi, kişi ve etkinlikler için QR kod, SVG veya PNG olarak.',
       barcode: 'EAN, Code 128, Data Matrix ve diğer barkodlar, baskı boyutunda.',

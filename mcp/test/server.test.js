@@ -128,6 +128,29 @@ function jpegWithGps() {
   return Buffer.concat([Buffer.from([0xff, 0xd8]), head, app1, Buffer.from([0xff, 0xda, 0, 4, 1, 2, 0x11, 0x22, 0x33, 0xff, 0xd9])]);
 }
 
+/** 2 s at 320 × 240: a scrolling test pattern under a static logo (white box x 236-304, y 14-44, black bar inside), with a tone. */
+function watermarked(file) {
+  execFileSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', 'testsrc2=size=320x240:rate=15:duration=2', '-f', 'lavfi', '-i', 'sine=frequency=440:duration=2', '-vf', 'scroll=h=0.015:v=0.01,drawbox=x=236:y=14:w=68:h=30:color=white@1:t=fill,drawbox=x=246:y=22:w=48:h=14:color=black@1:t=fill', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-shortest', '-y', file]);
+}
+
+/** The frame at 0.5 s of a 320 × 240 video, as RGBA. */
+const frameAt = (file) => execFileSync('ffmpeg', ['-v', 'error', '-ss', '0.5', '-i', file, '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-']);
+
+/** Share of the logo's inside that is pure white or pure black at 0.5 s. */
+function logoShare(file) {
+  const frame = frameAt(file);
+  let flat = 0;
+  let all = 0;
+  for (let y = 18; y < 40; y++) {
+    for (let x = 240; x < 300; x++) {
+      const [r, g, b] = frame.subarray((y * 320 + x) * 4, (y * 320 + x) * 4 + 3);
+      if ((r > 235 && g > 235 && b > 235) || (r < 25 && g < 25 && b < 25)) flat++;
+      all++;
+    }
+  }
+  return flat / all;
+}
+
 before(async () => {
   dir = await mkdtemp(path.join(tmpdir(), 'ionelul-mcp-'));
   client = new Client({ name: 'test', version: '1.0.0' });
@@ -186,7 +209,7 @@ describe('server', () => {
       'pdf_merge', 'pdf_organize', 'pdf_sign', 'pdf_split', 'pdf_to_excel', 'pdf_to_word', 'qr_create', 'regex_test',
       'romanian_diacritics', 'text_case', 'text_diff', 'text_stats', 'timestamp_convert', 'unit_convert', 'uuid',
       'video_convert', 'video_to_gif', 'image_upscale', 'video_upscale',
-      'regex_generate', 'text_summarize', 'video_frames', 'video_remove_background', 'audio_denoise',
+      'regex_generate', 'text_summarize', 'video_frames', 'video_remove_background', 'video_remove_watermark', 'audio_denoise',
       'currency_convert', 'logo_create', 'image_remove_background', 'speech_to_text', 'translate',
       'nutrition_targets', 'food_search', 'meal_nutrition', 'food_barcode', 'recipe_suggest',
     ].sort());
@@ -1265,6 +1288,48 @@ describe('video', { skip: !hasFfmpeg && 'ffmpeg is not installed' }, () => {
     assert.ok(alpha(5, 5) < 10, `corner alpha ${alpha(5, 5)}`);
     assert.ok(alpha(120, 120) > 245, `centre alpha ${alpha(120, 120)}`);
     assert.match(spawnSync('ffmpeg', ['-hide_banner', '-i', at('green-transparent.webm')]).stderr.toString(), /Audio: opus/);
+  });
+
+  test('video_remove_watermark finds a static logo and fills it in every frame', async () => {
+    // Given a scrolling test pattern under a static white logo with a black bar, with a tone
+    watermarked(at('logo.mp4'));
+
+    // When
+    const result = await call('video_remove_watermark', { file: at('logo.mp4') });
+
+    // Then the logo is found by itself, filled, and the sound is kept
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /logo-clean\.mp4: 1 area\(s\) filled \(found automatically\)/);
+    assert.ok(logoShare(at('logo.mp4')) > 0.9);
+    assert.ok(logoShare(at('logo-clean.mp4')) < 0.05, `logo share ${logoShare(at('logo-clean.mp4'))}`);
+    assert.match(spawnSync('ffmpeg', ['-hide_banner', '-i', at('logo-clean.mp4')]).stderr.toString(), /Audio: aac/);
+  });
+
+  test('video_remove_watermark blurs the given regions only', async () => {
+    // Given
+    watermarked(at('marked.mp4'));
+
+    // When
+    const result = await call('video_remove_watermark', { file: at('marked.mp4'), regions: [{ x: 232, y: 10, width: 76, height: 38 }], method: 'blur', output: at('blurred.mp4') });
+
+    // Then the area is blurred and the rest of the frame is left as it was
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /blurred\.mp4: 1 area\(s\) blurred \(76x38 at 232,10\)/);
+    assert.ok(logoShare(at('blurred.mp4')) < 0.5, `logo share ${logoShare(at('blurred.mp4'))}`);
+    const pixel = (file) => [...frameAt(file).subarray((200 * 320 + 40) * 4, (200 * 320 + 40) * 4 + 3)];
+    pixel(at('marked.mp4')).forEach((v, i) => assert.ok(Math.abs(v - pixel(at('blurred.mp4'))[i]) < 24));
+  });
+
+  test('video_remove_watermark says when no static watermark is found', async () => {
+    // Given a moving pattern with nothing that stays in place
+    execFileSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', 'testsrc2=size=320x240:rate=15:duration=2', '-vf', 'scroll=h=0.015:v=0.01', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-y', at('plain.mp4')]);
+
+    // When
+    const result = await call('video_remove_watermark', { file: at('plain.mp4') });
+
+    // Then
+    assert.equal(result.isError, true);
+    assert.match(result.text, /No watermark that stays in place was found/);
   });
 
   test('audio_denoise turns a noisy recording down and keeps its length', async () => {

@@ -46,6 +46,7 @@ const TOOLS = [
   { key: 'videoUpscale', names: ['video_upscale'], tool: 'video-upscaler' },
   { key: 'videoFrames', names: ['video_frames'], tool: 'video-frame-extractor' },
   { key: 'videoBackground', names: ['video_remove_background'], tool: 'video-background-remover' },
+  { key: 'videoWatermark', names: ['video_remove_watermark'], tool: 'video-watermark-remover' },
   { key: 'audioDenoise', names: ['audio_denoise'], tool: 'voice-recorder' },
   { key: 'speech', names: ['speech_to_text'], tool: 'speech-to-text' },
   { key: 'qr', names: ['qr_create'], tool: 'qr-generator' },

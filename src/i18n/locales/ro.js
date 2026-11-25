@@ -5218,6 +5218,7 @@ export default {
       videoUpscale: 'Mărește un fragment video de 2 sau 4 ori cu AI, cadru cu cadru, cu sunet. Necesită ffmpeg.',
       videoFrames: 'Cadre dintr-un video la câteva secunde, un număr ales, pe scenă sau toate. Necesită ffmpeg.',
       videoBackground: 'Scoate un green screen sau un fundal simplu dintr-un video: WebM transparent sau o culoare nouă. Necesită ffmpeg.',
+      videoWatermark: 'Șterge dintr-un video un logo, un watermark sau o dată care stă pe loc: zone date sau găsite automat, umplute sau estompate. Necesită ffmpeg.',
       audioDenoise: 'Elimină zgomotul de fond dintr-o înregistrare sau din sunetul unui video. Necesită ffmpeg.',
       qr: 'Coduri QR pentru linkuri, Wi-Fi, contacte și evenimente, ca SVG sau PNG.',
       barcode: 'EAN, Code 128, Data Matrix și alte coduri de bare, la mărimea de tipar.',

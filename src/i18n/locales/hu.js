@@ -3467,6 +3467,7 @@ export default {
       videoUpscale: 'Videórészlet nagyítása 2× vagy 4× MI-vel, képkockánként, hanggal. ffmpeg szükséges.',
       videoFrames: 'Képkockák egy videóból néhány másodpercenként, adott számban, jelenetenként vagy mind. ffmpeg kell hozzá.',
       videoBackground: 'Zöld háttér vagy egyszínű háttér eltávolítása videóból: átlátszó WebM vagy új szín. ffmpeg kell hozzá.',
+      videoWatermark: 'Egy helyben maradó logó, vízjel vagy dátum eltávolítása videóból: megadott vagy automatikusan talált területek, kitöltve vagy elmosva. ffmpeg kell hozzá.',
       audioDenoise: 'Háttérzaj eltávolítása felvételből vagy egy videó hangjából. ffmpeg kell hozzá.',
       qr: 'QR-kódok linkekhez, Wi-Fihez, névjegyekhez és eseményekhez, SVG-ben vagy PNG-ben.',
       barcode: 'EAN, Code 128, Data Matrix és más vonalkódok nyomtatási méretben.',

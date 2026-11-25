@@ -3468,6 +3468,7 @@ export default {
       videoUpscale: 'Powiększ fragment wideo 2× lub 4× z AI, klatka po klatce, z dźwiękiem. Wymaga ffmpeg.',
       videoFrames: 'Klatki z wideo co kilka sekund, w wybranej liczbie, z każdej sceny lub wszystkie. Wymaga ffmpeg.',
       videoBackground: 'Usuń green screen lub jednolite tło z wideo: przezroczysty WebM lub nowy kolor. Wymaga ffmpeg.',
+      videoWatermark: 'Usuń z wideo nieruchome logo, znak wodny lub datę: podane albo znalezione automatycznie obszary, wypełnione lub rozmyte. Wymaga ffmpeg.',
       audioDenoise: 'Usuń szum tła z nagrania lub dźwięku wideo. Wymaga ffmpeg.',
       qr: 'Kody QR dla linków, Wi-Fi, kontaktów i wydarzeń, jako SVG lub PNG.',
       barcode: 'EAN, Code 128, Data Matrix i inne kody kreskowe w rozmiarze do druku.',

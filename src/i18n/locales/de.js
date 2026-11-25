@@ -3474,6 +3474,7 @@ export default {
       videoUpscale: 'Einen Videoausschnitt per KI 2× oder 4× vergrößern, Bild für Bild, mit Ton. Braucht ffmpeg.',
       videoFrames: 'Einzelbilder aus einem Video: alle paar Sekunden, eine feste Anzahl, pro Szene oder alle. Benötigt ffmpeg.',
       videoBackground: 'Greenscreen oder einfarbigen Hintergrund aus einem Video entfernen: transparentes WebM oder neue Farbe. Benötigt ffmpeg.',
+      videoWatermark: 'Feststehendes Logo, Wasserzeichen oder Datum aus einem Video entfernen: angegebene oder automatisch gefundene Bereiche, gefüllt oder weichgezeichnet. Benötigt ffmpeg.',
       audioDenoise: 'Hintergrundgeräusche aus einer Aufnahme oder dem Ton eines Videos entfernen. Benötigt ffmpeg.',
       qr: 'QR-Codes für Links, WLAN, Kontakte und Termine, als SVG oder PNG.',
       barcode: 'EAN, Code 128, Data Matrix und andere Barcodes in Druckgröße.',

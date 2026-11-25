@@ -3475,6 +3475,7 @@ export default {
       videoUpscale: 'Agrandir un extrait vidéo 2× ou 4× par IA, image par image, avec le son. Nécessite ffmpeg.',
       videoFrames: 'Des images d’une vidéo toutes les N secondes, en nombre choisi, par scène ou toutes. Nécessite ffmpeg.',
       videoBackground: 'Retirer un fond vert ou uni d’une vidéo : WebM transparent ou nouvelle couleur. Nécessite ffmpeg.',
+      videoWatermark: 'Retirer d’une vidéo un logo, un filigrane ou une date fixe : zones données ou trouvées automatiquement, remplies ou floutées. Nécessite ffmpeg.',
       audioDenoise: 'Supprimer le bruit de fond d’un enregistrement ou du son d’une vidéo. Nécessite ffmpeg.',
       qr: 'Codes QR pour liens, Wi-Fi, contacts et événements, en SVG ou PNG.',
       barcode: 'EAN, Code 128, Data Matrix et autres codes-barres, à la taille d’impression.',

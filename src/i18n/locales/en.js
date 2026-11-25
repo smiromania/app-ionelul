@@ -5207,6 +5207,7 @@ export default {
       videoUpscale: 'Enlarge a video clip 2× or 4× with AI, frame by frame, sound kept. Needs ffmpeg.',
       videoFrames: 'Frames from a video every few seconds, a set number, per scene or all. Needs ffmpeg.',
       videoBackground: 'Remove a green screen or plain background from a video: transparent WebM or a new colour. Needs ffmpeg.',
+      videoWatermark: 'Remove a logo, watermark or date stamp that stays in place from a video: given areas or found automatically, filled or blurred. Needs ffmpeg.',
       audioDenoise: 'Remove background noise from a recording or a video’s sound. Needs ffmpeg.',
       qr: 'QR codes for links, Wi-Fi, contacts and events, as SVG or PNG.',
       barcode: 'EAN, Code 128, Data Matrix and other barcodes, at print size.',

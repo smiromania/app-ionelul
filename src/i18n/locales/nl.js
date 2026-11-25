@@ -3474,6 +3474,7 @@ export default {
       videoUpscale: 'Vergroot een videofragment 2× of 4× met AI, beeld voor beeld, met geluid. Vereist ffmpeg.',
       videoFrames: 'Beelden uit een video om de paar seconden, een vast aantal, per scène of allemaal. Vereist ffmpeg.',
       videoBackground: 'Een greenscreen of effen achtergrond uit een video halen: transparante WebM of een nieuwe kleur. Vereist ffmpeg.',
+      videoWatermark: 'Een vast logo, watermerk of datumstempel uit een video halen: opgegeven of automatisch gevonden gebieden, opgevuld of vervaagd. Vereist ffmpeg.',
       audioDenoise: 'Achtergrondgeluid uit een opname of het geluid van een video halen. Vereist ffmpeg.',
       qr: 'QR-codes voor links, wifi, contacten en afspraken, als SVG of PNG.',
       barcode: 'EAN, Code 128, Data Matrix en andere barcodes, op drukformaat.',

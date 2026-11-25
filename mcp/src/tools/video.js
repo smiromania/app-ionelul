@@ -6,6 +6,7 @@ import { besides, exists, resolve } from '../io.js';
 import { SCALE, upscaler } from '../upscale.js';
 import { stamp } from '../../../src/tools/media/frames.js';
 import { detectKeyColor } from '../../../src/tools/video-background/key.js';
+import { detectStatic, maskRegions } from '../../../src/tools/video-watermark/fill.js';
 
 const reply = (text) => ({ content: [{ type: 'text', text }] });
 
@@ -114,6 +115,9 @@ const GIF_SECONDS = 60;
 /** Frames written by one video_frames call. */
 const MAX_FRAMES = 500;
 const UPSCALE_SECONDS = 60;
+/** Sample frames compared to find a static watermark, and the width they are compared at. */
+const WATERMARK_SAMPLES = 12;
+const WATERMARK_WIDTH = 320;
 /** H.264 encoders and players top out around 4K. */
 const MAX_UPSCALED = [3840, 2160];
 /** Audio codecs MP4 takes as they are; anything else becomes AAC. */
@@ -447,6 +451,86 @@ export function register(server) {
           ];
       const size = await encode(input, target, { muxer: transparent ? 'webm' : 'mp4', before: cut.before, after: args, overwrite });
       return reply(`Wrote ${target}: background #${key} removed${transparent ? ' (transparent VP9)' : ` and replaced with ${background}`}, ${seconds(cut.length || info.duration)}, ${kb(size)}`);
+    },
+  );
+
+  server.registerTool(
+    'video_remove_watermark',
+    {
+      title: 'Remove a watermark from a video',
+      description:
+        'Removes a logo, channel watermark, date stamp or burnt-in text that stays in the same place, with ffmpeg on this machine. ' +
+        'Give the areas in video pixels, or omit them and a static watermark is found by comparing frames from across the video. ' +
+        'smooth fills each area from its surroundings (ffmpeg delogo), blur hides it under a blur. Writes an MP4; the sound is kept. ' +
+        'For an AI fill that rebuilds texture, use app.ionelul.com/video-watermark-remover. Needs ffmpeg installed.',
+      inputSchema: {
+        file: z.string(),
+        regions: z
+          .array(z.object({ x: z.number().int().min(0), y: z.number().int().min(0), width: z.number().int().min(1), height: z.number().int().min(1) }))
+          .optional()
+          .describe('Areas to clean, in pixels of the upright video (default: found automatically)'),
+        method: z.enum(['smooth', 'blur']).optional().describe('smooth (default) fills the area, blur hides it'),
+        output: z.string().optional().describe('Default: <name>-clean.mp4 next to the video'),
+        start: time.optional().describe('Seconds'),
+        end: time.optional().describe('Seconds'),
+        overwrite: z.boolean().optional(),
+      },
+    },
+    async ({ file, regions, method = 'smooth', output, start, end, overwrite }) => {
+      const input = resolve(file);
+      const info = await probe(input);
+      if (!info.hasVideo) throw new Error(`${file} has no video track`);
+      const [width, height] = info.turned ? [info.height, info.width] : [info.width, info.height];
+      const cut = clip(start, end, info.duration);
+      let areas = regions;
+      if (!areas?.length) {
+        const w = Math.min(WATERMARK_WIDTH, width);
+        const h = Math.max(2, Math.round(((height / width) * w) / 2) * 2);
+        const rate = WATERMARK_SAMPLES / Math.max(0.5, info.duration ?? WATERMARK_SAMPLES);
+        const raw = await new Promise((done, fail) => {
+          const { child, closed } = pipeFfmpeg(['-i', input, '-vf', `fps=${rate.toFixed(4)},scale=${w}:${h}`, '-frames:v', String(WATERMARK_SAMPLES), '-f', 'rawvideo', '-pix_fmt', 'rgba', 'pipe:1'], 'ignore');
+          const chunks = [];
+          child.stdout.on('data', (chunk) => chunks.push(chunk));
+          closed.then(() => done(Buffer.concat(chunks)), fail);
+        });
+        const size = w * h * 4;
+        const samples = [];
+        for (let offset = 0; offset + size <= raw.length; offset += size) samples.push(new Uint8ClampedArray(raw.subarray(offset, offset + size)));
+        const found = detectStatic(samples, w, h);
+        if (!found.share) throw new Error('No watermark that stays in place was found. Pass its regions in pixels.');
+        if (found.share > 0.2) throw new Error(`Over a fifth of the frame stays the same (a still camera?), so a watermark can't be told from the scene. Pass its regions in pixels.`);
+        const scale = width / w;
+        areas = maskRegions(found.mask, w).map((r) => ({ x: Math.floor(r.x * scale), y: Math.floor(r.y * scale), width: Math.ceil(r.width * scale), height: Math.ceil(r.height * scale) }));
+      }
+      // delogo needs a 1 px border of picture around each area.
+      const boxes = areas.map((r) => {
+        const x = Math.min(Math.max(1, r.x), width - 3);
+        const y = Math.min(Math.max(1, r.y), height - 3);
+        return { x, y, width: Math.max(2, Math.min(r.width - (x - r.x), width - 1 - x)), height: Math.max(2, Math.min(r.height - (y - r.y), height - 1 - y)) };
+      });
+      let filter;
+      if (method === 'smooth') filter = `[0:v]${boxes.map((b) => `delogo=x=${b.x}:y=${b.y}:w=${b.width}:h=${b.height}`).join(',')},format=yuv420p[v]`;
+      else {
+        const radius = Math.max(2, Math.round(Math.min(width, height) * 0.015));
+        const parts = [`[0:v]split=${boxes.length + 1}[base]${boxes.map((_, i) => `[c${i}]`).join('')}`];
+        boxes.forEach((b, i) => {
+          const r = Math.max(1, Math.min(radius, Math.floor(Math.min(b.width, b.height) / 2) - 1));
+          parts.push(`[c${i}]crop=${b.width}:${b.height}:${b.x}:${b.y},boxblur=${r}:2[b${i}]`);
+        });
+        let last = 'base';
+        boxes.forEach((b, i) => {
+          parts.push(`[${last}][b${i}]overlay=${b.x}:${b.y}[o${i}]`);
+          last = `o${i}`;
+        });
+        parts.push(`[${last}]format=yuv420p[v]`);
+        filter = parts.join(';');
+      }
+      const target = output ? resolve(output) : besides(input, '-clean', '.mp4');
+      const sound = info.hasAudio ? ['-map', '0:a:0', ...AUDIO_CODEC.aac('high')] : [];
+      const args = [...cut.after, '-filter_complex', filter, '-map', '[v]', ...VIDEO_CODEC.h264('high'), ...sound, '-movflags', '+faststart'];
+      const size = await encode(input, target, { muxer: 'mp4', before: cut.before, after: args, overwrite });
+      const list = boxes.map((b) => `${b.width}x${b.height} at ${b.x},${b.y}`).join('; ');
+      return reply(`Wrote ${target}: ${boxes.length} area(s) ${method === 'smooth' ? 'filled' : 'blurred'}${regions?.length ? '' : ' (found automatically)'} (${list}), ${seconds(cut.length || info.duration)}, ${kb(size)}`);
     },
   );
 }
