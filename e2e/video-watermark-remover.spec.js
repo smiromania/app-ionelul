@@ -82,4 +82,21 @@ test.describe('Video watermark remover', () => {
     expect(mp4.includes('mp4a')).toBe(true);
   });
 
+  test('finds the static logo on its own', async ({ page }) => {
+    // When automatic detection runs
+    await page.getByRole('button', { name: 'Find the watermark automatically' }).click();
+
+    // Then it reports the logo found and marks it, and nothing far from it
+    await expect(page.getByText('Found and marked.', { exact: false })).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByRole('button', { name: 'Remove watermark (MP4)' })).toBeEnabled();
+    const marks = await page.locator('.wmr-stage__marks').evaluate((canvas) => {
+      const ctx = canvas.getContext('2d');
+      const alpha = (x, y) => ctx.getImageData(x, y, 1, 1).data[3];
+      return { logo: alpha(270, 29), corner: alpha(20, 220), middle: alpha(160, 120) };
+    });
+    expect(marks.logo).toBeGreaterThan(0);
+    expect(marks.corner).toBe(0);
+    expect(marks.middle).toBe(0);
+  });
+
 });
