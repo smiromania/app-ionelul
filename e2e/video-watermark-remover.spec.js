@@ -5,6 +5,8 @@ import { expect, test } from './fixtures.js';
 /** 2 s at 320 × 240, 15 fps: a scrolling test pattern under a static white logo with a black bar (x 236-304, y 14-44), with a tone. */
 const WATERMARKED = fileURLToPath(new URL('./support/media/watermark.mp4', import.meta.url));
 const LOGO = { x: 236, y: 14, w: 68, h: 30 };
+/** 2 s at 320 × 240, 15 fps: the same logo moving right from (20, 14) for 1 s, then jumping to (200, 190). */
+const MOVING = fileURLToPath(new URL('./support/media/moving-watermark.mp4', import.meta.url));
 
 /** Drags a box over the stage, in video pixels. */
 async function drawBox(page, { x, y, w, h }) {
@@ -153,3 +155,39 @@ test.describe('Video watermark remover', () => {
   });
 });
 
+test.describe('Video watermark remover with a moving watermark', () => {
+  const EARLY = { x: 40, y: 14, w: 68, h: 30 };
+  const LATE = { x: 200, y: 190, w: 68, h: 30 };
+
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/video-watermark-remover');
+    await page.locator('input[type="file"]').first().setInputFiles(MOVING);
+    await expect(page.getByTestId('vwr-paint')).toBeVisible();
+  });
+
+  /** Exports and waits for the result. */
+  async function exportClean(page) {
+    await page.getByRole('button', { name: 'Remove watermark (MP4)' }).click();
+    await expect(page.getByRole('button', { name: /^Download MP4/ })).toBeVisible({ timeout: 60_000 });
+    await page.locator('.vbg-result video').scrollIntoViewIfNeeded();
+  }
+
+  test('follows a logo that moves and then jumps to another corner', async ({ page }) => {
+    // Given the logo marked on the first frame
+    await drawBox(page, { x: 16, y: 10, w: 76, h: 38 });
+
+    // When it is followed through the video
+    await page.getByRole('button', { name: 'Follow the watermark' }).click();
+
+    // Then it is found in nearly every frame
+    const status = page.getByText(/^Followed: found in \d+ of \d+ frames/);
+    await expect(status).toBeVisible({ timeout: 30_000 });
+    const [, found, total] = (await status.textContent()).match(/found in (\d+) of (\d+)/).map(Number);
+    expect(found / total).toBeGreaterThan(0.9);
+
+    // And the export cleans it while it moves and after the jump
+    await exportClean(page);
+    await expect.poll(async () => (await logoShare(page, '.vbg-result video', EARLY, 0.5)).share).toBeLessThan(0.05);
+    expect((await logoShare(page, '.vbg-result video', LATE, 1.5)).share).toBeLessThan(0.05);
+  });
+});
