@@ -301,3 +301,10 @@ export function detectStatic(frames, width, height) {
   for (const value of result) covered += value;
   return { mask: result, share: covered / result.length };
 }
+
+/** The separate marked areas of `mask` as boxes { x, y, width, height }, largest first. */
+export function maskRegions(mask, width) {
+  return components(mask, width)
+    .map(({ box: [x0, y0, x1, y1] }) => ({ x: x0, y: y0, width: x1 - x0, height: y1 - y0 }))
+    .sort((a, b) => b.width * b.height - a.width * a.height);
+}

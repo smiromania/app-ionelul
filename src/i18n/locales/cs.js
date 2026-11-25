@@ -3470,6 +3470,7 @@ export default {
       videoUpscale: 'Zvětšení úseku videa 2× nebo 4× pomocí AI, snímek po snímku, se zvukem. Vyžaduje ffmpeg.',
       videoFrames: 'Snímky z videa po několika sekundách, ve zvoleném počtu, po scénách nebo všechny. Vyžaduje ffmpeg.',
       videoBackground: 'Odstranění zeleného plátna nebo jednobarevného pozadí z videa: průhledný WebM nebo nová barva. Vyžaduje ffmpeg.',
+      videoWatermark: 'Odstranění pevného loga, vodoznaku nebo data z videa: zadané nebo automaticky nalezené oblasti, vyplněné nebo rozmazané. Vyžaduje ffmpeg.',
       audioDenoise: 'Odstranění šumu v pozadí z nahrávky nebo zvuku videa. Vyžaduje ffmpeg.',
       qr: 'QR kódy pro odkazy, Wi-Fi, kontakty a události, jako SVG nebo PNG.',
       barcode: 'EAN, Code 128, Data Matrix a další čárové kódy v tiskové velikosti.',
