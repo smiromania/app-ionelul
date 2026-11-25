@@ -173,9 +173,10 @@ export default function VideoWatermarkRemover() {
   }
 
   function getInpainter() {
-    inpainter.current ??= import('../../tools/inpaint/client').then(({ createInpainter }) =>
-      createInpainter({ onDownload: ({ loaded, total }) => setModel(loaded < total ? { pct: Math.round((loaded / total) * 100) } : null) }),
-    );
+    inpainter.current ??= Promise.all([import('../../tools/inpaint/client'), import('../../tools/device')]).then(([{ createInpaintPool }, { parallelism }]) => {
+      const { workers, threads } = parallelism();
+      return createInpaintPool({ size: workers, threads, onDownload: ({ loaded, total }) => setModel(loaded < total ? { pct: Math.round((loaded / total) * 100) } : null) });
+    });
     return inpainter.current;
   }
 

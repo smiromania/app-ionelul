@@ -21,7 +21,7 @@
  * Cache Storage; ONNX Runtime's WASM build is served from this site
  * (public/onnxruntime/). The image never leaves this worker.
  *
- * Messages in:  { type: 'inpaint', id, width, height, rgba: Uint8ClampedArray, mask: Uint8Array (1 = fill), lowMemory }
+ * Messages in:  { type: 'inpaint', id, width, height, rgba: Uint8ClampedArray, mask: Uint8Array (1 = fill), lowMemory, threads? }
  * Messages out: { type: 'download', model: 'migan' | 'lama', loaded, total }
  *               { type: 'progress', id, done, total }
  *               { type: 'result', id, rgba }
@@ -419,7 +419,9 @@ async function inpaint(id, width, height, rgba, rawMask, lowMemory) {
 
 self.addEventListener('message', async ({ data }) => {
   if (data.type !== 'inpaint') return;
-  const { id, width, height, rgba, mask, lowMemory } = data;
+  const { id, width, height, rgba, mask, lowMemory, threads } = data;
+  // Only read when the first session is made; several workers share the cores.
+  if (threads && !sessions.size) ort.env.wasm.numThreads = threads;
   try {
     const result = await inpaint(id, width, height, rgba, mask, lowMemory);
     self.postMessage({ type: 'result', id, rgba: result }, [result.buffer]);
