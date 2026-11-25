@@ -257,7 +257,7 @@ export default {
     },
     'video-watermark-remover': {
       name: 'Remover marca d’água de vídeo',
-      description: 'Remova um logotipo, marca d’água, data ou texto de um vídeo: marque-o uma vez e cada quadro fica limpo. Também detecção automática.',
+      description: 'Remova um logotipo, marca d’água, data ou texto de um vídeo: marque uma vez e cada quadro fica limpo, mesmo que se mova. Também detecção automática.',
     },
     'behaviour-analysis': {
       name: 'Demo de análise comportamental',
@@ -4371,7 +4371,7 @@ export default {
     ],
   },
   videoWatermarkRemover: {
-    lead: 'Remova um logotipo, a marca d’água de um canal, uma data ou um texto gravado de um vídeo. Desenhe uma vez um retângulo por cima, ou deixe que seja encontrado automaticamente, e cada quadro fica limpo: preenchido suavemente a partir do redor, desfocado ou reconstruído pela IA. Tudo funciona no navegador: o vídeo nunca é enviado.',
+    lead: 'Remova um logotipo, a marca d’água de um canal, uma data ou um texto gravado de um vídeo. Desenhe uma vez um retângulo por cima, ou deixe que seja encontrado automaticamente, e cada quadro fica limpo, mesmo que se mova ou salte de um canto para outro: preenchido suavemente a partir do redor, desfocado ou reconstruído pela IA. Tudo funciona no navegador: o vídeo nunca é enviado.',
     drop: 'Solte um vídeo aqui',
     dropHint: 'ou clique para escolher um arquivo, ou cole com Ctrl+V',
     formats: 'MP4, MOV, WebM, MKV e outros vídeos que o seu navegador consegue reproduzir',
@@ -4401,6 +4401,18 @@ export default {
     },
     undoMark: 'Desfazer marcação',
     clearMarks: 'Limpar marcações',
+    movesHeading: 'Quando a marca d’água se move',
+    partNow: 'Parte {n} de {count} da linha do tempo: {from} a {to}',
+    track: 'Seguir a marca d’água',
+    tracking: 'Seguindo a marca d’água… {pct}%',
+    tracked: 'Seguida: encontrada em {found} de {total} quadros. Confira alguns com o controle deslizante.',
+    trackError: 'Não foi possível seguir a marca d’água. Marque-a mais justa, ou divida a linha do tempo e marque cada parte.',
+    splitHere: 'Nova área a partir de {time}',
+    stopTracking: 'Parar de seguir',
+    removePart: 'Remover esta parte',
+    movesHint: 'Marca que se move ou salta: marque-a em um quadro e toque em Seguir. Ou divida a linha do tempo onde ela muda de lugar e marque cada parte.',
+    timeline: 'Linha do tempo: partes com suas próprias marcações',
+    part: 'Parte {n}: {from} a {to}',
     methodHeading: 'Como remover',
     methods: {
       smooth: {
@@ -4442,11 +4454,11 @@ export default {
     rights: 'Remova marcas d’água apenas de vídeos seus ou que possa editar: uma marca d’água indica muitas vezes os direitos de autor de outra pessoa.',
     how: [
       { title: 'Adicione um vídeo', text: 'Solte um clipe MP4, MOV, WebM ou MKV. O som é mantido.' },
-      { title: 'Marque a marca d’água', text: 'Desenhe um retângulo por cima, pinte-a com o pincel ou deixe que seja encontrada automaticamente. Verifique alguns quadros com o controle deslizante.' },
+      { title: 'Marque a marca d’água', text: 'Desenhe um retângulo por cima, pinte-a com o pincel ou deixe que seja encontrada automaticamente. Se ela se mover, toque em Seguir ou divida a linha do tempo onde muda de lugar.' },
       { title: 'Escolha o método e exporte', text: 'Preenchimento suave e Desfocar são rápidos; o preenchimento com IA reconstrói o detalhe. Verifique Antes / depois e exporte o MP4.' },
     ],
     faq: [
-      { q: 'Funciona se a marca d’água se mexer?', a: 'Limpa a mesma área em cada quadro, por isso serve para marcas fixas: logotipos de canal, marcas de apps, datas, legendas gravadas em baixo. Se mudar de lugar, marque cada local onde aparece ou exporte cada parte em separado com De e Até.' },
+      { q: 'Funciona se a marca d’água se mexer?', a: 'Sim. Marque-a em um quadro e toque em Seguir: ela é encontrada em cada quadro pela forma das bordas, também quando salta para outro canto. Você também pode dividir a linha do tempo onde ela muda de lugar e marcá-la em cada parte; as marcações de uma parte valem até a próxima começar.' },
       { q: 'Como funciona a detecção automática?', a: 'Compara uma dúzia de quadros de todo o vídeo e procura contornos presentes em todos enquanto a imagem por baixo muda. Num vídeo filmado com tripé, o fundo parado também não muda, por isso verifique as marcações antes de exportar.' },
       { q: 'Que método devo usar?', a: 'O preenchimento suave é rápido e fica melhor em marcas pequenas sobre céu, paredes ou um fundo desfocado. Desfocar esconde a marca quando um preenchimento se notaria. O preenchimento com IA reconstrói texturas como grama, tecido ou água, mas passa cada quadro por um modelo de IA, por isso é muito mais lento.' },
       { q: 'O meu vídeo é enviado?', a: 'Não. O vídeo é decodificado, limpo e codificado de novo no seu navegador. Só o modelo de IA é baixado, uma vez, se escolher o preenchimento com IA.' },

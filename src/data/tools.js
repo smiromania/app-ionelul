@@ -88,6 +88,6 @@ export const tools = [
   { id: 'video-to-gif', category: 'utility', path: '/video-to-gif', version: '1.0.1', copy: 'videoToGif' },
   { id: 'video-frame-extractor', category: 'utility', path: '/video-frame-extractor', version: '1.0.1', copy: 'videoFrames', wide: true },
   { id: 'video-background-remover', category: 'utility', path: '/video-background-remover', version: '1.1.1', copy: 'videoBgRemover', wide: true },
-  { id: 'video-watermark-remover', category: 'utility', path: '/video-watermark-remover', version: '1.0.0', copy: 'videoWatermarkRemover', wide: true },
+  { id: 'video-watermark-remover', category: 'utility', path: '/video-watermark-remover', version: '1.1.0', copy: 'videoWatermarkRemover', wide: true },
   { id: 'behaviour-analysis', category: 'utility', path: '/behaviour-analysis', version: '1.0.1', copy: 'behaviourAnalysis', wide: true },
 ];

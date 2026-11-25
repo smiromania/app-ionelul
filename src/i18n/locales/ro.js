@@ -218,7 +218,7 @@ export default {
     },
     'video-watermark-remover': {
       name: 'Eliminare watermark din video',
-      description: 'Șterge un logo, un watermark, o dată sau un text dintr-un video: îl marchezi o dată și fiecare cadru e curățat. Poate fi găsit și automat.',
+      description: 'Șterge un logo, un watermark, o dată sau un text dintr-un video: îl marchezi o dată și fiecare cadru e curățat, chiar dacă se mișcă. Poate fi găsit și automat.',
     },
     'behaviour-analysis': {
       name: 'Demo analiză comportamentală',
@@ -3549,7 +3549,7 @@ export default {
     ],
   },
   videoWatermarkRemover: {
-    lead: 'Șterge un logo, watermarkul unui canal, o dată sau un text imprimat dintr-un video. Desenezi o dată un dreptunghi peste el sau îl lași să fie găsit automat, iar fiecare cadru e curățat: umplut lin din jur, estompat sau refăcut de AI. Totul rulează în browser: video-ul nu e încărcat nicăieri.',
+    lead: 'Șterge un logo, watermarkul unui canal, o dată sau un text imprimat dintr-un video. Desenezi o dată un dreptunghi peste el sau îl lași să fie găsit automat, iar fiecare cadru e curățat, chiar dacă se mișcă sau sare dintr-un colț în altul: umplut lin din jur, estompat sau refăcut de AI. Totul rulează în browser: video-ul nu e încărcat nicăieri.',
     drop: 'Trage un video aici',
     dropHint: 'sau dă clic să-l alegi, ori lipește cu Ctrl+V',
     formats: 'MP4, MOV, WebM, MKV și alte video-uri pe care browserul le poate reda',
@@ -3579,6 +3579,18 @@ export default {
     },
     undoMark: 'Anulează marcajul',
     clearMarks: 'Șterge marcajele',
+    movesHeading: 'Când watermarkul se mișcă',
+    partNow: 'Partea {n} din {count} a timeline-ului: {from} – {to}',
+    track: 'Urmărește watermarkul',
+    tracking: 'Se urmărește watermarkul… {pct}%',
+    tracked: 'Urmărit: găsit în {found} din {total} cadre. Verifică câteva cadre cu glisorul.',
+    trackError: 'Watermarkul nu a putut fi urmărit. Marchează-l mai strâns sau împarte timeline-ul și marchează fiecare parte.',
+    splitHere: 'Zonă nouă de la {time}',
+    stopTracking: 'Oprește urmărirea',
+    removePart: 'Șterge această parte',
+    movesHint: 'Watermark care se mișcă sau sare: marchează-l pe un cadru și apasă Urmărește. Sau împarte timeline-ul unde își schimbă locul și marchează fiecare parte.',
+    timeline: 'Timeline: părți cu marcajele lor',
+    part: 'Partea {n}: {from} – {to}',
     methodHeading: 'Cum e eliminat',
     methods: {
       smooth: {
@@ -3620,11 +3632,11 @@ export default {
     rights: 'Elimină watermarkuri doar din video-uri care îți aparțin sau pe care ai voie să le editezi: un watermark marchează adesea drepturile de autor ale altcuiva.',
     how: [
       { title: 'Adaugă un video', text: 'Trage un clip MP4, MOV, WebM sau MKV. Sunetul se păstrează.' },
-      { title: 'Marchează watermarkul', text: 'Desenează un dreptunghi peste el, pictează-l cu pensula sau lasă-l să fie găsit automat. Verifică câteva cadre cu glisorul.' },
+      { title: 'Marchează watermarkul', text: 'Desenează un dreptunghi peste el, pictează-l cu pensula sau lasă-l să fie găsit automat. Dacă se mișcă, apasă Urmărește sau împarte timeline-ul unde își schimbă locul.' },
       { title: 'Alege metoda și exportă', text: 'Umplerea lină și estomparea sunt rapide; umplerea AI reface detaliile. Verifică Înainte / după, apoi exportă MP4-ul.' },
     ],
     faq: [
-      { q: 'Merge dacă watermarkul se mișcă?', a: 'Curăță aceeași zonă în fiecare cadru, deci e potrivit pentru watermarkuri fixe: logouri de canal, watermarkuri de aplicații, date, subtitrări imprimate jos. Pentru unul care sare de colo-colo, marchează fiecare loc în care apare sau exportă fiecare parte separat cu De la și Până la.' },
+      { q: 'Merge dacă watermarkul se mișcă?', a: 'Da. Marchează-l pe un cadru și apasă Urmărește: e găsit în fiecare cadru după forma marginilor, și când sare în alt colț. Poți și să împarți timeline-ul unde își schimbă locul și să-l marchezi în fiecare parte; marcajele unei părți se aplică până începe următoarea.' },
       { q: 'Cum funcționează detectarea automată?', a: 'Compară o duzină de cadre din tot video-ul și caută margini prezente în fiecare cadru, în timp ce imaginea de sub ele se schimbă. La un video filmat de pe trepied fundalul nemișcat rămâne și el la fel, așa că verifică marcajele înainte de export.' },
       { q: 'Ce metodă să folosesc?', a: 'Umplerea lină e rapidă și arată cel mai bine pe marcaje mici peste cer, pereți sau un fundal neclar. Estomparea ascunde watermarkul când umplerea s-ar observa. Umplerea AI reface texturi ca iarba, materialele sau apa, dar trece fiecare cadru printr-un model AI, deci e mult mai lentă.' },
       { q: 'Video-ul meu e încărcat undeva?', a: 'Nu. Video-ul e decodat, curățat și codat din nou în browser. Doar modelul AI e descărcat, o singură dată, dacă alegi umplerea AI.' },

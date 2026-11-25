@@ -220,7 +220,7 @@ export default {
     },
     'video-watermark-remover': {
       name: 'Video Watermark Remover',
-      description: 'Remove a logo, watermark, date stamp or text from a video: mark it once and every frame is cleaned. Found automatically, too.',
+      description: 'Remove a logo, watermark, date stamp or text from a video: mark it once and every frame is cleaned, even when it moves. Found automatically, too.',
     },
     'behaviour-analysis': {
       name: 'Behaviour Analysis Demo',
@@ -3546,7 +3546,7 @@ export default {
     ],
   },
   videoWatermarkRemover: {
-    lead: 'Remove a logo, a channel watermark, a date stamp or burnt-in text from a video. Draw a box over it once, or let it be found automatically, and every frame is cleaned: filled smoothly from around it, blurred, or rebuilt by AI. Everything runs in your browser: the video is never uploaded.',
+    lead: 'Remove a logo, a channel watermark, a date stamp or burnt-in text from a video. Draw a box over it once, or let it be found automatically, and every frame is cleaned, even when it moves or jumps between corners: filled smoothly from around it, blurred, or rebuilt by AI. Everything runs in your browser: the video is never uploaded.',
     drop: 'Drop a video here',
     dropHint: 'or click to choose it, or paste with Ctrl+V',
     formats: 'MP4, MOV, WebM, MKV and other videos your browser can play',
@@ -3576,6 +3576,18 @@ export default {
     },
     undoMark: 'Undo mark',
     clearMarks: 'Clear marks',
+    movesHeading: 'When the watermark moves',
+    partNow: 'Part {n} of {count} of the timeline: {from} to {to}',
+    track: 'Follow the watermark',
+    tracking: 'Following the watermark… {pct}%',
+    tracked: 'Followed: found in {found} of {total} frames. Check a few frames with the slider.',
+    trackError: 'The watermark could not be followed. Mark it more tightly, or split the timeline and mark each part.',
+    splitHere: 'New area from {time}',
+    stopTracking: 'Stop following',
+    removePart: 'Remove this part',
+    movesHint: 'Moving or jumping watermark: mark it on one frame and press Follow. Or split the timeline where it changes place and mark each part.',
+    timeline: 'Timeline: parts with their own marks',
+    part: 'Part {n}: {from} to {to}',
     methodHeading: 'How to remove it',
     methods: {
       smooth: {
@@ -3617,11 +3629,11 @@ export default {
     rights: 'Only remove watermarks from videos you own or are allowed to edit: a watermark often marks someone else’s copyright.',
     how: [
       { title: 'Add a video', text: 'Drop an MP4, MOV, WebM or MKV clip. The sound is kept.' },
-      { title: 'Mark the watermark', text: 'Draw a box over it, paint it with the brush, or let it be found automatically. Check a few frames with the slider.' },
+      { title: 'Mark the watermark', text: 'Draw a box over it, paint it with the brush, or let it be found automatically. If it moves, press Follow, or split the timeline where it changes place.' },
       { title: 'Choose how and export', text: 'Smooth fill or Blur are fast; AI fill rebuilds the detail. Check Before / after, then export the MP4.' },
     ],
     faq: [
-      { q: 'Does it work if the watermark moves?', a: 'It cleans the same area in every frame, so it suits watermarks that stay in place: channel logos, app watermarks, date stamps, subtitles burnt in at the bottom. For one that jumps around, mark every place it appears, or export each part separately with From and To.' },
+      { q: 'Does it work if the watermark moves?', a: 'Yes. Mark it on one frame and press Follow: it is found in every frame by the shape of its edges, also when it jumps to another corner. You can also split the timeline where it changes place and mark it in each part; the marks of a part apply until the next one starts.' },
       { q: 'How does the automatic detection work?', a: 'It compares a dozen frames from across the video and looks for edges that are there in every frame while the picture under them changes. On a video filmed from a tripod the still background stays the same too, so check the marks before exporting.' },
       { q: 'Which method should I use?', a: 'Smooth fill is fast and looks best on small marks over sky, walls or a blurred background. Blur hides the watermark when filling would be noticeable. AI fill rebuilds texture such as grass, fabric or water, but processes every frame with an AI model, so it is much slower.' },
       { q: 'Is my video uploaded?', a: 'No. The video is decoded, cleaned and encoded again in your browser. Only the AI model is downloaded, once, if you choose AI fill.' },

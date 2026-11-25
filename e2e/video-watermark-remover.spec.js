@@ -9,6 +9,8 @@ const LOGO = { x: 236, y: 14, w: 68, h: 30 };
 /** Drags a box over the stage, in video pixels. */
 async function drawBox(page, { x, y, w, h }) {
   const stage = page.getByTestId('vwr-paint');
+  // Centred, so neither the navbar nor the footer bar covers the corners.
+  await stage.evaluate((element) => element.scrollIntoView({ block: 'center' }));
   const box = await stage.boundingBox();
   const at = (px, py) => [box.x + (px / 320) * box.width, box.y + (py / 240) * box.height];
   await page.mouse.move(...at(x, y));
@@ -17,18 +19,18 @@ async function drawBox(page, { x, y, w, h }) {
   await page.mouse.up();
 }
 
-/** Share of the logo's area that is still pure white or pure black in `selector`'s picture (a video or canvas). */
-const logoShare = (page, selector) =>
+/** Share of the logo's area that is still pure white or pure black in `selector`'s picture (a video at `at` s, or a canvas). */
+const logoShare = (page, selector, logo = LOGO, at = 0.5) =>
   page.evaluate(
-    async ({ selector, logo }) => {
+    async ({ selector, logo, at }) => {
       const source = document.querySelector(selector);
       if (source instanceof HTMLVideoElement) {
         if (source.readyState < 1) await new Promise((resolve) => (source.onloadedmetadata = resolve));
         // A seek makes Chrome decode and paint the frame even while paused off screen.
-        if (source.currentTime !== 0.5 || source.seeking)
+        if (source.currentTime !== at || source.seeking)
           await new Promise((resolve) => {
             source.onseeked = resolve;
-            source.currentTime = 0.5;
+            source.currentTime = at;
           });
       }
       const width = source.videoWidth ?? source.width;
@@ -44,7 +46,7 @@ const logoShare = (page, selector) =>
       }
       return { width, height, share: flat / (data.length / 4), duration: source.duration };
     },
-    { selector, logo: LOGO },
+    { selector, logo, at },
   );
 
 test.describe('Video watermark remover', () => {
@@ -150,3 +152,4 @@ test.describe('Video watermark remover', () => {
     expect(frame.duration).toBeLessThan(1.2);
   });
 });
+

@@ -260,7 +260,7 @@ export default {
     },
     'video-watermark-remover': {
       name: 'Rimuovi filigrana dai video',
-      description: 'Rimuovi un logo, una filigrana, una data o un testo da un video: lo segni una volta e ogni fotogramma viene pulito. Anche in automatico.',
+      description: 'Rimuovi un logo, una filigrana, una data o un testo da un video: lo segni una volta e ogni fotogramma viene pulito, anche se si sposta. Anche in automatico.',
     },
     'behaviour-analysis': {
       name: 'Demo di analisi comportamentale',
@@ -4384,7 +4384,7 @@ export default {
     ],
   },
   videoWatermarkRemover: {
-    lead: 'Rimuovi un logo, la filigrana di un canale, una data o un testo impresso da un video. Disegna una volta un riquadro sopra, o lascialo trovare in automatico, e ogni fotogramma viene pulito: riempito in modo uniforme dai dintorni, sfocato o ricostruito dall’IA. Tutto avviene nel browser: il video non viene mai caricato.',
+    lead: 'Rimuovi un logo, la filigrana di un canale, una data o un testo impresso da un video. Disegna una volta un riquadro sopra, o lascialo trovare in automatico, e ogni fotogramma viene pulito, anche se si muove o salta da un angolo all’altro: riempito in modo uniforme dai dintorni, sfocato o ricostruito dall’IA. Tutto avviene nel browser: il video non viene mai caricato.',
     drop: 'Trascina qui un video',
     dropHint: 'oppure clicca per sceglierlo, o incolla con Ctrl+V',
     formats: 'MP4, MOV, WebM, MKV e altri video che il tuo browser riesce a riprodurre',
@@ -4414,6 +4414,18 @@ export default {
     },
     undoMark: 'Annulla segno',
     clearMarks: 'Cancella segni',
+    movesHeading: 'Quando la filigrana si sposta',
+    partNow: 'Parte {n} di {count} della timeline: da {from} a {to}',
+    track: 'Segui la filigrana',
+    tracking: 'Inseguimento della filigrana… {pct}%',
+    tracked: 'Seguita: trovata in {found} fotogrammi su {total}. Controllane qualcuno con il cursore.',
+    trackError: 'Non è stato possibile seguire la filigrana. Segnala più stretta, o dividi la timeline e segna ogni parte.',
+    splitHere: 'Nuova area da {time}',
+    stopTracking: 'Smetti di seguire',
+    removePart: 'Rimuovi questa parte',
+    movesHint: 'Filigrana che si muove o salta: segnala su un fotogramma e premi Segui. Oppure dividi la timeline dove cambia posto e segna ogni parte.',
+    timeline: 'Timeline: parti con i propri segni',
+    part: 'Parte {n}: da {from} a {to}',
     methodHeading: 'Come rimuoverla',
     methods: {
       smooth: {
@@ -4455,11 +4467,11 @@ export default {
     rights: 'Rimuovi filigrane solo da video tuoi o che puoi modificare: una filigrana indica spesso il diritto d’autore di qualcun altro.',
     how: [
       { title: 'Aggiungi un video', text: 'Trascina una clip MP4, MOV, WebM o MKV. L’audio viene mantenuto.' },
-      { title: 'Segna la filigrana', text: 'Disegna un riquadro sopra, dipingila con il pennello o lasciala trovare in automatico. Controlla qualche fotogramma con il cursore.' },
+      { title: 'Segna la filigrana', text: 'Disegna un riquadro sopra, dipingila con il pennello o lasciala trovare in automatico. Se si sposta, premi Segui o dividi la timeline dove cambia posto.' },
       { title: 'Scegli il metodo ed esporta', text: 'Riempimento uniforme e Sfocatura sono veloci; il riempimento IA ricostruisce i dettagli. Controlla Prima / dopo, poi esporta l’MP4.' },
     ],
     faq: [
-      { q: 'Funziona se la filigrana si sposta?', a: 'Pulisce la stessa area in ogni fotogramma, quindi è adatto a filigrane fisse: loghi di canale, filigrane di app, date, sottotitoli impressi in basso. Se si sposta, segna ogni punto in cui compare o esporta ogni parte separatamente con Da e A.' },
+      { q: 'Funziona se la filigrana si sposta?', a: 'Sì. Segnala su un fotogramma e premi Segui: viene trovata in ogni fotogramma dalla forma dei suoi bordi, anche quando salta in un altro angolo. Puoi anche dividere la timeline dove cambia posto e segnarla in ogni parte; i segni di una parte valgono finché non inizia la successiva.' },
       { q: 'Come funziona il rilevamento automatico?', a: 'Confronta una dozzina di fotogrammi da tutto il video e cerca bordi presenti in ognuno mentre l’immagine sotto cambia. In un video girato su treppiede anche lo sfondo fermo resta uguale, quindi controlla i segni prima di esportare.' },
       { q: 'Quale metodo usare?', a: 'Il riempimento uniforme è veloce e rende meglio su piccoli segni sopra cielo, muri o uno sfondo sfocato. La sfocatura nasconde la filigrana quando un riempimento si noterebbe. Il riempimento IA ricostruisce texture come erba, tessuto o acqua, ma passa ogni fotogramma in un modello IA, quindi è molto più lento.' },
       { q: 'Il mio video viene caricato?', a: 'No. Il video viene decodificato, pulito e ricodificato nel browser. Viene scaricato solo il modello IA, una volta, se scegli il riempimento IA.' },

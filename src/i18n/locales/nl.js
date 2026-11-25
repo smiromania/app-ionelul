@@ -260,7 +260,7 @@ export default {
     },
     'video-watermark-remover': {
       name: 'Watermerk uit video verwijderen',
-      description: 'Verwijder een logo, watermerk, datumstempel of tekst uit een video: één keer markeren en elk beeld wordt schoongemaakt. Ook automatisch gevonden.',
+      description: 'Verwijder een logo, watermerk, datumstempel of tekst uit een video: één keer markeren en elk beeld wordt schoongemaakt, ook als het beweegt. Ook automatisch gevonden.',
     },
     'behaviour-analysis': {
       name: 'Demo gedragsanalyse',
@@ -4371,7 +4371,7 @@ export default {
     ],
   },
   videoWatermarkRemover: {
-    lead: 'Verwijder een logo, het watermerk van een kanaal, een datumstempel of ingebrande tekst uit een video. Teken er één keer een kader overheen, of laat het automatisch vinden, en elk beeld wordt schoongemaakt: vloeiend opgevuld vanuit de omgeving, vervaagd of door AI opnieuw opgebouwd. Alles werkt in je browser: de video wordt nooit geüpload.',
+    lead: 'Verwijder een logo, het watermerk van een kanaal, een datumstempel of ingebrande tekst uit een video. Teken er één keer een kader overheen, of laat het automatisch vinden, en elk beeld wordt schoongemaakt, ook als het beweegt of van hoek naar hoek springt: vloeiend opgevuld vanuit de omgeving, vervaagd of door AI opnieuw opgebouwd. Alles werkt in je browser: de video wordt nooit geüpload.',
     drop: 'Sleep hier een video heen',
     dropHint: 'of klik om een bestand te kiezen, of plak met Ctrl+V',
     formats: 'MP4, MOV, WebM, MKV en andere video’s die je browser kan afspelen',
@@ -4401,6 +4401,18 @@ export default {
     },
     undoMark: 'Markering ongedaan maken',
     clearMarks: 'Markeringen wissen',
+    movesHeading: 'Als het watermerk beweegt',
+    partNow: 'Deel {n} van {count} van de tijdlijn: {from} tot {to}',
+    track: 'Watermerk volgen',
+    tracking: 'Watermerk volgen… {pct}%',
+    tracked: 'Gevolgd: gevonden in {found} van {total} beelden. Controleer er een paar met de schuifregelaar.',
+    trackError: 'Het watermerk kon niet worden gevolgd. Markeer het strakker, of splits de tijdlijn en markeer elk deel.',
+    splitHere: 'Nieuw gebied vanaf {time}',
+    stopTracking: 'Stoppen met volgen',
+    removePart: 'Dit deel verwijderen',
+    movesHint: 'Bewegend of springend watermerk: markeer het op één beeld en druk op Volgen. Of splits de tijdlijn waar het van plek wisselt en markeer elk deel.',
+    timeline: 'Tijdlijn: delen met hun eigen markeringen',
+    part: 'Deel {n}: {from} tot {to}',
     methodHeading: 'Hoe verwijderen',
     methods: {
       smooth: {
@@ -4442,11 +4454,11 @@ export default {
     rights: 'Verwijder alleen watermerken uit video’s die van jou zijn of die je mag bewerken: een watermerk geeft vaak het auteursrecht van iemand anders aan.',
     how: [
       { title: 'Voeg een video toe', text: 'Sleep een MP4-, MOV-, WebM- of MKV-clip hierheen. Het geluid blijft behouden.' },
-      { title: 'Markeer het watermerk', text: 'Teken er een kader overheen, schilder het met het penseel of laat het automatisch vinden. Controleer een paar beelden met de schuifregelaar.' },
+      { title: 'Markeer het watermerk', text: 'Teken er een kader overheen, schilder het met het penseel of laat het automatisch vinden. Beweegt het, druk dan op Volgen of splits de tijdlijn waar het van plek wisselt.' },
       { title: 'Kies hoe en exporteer', text: 'Vloeiend opvullen en Vervagen zijn snel; AI-opvulling bouwt details opnieuw op. Bekijk Voor / na en exporteer de MP4.' },
     ],
     faq: [
-      { q: 'Werkt het als het watermerk beweegt?', a: 'Het maakt in elk beeld hetzelfde gebied schoon, dus het past bij watermerken die op hun plek blijven: kanaallogo’s, app-watermerken, datumstempels, onderaan ingebrande ondertitels. Springt het rond, markeer dan elke plek waar het verschijnt, of exporteer elk deel apart met Van en Tot.' },
+      { q: 'Werkt het als het watermerk beweegt?', a: 'Ja. Markeer het op één beeld en druk op Volgen: het wordt in elk beeld gevonden aan de vorm van zijn randen, ook als het naar een andere hoek springt. Je kunt ook de tijdlijn splitsen waar het van plek wisselt en het in elk deel markeren; de markeringen van een deel gelden tot het volgende begint.' },
       { q: 'Hoe werkt de automatische herkenning?', a: 'Ze vergelijkt een tiental beelden uit de hele video en zoekt randen die in elk beeld aanwezig zijn terwijl het beeld eronder verandert. Bij een video vanaf een statief blijft ook de stilstaande achtergrond gelijk, dus controleer de markeringen voor je exporteert.' },
       { q: 'Welke methode moet ik kiezen?', a: 'Vloeiend opvullen is snel en ziet er het best uit bij kleine markeringen op lucht, muren of een wazige achtergrond. Vervagen verbergt het watermerk als een opvulling zou opvallen. AI-opvulling bouwt texturen als gras, stof of water opnieuw op, maar haalt elk beeld door een AI-model en is dus veel trager.' },
       { q: 'Wordt mijn video geüpload?', a: 'Nee. De video wordt in je browser gedecodeerd, schoongemaakt en opnieuw gecodeerd. Alleen het AI-model wordt eenmalig gedownload, als je AI-opvulling kiest.' },
