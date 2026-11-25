@@ -120,4 +120,17 @@ test.describe('Video watermark remover', () => {
     await expect(run).toBeDisabled();
   });
 
+  test('before / after shows the cleaned frame', async ({ page }) => {
+    // Given the logo marked with a box
+    await drawBox(page, LOGO);
+
+    // When the before / after view is opened
+    await page.getByText('Before / after', { exact: true }).click();
+
+    // Then the result side shows the frame without the logo
+    await expect(page.getByLabel('Result', { exact: true })).toBeVisible();
+    await expect.poll(async () => (await logoShare(page, '.bgr-stage__result')).share, { timeout: 15_000 }).toBeLessThan(0.05);
+    expect((await logoShare(page, '.bgr-stage__original')).share).toBeGreaterThan(0.9);
+  });
+
 });
