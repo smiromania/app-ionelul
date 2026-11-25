@@ -36,6 +36,12 @@ const CREDITS = {
     { name: 'Transformers.js', url: 'https://github.com/huggingface/transformers.js', license: 'Apache-2.0' },
     { name: 'Mediabunny', url: 'https://github.com/Vanilagy/mediabunny', license: 'MPL-2.0' },
   ],
+  videoWatermark: [
+    { name: 'MI-GAN', url: 'https://github.com/Picsart-AI-Research/MI-GAN', license: 'MIT' },
+    { name: 'LaMa', url: 'https://github.com/advimman/lama', license: 'Apache-2.0' },
+    { name: 'ONNX Runtime Web', url: 'https://github.com/microsoft/onnxruntime', license: 'MIT' },
+    { name: 'Mediabunny', url: 'https://github.com/Vanilagy/mediabunny', license: 'MPL-2.0' },
+  ],
   altText: [
     { name: 'Florence-2', url: 'https://huggingface.co/microsoft/Florence-2-base-ft', license: 'MIT' },
     { name: 'OPUS-MT (Helsinki-NLP)', url: 'https://github.com/Helsinki-NLP/Opus-MT', license: 'CC-BY-4.0' },

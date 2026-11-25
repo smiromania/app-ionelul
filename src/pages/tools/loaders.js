@@ -67,6 +67,7 @@ export const TOOL_PAGES = {
   'video-to-gif': () => import('./VideoToGif.jsx'),
   'video-frame-extractor': () => import('./VideoFrames.jsx'),
   'video-background-remover': () => import('./VideoBackgroundRemover.jsx'),
+  'video-watermark-remover': () => import('./VideoWatermarkRemover.jsx'),
   'screen-recorder': () => import('./ScreenRecorder.jsx'),
   'voice-recorder': () => import('./VoiceRecorder.jsx'),
   'invoice-maker': () => import('./InvoiceMaker.jsx'),

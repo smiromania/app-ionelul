@@ -7153,3 +7153,22 @@ html.a11y-focus :focus-visible {
   font-size: 0.95rem;
   cursor: pointer;
 }
+
+/* Video watermark remover: the frame stays fully visible under the marks;
+   the cleaned frame only shows in Before / after. */
+/* Not sticky: the exported video sits below it in the same column. */
+.vwr-stage-wrap {
+  position: static;
+}
+
+.vwr-stage canvas[hidden] {
+  display: none;
+}
+
+.vwr-stage.bgr-stage--paint .bgr-stage__original {
+  opacity: 1;
+}
+
+.vwr-stage__box {
+  cursor: crosshair;
+}
