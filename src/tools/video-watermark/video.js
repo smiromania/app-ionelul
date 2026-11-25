@@ -4,12 +4,16 @@
  * video is encoded again as MP4. The sound is kept.
  */
 import { blurFill, detectStatic, dilate, maskBounds, smoothFill } from './fill';
+import { edgeMap, offsetAt, trackBox } from './track';
 
 const load = () => import('mediabunny');
 
 /** Width the sample frames for automatic detection are compared at. */
 const DETECT_WIDTH = 320;
 const DETECT_FRAMES = 12;
+/** Width frames are tracked at, and the most frames a second looked at. */
+const TRACK_WIDTH = 320;
+const TRACK_FPS = 15;
 
 const even = (value) => Math.max(2, Math.round(value / 2) * 2);
 
@@ -33,6 +37,7 @@ export async function openVideo(file) {
   const width = even(track.displayWidth);
   const height = even(track.displayHeight);
   let sink = null;
+  let edges = null;
   return {
     decodable: true,
     duration,
@@ -60,7 +65,63 @@ export async function openVideo(file) {
       }
       return { ...detectStatic(frames, w, h), width: w, height: h };
     },
+    /**
+     * Edge maps of the frames (at most TRACK_FPS a second) at TRACK_WIDTH, for
+     * tracking: { width, height, times, maps }. Worked out once per video.
+     */
+    edges(onProgress) {
+      edges ??= (async () => {
+        const w = Math.min(TRACK_WIDTH, width);
+        const h = even((height / width) * w);
+        const reader = new mb.CanvasSink(track, { width: w, height: h, fit: 'fill', poolSize: 1 });
+        const times = [];
+        const maps = [];
+        for await (const frame of reader.canvases()) {
+          const time = frame.timestamp - start;
+          if (times.length && time - times[times.length - 1] < 1 / TRACK_FPS - 0.004) continue;
+          times.push(time);
+          maps.push(edgeMap(frame.canvas.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data, w, h));
+          onProgress?.(Math.min(1, time / duration));
+        }
+        return { width: w, height: h, times, maps };
+      })().catch((error) => {
+        edges = null;
+        throw error;
+      });
+      return edges;
+    },
     dispose: () => input.dispose(),
+  };
+}
+
+/**
+ * Follows the area `mask` (0/1 at the edge maps' size) from `time` through
+ * [from, to): one { t, dx, dy } per tracked frame, the move from where it is
+ * now as fractions of the frame, and how many frames it was really found in.
+ */
+export function trackArea(edges, mask, time, from, to) {
+  const { width, height, times, maps } = edges;
+  const box = maskBounds(mask, width, height);
+  if (!box) return null;
+  const first = Math.max(0, times.findIndex((t) => t >= from - 0.001));
+  let last = times.length;
+  for (let i = first; i < times.length; i++) if (times[i] >= to - 0.001) { last = i; break; }
+  if (last - first < 2) return null;
+  let at = first;
+  for (let i = first; i < last; i++) if (Math.abs(times[i] - time) < Math.abs(times[at] - time)) at = i;
+  // A box of edges at least 8 px each way, so the shape can be told apart.
+  const grow = (lo, hi, max) => {
+    const missing = Math.max(0, 8 - (hi - lo));
+    const a = Math.max(0, lo - Math.ceil(missing / 2));
+    return [a, Math.min(max, Math.max(hi, a + 8))];
+  };
+  const [x0, x1] = grow(box[0], box[2], width);
+  const [y0, y1] = grow(box[1], box[3], height);
+  const path = trackBox(maps.slice(first, last), width, height, [x0, y0, x1 - x0, y1 - y0], at - first);
+  return {
+    track: path.map((p, i) => ({ t: times[first + i], dx: (p.x - x0) / width, dy: (p.y - y0) / height })),
+    found: path.filter((p) => p.found).length,
+    total: path.length,
   };
 }
 
@@ -94,29 +155,64 @@ export function createCleaner({ width, height, mask, method, blur = 50, inpainte
 
   return {
     canvas,
-    async render(draw) {
+    /** Draws a frame with `draw` and cleans it; `shift` moves the marks by { dx, dy } pixels. */
+    async render(draw, shift) {
       ctx.clearRect(0, 0, width, height);
       draw(ctx);
       if (!crop) return canvas;
-      const image = ctx.getImageData(crop.x, crop.y, crop.w, crop.h);
+      const dx = Math.round(shift?.dx ?? 0);
+      const dy = Math.round(shift?.dy ?? 0);
+      const x0 = Math.max(0, crop.x + dx);
+      const y0 = Math.max(0, crop.y + dy);
+      const w = Math.min(width, crop.x + dx + crop.w) - x0;
+      const h = Math.min(height, crop.y + dy + crop.h) - y0;
+      if (w < 2 || h < 2) return canvas;
+      let area = holes;
+      if (w !== crop.w || h !== crop.h) {
+        // Moved partly off the frame: the part of the marks still on it.
+        area = new Uint8Array(w * h);
+        const ox = x0 - (crop.x + dx);
+        const oy = y0 - (crop.y + dy);
+        for (let y = 0; y < h; y++) area.set(holes.subarray((oy + y) * crop.w + ox, (oy + y) * crop.w + ox + w), y * w);
+      }
+      const image = ctx.getImageData(x0, y0, w, h);
       if (method === 'ai') {
-        const filled = await inpainter.inpaint(crop.w, crop.h, image.data.slice(), holes.slice());
+        const filled = await inpainter.inpaint(w, h, image.data.slice(), area.slice());
         image.data.set(filled);
-      } else if (method === 'blur') blurFill(image.data, holes, crop.w, crop.h, radius);
-      else smoothFill(image.data, holes, crop.w, crop.h);
-      ctx.putImageData(image, crop.x, crop.y);
+      } else if (method === 'blur') blurFill(image.data, area, w, h, radius);
+      else smoothFill(image.data, area, w, h);
+      ctx.putImageData(image, x0, y0);
       return canvas;
     },
   };
 }
 
 /**
- * Prepares the export of `file` through `cleaner` as MP4, cut to `trim`.
+ * The whole video's chain: `segments` ([{ start, mask, track }], by start,
+ * masks 0/1 at `width` × `height`) each clean their stretch of time, the
+ * marks moved along their track. render(draw, time) returns the frame.
+ */
+export function createSegmentRenderer({ width, height, segments, method, blur, inpainter }) {
+  const parts = segments.map((segment) => ({ ...segment, cleaner: createCleaner({ width, height, mask: segment.mask, method, blur, inpainter }) }));
+  return {
+    width,
+    height,
+    render(draw, time) {
+      let part = parts[0];
+      for (const candidate of parts) if (candidate.start <= time + 1e-6) part = candidate;
+      const { dx, dy } = offsetAt(part.track, time);
+      return part.cleaner.render(draw, { dx: dx * width, dy: dy * height });
+    },
+  };
+}
+
+/**
+ * Prepares the export of `file` through `renderer` (createSegmentRenderer) as MP4, cut to `trim`.
  * Returns { run(), cancel() }; run() resolves to { blob, ext }.
  */
-export async function prepareExport(file, { cleaner, trim, onProgress, onFrame }) {
+export async function prepareExport(file, { renderer, trim, onProgress, onFrame }) {
   const mb = await load();
-  const size = { width: cleaner.canvas.width, height: cleaner.canvas.height };
+  const size = { width: renderer.width, height: renderer.height };
   const codec = await mb.getFirstEncodableVideoCodec(['avc', 'hevc', 'vp9', 'av1'], size);
   if (!codec) throw Object.assign(new Error('no encoder for that size'), { code: 'unsupported' });
   const input = new mb.Input({ source: new mb.BlobSource(file), formats: mb.ALL_FORMATS });
@@ -135,7 +231,8 @@ export async function prepareExport(file, { cleaner, trim, onProgress, onFrame }
       processedWidth: size.width,
       processedHeight: size.height,
       process: async (sample) => {
-        const canvas = await cleaner.render((ctx) => sample.drawWithFit(ctx, { fit: 'fill' }));
+        // Sample times start at the trim start (see mediabunny's Conversion).
+        const canvas = await renderer.render((ctx) => sample.drawWithFit(ctx, { fit: 'fill' }), sample.timestamp + (trim?.start ?? 0));
         onFrame?.(++frames);
         return canvas;
       },

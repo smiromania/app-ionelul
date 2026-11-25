@@ -260,7 +260,7 @@ export default {
     },
     'video-watermark-remover': {
       name: 'Video-Wasserzeichen-Entferner',
-      description: 'Logo, Wasserzeichen, Datumsstempel oder Text aus einem Video entfernen: einmal markieren, jedes Bild wird bereinigt. Auch automatisch erkannt.',
+      description: 'Logo, Wasserzeichen, Datumsstempel oder Text aus einem Video entfernen: einmal markieren, jedes Bild wird bereinigt, auch wenn es sich bewegt. Auch automatisch erkannt.',
     },
     'behaviour-analysis': {
       name: 'Demo Verhaltensanalyse',
@@ -4393,7 +4393,7 @@ export default {
     ],
   },
   videoWatermarkRemover: {
-    lead: 'Entferne ein Logo, ein Senderlogo, einen Datumsstempel oder eingebrannten Text aus einem Video. Zieh einmal einen Rahmen darüber oder lass es automatisch finden, und jedes Bild wird bereinigt: weich aus der Umgebung gefüllt, weichgezeichnet oder per KI neu aufgebaut. Alles läuft in deinem Browser: Das Video wird nie hochgeladen.',
+    lead: 'Entferne ein Logo, ein Senderlogo, einen Datumsstempel oder eingebrannten Text aus einem Video. Zieh einmal einen Rahmen darüber oder lass es automatisch finden, und jedes Bild wird bereinigt, auch wenn es sich bewegt oder von Ecke zu Ecke springt: weich aus der Umgebung gefüllt, weichgezeichnet oder per KI neu aufgebaut. Alles läuft in deinem Browser: Das Video wird nie hochgeladen.',
     drop: 'Video hierher ziehen',
     dropHint: 'oder klicken, um es auszuwählen, oder mit Ctrl+V einfügen',
     formats: 'MP4, MOV, WebM, MKV und andere Videos, die Ihr Browser abspielen kann',
@@ -4423,6 +4423,18 @@ export default {
     },
     undoMark: 'Markierung rückgängig',
     clearMarks: 'Markierungen löschen',
+    movesHeading: 'Wenn sich das Wasserzeichen bewegt',
+    partNow: 'Teil {n} von {count} der Zeitleiste: {from} bis {to}',
+    track: 'Wasserzeichen verfolgen',
+    tracking: 'Wasserzeichen wird verfolgt… {pct}%',
+    tracked: 'Verfolgt: in {found} von {total} Bildern gefunden. Prüfe einige Bilder mit dem Regler.',
+    trackError: 'Das Wasserzeichen konnte nicht verfolgt werden. Markiere es enger oder teile die Zeitleiste und markiere jeden Teil.',
+    splitHere: 'Neuer Bereich ab {time}',
+    stopTracking: 'Verfolgung beenden',
+    removePart: 'Diesen Teil entfernen',
+    movesHint: 'Bewegtes oder springendes Wasserzeichen: auf einem Bild markieren und Verfolgen drücken. Oder die Zeitleiste dort teilen, wo es den Platz wechselt, und jeden Teil markieren.',
+    timeline: 'Zeitleiste: Teile mit eigenen Markierungen',
+    part: 'Teil {n}: {from} bis {to}',
     methodHeading: 'Wie entfernen',
     methods: {
       smooth: {
@@ -4464,11 +4476,11 @@ export default {
     rights: 'Entferne Wasserzeichen nur aus Videos, die dir gehören oder die du bearbeiten darfst: Ein Wasserzeichen kennzeichnet oft das Urheberrecht eines anderen.',
     how: [
       { title: 'Video hinzufügen', text: 'Zieh einen MP4-, MOV-, WebM- oder MKV-Clip hierher. Der Ton bleibt erhalten.' },
-      { title: 'Wasserzeichen markieren', text: 'Zieh einen Rahmen darüber, mal es mit dem Pinsel an oder lass es automatisch finden. Prüfe einige Bilder mit dem Regler.' },
+      { title: 'Wasserzeichen markieren', text: 'Zieh einen Rahmen darüber, mal es mit dem Pinsel an oder lass es automatisch finden. Bewegt es sich, drück Verfolgen oder teile die Zeitleiste, wo es den Platz wechselt.' },
       { title: 'Methode wählen und exportieren', text: 'Weich füllen und Weichzeichnen sind schnell; die KI-Füllung baut Details neu auf. Prüfe Vorher / Nachher und exportiere dann das MP4.' },
     ],
     faq: [
-      { q: 'Funktioniert es, wenn sich das Wasserzeichen bewegt?', a: 'Es bereinigt in jedem Bild denselben Bereich und eignet sich daher für feststehende Wasserzeichen: Senderlogos, App-Wasserzeichen, Datumsstempel, unten eingebrannte Untertitel. Springt es herum, markiere jede Stelle, an der es erscheint, oder exportiere die Teile einzeln mit Von und Bis.' },
+      { q: 'Funktioniert es, wenn sich das Wasserzeichen bewegt?', a: 'Ja. Markiere es auf einem Bild und drück Verfolgen: Es wird in jedem Bild an der Form seiner Kanten gefunden, auch wenn es in eine andere Ecke springt. Du kannst auch die Zeitleiste teilen, wo es den Platz wechselt, und es in jedem Teil markieren; die Markierungen eines Teils gelten, bis der nächste beginnt.' },
       { q: 'Wie funktioniert die automatische Erkennung?', a: 'Sie vergleicht ein Dutzend Bilder aus dem ganzen Video und sucht Kanten, die in jedem Bild da sind, während sich das Bild darunter ändert. Bei einem Video vom Stativ bleibt auch der ruhige Hintergrund gleich, also prüfe die Markierungen vor dem Export.' },
       { q: 'Welche Methode soll ich nehmen?', a: 'Weich füllen ist schnell und sieht auf kleinen Markierungen über Himmel, Wänden oder unscharfem Hintergrund am besten aus. Weichzeichnen verdeckt das Wasserzeichen, wenn eine Füllung auffallen würde. Die KI-Füllung baut Strukturen wie Gras, Stoff oder Wasser neu auf, schickt aber jedes Bild durch ein KI-Modell und ist daher viel langsamer.' },
       { q: 'Wird mein Video hochgeladen?', a: 'Nein. Das Video wird in deinem Browser dekodiert, bereinigt und neu kodiert. Nur das KI-Modell wird einmal heruntergeladen, wenn du die KI-Füllung wählst.' },

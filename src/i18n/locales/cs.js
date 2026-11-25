@@ -260,7 +260,7 @@ export default {
     },
     'video-watermark-remover': {
       name: 'Odstranění vodoznaku z videa',
-      description: 'Odstraňte z videa logo, vodoznak, datum nebo text: označte ho jednou a vyčistí se každý snímek. Najde ho i automaticky.',
+      description: 'Odstraňte z videa logo, vodoznak, datum nebo text: označte ho jednou a vyčistí se každý snímek, i když se pohybuje. Najde ho i automaticky.',
     },
     'behaviour-analysis': {
       name: 'Demo analýzy chování',
@@ -4361,7 +4361,7 @@ export default {
     ],
   },
   videoWatermarkRemover: {
-    lead: 'Odstraňte z videa logo, vodoznak kanálu, datum nebo vpálený text. Jednou přes něj nakreslete obdélník, nebo ho nechte najít automaticky, a vyčistí se každý snímek: plynule vyplní z okolí, rozmaže nebo obnoví pomocí AI. Vše běží v prohlížeči: video se nikam nenahrává.',
+    lead: 'Odstraňte z videa logo, vodoznak kanálu, datum nebo vpálený text. Jednou přes něj nakreslete obdélník, nebo ho nechte najít automaticky, a vyčistí se každý snímek, i když se pohybuje nebo přeskakuje z rohu do rohu: plynule vyplní z okolí, rozmaže nebo obnoví pomocí AI. Vše běží v prohlížeči: video se nikam nenahrává.',
     drop: 'Přetáhněte sem video',
     dropHint: 'nebo klikněte a vyberte soubor, případně vložte pomocí Ctrl+V',
     formats: 'MP4, MOV, WebM, MKV a další videa, která váš prohlížeč přehraje',
@@ -4391,6 +4391,18 @@ export default {
     },
     undoMark: 'Vrátit označení',
     clearMarks: 'Smazat označení',
+    movesHeading: 'Když se vodoznak pohybuje',
+    partNow: 'Část {n} z {count} časové osy: {from} až {to}',
+    track: 'Sledovat vodoznak',
+    tracking: 'Sledování vodoznaku… {pct} %',
+    tracked: 'Sledováno: nalezeno v {found} z {total} snímků. Zkontrolujte několik snímků posuvníkem.',
+    trackError: 'Vodoznak se nepodařilo sledovat. Označte ho těsněji, nebo rozdělte časovou osu a označte každou část.',
+    splitHere: 'Nová oblast od {time}',
+    stopTracking: 'Přestat sledovat',
+    removePart: 'Odstranit tuto část',
+    movesHint: 'Pohyblivý nebo přeskakující vodoznak: označte ho na jednom snímku a stiskněte Sledovat. Nebo rozdělte časovou osu tam, kde mění místo, a označte každou část.',
+    timeline: 'Časová osa: části s vlastním označením',
+    part: 'Část {n}: {from} až {to}',
     methodHeading: 'Jak odstranit',
     methods: {
       smooth: {
@@ -4432,11 +4444,11 @@ export default {
     rights: 'Odstraňujte vodoznaky jen z videí, která vlastníte nebo smíte upravovat: vodoznak často označuje autorská práva někoho jiného.',
     how: [
       { title: 'Přidejte video', text: 'Přetáhněte klip MP4, MOV, WebM nebo MKV. Zvuk zůstane zachován.' },
-      { title: 'Označte vodoznak', text: 'Nakreslete přes něj obdélník, přemalujte ho štětcem nebo ho nechte najít automaticky. Zkontrolujte několik snímků posuvníkem.' },
+      { title: 'Označte vodoznak', text: 'Nakreslete přes něj obdélník, přemalujte ho štětcem nebo ho nechte najít automaticky. Pokud se pohybuje, stiskněte Sledovat, nebo rozdělte časovou osu tam, kde mění místo.' },
       { title: 'Vyberte způsob a exportujte', text: 'Plynulé vyplnění a rozmazání jsou rychlé; vyplnění AI obnoví detaily. Zkontrolujte Před / po a exportujte MP4.' },
     ],
     faq: [
-      { q: 'Funguje to, když se vodoznak pohybuje?', a: 'Čistí stejnou oblast v každém snímku, takže se hodí pro vodoznaky na pevném místě: loga kanálů, vodoznaky aplikací, data, titulky vpálené dole. Pokud přeskakuje, označte každé místo, kde se objeví, nebo exportujte každou část zvlášť pomocí Od a Do.' },
+      { q: 'Funguje to, když se vodoznak pohybuje?', a: 'Ano. Označte ho na jednom snímku a stiskněte Sledovat: najde se v každém snímku podle tvaru svých hran, i když přeskočí do jiného rohu. Můžete také rozdělit časovou osu tam, kde mění místo, a označit ho v každé části; označení části platí, dokud nezačne další.' },
       { q: 'Jak funguje automatické hledání?', a: 'Porovná tucet snímků z celého videa a hledá hrany, které jsou v každém snímku, zatímco se obraz pod nimi mění. U videa natočeného ze stativu zůstává stejné i nehybné pozadí, takže před exportem zkontrolujte označení.' },
       { q: 'Kterou metodu zvolit?', a: 'Plynulé vyplnění je rychlé a nejlépe vypadá u malých označení na obloze, zdech nebo rozmazaném pozadí. Rozmazání skryje vodoznak, když by vyplnění bylo vidět. Vyplnění AI obnoví textury jako tráva, látka nebo voda, ale každý snímek prožene modelem AI, takže je mnohem pomalejší.' },
       { q: 'Nahrává se moje video?', a: 'Ne. Video se dekóduje, vyčistí a znovu zakóduje v prohlížeči. Stáhne se jen model AI, jednou, pokud zvolíte vyplnění AI.' },

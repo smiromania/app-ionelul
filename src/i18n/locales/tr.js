@@ -260,7 +260,7 @@ export default {
     },
     'video-watermark-remover': {
       name: 'Videodan Filigran Kaldırıcı',
-      description: 'Bir videodan logo, filigran, tarih damgası veya yazı kaldırın: bir kez işaretleyin, her kare temizlensin. Otomatik de bulunur.',
+      description: 'Bir videodan logo, filigran, tarih damgası veya yazı kaldırın: bir kez işaretleyin, hareket etse bile her kare temizlensin. Otomatik de bulunur.',
     },
     'behaviour-analysis': {
       name: 'Davranış analizi demosu',
@@ -4362,7 +4362,7 @@ export default {
     ],
   },
   videoWatermarkRemover: {
-    lead: 'Bir videodan logoyu, kanal filigranını, tarih damgasını veya gömülü yazıyı kaldırın. Üzerine bir kez kutu çizin ya da otomatik bulunmasına izin verin; her kare temizlenir: çevresinden yumuşakça doldurulur, bulanıklaştırılır veya yapay zekâyla yeniden oluşturulur. Her şey tarayıcınızda çalışır: video asla yüklenmez.',
+    lead: 'Bir videodan logoyu, kanal filigranını, tarih damgasını veya gömülü yazıyı kaldırın. Üzerine bir kez kutu çizin ya da otomatik bulunmasına izin verin; hareket etse ya da köşeden köşeye atlasa bile her kare temizlenir: çevresinden yumuşakça doldurulur, bulanıklaştırılır veya yapay zekâyla yeniden oluşturulur. Her şey tarayıcınızda çalışır: video asla yüklenmez.',
     drop: 'Videoyu buraya bırakın',
     dropHint: 'veya dosya seçmek için tıklayın ya da Ctrl+V ile yapıştırın',
     formats: 'MP4, MOV, WebM, MKV ve tarayıcınızın oynatabildiği diğer videolar',
@@ -4392,6 +4392,18 @@ export default {
     },
     undoMark: 'İşareti geri al',
     clearMarks: 'İşaretleri temizle',
+    movesHeading: 'Filigran hareket ettiğinde',
+    partNow: 'Zaman çizelgesinin {count} bölümünden {n}. bölüm: {from} – {to}',
+    track: 'Filigranı takip et',
+    tracking: 'Filigran takip ediliyor… %{pct}',
+    tracked: 'Takip edildi: {total} karenin {found} tanesinde bulundu. Birkaç kareyi kaydırıcıyla kontrol edin.',
+    trackError: 'Filigran takip edilemedi. Daha dar işaretleyin ya da zaman çizelgesini bölüp her bölümü işaretleyin.',
+    splitHere: '{time} itibarıyla yeni alan',
+    stopTracking: 'Takibi durdur',
+    removePart: 'Bu bölümü kaldır',
+    movesHint: 'Hareket eden veya atlayan filigran: bir karede işaretleyip Takip et’e basın. Ya da yer değiştirdiği yerde zaman çizelgesini bölüp her bölümü işaretleyin.',
+    timeline: 'Zaman çizelgesi: kendi işaretleri olan bölümler',
+    part: '{n}. bölüm: {from} – {to}',
     methodHeading: 'Nasıl kaldırılsın',
     methods: {
       smooth: {
@@ -4433,11 +4445,11 @@ export default {
     rights: 'Filigranı yalnızca size ait veya düzenleme izniniz olan videolardan kaldırın: filigran çoğu zaman başkasının telif hakkını gösterir.',
     how: [
       { title: 'Bir video ekleyin', text: 'Bir MP4, MOV, WebM veya MKV klibi bırakın. Ses korunur.' },
-      { title: 'Filigranı işaretleyin', text: 'Üzerine bir kutu çizin, fırçayla boyayın ya da otomatik bulunmasına izin verin. Birkaç kareyi kaydırıcıyla kontrol edin.' },
+      { title: 'Filigranı işaretleyin', text: 'Üzerine bir kutu çizin, fırçayla boyayın ya da otomatik bulunmasına izin verin. Hareket ediyorsa Takip et’e basın ya da yer değiştirdiği yerde zaman çizelgesini bölün.' },
       { title: 'Yöntemi seçin ve dışa aktarın', text: 'Yumuşak doldurma ve Bulanıklaştır hızlıdır; yapay zekâ doldurma ayrıntıyı yeniden oluşturur. Önce / sonra görünümünü kontrol edip MP4’ü dışa aktarın.' },
     ],
     faq: [
-      { q: 'Filigran hareket ederse çalışır mı?', a: 'Her karede aynı alanı temizler, bu yüzden yerinde duran filigranlar için uygundur: kanal logoları, uygulama filigranları, tarih damgaları, altta gömülü altyazılar. Yer değiştiriyorsa göründüğü her yeri işaretleyin ya da her bölümü Başlangıç ve Bitiş ile ayrı ayrı dışa aktarın.' },
+      { q: 'Filigran hareket ederse çalışır mı?', a: 'Evet. Bir karede işaretleyip Takip et’e basın: kenarlarının şekline göre her karede bulunur, başka bir köşeye atladığında da. Ayrıca yer değiştirdiği yerde zaman çizelgesini bölüp her bölümde işaretleyebilirsiniz; bir bölümün işaretleri bir sonraki başlayana kadar geçerlidir.' },
       { q: 'Otomatik algılama nasıl çalışır?', a: 'Videonun tamamından bir düzine kareyi karşılaştırır ve altındaki görüntü değişirken her karede bulunan kenarları arar. Tripodla çekilmiş bir videoda hareketsiz arka plan da aynı kalır; bu yüzden dışa aktarmadan önce işaretleri kontrol edin.' },
       { q: 'Hangi yöntemi kullanmalıyım?', a: 'Yumuşak doldurma hızlıdır ve gökyüzü, duvar veya bulanık arka plan üzerindeki küçük işaretlerde en iyi sonucu verir. Bulanıklaştır, doldurmanın fark edileceği durumlarda filigranı gizler. Yapay zekâ doldurma çimen, kumaş veya su gibi dokuları yeniden oluşturur, ancak her kareyi bir yapay zekâ modelinden geçirdiği için çok daha yavaştır.' },
       { q: 'Videom yükleniyor mu?', a: 'Hayır. Video tarayıcınızda çözülür, temizlenir ve yeniden kodlanır. Yapay zekâ doldurmayı seçerseniz yalnızca model bir kez indirilir.' },

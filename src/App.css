@@ -7172,3 +7172,57 @@ html.a11y-focus :focus-visible {
 .vwr-stage__box {
   cursor: crosshair;
 }
+
+/* The timeline: one block per stretch with its own marks, the playhead over them. */
+.vwr-timeline {
+  position: relative;
+  height: 30px;
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-sm);
+  background: rgba(10, 15, 12, 0.5);
+  overflow: hidden;
+}
+
+.vwr-timeline__part {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  padding: 0 6px;
+  border: 0;
+  border-left: 2px solid var(--lime);
+  background: transparent;
+  color: var(--text-muted, var(--text-color));
+  font-size: 0.72rem;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.vwr-timeline__part:first-child {
+  border-left-color: transparent;
+}
+
+.vwr-timeline__part.active {
+  background: rgba(255, 45, 85, 0.22);
+  color: var(--text-color);
+}
+
+.vwr-timeline__part--tracked {
+  background-image: repeating-linear-gradient(135deg, transparent 0 6px, rgba(255, 255, 255, 0.07) 6px 12px);
+}
+
+.vwr-timeline__part:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: -2px;
+}
+
+.vwr-timeline__head {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  transform: translateX(-1px);
+  background: #fff;
+  pointer-events: none;
+}

@@ -257,7 +257,7 @@ export default {
     },
     'video-watermark-remover': {
       name: 'Usuwanie znaku wodnego z wideo',
-      description: 'Usuń logo, znak wodny, datę lub tekst z filmu: zaznacz go raz, a każda klatka zostanie oczyszczona. Można go też znaleźć automatycznie.',
+      description: 'Usuń logo, znak wodny, datę lub tekst z filmu: zaznacz go raz, a każda klatka zostanie oczyszczona, nawet gdy się porusza. Można go też znaleźć automatycznie.',
     },
     'behaviour-analysis': {
       name: 'Demo analizy zachowania',
@@ -4374,7 +4374,7 @@ export default {
     ],
   },
   videoWatermarkRemover: {
-    lead: 'Usuń z filmu logo, znak wodny kanału, datę lub wtopiony tekst. Narysuj nad nim raz prostokąt albo pozwól go znaleźć automatycznie, a każda klatka zostanie oczyszczona: płynnie wypełniona z otoczenia, rozmyta lub odtworzona przez AI. Wszystko działa w przeglądarce: film nigdy nie jest wysyłany.',
+    lead: 'Usuń z filmu logo, znak wodny kanału, datę lub wtopiony tekst. Narysuj nad nim raz prostokąt albo pozwól go znaleźć automatycznie, a każda klatka zostanie oczyszczona, nawet gdy znak się porusza lub przeskakuje z rogu do rogu: płynnie wypełniona z otoczenia, rozmyta lub odtworzona przez AI. Wszystko działa w przeglądarce: film nigdy nie jest wysyłany.',
     drop: 'Upuść tutaj wideo',
     dropHint: 'lub kliknij, aby wybrać plik, albo wklej przez Ctrl+V',
     formats: 'MP4, MOV, WebM, MKV i inne wideo, które odtworzy Twoja przeglądarka',
@@ -4404,6 +4404,18 @@ export default {
     },
     undoMark: 'Cofnij zaznaczenie',
     clearMarks: 'Wyczyść zaznaczenia',
+    movesHeading: 'Gdy znak wodny się porusza',
+    partNow: 'Część {n} z {count} osi czasu: {from} – {to}',
+    track: 'Śledź znak wodny',
+    tracking: 'Śledzenie znaku wodnego… {pct}%',
+    tracked: 'Śledzony: znaleziony w {found} z {total} klatek. Sprawdź kilka klatek suwakiem.',
+    trackError: 'Nie udało się śledzić znaku wodnego. Zaznacz go ciaśniej albo podziel oś czasu i zaznacz każdą część.',
+    splitHere: 'Nowy obszar od {time}',
+    stopTracking: 'Przestań śledzić',
+    removePart: 'Usuń tę część',
+    movesHint: 'Znak, który się porusza lub przeskakuje: zaznacz go na jednej klatce i naciśnij Śledź. Albo podziel oś czasu tam, gdzie zmienia miejsce, i zaznacz każdą część.',
+    timeline: 'Oś czasu: części z własnym zaznaczeniem',
+    part: 'Część {n}: {from} – {to}',
     methodHeading: 'Jak usunąć',
     methods: {
       smooth: {
@@ -4445,11 +4457,11 @@ export default {
     rights: 'Usuwaj znaki wodne tylko z filmów, które należą do ciebie lub które możesz edytować: znak wodny często oznacza czyjeś prawa autorskie.',
     how: [
       { title: 'Dodaj film', text: 'Upuść klip MP4, MOV, WebM lub MKV. Dźwięk zostaje zachowany.' },
-      { title: 'Zaznacz znak wodny', text: 'Narysuj nad nim prostokąt, zamaluj go pędzlem albo pozwól go znaleźć automatycznie. Sprawdź kilka klatek suwakiem.' },
+      { title: 'Zaznacz znak wodny', text: 'Narysuj nad nim prostokąt, zamaluj go pędzlem albo pozwól go znaleźć automatycznie. Jeśli się porusza, naciśnij Śledź albo podziel oś czasu tam, gdzie zmienia miejsce.' },
       { title: 'Wybierz metodę i eksportuj', text: 'Płynne wypełnienie i rozmycie są szybkie; wypełnienie AI odtwarza szczegóły. Sprawdź Przed / po, potem wyeksportuj MP4.' },
     ],
     faq: [
-      { q: 'Czy działa, gdy znak wodny się porusza?', a: 'Czyści ten sam obszar w każdej klatce, więc nadaje się do nieruchomych znaków: logo kanałów, znaków aplikacji, dat, napisów wtopionych na dole. Jeśli znak skacze, zaznacz każde miejsce, w którym się pojawia, albo wyeksportuj części osobno za pomocą Od i Do.' },
+      { q: 'Czy działa, gdy znak wodny się porusza?', a: 'Tak. Zaznacz go na jednej klatce i naciśnij Śledź: zostanie znaleziony w każdej klatce po kształcie krawędzi, także gdy przeskoczy do innego rogu. Możesz też podzielić oś czasu tam, gdzie zmienia miejsce, i zaznaczyć go w każdej części; zaznaczenie części obowiązuje do początku następnej.' },
       { q: 'Jak działa automatyczne wykrywanie?', a: 'Porównuje kilkanaście klatek z całego filmu i szuka krawędzi obecnych w każdej z nich, podczas gdy obraz pod spodem się zmienia. W filmie nagranym ze statywu nieruchome tło też się nie zmienia, więc sprawdź zaznaczenie przed eksportem.' },
       { q: 'Którą metodę wybrać?', a: 'Płynne wypełnienie jest szybkie i wygląda najlepiej przy małych znakach na niebie, ścianach lub rozmytym tle. Rozmycie ukrywa znak, gdy wypełnienie byłoby widoczne. Wypełnienie AI odtwarza faktury, takie jak trawa, tkanina czy woda, ale przepuszcza każdą klatkę przez model AI, więc jest dużo wolniejsze.' },
       { q: 'Czy mój film jest wysyłany?', a: 'Nie. Film jest dekodowany, czyszczony i ponownie kodowany w przeglądarce. Pobierany jest tylko model AI, jednorazowo, jeśli wybierzesz wypełnienie AI.' },

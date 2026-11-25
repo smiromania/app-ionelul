@@ -260,7 +260,7 @@ export default {
     },
     'video-watermark-remover': {
       name: 'Quitar marca de agua de vídeo',
-      description: 'Quita un logo, una marca de agua, una fecha o un texto de un vídeo: márcalo una vez y se limpia cada fotograma. También se detecta solo.',
+      description: 'Quita un logo, una marca de agua, una fecha o un texto de un vídeo: márcalo una vez y se limpia cada fotograma, aunque se mueva. También se detecta solo.',
     },
     'behaviour-analysis': {
       name: 'Demo de análisis del comportamiento',
@@ -4377,7 +4377,7 @@ export default {
     ],
   },
   videoWatermarkRemover: {
-    lead: 'Quita un logo, la marca de agua de un canal, una fecha o un texto incrustado de un vídeo. Dibuja una vez un recuadro encima, o deja que se encuentre solo, y se limpia cada fotograma: relleno suave desde alrededor, difuminado o reconstruido por IA. Todo se ejecuta en tu navegador: el vídeo nunca se sube.',
+    lead: 'Quita un logo, la marca de agua de un canal, una fecha o un texto incrustado de un vídeo. Dibuja una vez un recuadro encima, o deja que se encuentre solo, y se limpia cada fotograma, aunque se mueva o salte de una esquina a otra: relleno suave desde alrededor, difuminado o reconstruido por IA. Todo se ejecuta en tu navegador: el vídeo nunca se sube.',
     drop: 'Suelta un vídeo aquí',
     dropHint: 'o haz clic para elegirlo, o pega con Ctrl+V',
     formats: 'MP4, MOV, WebM, MKV y otros vídeos que tu navegador pueda reproducir',
@@ -4407,6 +4407,18 @@ export default {
     },
     undoMark: 'Deshacer marca',
     clearMarks: 'Borrar marcas',
+    movesHeading: 'Cuando la marca de agua se mueve',
+    partNow: 'Parte {n} de {count} de la línea de tiempo: {from} a {to}',
+    track: 'Seguir la marca de agua',
+    tracking: 'Siguiendo la marca de agua… {pct} %',
+    tracked: 'Seguida: encontrada en {found} de {total} fotogramas. Revisa algunos con el control deslizante.',
+    trackError: 'No se pudo seguir la marca de agua. Márcala más ajustada, o divide la línea de tiempo y marca cada parte.',
+    splitHere: 'Nueva zona desde {time}',
+    stopTracking: 'Dejar de seguir',
+    removePart: 'Quitar esta parte',
+    movesHint: 'Marca que se mueve o salta: márcala en un fotograma y pulsa Seguir. O divide la línea de tiempo donde cambia de sitio y marca cada parte.',
+    timeline: 'Línea de tiempo: partes con sus propias marcas',
+    part: 'Parte {n}: {from} a {to}',
     methodHeading: 'Cómo quitarla',
     methods: {
       smooth: {
@@ -4448,11 +4460,11 @@ export default {
     rights: 'Quita marcas de agua solo de vídeos que sean tuyos o que puedas editar: una marca de agua suele indicar los derechos de autor de otra persona.',
     how: [
       { title: 'Añade un vídeo', text: 'Suelta un clip MP4, MOV, WebM o MKV. El sonido se conserva.' },
-      { title: 'Marca la marca de agua', text: 'Dibuja un recuadro encima, píntala con el pincel o deja que se encuentre sola. Revisa algunos fotogramas con el control deslizante.' },
+      { title: 'Marca la marca de agua', text: 'Dibuja un recuadro encima, píntala con el pincel o deja que se encuentre sola. Si se mueve, pulsa Seguir o divide la línea de tiempo donde cambia de sitio.' },
       { title: 'Elige cómo y exporta', text: 'Relleno suave y Difuminar son rápidos; el relleno con IA reconstruye el detalle. Revisa Antes / después y exporta el MP4.' },
     ],
     faq: [
-      { q: '¿Funciona si la marca de agua se mueve?', a: 'Limpia la misma zona en cada fotograma, así que sirve para marcas fijas: logos de canal, marcas de apps, fechas, subtítulos incrustados abajo. Si salta de un sitio a otro, marca cada lugar donde aparece o exporta cada parte por separado con Desde y Hasta.' },
+      { q: '¿Funciona si la marca de agua se mueve?', a: 'Sí. Márcala en un fotograma y pulsa Seguir: se encuentra en cada fotograma por la forma de sus bordes, también cuando salta a otra esquina. También puedes dividir la línea de tiempo donde cambia de sitio y marcarla en cada parte; las marcas de una parte se aplican hasta que empieza la siguiente.' },
       { q: '¿Cómo funciona la detección automática?', a: 'Compara una docena de fotogramas de todo el vídeo y busca bordes presentes en todos mientras la imagen de debajo cambia. En un vídeo grabado con trípode el fondo quieto tampoco cambia, así que revisa las marcas antes de exportar.' },
       { q: '¿Qué método uso?', a: 'El relleno suave es rápido y queda mejor en marcas pequeñas sobre cielo, paredes o un fondo desenfocado. Difuminar oculta la marca cuando un relleno se notaría. El relleno con IA reconstruye texturas como hierba, tela o agua, pero pasa cada fotograma por un modelo de IA, así que es mucho más lento.' },
       { q: '¿Se sube mi vídeo?', a: 'No. El vídeo se decodifica, se limpia y se vuelve a codificar en tu navegador. Solo se descarga el modelo de IA, una vez, si eliges el relleno con IA.' },

@@ -257,7 +257,7 @@ export default {
     },
     'video-watermark-remover': {
       name: 'Vízjel eltávolítása videóból',
-      description: 'Távolíts el logót, vízjelet, dátumot vagy szöveget egy videóból: egyszer jelöld meg, és minden képkocka megtisztul. Automatikusan is megtalálja.',
+      description: 'Távolíts el logót, vízjelet, dátumot vagy szöveget egy videóból: egyszer jelöld meg, és minden képkocka megtisztul, akkor is, ha mozog. Automatikusan is megtalálja.',
     },
     'behaviour-analysis': {
       name: 'Viselkedéselemző demó',
@@ -4355,7 +4355,7 @@ export default {
     ],
   },
   videoWatermarkRemover: {
-    lead: 'Távolíts el egy logót, egy csatorna vízjelét, dátumbélyegzőt vagy beégetett szöveget egy videóból. Rajzolj fölé egyszer egy keretet, vagy hagyd, hogy automatikusan megtalálja, és minden képkocka megtisztul: simán kitöltve a környezetéből, elmosva vagy MI-vel újraépítve. Minden a böngészőben fut: a videó soha nem kerül feltöltésre.',
+    lead: 'Távolíts el egy logót, egy csatorna vízjelét, dátumbélyegzőt vagy beégetett szöveget egy videóból. Rajzolj fölé egyszer egy keretet, vagy hagyd, hogy automatikusan megtalálja, és minden képkocka megtisztul, akkor is, ha mozog vagy sarokról sarokra ugrik: simán kitöltve a környezetéből, elmosva vagy MI-vel újraépítve. Minden a böngészőben fut: a videó soha nem kerül feltöltésre.',
     drop: 'Húzz ide egy videót',
     dropHint: 'vagy kattints egy fájl kiválasztásához, illetve illeszd be Ctrl+V-vel',
     formats: 'MP4, MOV, WebM, MKV és más videók, amiket a böngésződ le tud játszani',
@@ -4385,6 +4385,18 @@ export default {
     },
     undoMark: 'Jelölés visszavonása',
     clearMarks: 'Jelölések törlése',
+    movesHeading: 'Ha a vízjel mozog',
+    partNow: 'Az idővonal {n}. része a(z) {count} közül: {from} – {to}',
+    track: 'Vízjel követése',
+    tracking: 'Vízjel követése… {pct}%',
+    tracked: 'Követve: {total} képkockából {found}-ban megtalálva. Ellenőrizz néhányat a csúszkával.',
+    trackError: 'A vízjelet nem sikerült követni. Jelöld meg szorosabban, vagy oszd fel az idővonalat és jelöld meg az egyes részeket.',
+    splitHere: 'Új terület innen: {time}',
+    stopTracking: 'Követés leállítása',
+    removePart: 'Rész törlése',
+    movesHint: 'Mozgó vagy ugráló vízjel: jelöld meg egy képkockán, és nyomd meg a Követés gombot. Vagy oszd fel az idővonalat ott, ahol helyet vált, és jelöld meg az egyes részeket.',
+    timeline: 'Idővonal: részek saját jelöléssel',
+    part: '{n}. rész: {from} – {to}',
     methodHeading: 'Eltávolítás módja',
     methods: {
       smooth: {
@@ -4426,11 +4438,11 @@ export default {
     rights: 'Csak a saját vagy szerkeszthető videóidból távolíts el vízjelet: a vízjel gyakran más szerzői jogát jelzi.',
     how: [
       { title: 'Adj hozzá egy videót', text: 'Húzz ide egy MP4, MOV, WebM vagy MKV klipet. A hang megmarad.' },
-      { title: 'Jelöld meg a vízjelet', text: 'Rajzolj fölé keretet, fesd át ecsettel, vagy hagyd, hogy automatikusan megtalálja. Ellenőrizz néhány képkockát a csúszkával.' },
+      { title: 'Jelöld meg a vízjelet', text: 'Rajzolj fölé keretet, fesd át ecsettel, vagy hagyd, hogy automatikusan megtalálja. Ha mozog, nyomd meg a Követés gombot, vagy oszd fel az idővonalat ott, ahol helyet vált.' },
       { title: 'Válassz módot és exportálj', text: 'A sima kitöltés és az elmosás gyors; az MI-kitöltés újraépíti a részleteket. Nézd meg az Előtte / utána nézetet, majd exportáld az MP4-et.' },
     ],
     faq: [
-      { q: 'Működik, ha a vízjel mozog?', a: 'Minden képkockán ugyanazt a területet tisztítja, ezért az egy helyben maradó vízjelekhez való: csatornalogók, alkalmazás-vízjelek, dátumok, alul beégetett feliratok. Ha ugrál, jelöld meg minden helyét, vagy exportáld a részeket külön a Ettől és Eddig beállítással.' },
+      { q: 'Működik, ha a vízjel mozog?', a: 'Igen. Jelöld meg egy képkockán, és nyomd meg a Követés gombot: minden képkockán megtalálja az élei alakja alapján, akkor is, ha másik sarokba ugrik. Az idővonalat is feloszthatod ott, ahol helyet vált, és minden részben megjelölheted; egy rész jelölése a következő kezdetéig érvényes.' },
       { q: 'Hogyan működik az automatikus felismerés?', a: 'Összehasonlít egy tucat képkockát a videó egészéből, és olyan éleket keres, amelyek minden képkockán ott vannak, miközben alattuk változik a kép. Állványról felvett videónál a mozdulatlan háttér is ugyanaz marad, ezért exportálás előtt ellenőrizd a jelölést.' },
       { q: 'Melyik módot válasszam?', a: 'A sima kitöltés gyors, és kis jelöléseken mutat a legjobban égbolt, fal vagy elmosódott háttér fölött. Az elmosás elrejti a vízjelet, ha a kitöltés feltűnne. Az MI-kitöltés újraépíti az olyan textúrákat, mint a fű, a szövet vagy a víz, de minden képkockát MI-modellen futtat át, ezért sokkal lassabb.' },
       { q: 'Feltöltődik a videóm?', a: 'Nem. A videó dekódolása, tisztítása és újrakódolása a böngésződben történik. Csak az MI-modell töltődik le egyszer, ha az MI-kitöltést választod.' },

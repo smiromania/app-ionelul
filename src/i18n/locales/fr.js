@@ -265,7 +265,7 @@ export default {
     },
     'video-watermark-remover': {
       name: 'Supprimer un filigrane vidéo',
-      description: 'Supprimez un logo, un filigrane, une date ou un texte d’une vidéo : marquez-le une fois et chaque image est nettoyée. Détection automatique aussi.',
+      description: 'Supprimez un logo, un filigrane, une date ou un texte d’une vidéo : marquez-le une fois et chaque image est nettoyée, même s’il bouge. Détection automatique aussi.',
     },
     'behaviour-analysis': {
       name: 'Démo d’analyse comportementale',
@@ -4390,7 +4390,7 @@ export default {
     ],
   },
   videoWatermarkRemover: {
-    lead: 'Supprimez un logo, le filigrane d’une chaîne, une date ou un texte incrusté d’une vidéo. Tracez une fois un cadre dessus, ou laissez-le être trouvé automatiquement, et chaque image est nettoyée : remplie en douceur depuis les alentours, floutée ou reconstruite par l’IA. Tout se passe dans votre navigateur : la vidéo n’est jamais envoyée.',
+    lead: 'Supprimez un logo, le filigrane d’une chaîne, une date ou un texte incrusté d’une vidéo. Tracez une fois un cadre dessus, ou laissez-le être trouvé automatiquement, et chaque image est nettoyée, même s’il bouge ou saute d’un coin à l’autre : remplie en douceur depuis les alentours, floutée ou reconstruite par l’IA. Tout se passe dans votre navigateur : la vidéo n’est jamais envoyée.',
     drop: 'Déposez une vidéo ici',
     dropHint: 'ou cliquez pour la choisir, ou collez avec Ctrl+V',
     formats: 'MP4, MOV, WebM, MKV et autres vidéos lisibles par votre navigateur',
@@ -4420,6 +4420,18 @@ export default {
     },
     undoMark: 'Annuler le marquage',
     clearMarks: 'Effacer les marques',
+    movesHeading: 'Quand le filigrane bouge',
+    partNow: 'Partie {n} sur {count} de la timeline : {from} à {to}',
+    track: 'Suivre le filigrane',
+    tracking: 'Suivi du filigrane… {pct} %',
+    tracked: 'Suivi : trouvé dans {found} images sur {total}. Vérifiez quelques images avec le curseur.',
+    trackError: 'Le filigrane n’a pas pu être suivi. Marquez-le plus serré, ou découpez la timeline et marquez chaque partie.',
+    splitHere: 'Nouvelle zone à partir de {time}',
+    stopTracking: 'Arrêter le suivi',
+    removePart: 'Supprimer cette partie',
+    movesHint: 'Filigrane qui bouge ou saute : marquez-le sur une image et appuyez sur Suivre. Ou découpez la timeline là où il change de place et marquez chaque partie.',
+    timeline: 'Timeline : parties avec leurs propres marques',
+    part: 'Partie {n} : {from} à {to}',
     methodHeading: 'Comment le supprimer',
     methods: {
       smooth: {
@@ -4461,11 +4473,11 @@ export default {
     rights: 'Ne supprimez les filigranes que des vidéos qui vous appartiennent ou que vous avez le droit de modifier : un filigrane signale souvent le droit d’auteur de quelqu’un d’autre.',
     how: [
       { title: 'Ajoutez une vidéo', text: 'Déposez un extrait MP4, MOV, WebM ou MKV. Le son est conservé.' },
-      { title: 'Marquez le filigrane', text: 'Tracez un cadre dessus, peignez-le au pinceau ou laissez-le être trouvé automatiquement. Vérifiez quelques images avec le curseur.' },
+      { title: 'Marquez le filigrane', text: 'Tracez un cadre dessus, peignez-le au pinceau ou laissez-le être trouvé automatiquement. S’il bouge, appuyez sur Suivre, ou découpez la timeline là où il change de place.' },
       { title: 'Choisissez la méthode et exportez', text: 'Le remplissage doux et le flou sont rapides ; le remplissage IA reconstruit les détails. Vérifiez Avant / après, puis exportez le MP4.' },
     ],
     faq: [
-      { q: 'Est-ce que ça marche si le filigrane bouge ?', a: 'La même zone est nettoyée dans chaque image : cela convient aux filigranes fixes comme les logos de chaîne, les filigranes d’applis, les dates ou les sous-titres incrustés en bas. S’il se déplace, marquez chaque endroit où il apparaît, ou exportez chaque partie séparément avec De et À.' },
+      { q: 'Est-ce que ça marche si le filigrane bouge ?', a: 'Oui. Marquez-le sur une image et appuyez sur Suivre : il est retrouvé dans chaque image grâce à la forme de ses contours, même quand il saute dans un autre coin. Vous pouvez aussi découper la timeline là où il change de place et le marquer dans chaque partie ; les marques d’une partie s’appliquent jusqu’au début de la suivante.' },
       { q: 'Comment fonctionne la détection automatique ?', a: 'Elle compare une douzaine d’images de toute la vidéo et cherche les contours présents dans chacune alors que l’image en dessous change. Sur une vidéo filmée sur trépied, le fond immobile reste lui aussi identique : vérifiez donc les marques avant d’exporter.' },
       { q: 'Quelle méthode choisir ?', a: 'Le remplissage doux est rapide et rend le mieux sur de petites marques sur le ciel, un mur ou un fond flou. Le flou cache le filigrane quand un remplissage se verrait. Le remplissage IA reconstruit des textures comme l’herbe, le tissu ou l’eau, mais passe chaque image dans un modèle d’IA : il est donc bien plus lent.' },
       { q: 'Ma vidéo est-elle envoyée ?', a: 'Non. La vidéo est décodée, nettoyée et réencodée dans votre navigateur. Seul le modèle d’IA est téléchargé, une fois, si vous choisissez le remplissage IA.' },
