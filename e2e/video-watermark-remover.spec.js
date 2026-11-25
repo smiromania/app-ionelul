@@ -133,4 +133,20 @@ test.describe('Video watermark remover', () => {
     expect((await logoShare(page, '.bgr-stage__original')).share).toBeGreaterThan(0.9);
   });
 
+  test('exports only the chosen stretch', async ({ page }) => {
+    // Given the logo marked and the export cut to the first second
+    await drawBox(page, LOGO);
+    await page.getByLabel('To', { exact: true }).fill('1');
+    await expect(page.getByText('0:01.0 · about 15 frames · 320 × 240 px')).toBeVisible();
+
+    // When it is exported
+    await page.getByRole('button', { name: 'Remove watermark (MP4)' }).click();
+    await expect(page.getByRole('button', { name: /^Download MP4/ })).toBeVisible({ timeout: 60_000 });
+
+    // Then the result lasts about a second
+    await page.locator('.vbg-result video').scrollIntoViewIfNeeded();
+    const frame = await logoShare(page, '.vbg-result video');
+    expect(frame.duration).toBeGreaterThan(0.8);
+    expect(frame.duration).toBeLessThan(1.2);
+  });
 });
