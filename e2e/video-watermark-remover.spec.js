@@ -1,0 +1,85 @@
+import { fileURLToPath } from 'node:url';
+import { downloaded } from './support/images.js';
+import { expect, test } from './fixtures.js';
+
+/** 2 s at 320 × 240, 15 fps: a scrolling test pattern under a static white logo with a black bar (x 236-304, y 14-44), with a tone. */
+const WATERMARKED = fileURLToPath(new URL('./support/media/watermark.mp4', import.meta.url));
+const LOGO = { x: 236, y: 14, w: 68, h: 30 };
+
+/** Drags a box over the stage, in video pixels. */
+async function drawBox(page, { x, y, w, h }) {
+  const stage = page.getByTestId('vwr-paint');
+  const box = await stage.boundingBox();
+  const at = (px, py) => [box.x + (px / 320) * box.width, box.y + (py / 240) * box.height];
+  await page.mouse.move(...at(x, y));
+  await page.mouse.down();
+  await page.mouse.move(...at(x + w, y + h), { steps: 5 });
+  await page.mouse.up();
+}
+
+/** Share of the logo's area that is still pure white or pure black in `selector`'s picture (a video or canvas). */
+const logoShare = (page, selector) =>
+  page.evaluate(
+    async ({ selector, logo }) => {
+      const source = document.querySelector(selector);
+      if (source instanceof HTMLVideoElement) {
+        if (source.readyState < 1) await new Promise((resolve) => (source.onloadedmetadata = resolve));
+        // A seek makes Chrome decode and paint the frame even while paused off screen.
+        if (source.currentTime !== 0.5 || source.seeking)
+          await new Promise((resolve) => {
+            source.onseeked = resolve;
+            source.currentTime = 0.5;
+          });
+      }
+      const width = source.videoWidth ?? source.width;
+      const height = source.videoHeight ?? source.height;
+      const canvas = new OffscreenCanvas(width, height);
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(source, 0, 0, width, height);
+      const { data } = ctx.getImageData(logo.x + 4, logo.y + 4, logo.w - 8, logo.h - 8);
+      let flat = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        const [r, g, b] = [data[i], data[i + 1], data[i + 2]];
+        if ((r > 235 && g > 235 && b > 235) || (r < 25 && g < 25 && b < 25)) flat++;
+      }
+      return { width, height, share: flat / (data.length / 4), duration: source.duration };
+    },
+    { selector, logo: LOGO },
+  );
+
+test.describe('Video watermark remover', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/video-watermark-remover');
+    await page.locator('input[type="file"]').first().setInputFiles(WATERMARKED);
+    await expect(page.getByTestId('vwr-paint')).toBeVisible();
+  });
+
+  test('removes a boxed logo from every frame and keeps size and sound', async ({ page }) => {
+    // Given the logo marked with a box
+    const run = page.getByRole('button', { name: 'Remove watermark (MP4)' });
+    await expect(run).toBeDisabled();
+    await drawBox(page, LOGO);
+
+    // When the video is exported with the smooth fill
+    await run.click();
+    const save = page.getByRole('button', { name: /^Download MP4/ });
+    await expect(save).toBeVisible({ timeout: 60_000 });
+
+    // Then the logo is gone from the result and the size is kept
+    // (Chrome paints a paused video's first frame only once it is on screen.)
+    await page.locator('.vbg-result video').scrollIntoViewIfNeeded();
+    await expect.poll(async () => (await logoShare(page, '.vbg-result video')).share).toBeLessThan(0.05);
+    const frame = await logoShare(page, '.vbg-result video');
+    expect([frame.width, frame.height]).toEqual([320, 240]);
+
+    // And the download is an MP4 with the sound kept
+    const download = page.waitForEvent('download');
+    await save.click();
+    const file = await download;
+    const mp4 = await downloaded(file);
+    expect(file.suggestedFilename()).toBe('watermark-clean.mp4');
+    expect(mp4.subarray(4, 8).toString()).toBe('ftyp');
+    expect(mp4.includes('mp4a')).toBe(true);
+  });
+
+});
