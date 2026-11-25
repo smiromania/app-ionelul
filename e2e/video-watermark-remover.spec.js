@@ -99,4 +99,25 @@ test.describe('Video watermark remover', () => {
     expect(marks.middle).toBe(0);
   });
 
+  test('undo and clear leave nothing to remove', async ({ page }) => {
+    // Given a box drawn over the logo
+    const run = page.getByRole('button', { name: 'Remove watermark (MP4)' });
+    await drawBox(page, LOGO);
+    await expect(run).toBeEnabled();
+
+    // When the mark is undone
+    await page.getByRole('button', { name: 'Undo mark' }).click();
+
+    // Then there is nothing to remove
+    await expect(run).toBeDisabled();
+
+    // When a box is drawn again and the marks are cleared
+    await drawBox(page, LOGO);
+    await expect(run).toBeEnabled();
+    await page.getByRole('button', { name: 'Clear marks' }).click();
+
+    // Then there is nothing to remove again
+    await expect(run).toBeDisabled();
+  });
+
 });
