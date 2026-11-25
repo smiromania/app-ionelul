@@ -191,6 +191,20 @@ test.describe('Video watermark remover with a moving watermark', () => {
     expect((await logoShare(page, '.vbg-result video', LATE, 1.5)).share).toBeLessThan(0.05);
   });
 
+  test('shows the split button and its guide under the timeline', async ({ page }) => {
+    // Given the frame shown at the start, where nothing can be split
+    const split = page.getByRole('button', { name: /^New area from/ });
+    await expect(split).toBeDisabled();
+    await expect(page.getByText('How to clean a watermark that changes place')).toBeVisible();
+    await expect(page.locator('.vwr-guide li')).toHaveCount(4);
+
+    // When the frame shown moves into the video
+    await page.getByLabel('Frame shown', { exact: true }).fill('0.8');
+
+    // Then the button names that moment and can split there
+    await expect(page.getByRole('button', { name: 'New area from 0:00.8' })).toBeEnabled();
+  });
+
   test('cleans a different area on each part of the timeline', async ({ page }) => {
     // Given the path of the moving logo marked for the first part
     await drawBox(page, { x: 16, y: 10, w: 116, h: 38 });
