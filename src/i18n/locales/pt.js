@@ -4391,7 +4391,7 @@ export default {
       compare: 'Arraste sobre o quadro para comparar o resultado com o original.',
     },
     size: 'Tamanho do pincel',
-    frame: 'Fotograma mostrado',
+    frame: 'Quadro mostrado',
     detect: 'Encontrar a marca d’água automaticamente',
     detecting: 'Procurando a marca d’água…',
     detected: {
@@ -4411,6 +4411,15 @@ export default {
     stopTracking: 'Parar de seguir',
     removePart: 'Remover esta parte',
     movesHint: 'Marca que se move ou salta: marque-a em um quadro e toque em Seguir. Ou divida a linha do tempo onde ela muda de lugar e marque cada parte.',
+    guide: {
+      title: 'Como limpar uma marca d’água que muda de lugar',
+      steps: [
+        'Mova “Quadro mostrado” para o momento em que a marca d’água muda de lugar (ou de onde a remoção deve começar).',
+        'Toque em “Nova área a partir de …”: a linha do tempo é dividida ali e a nova parte começa com uma cópia das marcações.',
+        'Toque em Limpar marcações e desenhe um retângulo onde a marca d’água está nesta parte. Deixe uma parte vazia para não limpar nada nela.',
+        'Clique em um bloco da linha do tempo para conferir suas marcações: as de uma parte valem até a próxima começar.',
+      ],
+    },
     timeline: 'Linha do tempo: partes com suas próprias marcações',
     part: 'Parte {n}: {from} a {to}',
     methodHeading: 'Como remover',

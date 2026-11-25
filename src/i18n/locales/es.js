@@ -4417,6 +4417,15 @@ export default {
     stopTracking: 'Dejar de seguir',
     removePart: 'Quitar esta parte',
     movesHint: 'Marca que se mueve o salta: márcala en un fotograma y pulsa Seguir. O divide la línea de tiempo donde cambia de sitio y marca cada parte.',
+    guide: {
+      title: 'Cómo limpiar una marca de agua que cambia de sitio',
+      steps: [
+        'Mueve «Fotograma mostrado» al momento en que la marca de agua cambia de sitio (o desde donde quieres quitarla).',
+        'Pulsa «Nueva zona desde …»: la línea de tiempo se divide ahí y la nueva parte empieza con una copia de las marcas.',
+        'Pulsa Borrar marcas y dibuja un recuadro donde está la marca de agua en esta parte. Deja una parte vacía para no limpiar nada en ella.',
+        'Haz clic en un bloque de la línea de tiempo para revisar sus marcas: las de una parte se aplican hasta que empieza la siguiente.',
+      ],
+    },
     timeline: 'Línea de tiempo: partes con sus propias marcas',
     part: 'Parte {n}: {from} a {to}',
     methodHeading: 'Cómo quitarla',

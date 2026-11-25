@@ -14,6 +14,8 @@ const DETECT_FRAMES = 12;
 /** Width frames are tracked at, and the most frames a second looked at. */
 const TRACK_WIDTH = 320;
 const TRACK_FPS = 15;
+/** Frames decoded ahead per AI worker while exporting. */
+const LOOKAHEAD = 3;
 
 const even = (value) => Math.max(2, Math.round(value / 2) * 2);
 
@@ -153,35 +155,50 @@ export function createCleaner({ width, height, mask, method, blur = 50, inpainte
   const holes = crop && new Uint8Array(crop.w * crop.h);
   if (crop) for (let y = 0; y < crop.h; y++) holes.set(grown.subarray((crop.y + y) * width + crop.x, (crop.y + y) * width + crop.x + crop.w), y * crop.w);
 
+  /** The marked area of the frame on `target`, moved by `shift`, as a job for fill(); null when off the frame. */
+  function cut(target, shift) {
+    if (!crop) return null;
+    const dx = Math.round(shift?.dx ?? 0);
+    const dy = Math.round(shift?.dy ?? 0);
+    const x0 = Math.max(0, crop.x + dx);
+    const y0 = Math.max(0, crop.y + dy);
+    const w = Math.min(width, crop.x + dx + crop.w) - x0;
+    const h = Math.min(height, crop.y + dy + crop.h) - y0;
+    if (w < 2 || h < 2) return null;
+    let area = holes;
+    if (w !== crop.w || h !== crop.h) {
+      // Moved partly off the frame: the part of the marks still on it.
+      area = new Uint8Array(w * h);
+      const ox = x0 - (crop.x + dx);
+      const oy = y0 - (crop.y + dy);
+      for (let y = 0; y < h; y++) area.set(holes.subarray((oy + y) * crop.w + ox, (oy + y) * crop.w + ox + w), y * w);
+    }
+    return { x0, y0, w, h, area, image: target.getImageData(x0, y0, w, h) };
+  }
+
+  /** Fills a job's pixels in place. */
+  async function fill(job) {
+    const { image, area, w, h } = job;
+    if (method === 'ai') image.data.set(await inpainter.inpaint(w, h, image.data.slice(), area.slice()));
+    else if (method === 'blur') blurFill(image.data, area, w, h, radius);
+    else smoothFill(image.data, area, w, h);
+    return job;
+  }
+
   return {
     canvas,
+    ctx,
+    cut,
+    fill,
     /** Draws a frame with `draw` and cleans it; `shift` moves the marks by { dx, dy } pixels. */
     async render(draw, shift) {
       ctx.clearRect(0, 0, width, height);
       draw(ctx);
-      if (!crop) return canvas;
-      const dx = Math.round(shift?.dx ?? 0);
-      const dy = Math.round(shift?.dy ?? 0);
-      const x0 = Math.max(0, crop.x + dx);
-      const y0 = Math.max(0, crop.y + dy);
-      const w = Math.min(width, crop.x + dx + crop.w) - x0;
-      const h = Math.min(height, crop.y + dy + crop.h) - y0;
-      if (w < 2 || h < 2) return canvas;
-      let area = holes;
-      if (w !== crop.w || h !== crop.h) {
-        // Moved partly off the frame: the part of the marks still on it.
-        area = new Uint8Array(w * h);
-        const ox = x0 - (crop.x + dx);
-        const oy = y0 - (crop.y + dy);
-        for (let y = 0; y < h; y++) area.set(holes.subarray((oy + y) * crop.w + ox, (oy + y) * crop.w + ox + w), y * w);
+      const job = cut(ctx, shift);
+      if (job) {
+        await fill(job);
+        ctx.putImageData(job.image, job.x0, job.y0);
       }
-      const image = ctx.getImageData(x0, y0, w, h);
-      if (method === 'ai') {
-        const filled = await inpainter.inpaint(w, h, image.data.slice(), area.slice());
-        image.data.set(filled);
-      } else if (method === 'blur') blurFill(image.data, area, w, h, radius);
-      else smoothFill(image.data, area, w, h);
-      ctx.putImageData(image, x0, y0);
       return canvas;
     },
   };
@@ -191,17 +208,117 @@ export function createCleaner({ width, height, mask, method, blur = 50, inpainte
  * The whole video's chain: `segments` ([{ start, mask, track }], by start,
  * masks 0/1 at `width` × `height`) each clean their stretch of time, the
  * marks moved along their track. render(draw, time) returns the frame.
+ * With `ahead` set (see startLookahead), frames already filled in parallel are pasted in.
  */
 export function createSegmentRenderer({ width, height, segments, method, blur, inpainter }) {
   const parts = segments.map((segment) => ({ ...segment, cleaner: createCleaner({ width, height, mask: segment.mask, method, blur, inpainter }) }));
+  /** The part of the timeline at `time`, and how far its marks have moved. */
+  function pick(time) {
+    let part = parts[0];
+    for (const candidate of parts) if (candidate.start <= time + 1e-6) part = candidate;
+    const { dx, dy } = offsetAt(part.track, time);
+    return { cleaner: part.cleaner, shift: { dx: dx * width, dy: dy * height } };
+  }
   return {
     width,
     height,
-    render(draw, time) {
-      let part = parts[0];
-      for (const candidate of parts) if (candidate.start <= time + 1e-6) part = candidate;
-      const { dx, dy } = offsetAt(part.track, time);
-      return part.cleaner.render(draw, { dx: dx * width, dy: dy * height });
+    // Only the AI fill is slow enough to be worth filling frames side by side.
+    parallel: method === 'ai' && (inpainter?.size ?? 1) > 1,
+    workers: inpainter?.size ?? 1,
+    pick,
+    ahead: null,
+    async render(draw, time) {
+      const { cleaner, shift } = pick(time);
+      const ready = this.ahead && (await this.ahead.take(time));
+      if (!ready) return cleaner.render(draw, shift);
+      cleaner.ctx.clearRect(0, 0, width, height);
+      draw(cleaner.ctx);
+      const job = await ready;
+      if (job) cleaner.ctx.putImageData(job.image, job.x0, job.y0);
+      return cleaner.canvas;
+    },
+  };
+}
+
+/**
+ * Decodes the frames a second time, ahead of the encoder, and starts each
+ * frame's fill as soon as it is decoded, so several frames are filled at
+ * once (one per AI worker). At most `window` frames wait, which caps the
+ * memory. `time` is counted as in prepareExport's process().
+ * take(time) resolves to that frame's job promise, or null to fill it inline.
+ */
+async function startLookahead(mb, file, renderer, trim, window) {
+  const input = new mb.Input({ source: new mb.BlobSource(file), formats: mb.ALL_FORMATS });
+  const track = await input.getPrimaryVideoTrack();
+  const origin = trim ? 0 : Math.max(0, await track.getFirstTimestamp());
+  const tolerance = 0.5 / ((await track.computePacketStats(50)).averagePacketRate || 30);
+  const sink = new mb.VideoSampleSink(track);
+  const canvas = document.createElement('canvas');
+  canvas.width = renderer.width;
+  canvas.height = renderer.height;
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  const jobs = new Map(); // time -> Promise<job | null>
+  let latest = -Infinity;
+  let done = false;
+  let stopped = false;
+  // The decoder (window full) and the encoder (frame not decoded yet) can both be waiting.
+  const waiting = new Set();
+  const changed = () => {
+    for (const resolve of waiting) resolve();
+    waiting.clear();
+  };
+  const waitForChange = () => new Promise((resolve) => waiting.add(resolve));
+
+  (async () => {
+    for await (const sample of sink.samples(trim?.start, trim?.end)) {
+      try {
+        while (jobs.size >= window && !stopped) await waitForChange();
+        if (stopped) break;
+        const time = sample.timestamp - origin;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        sample.drawWithFit(ctx, { fit: 'fill' });
+        const { cleaner, shift } = renderer.pick(time);
+        const job = cleaner.cut(ctx, shift);
+        const filled = job ? cleaner.fill(job) : Promise.resolve(null);
+        filled.catch(() => {});
+        jobs.set(time, filled);
+        latest = time;
+        changed();
+      } finally {
+        sample.close();
+      }
+    }
+  })()
+    .catch((error) => console.error(error))
+    .finally(() => {
+      done = true;
+      input.dispose();
+      changed();
+    });
+
+  return {
+    async take(time) {
+      for (;;) {
+        for (const key of jobs.keys()) {
+          // Frames the encoder skipped would hold the window shut.
+          if (key < time - tolerance) jobs.delete(key);
+          else if (Math.abs(key - time) <= tolerance) {
+            const job = jobs.get(key);
+            jobs.delete(key);
+            changed();
+            return job;
+          }
+        }
+        if (done || stopped || latest > time + tolerance) {
+          changed();
+          return null;
+        }
+        await waitForChange();
+      }
+    },
+    stop() {
+      stopped = true;
+      changed();
     },
   };
 }
@@ -245,10 +362,13 @@ export async function prepareExport(file, { renderer, trim, onProgress, onFrame 
   conversion.onProgress = onProgress;
   return {
     async run() {
+      if (renderer.parallel) renderer.ahead = await startLookahead(mb, file, renderer, trim, LOOKAHEAD * renderer.workers);
       try {
         await conversion.execute();
         return { blob: new Blob([target.buffer], { type: 'video/mp4' }), ext: 'mp4' };
       } finally {
+        renderer.ahead?.stop();
+        renderer.ahead = null;
         input.dispose();
       }
     },

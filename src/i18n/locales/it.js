@@ -4424,6 +4424,15 @@ export default {
     stopTracking: 'Smetti di seguire',
     removePart: 'Rimuovi questa parte',
     movesHint: 'Filigrana che si muove o salta: segnala su un fotogramma e premi Segui. Oppure dividi la timeline dove cambia posto e segna ogni parte.',
+    guide: {
+      title: 'Come pulire una filigrana che cambia posto',
+      steps: [
+        'Porta «Fotogramma mostrato» al momento in cui la filigrana cambia posto (o da cui vuoi iniziare a rimuoverla).',
+        'Premi «Nuova area da …»: la timeline viene divisa lì e la nuova parte inizia con una copia dei segni.',
+        'Premi Cancella segni e disegna un riquadro dove si trova la filigrana in questa parte. Lascia vuota una parte per non pulire nulla lì.',
+        'Fai clic su un blocco della timeline per controllarne i segni: quelli di una parte valgono fino all’inizio della successiva.',
+      ],
+    },
     timeline: 'Timeline: parti con i propri segni',
     part: 'Parte {n}: da {from} a {to}',
     methodHeading: 'Come rimuoverla',

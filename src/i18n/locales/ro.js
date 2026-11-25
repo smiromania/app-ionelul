@@ -3589,6 +3589,15 @@ export default {
     stopTracking: 'Oprește urmărirea',
     removePart: 'Șterge această parte',
     movesHint: 'Watermark care se mișcă sau sare: marchează-l pe un cadru și apasă Urmărește. Sau împarte timeline-ul unde își schimbă locul și marchează fiecare parte.',
+    guide: {
+      title: 'Cum cureți un watermark care își schimbă locul',
+      steps: [
+        'Mută „Cadrul afișat” la momentul în care watermarkul își schimbă locul (sau de unde vrei să înceapă ștergerea).',
+        'Apasă „Zonă nouă de la …”: timeline-ul e tăiat acolo, iar partea nouă primește o copie a marcajelor.',
+        'Apasă Șterge marcajele și desenează un dreptunghi unde e watermarkul în această parte. Lasă o parte goală ca să nu cureți nimic acolo.',
+        'Dă clic pe un bloc din timeline ca să-i verifici marcajele: marcajele unei părți se aplică până începe următoarea.',
+      ],
+    },
     timeline: 'Timeline: părți cu marcajele lor',
     part: 'Partea {n}: {from} – {to}',
     methodHeading: 'Cum e eliminat',

@@ -4395,6 +4395,15 @@ export default {
     stopTracking: 'Követés leállítása',
     removePart: 'Rész törlése',
     movesHint: 'Mozgó vagy ugráló vízjel: jelöld meg egy képkockán, és nyomd meg a Követés gombot. Vagy oszd fel az idővonalat ott, ahol helyet vált, és jelöld meg az egyes részeket.',
+    guide: {
+      title: 'Így tisztíts meg egy helyet váltó vízjelet',
+      steps: [
+        'Állítsd a „Mutatott képkocka” csúszkát arra a pillanatra, amikor a vízjel helyet vált (vagy ahonnan el kell tüntetni).',
+        'Nyomd meg az „Új terület innen: …” gombot: az idővonal ott kettéválik, és az új rész a jelölés másolatával indul.',
+        'Nyomd meg a Jelölések törlése gombot, és rajzolj keretet oda, ahol a vízjel ebben a részben van. Hagyj üresen egy részt, ha ott nem kell tisztítani.',
+        'Kattints az idővonal egy blokkjára a jelölés ellenőrzéséhez: egy rész jelölése a következő kezdetéig érvényes.',
+      ],
+    },
     timeline: 'Idővonal: részek saját jelöléssel',
     part: '{n}. rész: {from} – {to}',
     methodHeading: 'Eltávolítás módja',
