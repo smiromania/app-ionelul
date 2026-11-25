@@ -190,4 +190,30 @@ test.describe('Video watermark remover with a moving watermark', () => {
     await expect.poll(async () => (await logoShare(page, '.vbg-result video', EARLY, 0.5)).share).toBeLessThan(0.05);
     expect((await logoShare(page, '.vbg-result video', LATE, 1.5)).share).toBeLessThan(0.05);
   });
+
+  test('cleans a different area on each part of the timeline', async ({ page }) => {
+    // Given the path of the moving logo marked for the first part
+    await drawBox(page, { x: 16, y: 10, w: 116, h: 38 });
+
+    // When the timeline is split where the logo jumps and the second part marked at its new place
+    await page.getByLabel('Frame shown', { exact: true }).fill('1.2');
+    await page.getByRole('button', { name: 'New area from 0:01.2' }).click();
+    await expect(page.getByRole('button', { name: 'Part 2: 0:01.2 to 0:02.0' })).toHaveAttribute('aria-pressed', 'true');
+    await page.getByRole('button', { name: 'Clear marks' }).click();
+    await drawBox(page, { x: 196, y: 186, w: 76, h: 38 });
+
+    // Then each part keeps its own marks
+    await page.getByRole('button', { name: 'Part 1: 0:00.0 to 0:01.2' }).click();
+    const marks = () => page.locator('.wmr-stage__marks').evaluate((canvas) => {
+      const ctx = canvas.getContext('2d');
+      return [ctx.getImageData(50, 29, 1, 1).data[3], ctx.getImageData(234, 205, 1, 1).data[3]];
+    });
+    await expect.poll(marks).toEqual([expect.any(Number), 0]);
+    expect((await marks())[0]).toBeGreaterThan(0);
+
+    // And the export cleans the logo in both parts
+    await exportClean(page);
+    await expect.poll(async () => (await logoShare(page, '.vbg-result video', EARLY, 0.5)).share).toBeLessThan(0.05);
+    expect((await logoShare(page, '.vbg-result video', LATE, 1.5)).share).toBeLessThan(0.05);
+  });
 });
