@@ -32,4 +32,16 @@ test.describe('Home page', () => {
     await expect(page.getByRole('region', { name: 'Featured' })).toHaveCount(0);
     await expect(page.getByRole('link', { name: 'Background Remover', exact: true })).toHaveCount(1);
   });
+
+  test('links to the public repository from the footer in the reader’s language', async ({ page }) => {
+    // Given the Romanian home page
+    await page.goto('/ro');
+
+    // When the footer is read
+    const contribute = page.getByRole('contentinfo').getByRole('link', { name: 'Contribuie' });
+
+    // Then its contribute link opens the public repository in a new tab
+    await expect(contribute).toHaveAttribute('href', 'https://github.com/smiromania/app-ionelul');
+    await expect(contribute).toHaveAttribute('target', '_blank');
+  });
 });
