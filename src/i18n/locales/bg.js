@@ -3539,6 +3539,7 @@ export default {
     feedback: 'Обратна връзка',
     mcp: 'MCP сървър',
     changelog: 'Промени',
+    contribute: 'Допринеси',
   },
   notFound: {
     heading: 'Системна грешка',

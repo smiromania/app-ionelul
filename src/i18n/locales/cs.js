@@ -3541,6 +3541,7 @@ export default {
     feedback: 'Zpětná vazba',
     mcp: 'MCP server',
     changelog: 'Seznam změn',
+    contribute: 'Přispět',
   },
   notFound: {
     heading: 'Systémová chyba',

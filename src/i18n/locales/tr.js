@@ -3536,6 +3536,7 @@ export default {
     feedback: 'Geri bildirim',
     mcp: 'MCP sunucusu',
     changelog: 'Değişiklikler',
+    contribute: 'Katkıda bulun',
   },
   notFound: {
     heading: 'Sistem Hatası',

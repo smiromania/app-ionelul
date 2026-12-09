@@ -5310,6 +5310,7 @@ export default {
     feedback: 'Feedback',
     mcp: 'Server MCP',
     changelog: 'Modificări',
+    contribute: 'Contribuie',
   },
   notFound: {
     heading: 'Eroare de sistem',

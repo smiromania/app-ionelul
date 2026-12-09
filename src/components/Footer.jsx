@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import useI18n from '../i18n/useI18n';
-import { GITHUB_URL, MAIN_SITE_URL } from '../seo/siteMeta';
+import { GITHUB_URL, MAIN_SITE_URL, REPO_URL } from '../seo/siteMeta';
 
 export default function Footer() {
   const { t, to } = useI18n();
@@ -27,7 +27,11 @@ export default function Footer() {
         &middot;{' '}
         <Link to={to('/feedback')} className="footer-link">
           {t.footer.feedback}
-        </Link>
+        </Link>{' '}
+        &middot;{' '}
+        <a href={REPO_URL} target="_blank" rel="noreferrer" className="footer-link">
+          {t.footer.contribute}
+        </a>
       </p>
     </footer>
   );
