@@ -3538,6 +3538,7 @@ export default {
     feedback: 'Visszajelzés',
     mcp: 'MCP-szerver',
     changelog: 'Változásnapló',
+    contribute: 'Közreműködés',
   },
   notFound: {
     heading: 'Rendszerhiba',

@@ -3538,6 +3538,7 @@ export default {
     feedback: 'Відгуки',
     mcp: 'MCP-сервер',
     changelog: 'Журнал змін',
+    contribute: 'Долучитися',
   },
   notFound: {
     heading: 'Системна помилка',

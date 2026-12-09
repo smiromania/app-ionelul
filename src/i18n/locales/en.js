@@ -5299,6 +5299,7 @@ export default {
     feedback: 'Feedback',
     mcp: 'MCP server',
     changelog: 'Changelog',
+    contribute: 'Contribute',
   },
   notFound: {
     heading: 'System Error',

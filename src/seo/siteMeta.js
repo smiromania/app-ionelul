@@ -18,6 +18,7 @@ export const MAIN_SITE_URL = 'https://ionelul.com';
 export const AUTHOR = 'Ionel Stefan';
 export const EMAIL = 'contact@ionelul.com';
 export const GITHUB_URL = 'https://github.com/smiromania';
+export const REPO_URL = 'https://github.com/smiromania/app-ionelul';
 
 /**
  * Base (unprefixed) path -> key into `messages[locale].meta`. Every entry is

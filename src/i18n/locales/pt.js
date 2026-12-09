@@ -3538,6 +3538,7 @@ export default {
     feedback: 'Feedback',
     mcp: 'Servidor MCP',
     changelog: 'Alterações',
+    contribute: 'Contribuir',
   },
   notFound: {
     heading: 'Erro do sistema',

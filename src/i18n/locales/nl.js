@@ -3545,6 +3545,7 @@ export default {
     feedback: 'Feedback',
     mcp: 'MCP-server',
     changelog: 'Wijzigingen',
+    contribute: 'Bijdragen',
   },
   notFound: {
     heading: 'Systeemfout',

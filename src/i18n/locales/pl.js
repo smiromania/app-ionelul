@@ -3539,6 +3539,7 @@ export default {
     feedback: 'Opinie',
     mcp: 'Serwer MCP',
     changelog: 'Dziennik zmian',
+    contribute: 'Współtwórz',
   },
   notFound: {
     heading: 'Błąd systemu',
