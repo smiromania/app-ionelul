@@ -3567,6 +3567,7 @@ export default {
     sendAnother: 'Nog een sturen',
   },
   mcp: {
+    craftLink: 'De Craft-apps',
     heading: 'Tools voor je AI-assistent',
     lead:
       'De bestandstools van deze site als MCP-server voor Claude, Cursor en andere AI-assistenten. Vraag het in gewone woorden en de assistent voegt pdf’s samen, zet documenten om of controleert een e-Factura. Hij draait op je eigen computer, dus je bestanden verlaten die nooit.',
@@ -3596,6 +3597,7 @@ export default {
       metadata: 'GPS, camera en andere fotometadata bekijken en verwijderen.',
       checksum: 'MD5-, SHA- en BLAKE3-hashes, vergeleken met een verwachte waarde.',
       archive: 'ZIP- of GZIP-archieven van bestanden en mappen, en uitpakken.',
+      craft: 'De 14 Craft-apps zonder interface op je Mac: bekijk hun eigen tools en roep ze aan (foto, vector, ontwerp, documenten, spreadsheets, presentaties, PDF, audio, CAD).',
       pdfSign: 'Plaats een handtekening of stempel op gekozen pagina’s.',
       imagesToPdf: 'Afbeeldingen in één PDF, één per pagina.',
       invoice: 'Factuur, proforma of offerte als PDF, met btw per tarief.',

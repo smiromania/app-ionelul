@@ -3560,6 +3560,7 @@ export default {
     sendAnother: 'Poslat další',
   },
   mcp: {
+    craftLink: 'Aplikace Craft',
     heading: 'Nástroje pro vašeho AI asistenta',
     lead:
       'Nástroje pro soubory z tohoto webu jako MCP server pro Claude, Cursor a další AI asistenty. Řekněte běžnými slovy, co potřebujete, a asistent spojí PDF, převede dokumenty nebo zkontroluje e-Facturu. Běží na vašem počítači, takže vaše soubory ho nikdy neopustí.',
@@ -3589,6 +3590,7 @@ export default {
       metadata: 'Zobrazení a odstranění GPS, fotoaparátu a dalších metadat fotek.',
       checksum: 'Hashe MD5, SHA a BLAKE3, porovnané s očekávanou hodnotou.',
       archive: 'Archivy ZIP nebo GZIP ze souborů a složek a rozbalení.',
+      craft: '14 aplikací Craft bez rozhraní na vašem Macu: vypište jejich vlastní nástroje a volejte je (fotky, vektory, design, dokumenty, tabulky, prezentace, PDF, zvuk, CAD).',
       pdfSign: 'Vložte obrázek podpisu nebo razítka na vybrané stránky.',
       imagesToPdf: 'Obrázky do jednoho PDF, jeden na stránku.',
       invoice: 'Faktura, proforma nebo nabídka jako PDF, s DPH podle sazeb.',

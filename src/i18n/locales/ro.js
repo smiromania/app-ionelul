@@ -5332,6 +5332,7 @@ export default {
     sendAnother: 'Trimite altul',
   },
   mcp: {
+    craftLink: 'Aplicațiile Craft',
     heading: 'Unelte pentru asistentul tău AI',
     lead:
       'Uneltele pentru fișiere de pe acest site, ca server MCP pentru Claude, Cursor și alți asistenți AI. Ceri în cuvinte simple, iar asistentul unește PDF-uri, convertește documente sau verifică o e-Factură. Rulează pe calculatorul tău, deci fișierele nu pleacă de acolo.',
@@ -5361,6 +5362,7 @@ export default {
       metadata: 'Vezi și elimină GPS-ul, camera și alte metadate din poze.',
       checksum: 'Hash-uri MD5, SHA și BLAKE3, verificate cu o valoare așteptată.',
       archive: 'Arhive ZIP sau GZIP din fișiere și foldere, plus dezarhivare.',
+      craft: 'Cele 14 aplicații Craft, fără interfață, pe Mac: le listezi uneltele proprii și le apelezi (foto, vectori, design, documente, tabele, prezentări, PDF, audio, CAD).',
       pdfSign: 'Pune o semnătură sau o ștampilă pe paginile alese.',
       imagesToPdf: 'Imagini într-un singur PDF, câte una pe pagină.',
       invoice: 'Factură, proformă sau ofertă ca PDF, cu TVA pe fiecare cotă.',

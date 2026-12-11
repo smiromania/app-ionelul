@@ -7508,3 +7508,9 @@ html[data-route-leaving] .route-view {
   border: 1px solid var(--lime-border);
   border-radius: var(--radius-sm);
 }
+.mcp-tools__item--new {
+  position: relative;
+}
+.mcp-tools__item--new .mcp-tools__names {
+  padding-right: 3.5rem;
+}

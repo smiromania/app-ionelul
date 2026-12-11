@@ -3560,6 +3560,7 @@ export default {
     sendAnother: 'Enviar otro',
   },
   mcp: {
+    craftLink: 'Las aplicaciones Craft',
     heading: 'Herramientas para tu asistente de IA',
     lead:
       'Las herramientas de archivos de este sitio como servidor MCP para Claude, Cursor y otros asistentes de IA. Pide lo que necesitas con tus palabras y el asistente une PDF, convierte documentos o revisa una e-Factura. Funciona en tu ordenador, así que tus archivos nunca salen de él.',
@@ -3589,6 +3590,7 @@ export default {
       metadata: 'Ve y quita el GPS, la cámara y otros metadatos de las fotos.',
       checksum: 'Hashes MD5, SHA y BLAKE3, comprobados con un valor esperado.',
       archive: 'Archivos ZIP o GZIP a partir de ficheros y carpetas, y extracción.',
+      craft: 'Las 14 aplicaciones Craft sin interfaz en tu Mac: lista sus propias herramientas y llámalas (foto, vectores, diseño, documentos, hojas de cálculo, presentaciones, PDF, audio, CAD).',
       pdfSign: 'Coloca una firma o un sello en las páginas elegidas.',
       imagesToPdf: 'Imágenes en un solo PDF, una por página.',
       invoice: 'Factura, proforma o presupuesto en PDF, con IVA por tipo.',

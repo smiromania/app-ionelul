@@ -3558,6 +3558,7 @@ export default {
     sendAnother: 'Bir tane daha gönder',
   },
   mcp: {
+    craftLink: 'Craft uygulamaları',
     heading: 'Yapay zekâ asistanınız için araçlar',
     lead:
       'Bu sitedeki dosya araçları, Claude, Cursor ve diğer yapay zekâ asistanları için bir MCP sunucusu olarak. Ne istediğinizi sade bir dille söyleyin; asistan PDF’leri birleştirsin, belgeleri dönüştürsün veya bir e-Factura’yı kontrol etsin. Bilgisayarınızda çalışır, dosyalarınız oradan hiç çıkmaz.',
@@ -3587,6 +3588,7 @@ export default {
       metadata: 'Fotoğraflardaki GPS, kamera ve diğer meta verileri görme ve silme.',
       checksum: 'Beklenen değerle karşılaştırılan MD5, SHA ve BLAKE3 özetleri.',
       archive: 'Dosya ve klasörlerden ZIP veya GZIP arşivleri ve arşiv açma.',
+      craft: '14 Craft uygulaması Mac\'inizde arayüzsüz: kendi araçlarını listeleyin ve çağırın (fotoğraf, vektör, tasarım, belge, tablo, sunum, PDF, ses, CAD).',
       pdfSign: 'Seçilen sayfalara imza veya kaşe görseli ekleyin.',
       imagesToPdf: 'Görselleri tek PDF’de, her sayfaya bir tane.',
       invoice: 'Fatura, proforma veya teklif PDF olarak, orana göre KDV ile.',

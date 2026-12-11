@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { TbCheck, TbCopy } from 'react-icons/tb';
+import { useIsNew } from '../data/newTools';
+import { followSection } from '../hooks/followSection';
 import useSeo from '../hooks/useSeo';
 import useI18n from '../i18n/useI18n';
 import { pageMeta } from '../seo/siteMeta';
@@ -72,6 +74,8 @@ const TOOLS = [
   { key: 'color', names: ['color_convert'], tool: 'color-converter' },
   { key: 'checksum', names: ['file_checksum'], tool: 'file-checksum' },
   { key: 'archive', names: ['archive_create', 'archive_extract'], tool: 'file-compressor' },
+  // Not one web tool but fourteen: the link goes to their first category on the home page.
+  { key: 'craft', names: ['craft_apps', 'craft_tools', 'craft_call'], tool: 'photocraft', section: 'category-design' },
 ];
 
 function CodeBlock({ code, label, copyLabel, copiedLabel }) {
@@ -100,8 +104,34 @@ function CodeBlock({ code, label, copyLabel, copiedLabel }) {
   );
 }
 
+function McpTool({ item }) {
+  const { t, to } = useI18n();
+  const s = t.mcp;
+  const fresh = useIsNew(item.tool);
+  return (
+    <li className={fresh ? 'mcp-tools__item--new' : undefined}>
+      {fresh && <span className="tool-card__new">{t.home.new}</span>}
+      <div className="mcp-tools__names">
+        {item.names.map((name) => (
+          <code key={name}>{name}</code>
+        ))}
+      </div>
+      <p>{s.tools[item.key]}</p>
+      {item.section ? (
+        <Link to={{ pathname: to('/'), hash: `#${item.section}` }} className="mcp-tools__web" onClick={() => followSection(item.section)}>
+          {s.craftLink}
+        </Link>
+      ) : (
+        <Link to={to(`/${item.tool}`)} className="mcp-tools__web">
+          {t.tools[item.tool].name}
+        </Link>
+      )}
+    </li>
+  );
+}
+
 export default function Mcp() {
-  const { locale, t, to } = useI18n();
+  const { locale, t } = useI18n();
   useSeo({ locale, ...pageMeta(locale, 'mcp'), basePath: '/mcp' });
   const s = t.mcp;
   const [before, after] = s.requires.split('{node}');
@@ -141,17 +171,7 @@ export default function Mcp() {
         </h2>
         <ul className="mcp-tools">
           {TOOLS.map((item) => (
-            <li key={item.key}>
-              <div className="mcp-tools__names">
-                {item.names.map((name) => (
-                  <code key={name}>{name}</code>
-                ))}
-              </div>
-              <p>{s.tools[item.key]}</p>
-              <Link to={to(`/${item.tool}`)} className="mcp-tools__web">
-                {t.tools[item.tool].name}
-              </Link>
-            </li>
+            <McpTool key={item.key} item={item} />
           ))}
         </ul>
       </section>

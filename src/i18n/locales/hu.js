@@ -3560,6 +3560,7 @@ export default {
     sendAnother: 'Újabb küldése',
   },
   mcp: {
+    craftLink: 'A Craft-alkalmazások',
     heading: 'Eszközök az AI-asszisztensedhez',
     lead:
       'Az oldal fájlkezelő eszközei MCP-szerverként a Claude, a Cursor és más AI-asszisztensek számára. Kérd egyszerű szavakkal, és az asszisztens összefűzi a PDF-eket, átalakítja a dokumentumokat vagy ellenőrzi az e-Facturát. A saját gépeden fut, így a fájljaid sosem hagyják el.',
@@ -3589,6 +3590,7 @@ export default {
       metadata: 'A GPS, a fényképező és más fotó-metaadatok megtekintése és törlése.',
       checksum: 'MD5-, SHA- és BLAKE3-hash, összevetve egy várt értékkel.',
       archive: 'ZIP vagy GZIP archívum fájlokból és mappákból, és kibontás.',
+      craft: 'A 14 Craft-alkalmazás felület nélkül a Maceden: listázd a saját eszközeiket és hívd meg őket (fotó, vektor, tervezés, dokumentum, táblázat, dia, PDF, hang, CAD).',
       pdfSign: 'Aláírás vagy pecsét képének elhelyezése a kiválasztott oldalakon.',
       imagesToPdf: 'Képek egyetlen PDF-be, oldalanként egy.',
       invoice: 'Számla, díjbekérő vagy árajánlat PDF-ben, kulcsonkénti ÁFA-val.',
