@@ -114,7 +114,17 @@ Requires Node.js 20 or newer. `@latest` makes npx check for a new version each t
 | `archive_create` | ZIP from files and folders (level: none to maximum), or GZIP for one file |
 | `archive_extract` | Extract ZIP, GZ or TGZ into a folder; `../` entries are skipped |
 
+### Craft apps
+
+| Tool | What it does |
+| --- | --- |
+| `craft_apps` | The Craft apps (photos, RAW, vectors, UI design, layout, motion, materials, textures, documents, spreadsheets, presentations, PDF, audio, CAD) and whether each runs here |
+| `craft_tools` | One app's own tools, searchable, with their input schemas on request |
+| `craft_call` | Calls one of those tools; the app stays open headless between calls |
+
 Outputs never replace an existing file unless the call passes `overwrite: true`.
+
+The Craft apps are [storytold](https://github.com/storytold)'s open-source editors (Apache-2.0). Each one ships a command-line build with its own MCP server: the first call for an app downloads that build from its GitHub release into `~/.cache/app-ionelul-mcp/craft` (12-90 MB) and runs it headless. The builds exist for macOS, and for PdfCraft also on Linux; elsewhere the tools say so and point to the browser version. The apps read and write files only inside your home folder, or inside the folders listed in `CRAFT_ROOTS` (separated like `PATH`).
 
 `cv_to_pdf` needs a LaTeX engine: the first call downloads it (~21 MB) from app.ionelul.com, checks it against the sha256 in the server, and caches it in `~/.cache/app-ionelul-mcp/latex`. Only the engine is downloaded; your CV stays on your machine. Set `IONELUL_LATEX_ASSETS` to a folder or URL to load it from somewhere else.
 

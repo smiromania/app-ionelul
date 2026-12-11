@@ -213,6 +213,7 @@ describe('server', () => {
       'currency_convert', 'logo_create', 'image_remove_background', 'speech_to_text', 'translate',
       'nutrition_targets', 'food_search', 'meal_nutrition', 'food_barcode', 'recipe_suggest',
       'archive_create', 'archive_extract',
+      'craft_apps', 'craft_tools', 'craft_call',
     ].sort());
   });
 });
@@ -1643,5 +1644,44 @@ describe('speech', { skip: !hasFfmpeg && 'ffmpeg is not installed' }, () => {
     // Then
     assert.equal(result.isError, true);
     assert.match(result.text, /ffmpeg found no sound to read/);
+  });
+});
+
+describe('craft', () => {
+  test('craft_apps lists the fourteen apps with the folders they may use', async () => {
+    // Given
+    const ids = ['photocraft', 'lightcraft', 'vectorcraft', 'figcraft', 'designcraft', 'effectcraft', 'materialcraft', 'texturecraft', 'wordcraft', 'gridcraft', 'deckcraft', 'pdfcraft', 'soundcraft', 'cadcraft'];
+
+    // When
+    const { text, isError } = await call('craft_apps', {});
+
+    // Then
+    assert.equal(isError, false);
+    for (const id of ids) assert.match(text, new RegExp(`^${id}: `, 'm'));
+    assert.match(text, /Files are read and written only inside: /);
+  });
+
+  test('craft_tools names the apps when the app is unknown', async () => {
+    // Given
+    const app = 'paintcraft';
+
+    // When
+    const { text, isError } = await call('craft_tools', { app });
+
+    // Then
+    assert.equal(isError, true);
+    assert.match(text, /Unknown app "paintcraft"\. Apps: photocraft, .*cadcraft/);
+  });
+
+  test('craft_call points to the browser where an app has no command-line build', { skip: process.platform === 'darwin' && 'every app has a macOS build' }, async () => {
+    // Given
+    const app = 'cadcraft';
+
+    // When
+    const { text, isError } = await call('craft_call', { app, tool: 'list_commands' });
+
+    // Then
+    assert.equal(isError, true);
+    assert.match(text, /no command-line build .* https:\/\/app\.ionelul\.com\/cadcraft/);
   });
 });
