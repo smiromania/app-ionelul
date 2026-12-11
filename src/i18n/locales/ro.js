@@ -81,6 +81,7 @@ export default {
     feedbackText:
       'Ai găsit o problemă sau vrei o unealtă care nu există încă? Scrie-mi și mă ocup.',
     feedbackCta: 'Trimite feedback',
+    contributeCta: 'Contribuie pe GitHub',
   },
   categories: {
     featured: 'Recomandate',

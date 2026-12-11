@@ -83,6 +83,7 @@ export default {
     feedbackText:
       'Found a bug, or want a tool that is not here yet? Tell me and I will look into it.',
     feedbackCta: 'Send feedback',
+    contributeCta: 'Contribute on GitHub',
   },
   categories: {
     featured: 'Featured',

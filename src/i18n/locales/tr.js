@@ -51,6 +51,7 @@ export default {
     feedbackText:
       'Bir hata mı buldunuz ya da burada olmayan bir araç mı istiyorsunuz? Bana yazın, ilgileneyim.',
     feedbackCta: 'Geri bildirim gönder',
+    contributeCta: "GitHub'da katkıda bulun",
     searchLabel: 'Araç ara',
     searchPlaceholder: 'Araç ara: PDF, QR, arka plan, sıkıştırma...',
     resultsCount: '{n} araç bulundu',

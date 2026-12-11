@@ -51,6 +51,7 @@ export default {
     feedbackText:
       'Einen Fehler gefunden oder ein Tool vermisst, das es hier noch nicht gibt? Schreiben Sie mir, ich kümmere mich darum.',
     feedbackCta: 'Feedback senden',
+    contributeCta: 'Auf GitHub mitwirken',
     searchLabel: 'Tools durchsuchen',
     searchPlaceholder: 'Tools suchen: PDF, QR, Hintergrund, komprimieren ...',
     resultsCount: '{n} Tool(s) gefunden',

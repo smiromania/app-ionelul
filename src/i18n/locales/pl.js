@@ -51,6 +51,7 @@ export default {
     feedbackText:
       'Znalazłeś błąd albo chcesz narzędzie, którego tu jeszcze nie ma? Napisz, a się tym zajmę.',
     feedbackCta: 'Wyślij opinię',
+    contributeCta: 'Współtwórz na GitHubie',
     searchLabel: 'Szukaj narzędzi',
     searchPlaceholder: 'Szukaj narzędzi: PDF, QR, tło, kompresja...',
     resultsCount: 'Znalezione narzędzia: {n}',
