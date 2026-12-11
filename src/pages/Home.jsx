@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { TbMessageReport, TbSearch } from 'react-icons/tb';
+import { TbBrandGithub, TbMessageReport, TbSearch } from 'react-icons/tb';
 import ToolCard from '../components/ToolCard';
 import { CATEGORIES, FEATURED, tools } from '../data/tools';
 import useSeo from '../hooks/useSeo';
 import useI18n from '../i18n/useI18n';
 import { messages } from '../i18n/messages';
-import { pageJsonLd, pageMeta } from '../seo/siteMeta';
+import { REPO_URL, pageJsonLd, pageMeta } from '../seo/siteMeta';
 
 /** Lowercase without accents, so "imagine", "Imaginé" and "IMAGINE" match alike (ă, ș, ț, ä, é...). */
 const fold = (text) => text.normalize('NFD').replace(/\p{M}+/gu, '').toLowerCase();
@@ -104,9 +104,14 @@ export default function Home() {
           </h2>
           <p>{t.home.feedbackText}</p>
         </div>
-        <Link to={to('/feedback')} className="contact-btn">
-          <TbMessageReport aria-hidden="true" /> {t.home.feedbackCta}
-        </Link>
+        <div className="callout__actions">
+          <Link to={to('/feedback')} className="contact-btn">
+            <TbMessageReport aria-hidden="true" /> {t.home.feedbackCta}
+          </Link>
+          <a href={REPO_URL} target="_blank" rel="noreferrer" className="project-link-btn">
+            <TbBrandGithub aria-hidden="true" /> {t.home.contributeCta}
+          </a>
+        </div>
       </aside>
     </section>
   );

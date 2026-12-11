@@ -51,6 +51,7 @@ export default {
     feedbackText:
       'Знайшли помилку або хочете інструмент, якого тут ще немає? Напишіть мені, і я розгляну.',
     feedbackCta: 'Надіслати відгук',
+    contributeCta: 'Долучитися на GitHub',
     searchLabel: 'Пошук інструментів',
     searchPlaceholder: 'Шукайте інструменти: PDF, QR, фон, стиснення...',
     resultsCount: 'Знайдено інструментів: {n}',

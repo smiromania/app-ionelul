@@ -51,6 +51,7 @@ export default {
     feedbackText:
       'Hibát találtál, vagy olyan eszközt szeretnél, ami még nincs itt? Írd meg, és utánanézek.',
     feedbackCta: 'Visszajelzés küldése',
+    contributeCta: 'Közreműködés a GitHubon',
     searchLabel: 'Eszközök keresése',
     searchPlaceholder: 'Eszközök keresése: PDF, QR, háttér, tömörítés...',
     resultsCount: '{n} eszköz található',
