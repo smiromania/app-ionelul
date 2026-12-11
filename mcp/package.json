@@ -16,6 +16,12 @@
   "license": "MIT",
   "author": "Ionel Stefan",
   "homepage": "https://app.ionelul.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/smiromania/app-ionelul.git",
+    "directory": "mcp"
+  },
+  "bugs": "https://github.com/smiromania/app-ionelul/issues",
   "keywords": [
     "mcp",
     "pdf",
