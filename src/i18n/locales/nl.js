@@ -293,6 +293,11 @@ export default {
     },
   },
   tool: {
+    share: {
+      saved: '{name} opgeslagen',
+      send: 'Delen',
+      close: 'Sluiten',
+    },
     feedbackLink: 'Werkt er iets niet? Stuur feedback',
     credits: 'Gemaakt met opensourcesoftware:',
     howHeading: 'Zo werkt het',

@@ -298,6 +298,11 @@ export default {
     },
   },
   tool: {
+    share: {
+      saved: '{name} enregistré',
+      send: 'Partager',
+      close: 'Fermer',
+    },
     feedbackLink: 'Quelque chose ne marche pas ? Envoyez un avis',
     credits: 'Réalisé avec des logiciels open source :',
     howHeading: 'Comment ça marche',

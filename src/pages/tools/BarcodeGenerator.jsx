@@ -11,6 +11,7 @@ import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
 import { TYPES, errorKey, errorText, firstColumn, hasGuards, hasText, loadBwip, renderCanvas, renderSvg, withDpi } from '../../tools/barcode';
 import { readTextFile } from '../../tools/files';
 import { contrastRatio, luminance } from '../../tools/qr/render';
+import { saveBlob } from '../../tools/files';
 
 const TOOL = tools.find((tool) => tool.id === 'barcode-generator');
 const GROUPS = ['retail', 'general', 'logistics', 'matrix'];
@@ -29,15 +30,6 @@ function canvasToBlob(canvas, mime, quality) {
   return new Promise((resolve, reject) => {
     canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('Encoding failed'))), mime, quality);
   });
-}
-
-function saveBlob(blob, name) {
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = name;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 10_000);
 }
 
 const fileSafe = (text) => text.trim().replace(/[^\p{L}\d.-]+/gu, '_').slice(0, 60) || 'barcode';

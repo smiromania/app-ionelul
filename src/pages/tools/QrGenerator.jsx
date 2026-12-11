@@ -41,6 +41,7 @@ import {
   renderSvg,
   svgToCanvas,
 } from '../../tools/qr/render';
+import { saveBlob } from '../../tools/files';
 
 const TOOL = tools.find((tool) => tool.id === 'qr-generator');
 
@@ -134,16 +135,6 @@ function readLogo(file) {
     bitmap.close();
     return { href: canvas.toDataURL('image/png'), width: canvas.width, height: canvas.height };
   });
-}
-
-
-function saveBlob(blob, name) {
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = name;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 10_000);
 }
 
 /** Segmented control shared by the style pickers. */

@@ -293,6 +293,11 @@ export default {
     },
   },
   tool: {
+    share: {
+      saved: 'Uloženo: {name}',
+      send: 'Sdílet',
+      close: 'Zavřít',
+    },
     feedbackLink: 'Něco nefunguje? Pošlete zpětnou vazbu',
     credits: 'Vytvořeno pomocí open-source softwaru:',
     howHeading: 'Jak to funguje',

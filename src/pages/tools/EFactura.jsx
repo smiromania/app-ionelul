@@ -9,6 +9,7 @@ import { intlLocale } from '../../i18n/locales';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
 import { UNIT_CODES, checkTotals, extractInvoices, parseEFactura } from '../../tools/efactura/parse';
+import { saveBlob } from '../../tools/files';
 
 const TOOL = tools.find((tool) => tool.id === 'e-factura');
 const ACCEPT = '.xml,.zip,application/xml,text/xml,application/zip';
@@ -33,15 +34,6 @@ function formatters(locale) {
     return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString(tag, { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' });
   };
   return { fmt, date };
-}
-
-function saveBlob(blob, name) {
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = name;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 10_000);
 }
 
 const fileBase = (invoice) =>

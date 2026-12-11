@@ -290,6 +290,11 @@ export default {
     },
   },
   tool: {
+    share: {
+      saved: 'Zapisano {name}',
+      send: 'Udostępnij',
+      close: 'Zamknij',
+    },
     feedbackLink: 'Coś nie działa? Wyślij opinię',
     credits: 'Zbudowane z oprogramowania open source:',
     howHeading: 'Jak to działa',

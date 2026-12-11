@@ -32,6 +32,7 @@ import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
 import { formatLabel, historyCsv, parseContent } from '../../tools/scan/parse';
 import { yieldToMain } from '../../tools/yieldToMain';
+import { saveBlob } from '../../tools/files';
 
 /** The decoder (zxing-cpp, ~1 MB of WebAssembly) loads on first use. */
 const reader = () => import('../../tools/scan/read');
@@ -49,15 +50,6 @@ const SCAN_INTERVAL = 120;
 const REPEAT_MS = 4000;
 
 let nextId = 1;
-
-function saveBlob(blob, name) {
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = name;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 10_000);
-}
 
 function beep() {
   try {

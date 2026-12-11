@@ -373,6 +373,11 @@ export default {
     },
   },
   tool: {
+    share: {
+      saved: 'Saved {name}',
+      send: 'Share',
+      close: 'Close',
+    },
     feedbackLink: 'Something not working? Send feedback',
     credits: 'Built with open-source software:',
     howHeading: 'How it works',

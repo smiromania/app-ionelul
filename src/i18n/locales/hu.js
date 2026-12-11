@@ -290,6 +290,11 @@ export default {
     },
   },
   tool: {
+    share: {
+      saved: '{name} mentve',
+      send: 'Megosztás',
+      close: 'Bezárás',
+    },
     feedbackLink: 'Valami nem működik? Küldj visszajelzést',
     credits: 'Nyílt forráskódú szoftverekkel készült:',
     howHeading: 'Hogyan működik',

@@ -293,6 +293,11 @@ export default {
     },
   },
   tool: {
+    share: {
+      saved: '{name} kaydedildi',
+      send: 'Paylaş',
+      close: 'Kapat',
+    },
     feedbackLink: 'Bir şey çalışmıyor mu? Geri bildirim gönderin',
     credits: 'Açık kaynak yazılımlarla geliştirildi:',
     howHeading: 'Nasıl çalışır?',

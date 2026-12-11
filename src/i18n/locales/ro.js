@@ -371,6 +371,11 @@ export default {
     },
   },
   tool: {
+    share: {
+      saved: 'Am salvat {name}',
+      send: 'Trimite',
+      close: 'Închide',
+    },
     feedbackLink: 'Ceva nu merge? Trimite feedback',
     credits: 'Construit cu software open-source:',
     howHeading: 'Cum funcționează',

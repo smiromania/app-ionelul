@@ -30,6 +30,7 @@ import { DEFAULT_QUAD, FULL_QUAD, detectDocument, measureQuad, warpQuad } from '
 import { PAGE_SIZES, buildPdf } from '../../tools/document-scanner/pdf';
 import { canvasToBlob } from '../../tools/image/codecs';
 import { yieldToMain } from '../../tools/yieldToMain';
+import { saveBlob } from '../../tools/files';
 
 const TOOL = tools.find((tool) => tool.id === 'document-scanner');
 
@@ -176,16 +177,6 @@ function cardSheet(pair, output, settings) {
     y += h + CARD_GAP_MM * mm;
   }
   return { sheet, paper };
-}
-
-
-function saveBlob(blob, name) {
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = name;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 10_000);
 }
 
 const nextFrame = () => new Promise((resolve) => setTimeout(resolve, 0));

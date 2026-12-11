@@ -287,6 +287,11 @@ export default {
     },
   },
   tool: {
+    share: {
+      saved: '{name} е запазен',
+      send: 'Сподели',
+      close: 'Затвори',
+    },
     feedbackLink: 'Нещо не работи? Изпрати обратна връзка',
     credits: 'Създадено със софтуер с отворен код:',
     howHeading: 'Как работи',

@@ -293,6 +293,11 @@ export default {
     },
   },
   tool: {
+    share: {
+      saved: '{name} guardado',
+      send: 'Compartir',
+      close: 'Cerrar',
+    },
     feedbackLink: '¿Algo no funciona? Envía tus comentarios',
     credits: 'Hecho con software de código abierto:',
     howHeading: 'Cómo funciona',

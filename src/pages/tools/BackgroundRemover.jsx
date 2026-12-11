@@ -27,6 +27,7 @@ import {
   supportedFormats,
 } from '../../tools/background-remover/compose';
 import { createPaint } from '../../tools/background-remover/paint';
+import { saveBlob } from '../../tools/files';
 
 const TOOL = tools.find((tool) => tool.id === 'background-remover');
 
@@ -240,12 +241,7 @@ export default function BackgroundRemover() {
         effects,
         ...output,
       });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = `${image.name.replace(/\.[^.]+$/, '')}-no-bg.${FORMATS[output.format].ext}`;
-      link.click();
-      setTimeout(() => URL.revokeObjectURL(url), 10_000);
+      saveBlob(blob, `${image.name.replace(/\.[^.]+$/, '')}-no-bg.${FORMATS[output.format].ext}`);
     } finally {
       setExporting(false);
     }
