@@ -7259,3 +7259,19 @@ html.a11y-focus :focus-visible {
   gap: 0.3rem;
   color: var(--text-muted);
 }
+
+/* Matrix wave page transition (components/matrixWave.js). */
+.matrix-wave {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9000;
+  pointer-events: none;
+}
+html[data-route-leaving] .route-view {
+  animation: route-leave 0.2s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+@keyframes route-leave {
+  to { opacity: 0; filter: blur(3px); transform: scale(0.98) translateY(-12px); }
+}

@@ -1,11 +1,12 @@
-import { Suspense, lazy, useEffect, useState } from 'react';
-import { BrowserRouter, Routes, Route, StaticRouter, useLocation } from 'react-router-dom';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { BrowserRouter, Routes, Route, StaticRouter, matchPath, useLocation } from 'react-router-dom';
 import { stripLocale } from './i18n/locales';
 import { AnimatePresence, LazyMotion, m, useReducedMotion } from 'framer-motion';
 import Loading from './components/Loading';
 import Navbar from './components/Navbar';
 import RelatedTools from './components/RelatedTools';
 import RouteScroll from './components/RouteScroll';
+import { playMatrixWave } from './components/matrixWave';
 import AccessibilityMenu from './components/AccessibilityMenu';
 import Footer from './components/Footer';
 import Feedback from './pages/Feedback';
@@ -34,14 +35,22 @@ const PAGE_BY_KEY = {
 };
 
 const PAGE_TRANSITION = { duration: 0.18, ease: [0.4, 0, 0.2, 1] };
+const INSTANT = { duration: 0 };
 const REDUCED_TRANSITION = { duration: 0.01 };
 const MotionSection = m.div;
 
 /** Loaded after first paint; see src/motion-features.js for why. */
 const loadMotionFeatures = () => import('./motion-features').then((mod) => mod.default);
 
+/** Starts fetching the code of the page at `pathname`; resolves when it can render. */
+const preloadPage = (pathname) => {
+  const route = prerenderedRoutes.find(({ path }) => matchPath(path, pathname));
+  return Promise.resolve(route && TOOL_PAGES[route.key]?.()).catch(() => {});
+};
+
 /**
- * Quick cross-fade between pages on navigation. It never plays on first load
+ * Page transitions. A matrix wave covers the screen and the next page swaps in
+ * underneath it, once its code has loaded. Neither plays on first load
  * (`initial={false}`), so prerendered markup is never mid-animation or hidden.
  */
 function AnimatedRoutes() {
@@ -51,12 +60,54 @@ function AnimatedRoutes() {
   const offset = reduceMotion ? 0 : 8;
   const transition = reduceMotion ? REDUCED_TRANSITION : PAGE_TRANSITION;
 
+  // The routes render `shown`, which trails the URL while a wave is on screen.
+  const [shown, setShown] = useState(location);
+  const [leaving, setLeaving] = useState(false);
+  const shownKey = useRef(stripLocale(location.pathname));
+  const target = useRef(location);
+  const ready = useRef(true);
+  const wave = useRef(null);
+
+  useEffect(() => {
+    target.current = location;
+    const key = stripLocale(location.pathname);
+    if (key === shownKey.current || reduceMotion) {
+      wave.current?.cancel();
+      shownKey.current = key;
+      setLeaving(false);
+      setShown(location);
+      return;
+    }
+    const pending = { done: false };
+    ready.current = pending;
+    preloadPage(location.pathname).then(() => { pending.done = true; });
+    if (wave.current && !wave.current.covered()) return;
+    wave.current?.cancel();
+    setLeaving(true);
+    const current = playMatrixWave({
+      isReady: () => ready.current.done,
+      onCover: () => {
+        shownKey.current = stripLocale(target.current.pathname);
+        setLeaving(false);
+        setShown(target.current);
+      },
+      onEnd: () => { if (wave.current === current) wave.current = null; },
+    });
+    wave.current = current;
+  }, [location, reduceMotion]);
+
+  useEffect(() => () => wave.current?.cancel(), []);
+
+  useEffect(() => {
+    document.documentElement.toggleAttribute('data-route-leaving', leaving);
+  }, [leaving]);
+
   const wrap = (page, key) => (
     <MotionSection
       className="route-view"
       initial={{ opacity: 0, y: offset }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -offset }}
+      exit={leaving ? { opacity: 0, transition: INSTANT } : { opacity: 0, y: -offset }}
       transition={transition}
     >
       <RouteScroll />
@@ -73,7 +124,7 @@ function AnimatedRoutes() {
       <AnimatePresence mode="wait" initial={false}>
         {/* Keyed by the path without its locale: switching language keeps the
             same page mounted, with whatever the user was working on. */}
-        <Routes location={location} key={stripLocale(location.pathname)}>
+        <Routes location={shown} key={stripLocale(shown.pathname)}>
           {/* Derived from siteMeta.js so a path can't exist here without also
               getting a prerendered HTML file in every locale, or vice versa. */}
           {prerenderedRoutes.map(({ path, key }) => {
