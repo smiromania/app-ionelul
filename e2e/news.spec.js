@@ -22,4 +22,20 @@ test.describe('News of the new tools', () => {
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(toast).toHaveCount(0);
   });
+
+  test('the news toast leads to the new apps on the home page', async ({ context }) => {
+    // Given the toast on another page
+    const page = await context.newPage();
+    await page.route(/^https?:\/\/(?!localhost[:/])/, (route) => route.abort());
+    await page.goto('/mcp');
+
+    // When its link is followed
+    await page.getByRole('complementary', { name: 'New tools' }).getByRole('button', { name: 'See the new apps' }).click();
+
+    // Then the Design section of the home page is in view and the toast is gone
+    await expect(page).toHaveURL(/\/#category-design$/);
+    await expect(page.getByRole('heading', { level: 2, name: '# Design' })).toBeInViewport();
+    await expect(page.getByRole('complementary', { name: 'New tools' })).toHaveCount(0);
+  });
+
 });
