@@ -1,0 +1,28 @@
+# Weekly dependency PRs; each one runs the e2e workflow before it can be merged.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directories:
+      - /
+      - /mcp
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Bucharest
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      # Minor and patch updates in one PR per folder; majors come one by one.
+      minor-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: "chore(ci)"
+    groups:
+      actions:
+        patterns: ["*"]

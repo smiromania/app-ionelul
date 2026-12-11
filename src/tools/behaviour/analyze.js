@@ -22,7 +22,8 @@ const MARGIN = 0.25;
 const MEAN = [0.485, 0.456, 0.406];
 const STD = [0.229, 0.224, 0.225];
 
-const ORT_VERSION = '1.31.1';
+/* global __ORT_VERSION__ -- set by vite.config.js */
+const ORT_VERSION = __ORT_VERSION__;
 // The WebGPU build of ONNX Runtime (27 MB) is over Cloudflare's 25 MiB file limit: it comes from jsDelivr.
 const ORT_WEBGPU_WASM = `https://cdn.jsdelivr.net/npm/onnxruntime-web@${ORT_VERSION}/dist/ort-wasm-simd-threaded.asyncify.wasm`;
 

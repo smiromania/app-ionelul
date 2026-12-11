@@ -1,5 +1,13 @@
+import { readFileSync } from 'node:fs'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+
+// CDN URLs follow the installed versions, so a dependency bump updates them too.
+const installed = (name) => JSON.parse(readFileSync(new URL(`./node_modules/${name}/package.json`, import.meta.url), 'utf8')).version
+const versions = {
+  __ORT_VERSION__: JSON.stringify(installed('onnxruntime-web')),
+  __PYODIDE_VERSION__: JSON.stringify(installed('pyodide')),
+}
 
 /**
  * ONNX Runtime references its ~27 MB WASM via `new URL(..., import.meta.url)`
@@ -22,6 +30,7 @@ function dropOnnxRuntimeWasm() {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), dropOnnxRuntimeWasm()],
+  define: versions,
   // Tool workers import transformers.js, which code-splits: needs ES workers.
   worker: { format: 'es', plugins: () => [dropOnnxRuntimeWasm()] },
   // transformers.js ships prebuilt ESM with its own WASM loading; pre-bundling

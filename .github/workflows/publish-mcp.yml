@@ -1,0 +1,55 @@
+name: publish-mcp
+
+# Push a tag such as mcp-v0.13.1 to publish that version of the MCP server.
+on:
+  push:
+    tags: ['mcp-v*']
+
+concurrency:
+  group: publish-mcp
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  # npm trusted publishing (no token) and provenance.
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: npm
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      - name: Tag, package.json and server.json name the same version
+        working-directory: mcp
+        run: |
+          tag="${GITHUB_REF_NAME#mcp-v}"
+          pkg=$(node -p "require('./package.json').version")
+          server=$(node -p "require('./server.json').version")
+          npm=$(node -p "require('./server.json').packages[0].version")
+          echo "tag=$tag package.json=$pkg server.json=$server/$npm"
+          [ "$tag" = "$pkg" ] && [ "$tag" = "$server" ] && [ "$tag" = "$npm" ]
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      # The server bundles the app's tool modules, so the app's packages are needed too.
+      - run: npm ci
+        env:
+          ONNXRUNTIME_NODE_INSTALL: skip
+      - run: npm ci
+        working-directory: mcp
+      # prepublishOnly builds and runs the tests first.
+      - run: npm publish --provenance --access public
+        working-directory: mcp
+      - name: Publish to the MCP registry
+        working-directory: mcp
+        env:
+          MCP_PRIVATE_KEY: ${{ secrets.MCP_PRIVATE_KEY }}
+        run: |
+          curl -fsSL https://github.com/modelcontextprotocol/registry/releases/download/v1.8.25/mcp-publisher_linux_amd64.tar.gz | tar xz mcp-publisher
+          ./mcp-publisher login dns --domain ionelul.com --private-key "$MCP_PRIVATE_KEY"
+          ./mcp-publisher publish

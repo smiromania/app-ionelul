@@ -3,8 +3,10 @@
  * The modules are written for the browser, so the bundle swaps the few
  * browser-only pieces for Node versions (see src/shims).
  */
+import { readFileSync } from 'node:fs';
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { build } from 'esbuild';
 
@@ -15,6 +17,19 @@ const shim = (name) => path.join(here, 'src/shims', name);
 const REPLACED = {
   'pdf/render': shim('render.js'),
   'pdf/ocr': shim('ocr.js'),
+};
+
+// Packages installed into the cache on first use get the version the build was tested with.
+// Some packages don't export their package.json, so it is read from the first node_modules that has it.
+const installedVersion = (name) => {
+  for (const dir of createRequire(path.join(here, 'package.json')).resolve.paths(name)) {
+    try {
+      return JSON.parse(readFileSync(path.join(dir, name, 'package.json'), 'utf8')).version;
+    } catch {
+      // not installed here; try the next folder up
+    }
+  }
+  throw new Error(`${name} is not installed`);
 };
 
 const LOCALES = path.join(here, '../src/i18n/locales');
@@ -69,7 +84,11 @@ const { metafile } = await build({
   external: ['pdfjs-dist', 'bwip-js', 'zxing-wasm', '@jsquash/*', 'tesseract.js', 'onnxruntime-node', '@huggingface/transformers', 'mediabunny', '@shiguredo/rnnoise-wasm'],
   banner: { js: '#!/usr/bin/env node\nimport { createRequire as __createRequire } from "node:module"; const require = __createRequire(import.meta.url);' },
   // npm_package_version is unset under npx, so the version is baked in.
-  define: { __VERSION__: JSON.stringify(JSON.parse(await readFile(path.join(here, 'package.json'), 'utf8')).version) },
+  define: {
+    __VERSION__: JSON.stringify(JSON.parse(await readFile(path.join(here, 'package.json'), 'utf8')).version),
+    __ORT_NODE_VERSION__: JSON.stringify(installedVersion('onnxruntime-node')),
+    __TRANSFORMERS_VERSION__: JSON.stringify(installedVersion('@huggingface/transformers')),
+  },
   loader: { '.txt': 'text' },
   plugins: [nodeVersions],
   // Readable output: registries and scanners flag minified code.
