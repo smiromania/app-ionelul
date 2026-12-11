@@ -7,7 +7,8 @@
 import path from 'node:path';
 import { CACHE, installed } from './install.js';
 
-const VERSION = '4.3.1';
+/* global __TRANSFORMERS_VERSION__ -- set by build.mjs */
+const VERSION = __TRANSFORMERS_VERSION__;
 
 let library;
 function load() {
