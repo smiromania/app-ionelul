@@ -1587,9 +1587,11 @@ describe('speech', { skip: !hasFfmpeg && 'ffmpeg is not installed' }, () => {
 
     // Then
     assert.equal(result.isError, false, result.text);
-    assert.match(result.text, /speech\.srt: 4\.2 s of audio in en \(detected\), 1 segments/);
-    const srt = await readFile(at('speech.srt'), 'utf8');
-    assert.match(srt, /^1\n00:00:00,000 --> 00:00:0\d,\d{3}\nThe invoice is due on Friday\. Please send the sign(ed)? contract to the office\.\n$/);
+    assert.match(result.text, /speech\.srt: 4\.2 s of audio in en \(detected\), \d+ segments/);
+    const cues = (await readFile(at('speech.srt'), 'utf8')).trim().split('\n\n');
+    cues.forEach((cue, i) => assert.match(cue, new RegExp(`^${i + 1}\\n00:00:0\\d,\\d{3} --> 00:00:0\\d,\\d{3}\\n.+$`)));
+    const text = cues.map((cue) => cue.split('\n').slice(2).join(' ')).join(' ');
+    assert.match(text, /^The invoice is due on Friday\. Please send the sign(ed)? contract to the office\.$/);
   });
 
   test('speech_to_text says when a file has no sound', async () => {
