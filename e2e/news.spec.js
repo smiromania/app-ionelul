@@ -62,4 +62,17 @@ test.describe('News of the new tools', () => {
     await expect(card('PhotoCraft').locator('.tool-card__new')).toHaveCount(0);
   });
 
+  test('the MCP page lists the Craft tools, marked New, with a link to the apps', async ({ page }) => {
+    // Given the MCP page while the Craft apps are new
+    await page.clock.setFixedTime(day(addedOn('photocraft'), 1));
+    await page.goto('/mcp');
+
+    // When the Craft entry is read
+    const entry = page.locator('.mcp-tools li').filter({ hasText: 'craft_call' });
+
+    // Then it names the three tools, says New and leads to the apps
+    await expect(entry.locator('code')).toHaveText(['craft_apps', 'craft_tools', 'craft_call']);
+    await expect(entry.locator('.tool-card__new')).toHaveText('New');
+    await expect(entry.getByRole('link', { name: 'The Craft apps' })).toHaveAttribute('href', '/#category-design');
+  });
 });
