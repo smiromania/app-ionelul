@@ -35,4 +35,22 @@ test.describe('Craft apps', () => {
     await expect(frame).toHaveAttribute('src', '/craft/gridcraft/index.html');
     await expect(frame.contentFrame().locator('canvas')).toBeAttached({ timeout: 30_000 });
   });
+
+  test('only the Craft apps may be framed, and only by this site', async ({ request }) => {
+    // Given a Craft app's files and a tool page
+    const app = '/craft/gridcraft/index.html';
+    const tool = '/gridcraft';
+
+    // When their headers are read
+    const appHeaders = (await request.get(app)).headers();
+    const toolHeaders = (await request.get(tool)).headers();
+
+    // Then the app allows this origin to frame it and the site still refuses every frame
+    expect(appHeaders['x-frame-options']).toBe('SAMEORIGIN');
+    expect(appHeaders['content-security-policy']).toContain("frame-ancestors 'self'");
+    expect(appHeaders['content-security-policy']).not.toContain('unsafe-inline\'; script');
+    expect(toolHeaders['x-frame-options']).toBe('DENY');
+    expect(toolHeaders['content-security-policy']).toContain("frame-ancestors 'none'");
+  });
+
 });
