@@ -44,4 +44,19 @@ test.describe('Home page', () => {
     await expect(contribute).toHaveAttribute('href', 'https://github.com/smiromania/app-ionelul');
     await expect(contribute).toHaveAttribute('target', '_blank');
   });
+
+  test('offers a GitHub contribute button next to Send feedback', async ({ page }) => {
+    // Given the English home page
+    await page.goto('/');
+
+    // When the "Missing something?" callout is read
+    const callout = page.getByRole('complementary', { name: 'Missing something?' });
+    const contribute = callout.getByRole('link', { name: 'Contribute on GitHub' });
+
+    // Then it offers both Send feedback and a contribute button that opens the public repository in a new tab
+    await expect(callout.getByRole('link', { name: 'Send feedback' })).toBeVisible();
+    await expect(contribute).toBeVisible();
+    await expect(contribute).toHaveAttribute('href', 'https://github.com/smiromania/app-ionelul');
+    await expect(contribute).toHaveAttribute('target', '_blank');
+  });
 });

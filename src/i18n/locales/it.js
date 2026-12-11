@@ -51,6 +51,7 @@ export default {
     feedbackText:
       'Hai trovato un bug o vuoi uno strumento che non c’è ancora? Scrivimi e ci darò un’occhiata.',
     feedbackCta: 'Invia feedback',
+    contributeCta: 'Contribuisci su GitHub',
     searchLabel: 'Cerca strumenti',
     searchPlaceholder: 'Cerca strumenti: PDF, QR, sfondo, comprimi...',
     resultsCount: '{n} strumento/i trovato/i',

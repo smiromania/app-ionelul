@@ -51,6 +51,7 @@ export default {
     feedbackText:
       'Een fout gevonden, of wil je een tool die hier nog niet staat? Laat het me weten, dan kijk ik ernaar.',
     feedbackCta: 'Feedback sturen',
+    contributeCta: 'Bijdragen op GitHub',
     searchLabel: 'Tools zoeken',
     searchPlaceholder: 'Tools zoeken: PDF, QR, achtergrond, comprimeren...',
     resultsCount: '{n} tool(s) gevonden',

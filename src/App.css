@@ -572,6 +572,13 @@ a.tool-card:focus-visible {
   flex: 1 1 320px;
 }
 
+.callout > .callout__actions {
+  flex: 0 1 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
 .tab-section .callout__title {
   font-size: 1.15rem;
   margin-bottom: 0.4rem;

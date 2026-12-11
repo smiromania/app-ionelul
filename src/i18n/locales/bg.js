@@ -51,6 +51,7 @@ export default {
     feedbackText:
       'Откри грешка или искаш инструмент, който още го няма? Кажи ми и ще го разгледам.',
     feedbackCta: 'Изпрати обратна връзка',
+    contributeCta: 'Допринеси в GitHub',
     searchLabel: 'Търсене на инструменти',
     searchPlaceholder: 'Търси инструменти: PDF, QR, фон, компресиране...',
     resultsCount: 'Намерени инструменти: {n}',

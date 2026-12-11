@@ -56,6 +56,7 @@ export default {
     feedbackText:
       'Vous avez trouvé un bug ou voulez un outil qui n’existe pas encore ? Dites-le-moi et je m’en occupe.',
     feedbackCta: 'Envoyer un avis',
+    contributeCta: 'Contribuer sur GitHub',
     searchLabel: 'Rechercher des outils',
     searchPlaceholder: 'Rechercher : PDF, QR, arrière-plan, compresser...',
     resultsCount: '{n} outil(s) trouvé(s)',

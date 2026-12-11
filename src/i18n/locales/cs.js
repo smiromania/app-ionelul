@@ -51,6 +51,7 @@ export default {
     feedbackText:
       'Našli jste chybu nebo byste chtěli nástroj, který tu ještě není? Napište mi a podívám se na to.',
     feedbackCta: 'Poslat zpětnou vazbu',
+    contributeCta: 'Přispět na GitHubu',
     searchLabel: 'Hledat nástroje',
     searchPlaceholder: 'Hledat nástroje: PDF, QR, pozadí, komprese...',
     resultsCount: 'Nalezené nástroje: {n}',
