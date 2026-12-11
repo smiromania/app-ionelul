@@ -18,6 +18,7 @@ const ALSO = {
   'images-to-pdf': ['pdf-tools', 'document-scanner', 'image-compressor'],
   'pdf-tools': ['images-to-pdf', 'ocr', 'document-scanner'],
   ocr: ['document-scanner', 'pdf-tools', 'speech-to-text'],
+  'file-compressor': ['file-checksum', 'image-compressor', 'pdf-tools'],
   'e-factura': ['pdf-tools', 'ocr'],
   'document-anonymizer': ['pdf-tools', 'ocr', 'image-metadata', 'blur-faces'],
   'deadline-calculator': ['letter-generator', 'document-anonymizer', 'timestamp-converter'],

@@ -55,6 +55,7 @@ export const TOOL_PAGES = {
   'romanian-diacritics': () => import('./Diacritics.jsx'),
   'password-generator': () => import('./PasswordGenerator.jsx'),
   'file-checksum': () => import('./FileChecksum.jsx'),
+  'file-compressor': () => import('./FileCompressor.jsx'),
   'color-converter': () => import('./ColorConverter.jsx'),
   'contrast-checker': () => import('./ContrastChecker.jsx'),
   'color-palette': () => import('./ColorPalette.jsx'),
