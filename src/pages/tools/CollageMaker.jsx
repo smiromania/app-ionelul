@@ -12,6 +12,7 @@ import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
 import { INPUT_ACCEPT, canvasToBlob, decodeFileShrunk, isSupportedInput, releaseCanvas, saveBlob } from '../../tools/image/codecs';
 import { DEFAULT_COLLAGE, LAYOUTS, SHAPES, renderCollage } from '../../tools/image/collage';
+import { yieldToMain } from '../../tools/yieldToMain';
 
 /** The largest collage is A4 at 300 dpi (3508 px), so more source pixels only cost memory. */
 const MAX_SHORT_SIDE = 3508;
@@ -58,6 +59,7 @@ export default function CollageMaker() {
     const added = [];
     let failed = false;
     for (const file of files) {
+      await yieldToMain();
       if (images.length + added.length >= MAX_IMAGES) break;
       if (!isSupportedInput(file)) {
         failed = true;

@@ -12,6 +12,7 @@ import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
 import { INPUT_ACCEPT, decodeFileShrunk, formatBytes, isSupportedInput, releaseCanvas, saveBlob } from '../../tools/image/codecs';
 import { encodeGif, makeFrame } from '../../tools/image/gif';
+import { yieldToMain } from '../../tools/yieldToMain';
 
 /** Frames are at most 1080 px wide, so more source pixels only cost memory. */
 const MAX_SHORT_SIDE = 1920;
@@ -58,6 +59,7 @@ export default function GifMaker() {
     const added = [];
     let failed = false;
     for (const file of files) {
+      await yieldToMain();
       if (images.length + added.length >= MAX_FRAMES) break;
       if (!isSupportedInput(file)) {
         failed = true;

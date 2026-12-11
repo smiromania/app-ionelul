@@ -31,6 +31,7 @@ import { intlLocale } from '../../i18n/locales';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
 import { formatLabel, historyCsv, parseContent } from '../../tools/scan/parse';
+import { yieldToMain } from '../../tools/yieldToMain';
 
 /** The decoder (zxing-cpp, ~1 MB of WebAssembly) loads on first use. */
 const reader = () => import('../../tools/scan/read');
@@ -274,6 +275,7 @@ export default function QrScanner() {
     let last = null;
     let found = 0;
     for (const original of files) {
+      await yieldToMain();
       try {
         const file = await toBrowserImage(original);
         const bitmap = await createImageBitmap(file);

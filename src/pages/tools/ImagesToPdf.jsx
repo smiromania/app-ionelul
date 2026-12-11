@@ -11,6 +11,7 @@ import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
 import PageGrid from '../../tools/pdf/PageGrid';
+import { yieldToMain } from '../../tools/yieldToMain';
 
 const TOOL = tools.find((tool) => tool.id === 'images-to-pdf');
 
@@ -70,6 +71,7 @@ export default function ImagesToPdf() {
     const failed = [];
     const added = [];
     for (const file of files) {
+      await yieldToMain();
       const convert = needsConversion(file);
       if (!convert && !IMAGE_TYPES.includes(file.type)) {
         failed.push(fill(p.drop.invalid, { name: file.name }));

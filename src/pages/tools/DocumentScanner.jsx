@@ -29,6 +29,7 @@ import { PRESETS, renderScan } from '../../tools/document-scanner/filters';
 import { DEFAULT_QUAD, FULL_QUAD, detectDocument, measureQuad, warpQuad } from '../../tools/document-scanner/geometry';
 import { PAGE_SIZES, buildPdf } from '../../tools/document-scanner/pdf';
 import { canvasToBlob } from '../../tools/image/codecs';
+import { yieldToMain } from '../../tools/yieldToMain';
 
 const TOOL = tools.find((tool) => tool.id === 'document-scanner');
 
@@ -299,15 +300,21 @@ export default function DocumentScanner() {
   // Thumbnails for every page, debounced so slider drags stay smooth.
   useEffect(() => {
     if (pages.length === 0) return undefined;
-    const timer = setTimeout(() => {
+    let stale = false;
+    const timer = setTimeout(async () => {
       const next = {};
       for (const page of pages) {
+        await yieldToMain();
+        if (stale) return;
         const scan = renderScan(flatten(page, page.preview, output, THUMB_MAX), settings);
         next[page.id] = scan.toDataURL('image/jpeg', 0.7);
       }
       setThumbs(next);
     }, 180);
-    return () => clearTimeout(timer);
+    return () => {
+      stale = true;
+      clearTimeout(timer);
+    };
   }, [pages, settings, output]);
 
   async function download() {

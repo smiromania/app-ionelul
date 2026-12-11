@@ -12,6 +12,7 @@ import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
 import RedactStage from '../../tools/pdf/RedactStage';
 import { blurCanvas } from '../../tools/image/blur';
 import { INPUT_ACCEPT, canvasToBlob, decodeFile, isSupportedInput, saveBlob } from '../../tools/image/codecs';
+import { yieldToMain } from '../../tools/yieldToMain';
 
 const TOOL = tools.find((tool) => tool.id === 'blur-faces');
 const PREVIEW_MAX = 1400;
@@ -161,6 +162,7 @@ export default function BlurFaces() {
   async function addFiles(files) {
     const failed = [];
     for (const file of files) {
+      await yieldToMain();
       if (!isSupportedInput(file)) {
         failed.push(t.imageTools.invalid.replace('{name}', file.name));
         continue;
@@ -225,6 +227,7 @@ export default function BlurFaces() {
       const { zipSync } = await import('fflate');
       const files = {};
       for (const item of items) {
+        await yieldToMain();
         const { blob, name } = await exportItem(item);
         let unique = name;
         for (let n = 2; files[unique]; n++) unique = name.replace(/(\.[^.]+)$/, `-${n}$1`);
