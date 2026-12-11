@@ -40,6 +40,8 @@ jobs:
       - run: npm ci
         env:
           ONNXRUNTIME_NODE_INSTALL: skip
+      # The MCP tests read the OCR and LaTeX files the app build copies into public/.
+      - run: node scripts/copy-vendor-assets.js
       - run: npm ci
         working-directory: mcp
       # prepublishOnly builds and runs the tests first.
