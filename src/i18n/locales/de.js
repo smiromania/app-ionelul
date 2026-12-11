@@ -4837,6 +4837,13 @@ export default {
       { q: 'Wird meine Präsentation hochgeladen?', a: 'Nein. Sie wird in Ihrem Browser gelesen und umgewandelt.' },
     ],
   },
+  news: {
+    label: 'Neue Werkzeuge',
+    title: '14 neue Apps',
+    text: 'Foto, RAW, Vektor- und UI-Design, Animation, Dokumente, Tabellen, Folien, PDF, Audio und CAD – vollständige Editoren direkt im Browser.',
+    cta: 'Neue Apps ansehen',
+    close: 'Schließen',
+  },
   craft: {
     start: '{name} öffnen',
     download: 'Beim ersten Mal etwa {mb} MB Download. Danach behält der Browser die App und sie startet schneller.',

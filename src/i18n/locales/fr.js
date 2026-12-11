@@ -4846,6 +4846,13 @@ export default {
       { q: 'Ma présentation est-elle envoyée sur un serveur ?', a: 'Non. Elle est lue et convertie dans votre navigateur.' },
     ],
   },
+  news: {
+    label: 'Nouveaux outils',
+    title: '14 nouvelles applications',
+    text: 'Photo, RAW, dessin vectoriel et UI, animation, documents, tableurs, présentations, PDF, audio et CAO — des éditeurs complets, directement dans votre navigateur.',
+    cta: 'Voir les nouvelles applications',
+    close: 'Fermer',
+  },
   craft: {
     start: 'Ouvrir {name}',
     download: 'Environ {mb} Mo à télécharger la première fois. Ensuite, le navigateur le garde et il démarre plus vite.',

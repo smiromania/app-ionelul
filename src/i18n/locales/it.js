@@ -4825,6 +4825,13 @@ export default {
       { q: 'La mia presentazione viene caricata?', a: 'No. Viene letta e convertita nel tuo browser.' },
     ],
   },
+  news: {
+    label: 'Nuovi strumenti',
+    title: '14 nuove app',
+    text: 'Foto, RAW, grafica vettoriale e UI, animazione, documenti, fogli di calcolo, presentazioni, PDF, audio e CAD: editor completi, direttamente nel browser.',
+    cta: 'Scopri le nuove app',
+    close: 'Chiudi',
+  },
   craft: {
     start: 'Apri {name}',
     download: 'Circa {mb} MB da scaricare la prima volta. Poi il browser lo conserva e parte più in fretta.',

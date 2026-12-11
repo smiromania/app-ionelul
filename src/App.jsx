@@ -8,6 +8,7 @@ import RelatedTools from './components/RelatedTools';
 import RouteScroll from './components/RouteScroll';
 import { playMatrixWave } from './components/matrixWave';
 import AccessibilityMenu from './components/AccessibilityMenu';
+import NewsToast from './components/NewsToast';
 import ShareToast from './components/ShareToast';
 import Footer from './components/Footer';
 import Feedback from './pages/Feedback';
@@ -186,6 +187,7 @@ function Shell() {
 
       <AccessibilityMenu />
       <ShareToast />
+      <NewsToast hidden={Boolean(craft)} />
       <Loading hidden={introDone} />
     </>
   );

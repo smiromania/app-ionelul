@@ -5442,6 +5442,13 @@ export default {
     text: 'The requested tool or page could not be found on this server.',
     back: 'Back to tools',
   },
+  news: {
+    label: 'New tools',
+    title: '14 new apps',
+    text: 'Photo, RAW, vector and UI design, motion, documents, spreadsheets, slides, PDF, audio and CAD — full editors, right in your browser.',
+    cta: 'See the new apps',
+    close: 'Close',
+  },
   craft: {
     start: 'Open {name}',
     download: 'About {mb} MB to download the first time. After that, your browser keeps it and it starts faster.',

@@ -4797,6 +4797,13 @@ export default {
       { q: 'Sunumum yükleniyor mu?', a: 'Hayır. Tarayıcınızda okunur ve dönüştürülür.' },
     ],
   },
+  news: {
+    label: 'Yeni araçlar',
+    title: '14 yeni uygulama',
+    text: 'Fotoğraf, RAW, vektör ve arayüz tasarımı, animasyon, belgeler, tablolar, sunumlar, PDF, ses ve CAD: tam donanımlı düzenleyiciler, doğrudan tarayıcınızda.',
+    cta: 'Yeni uygulamaları görün',
+    close: 'Kapat',
+  },
   craft: {
     start: '{name} uygulamasını aç',
     download: 'İlk seferde yaklaşık {mb} MB indirilir. Sonra tarayıcı uygulamayı saklar ve daha hızlı açılır.',

@@ -4815,6 +4815,13 @@ export default {
       { q: 'Czy moja prezentacja jest przesyłana?', a: 'Nie. Jest odczytywana i konwertowana w Twojej przeglądarce.' },
     ],
   },
+  news: {
+    label: 'Nowe narzędzia',
+    title: '14 nowych aplikacji',
+    text: 'Zdjęcia, RAW, grafika wektorowa i UI, animacja, dokumenty, arkusze, prezentacje, PDF, audio i CAD — pełne edytory prosto w przeglądarce.',
+    cta: 'Zobacz nowe aplikacje',
+    close: 'Zamknij',
+  },
   craft: {
     start: 'Otwórz {name}',
     download: 'Za pierwszym razem około {mb} MB do pobrania. Potem przeglądarka zachowuje aplikację i startuje ona szybciej.',

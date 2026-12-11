@@ -4818,6 +4818,13 @@ export default {
       { q: '¿Se sube mi presentación?', a: 'No. Se lee y se convierte en tu navegador.' },
     ],
   },
+  news: {
+    label: 'Herramientas nuevas',
+    title: '14 aplicaciones nuevas',
+    text: 'Foto, RAW, diseño vectorial y de UI, animación, documentos, hojas de cálculo, presentaciones, PDF, audio y CAD: editores completos, en tu navegador.',
+    cta: 'Ver las aplicaciones nuevas',
+    close: 'Cerrar',
+  },
   craft: {
     start: 'Abrir {name}',
     download: 'Unos {mb} MB de descarga la primera vez. Después, el navegador lo guarda y arranca más rápido.',

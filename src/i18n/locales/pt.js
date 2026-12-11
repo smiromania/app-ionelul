@@ -4803,6 +4803,13 @@ export default {
       { q: 'Minha apresentação é enviada?', a: 'Não. Ela é lida e convertida no seu navegador.' },
     ],
   },
+  news: {
+    label: 'Ferramentas novas',
+    title: '14 apps novos',
+    text: 'Foto, RAW, design vetorial e de UI, animação, documentos, planilhas, apresentações, PDF, áudio e CAD: editores completos, direto no navegador.',
+    cta: 'Ver os apps novos',
+    close: 'Fechar',
+  },
   craft: {
     start: 'Abrir {name}',
     download: 'Cerca de {mb} MB para baixar na primeira vez. Depois, o navegador guarda o app e ele abre mais rápido.',

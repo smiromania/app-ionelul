@@ -5453,6 +5453,13 @@ export default {
     text: 'Unealta sau pagina cerută nu a fost găsită pe acest server.',
     back: 'Înapoi la unelte',
   },
+  news: {
+    label: 'Unelte noi',
+    title: '14 aplicații noi',
+    text: 'Editare foto, RAW, grafică vectorială și UI, animație, documente, tabele, prezentări, PDF, audio și CAD — editoare complete, direct în browser.',
+    cta: 'Vezi aplicațiile noi',
+    close: 'Închide',
+  },
   craft: {
     start: 'Deschide {name}',
     download: 'Aproximativ {mb} MB de descărcat prima dată. Apoi browserul îl păstrează și pornește mai repede.',

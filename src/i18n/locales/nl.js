@@ -4815,6 +4815,13 @@ export default {
       { q: 'Wordt mijn presentatie geüpload?', a: 'Nee. Ze wordt in je browser gelezen en omgezet.' },
     ],
   },
+  news: {
+    label: 'Nieuwe tools',
+    title: '14 nieuwe apps',
+    text: 'Foto, RAW, vector- en UI-ontwerp, animatie, documenten, spreadsheets, presentaties, PDF, audio en CAD: volledige editors, gewoon in je browser.',
+    cta: 'Bekijk de nieuwe apps',
+    close: 'Sluiten',
+  },
   craft: {
     start: '{name} openen',
     download: 'De eerste keer ongeveer {mb} MB downloaden. Daarna bewaart je browser het en start het sneller.',

@@ -4790,6 +4790,13 @@ export default {
       { q: 'Nahrává se moje prezentace na server?', a: 'Ne. Čte se a převádí ve vašem prohlížeči.' },
     ],
   },
+  news: {
+    label: 'Nové nástroje',
+    title: '14 nových aplikací',
+    text: 'Fotky, RAW, vektorová grafika a UI, animace, dokumenty, tabulky, prezentace, PDF, zvuk a CAD – plnohodnotné editory přímo v prohlížeči.',
+    cta: 'Zobrazit nové aplikace',
+    close: 'Zavřít',
+  },
   craft: {
     start: 'Otevřít {name}',
     download: 'Poprvé zhruba {mb} MB ke stažení. Potom si ho prohlížeč pamatuje a spouští se rychleji.',

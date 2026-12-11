@@ -4793,6 +4793,13 @@ export default {
       { q: 'Feltöltődik a prezentációm?', a: 'Nem. A böngésződben olvassa be és alakítja át.' },
     ],
   },
+  news: {
+    label: 'Új eszközök',
+    title: '14 új alkalmazás',
+    text: 'Fotó, RAW, vektor- és UI-tervezés, animáció, dokumentumok, táblázatok, diák, PDF, hang és CAD – teljes szerkesztők, közvetlenül a böngésződben.',
+    cta: 'Nézd meg az új alkalmazásokat',
+    close: 'Bezárás',
+  },
   craft: {
     start: '{name} megnyitása',
     download: 'Első alkalommal kb. {mb} MB letöltés. Utána a böngésző megőrzi, és gyorsabban indul.',
