@@ -7,7 +7,11 @@
 const CELL = 24;
 const GAP = 8;
 const DURATION = 560;
-const BODY = 'rgba(2, 8, 4, 0.8)';
+const OPACITY = 0.85;
+const FADE = 0.75;
+
+// Transparency grows logarithmically from the leading edge to the trailing one.
+const opacityAt = (f) => OPACITY - FADE * Math.log10(1 + 9 * Math.min(Math.max(f, 0), 1));
 
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - ((-2 * t + 2) ** 3) / 2);
 
@@ -89,18 +93,21 @@ export function playMatrixWave({ isReady, onCover, onEnd }) {
     const bottom = top + band;
     const step = Math.floor(now / 160);
     g.clearRect(0, 0, W, H);
+    const body = g.createLinearGradient(0, top, 0, bottom);
+    for (let k = 0; k <= 10; k += 1) body.addColorStop(k / 10, `rgba(2, 8, 4, ${opacityAt(k / 10)})`);
 
     for (let c = 0; c < cols; c += 1) {
       const x = c * CELL;
       const y0 = top + jitter[c];
       const y1 = bottom - jitter[c];
       if (y1 < 0 || y0 > H) continue;
-      g.fillStyle = BODY;
+      g.fillStyle = body;
       g.fillRect(x, Math.max(y0, 0), CELL, Math.min(y1, H) - Math.max(y0, 0));
       const r1 = Math.min(Math.ceil(y1 / CELL), Math.ceil(H / CELL));
       for (let r = Math.max(Math.floor(y0 / CELL), 0); r < r1; r += 1) {
         const colour = cellColour((r * CELL - y0) / CELL, hash(c, r, step));
         if (colour) {
+          g.globalAlpha = opacityAt((r * CELL - top) / band) / OPACITY;
           g.fillStyle = colour;
           g.fillRect(x + GAP / 2, r * CELL + GAP / 2, CELL - GAP, CELL - GAP);
         }
@@ -116,6 +123,7 @@ export function playMatrixWave({ isReady, onCover, onEnd }) {
         });
       }
     }
+    g.globalAlpha = 1;
     lastBottom = bottom;
 
     g.fillStyle = '#72c506';
