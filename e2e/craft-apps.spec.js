@@ -21,4 +21,18 @@ test.describe('Craft apps', () => {
     expect(box.width).toBeGreaterThan(1400);
     expect(box.y + box.height).toBeGreaterThan(895);
   });
+
+  test('the start button loads the app from this site in the page', async ({ page }) => {
+    // Given a Craft app's page, before it starts
+    await page.goto('/gridcraft');
+    await expect(page.locator('.craft-frame')).toHaveCount(0);
+
+    // When the app is started
+    await page.getByRole('button', { name: 'Open GridCraft' }).click();
+
+    // Then the app's own page loads in a frame of this site
+    const frame = page.locator('iframe.craft-frame');
+    await expect(frame).toHaveAttribute('src', '/craft/gridcraft/index.html');
+    await expect(frame.contentFrame().locator('canvas')).toBeAttached({ timeout: 30_000 });
+  });
 });
