@@ -38,4 +38,28 @@ test.describe('News of the new tools', () => {
     await expect(page.getByRole('complementary', { name: 'New tools' })).toHaveCount(0);
   });
 
+  test('a tool card says New for two weeks after the tool goes live', async ({ page }) => {
+    // Given the day after the Craft apps went live
+    const added = addedOn('photocraft');
+    await page.clock.setFixedTime(day(added, 1));
+    await page.goto('/');
+    const card = (name) => page.getByRole('link', { name: new RegExp(`^${name}`) });
+
+    // When the cards are read
+    const craft = card('PhotoCraft');
+    const older = card('PDF tools');
+
+    // Then the new app says New and an older tool does not
+    await expect(craft.locator('.tool-card__new')).toHaveText('New');
+    await expect(older.locator('.tool-card__new')).toHaveCount(0);
+
+    // When two weeks have passed
+    await page.clock.setFixedTime(day(added, 15));
+    await page.reload();
+
+    // Then the card no longer says New
+    await expect(card('PhotoCraft').locator('.tool-card__version')).toBeVisible();
+    await expect(card('PhotoCraft').locator('.tool-card__new')).toHaveCount(0);
+  });
+
 });
