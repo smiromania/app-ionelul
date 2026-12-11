@@ -16,7 +16,7 @@ import luaWasm from 'wasmoon/dist/glue.wasm?url';
 import { ConsoleStdout, File, OpenFile, WASI } from '@bjorn3/browser_wasi_shim';
 
 const PYODIDE = new URL('/pyodide/', location.origin).href;
-const PYODIDE_PACKAGES = 'https://cdn.jsdelivr.net/pyodide/v314.0.7/full/';
+const PYODIDE_PACKAGES = 'https://cdn.jsdelivr.net/pyodide/v314.0.8/full/';
 const CLANG = new URL('/clang/', location.origin).href;
 // Gzipped by scripts/copy-vendor-assets.js; their compressed sizes add up to ~27 MB.
 const CLANG_GZIPPED = ['llvm.core.wasm', 'llvm-resources.tar'];

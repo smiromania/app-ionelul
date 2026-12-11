@@ -74,7 +74,7 @@
     "mediabunny": "^1.61.3",
     "onnxruntime-web": "1.31.1",
     "pdfjs-dist": "^6.4.299",
-    "pyodide": "314.0.7",
+    "pyodide": "314.0.8",
     "qrcode-generator": "^2.0.4",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
