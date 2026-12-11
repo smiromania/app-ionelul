@@ -68,7 +68,7 @@ async function download(url) {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return new Uint8Array(await res.arrayBuffer());
     } catch (error) {
-      if (attempt === 3) throw new Error(`${url}: ${error.message}`);
+      if (attempt === 3) throw new Error(`${url}: ${error.message}`, { cause: error });
     }
   }
 }
