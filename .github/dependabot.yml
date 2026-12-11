@@ -11,6 +11,9 @@ updates:
       time: "06:00"
       timezone: Europe/Bucharest
     open-pull-requests-limit: 10
+    ignore:
+      # Follows the version @huggingface/transformers depends on (checked by mcp/build.mjs).
+      - dependency-name: onnxruntime-node
     commit-message:
       prefix: "chore(deps)"
     groups:
