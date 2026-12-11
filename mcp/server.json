@@ -3,7 +3,7 @@
   "name": "com.ionelul/app",
   "title": "app.ionelul.com tools",
   "description": "Local tools: PDF, Office, e-Factura, OCR, images, video, speech, translation and nutrition.",
-  "version": "0.13.0",
+  "version": "0.13.1",
   "websiteUrl": "https://app.ionelul.com/mcp",
   "icons": [
     { "src": "https://app.ionelul.com/icon-512.png", "mimeType": "image/png", "sizes": ["512x512"] },
@@ -14,7 +14,7 @@
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "app-ionelul-mcp",
-      "version": "0.13.0",
+      "version": "0.13.1",
       "runtimeHint": "npx",
       "transport": { "type": "stdio" },
       "environmentVariables": [
