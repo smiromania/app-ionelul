@@ -54,6 +54,15 @@ jobs:
           else
             npm publish --provenance --access public
           fi
+      # npm takes a few minutes to serve a new version, and the registry checks it is there.
+      - name: Wait for npm to serve the version
+        run: |
+          for i in $(seq 1 60); do
+            npm view "app-ionelul-mcp@${GITHUB_REF_NAME#mcp-v}" version --prefer-online 2>/dev/null | grep -q . && exit 0
+            sleep 10
+          done
+          echo "::error::app-ionelul-mcp@${GITHUB_REF_NAME#mcp-v} is still not on npm after 10 minutes"
+          exit 1
       - name: Publish to the MCP registry
         working-directory: mcp
         env:
