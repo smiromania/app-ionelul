@@ -11,6 +11,7 @@ import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
 import { formatBytes, saveBlob } from '../../tools/image/codecs';
 import { VIDEO_ACCEPT, isCanceled, supported } from '../../tools/media/convert';
+import JobPip from '../../components/tool/JobPip';
 
 const ACCEPT = `${VIDEO_ACCEPT},.wmv,.flv,.mpg,.mpeg`;
 
@@ -284,6 +285,7 @@ export default function VideoUpscaler() {
                 )}
               </div>
               {busy && <progress className="vc-progress" max={1} value={busy.stage === 'frames' ? busy.frame / busy.total : busy.share} aria-label={s.progressLabel} />}
+              {busy && <JobPip value={busy.stage === 'frames' ? busy.frame / busy.total : busy.share} text={busy.stage === 'frames' ? `${busy.frame} / ${busy.total}` : ''} />}
               {error && (
                 <p className="form-status form-status--error" role="alert">
                   {error}

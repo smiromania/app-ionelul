@@ -290,6 +290,9 @@ export default {
     },
   },
   tool: {
+    pip: {
+      open: 'Manter por cima',
+    },
     share: {
       saved: '{name} guardado',
       send: 'Partilhar',

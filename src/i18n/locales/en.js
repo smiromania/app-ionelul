@@ -373,6 +373,9 @@ export default {
     },
   },
   tool: {
+    pip: {
+      open: 'Keep on top',
+    },
     share: {
       saved: 'Saved {name}',
       send: 'Share',

@@ -293,6 +293,9 @@ export default {
     },
   },
   tool: {
+    pip: {
+      open: 'Tieni in primo piano',
+    },
     share: {
       saved: '{name} salvato',
       send: 'Condividi',

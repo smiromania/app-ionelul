@@ -293,6 +293,9 @@ export default {
     },
   },
   tool: {
+    pip: {
+      open: 'Bovenop houden',
+    },
     share: {
       saved: '{name} opgeslagen',
       send: 'Delen',

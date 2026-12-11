@@ -290,6 +290,9 @@ export default {
     },
   },
   tool: {
+    pip: {
+      open: 'Mindig felül',
+    },
     share: {
       saved: '{name} mentve',
       send: 'Megosztás',

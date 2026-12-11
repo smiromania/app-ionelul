@@ -293,6 +293,9 @@ export default {
     },
   },
   tool: {
+    pip: {
+      open: 'Im Vordergrund halten',
+    },
     share: {
       saved: '{name} gespeichert',
       send: 'Teilen',

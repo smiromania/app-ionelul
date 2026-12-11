@@ -287,6 +287,9 @@ export default {
     },
   },
   tool: {
+    pip: {
+      open: 'Задръж отгоре',
+    },
     share: {
       saved: '{name} е запазен',
       send: 'Сподели',

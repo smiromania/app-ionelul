@@ -371,6 +371,9 @@ export default {
     },
   },
   tool: {
+    pip: {
+      open: 'Ține deasupra',
+    },
     share: {
       saved: 'Am salvat {name}',
       send: 'Trimite',

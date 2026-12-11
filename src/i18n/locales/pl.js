@@ -290,6 +290,9 @@ export default {
     },
   },
   tool: {
+    pip: {
+      open: 'Zawsze na wierzchu',
+    },
     share: {
       saved: 'Zapisano {name}',
       send: 'Udostępnij',

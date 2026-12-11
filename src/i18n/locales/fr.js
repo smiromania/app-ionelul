@@ -298,6 +298,9 @@ export default {
     },
   },
   tool: {
+    pip: {
+      open: 'Garder au premier plan',
+    },
     share: {
       saved: '{name} enregistré',
       send: 'Partager',

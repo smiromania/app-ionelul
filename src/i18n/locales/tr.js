@@ -293,6 +293,9 @@ export default {
     },
   },
   tool: {
+    pip: {
+      open: 'Üstte tut',
+    },
     share: {
       saved: '{name} kaydedildi',
       send: 'Paylaş',

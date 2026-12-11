@@ -293,6 +293,9 @@ export default {
     },
   },
   tool: {
+    pip: {
+      open: 'Držet navrchu',
+    },
     share: {
       saved: 'Uloženo: {name}',
       send: 'Sdílet',

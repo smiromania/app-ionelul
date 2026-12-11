@@ -293,6 +293,9 @@ export default {
     },
   },
   tool: {
+    pip: {
+      open: 'Mantener encima',
+    },
     share: {
       saved: '{name} guardado',
       send: 'Compartir',

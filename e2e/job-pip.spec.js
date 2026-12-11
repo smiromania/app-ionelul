@@ -1,0 +1,66 @@
+import { fileURLToPath } from 'node:url';
+import { expect, test } from './fixtures.js';
+
+const media = (name) => fileURLToPath(new URL(`./support/media/${name}`, import.meta.url));
+
+/** Stands in for Document Picture-in-Picture with a same-origin frame the test can read. */
+async function fakePip(page) {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'documentPictureInPicture', {
+      configurable: true,
+      value: {
+      requestWindow: async () => {
+        const frame = document.createElement('iframe');
+        frame.id = 'fake-pip';
+        document.body.append(frame);
+        const win = frame.contentWindow;
+        window.__pipLog = [];
+        new win.MutationObserver(() => window.__pipLog.push(win.document.body.innerText)).observe(win.document.body, {
+          childList: true,
+          subtree: true,
+          characterData: true,
+        });
+        win.close = () => frame.remove();
+        return win;
+        },
+      },
+    });
+  });
+}
+
+test.describe('Progress on top', () => {
+  test('shows a running conversion in the always-on-top window and closes it when done', async ({ page }) => {
+    // Given a video being re-encoded to WebM on a browser with Picture-in-Picture
+    await fakePip(page);
+    await page.goto('/video-converter');
+    await page.locator('input[type="file"]').setInputFiles(media('h264.mp4'));
+    await page.getByLabel('Format', { exact: true }).selectOption('webm');
+    await page.getByRole('button', { name: 'Convert', exact: true }).click();
+
+    // When its progress is kept on top
+    await page.getByRole('button', { name: 'Keep on top' }).click();
+
+    // Then the window shows the progress and closes once the video is ready
+    await expect(page.getByRole('button', { name: 'Download video' })).toBeVisible({ timeout: 60_000 });
+    const shown = await page.evaluate(() => window.__pipLog.join('\n'));
+    expect(shown).toMatch(/Conversion progress: \d+%/);
+    await expect(page.locator('#fake-pip')).toHaveCount(0);
+  });
+
+  test('offers no button where Picture-in-Picture is missing', async ({ page }) => {
+    // Given a video being re-encoded on a browser without Document Picture-in-Picture
+    await page.addInitScript(() => {
+      Object.defineProperty(window, 'documentPictureInPicture', { configurable: true, value: undefined });
+    });
+    await page.goto('/video-converter');
+    await page.locator('input[type="file"]').setInputFiles(media('h264.mp4'));
+    await page.getByLabel('Format', { exact: true }).selectOption('webm');
+
+    // When the conversion runs
+    await page.getByRole('button', { name: 'Convert', exact: true }).click();
+
+    // Then no Keep on top button is shown while it works
+    await expect(page.getByRole('button', { name: 'Cancel' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Keep on top' })).toHaveCount(0);
+  });
+});

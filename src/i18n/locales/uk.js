@@ -290,6 +290,9 @@ export default {
     },
   },
   tool: {
+    pip: {
+      open: 'Тримати поверх',
+    },
     share: {
       saved: '{name} збережено',
       send: 'Поділитися',
