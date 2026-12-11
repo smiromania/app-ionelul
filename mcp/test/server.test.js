@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { after, before, describe, test } from 'node:test';
@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { PDFDocument, StandardFonts } from '@cantoo/pdf-lib';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
-import { unzipSync } from 'fflate';
+import { gunzipSync, strToU8, unzipSync, zipSync } from 'fflate';
 import { buildDocx } from '../../src/tools/pdf/docx.js';
 import { buildXlsx } from '../../src/tools/pdf/sheets.js';
 import { encodePng } from '../src/png.js';
@@ -212,6 +212,7 @@ describe('server', () => {
       'regex_generate', 'text_summarize', 'video_frames', 'video_remove_background', 'video_remove_watermark', 'audio_denoise',
       'currency_convert', 'logo_create', 'image_remove_background', 'speech_to_text', 'translate',
       'nutrition_targets', 'food_search', 'meal_nutrition', 'food_barcode', 'recipe_suggest',
+      'archive_create', 'archive_extract',
     ].sort());
   });
 });
@@ -523,6 +524,44 @@ describe('files', () => {
     assert.equal(clean.includes(Buffer.from('Exif')), false);
     assert.equal(clean.includes(Buffer.from('secret location')), false);
     assert.deepEqual([...clean.subarray(-11)], [...original.subarray(-11)]);
+  });
+
+  test('archive_create zips a folder with its structure and archive_extract restores it', async () => {
+    // Given
+    await mkdir(at('pack/sub'), { recursive: true });
+    await writeFile(at('pack/a.txt'), 'alpha '.repeat(200));
+    await writeFile(at('pack/sub/b.txt'), 'beta');
+
+    // When
+    const created = await call('archive_create', { files: [at('pack')], output: at('pack.zip'), level: 'max' });
+    const extracted = await call('archive_extract', { file: at('pack.zip'), outputDir: at('unpacked') });
+
+    // Then
+    assert.equal(created.isError, false, created.text);
+    assert.match(created.text, /2 file\(s\).*% smaller/);
+    assert.deepEqual(Object.keys(unzipSync(await readFile(at('pack.zip')))).sort(), ['pack/a.txt', 'pack/sub/b.txt']);
+    assert.equal(extracted.isError, false, extracted.text);
+    assert.equal(await readFile(at('unpacked/pack/a.txt'), 'utf8'), 'alpha '.repeat(200));
+    assert.equal(await readFile(at('unpacked/pack/sub/b.txt'), 'utf8'), 'beta');
+  });
+
+  test('archive_create gzips one file, refuses several, and archive_extract skips escaping entries', async () => {
+    // Given
+    await writeFile(at('log.txt'), 'line\n'.repeat(300));
+    await writeFile(at('evil.zip'), zipSync({ '../escape.txt': strToU8('nope'), 'ok.txt': strToU8('fine') }));
+
+    // When
+    const gz = await call('archive_create', { files: [at('log.txt')], format: 'gzip' });
+    const many = await call('archive_create', { files: [at('log.txt'), at('evil.zip')], format: 'gzip' });
+    const evil = await call('archive_extract', { file: at('evil.zip'), outputDir: at('evil') });
+
+    // Then
+    assert.equal(gz.isError, false, gz.text);
+    assert.equal(Buffer.from(gunzipSync(await readFile(at('log.txt.gz')))).toString(), 'line\n'.repeat(300));
+    assert.equal(many.isError, true);
+    assert.match(evil.text, /Skipped \.\.\/escape\.txt/);
+    assert.equal(await readFile(at('evil/ok.txt'), 'utf8'), 'fine');
+    await assert.rejects(readFile(path.join(dir, 'escape.txt')));
   });
 
   test('file_checksum matches node:crypto and verifies an expected hash', async () => {
