@@ -78,6 +78,7 @@ export default {
     resultsCount: '{n} tool(s) found',
     noResults: 'No tool matches that search. Try another word, or send feedback to ask for it.',
     soon: 'Soon',
+    new: 'New',
     open: 'Open',
     feedbackHeading: 'Missing something?',
     feedbackText:

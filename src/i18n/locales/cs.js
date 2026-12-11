@@ -46,6 +46,7 @@ export default {
     facts: ['100% zdarma', 'Běží lokálně', 'Bez účtu'],
     toolsHeading: 'Nástroje',
     soon: 'Brzy',
+    new: 'Nové',
     open: 'Otevřít',
     feedbackHeading: 'Něco vám chybí?',
     feedbackText:

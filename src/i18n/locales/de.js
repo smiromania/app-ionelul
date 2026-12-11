@@ -46,6 +46,7 @@ export default {
     facts: ['100 % kostenlos', 'Läuft lokal', 'Kein Konto'],
     toolsHeading: 'Tools',
     soon: 'Bald',
+    new: 'Neu',
     open: 'Öffnen',
     feedbackHeading: 'Fehlt etwas?',
     feedbackText:

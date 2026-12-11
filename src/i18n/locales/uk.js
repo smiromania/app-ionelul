@@ -46,6 +46,7 @@ export default {
     facts: ['100% безкоштовно', 'Працює локально', 'Без облікового запису'],
     toolsHeading: 'Інструменти',
     soon: 'Незабаром',
+    new: 'Нове',
     open: 'Відкрити',
     feedbackHeading: 'Чогось бракує?',
     feedbackText:

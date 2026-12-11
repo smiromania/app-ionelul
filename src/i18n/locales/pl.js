@@ -46,6 +46,7 @@ export default {
     facts: ['100% za darmo', 'Działa lokalnie', 'Bez konta'],
     toolsHeading: 'Narzędzia',
     soon: 'Wkrótce',
+    new: 'Nowe',
     open: 'Otwórz',
     feedbackHeading: 'Czegoś brakuje?',
     feedbackText:

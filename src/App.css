@@ -7491,3 +7491,20 @@ html[data-route-leaving] .route-view {
   }
 }
 
+/* "New" on a tool card for two weeks after it goes live (data/newTools.js). */
+.tool-card:has(.tool-card__new) {
+  position: relative;
+}
+.tool-card__new {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 1px 7px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--lime);
+  border: 1px solid var(--lime-border);
+  border-radius: var(--radius-sm);
+}

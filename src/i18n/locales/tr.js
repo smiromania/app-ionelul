@@ -46,6 +46,7 @@ export default {
     facts: ['%100 ücretsiz', 'Cihazınızda çalışır', 'Hesap gerekmez'],
     toolsHeading: 'Araçlar',
     soon: 'Yakında',
+    new: 'Yeni',
     open: 'Aç',
     feedbackHeading: 'Eksik bir şey mi var?',
     feedbackText:

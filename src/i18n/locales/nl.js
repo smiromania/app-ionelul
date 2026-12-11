@@ -46,6 +46,7 @@ export default {
     facts: ['100% gratis', 'Werkt lokaal', 'Geen account'],
     toolsHeading: 'Tools',
     soon: 'Binnenkort',
+    new: 'Nieuw',
     open: 'Openen',
     feedbackHeading: 'Mis je iets?',
     feedbackText:

@@ -46,6 +46,7 @@ export default {
     facts: ['100% ingyenes', 'Helyben fut', 'Fiók nélkül'],
     toolsHeading: 'Eszközök',
     soon: 'Hamarosan',
+    new: 'Új',
     open: 'Megnyitás',
     feedbackHeading: 'Hiányzik valami?',
     feedbackText:
