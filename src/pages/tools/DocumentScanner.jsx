@@ -29,6 +29,8 @@ import { PRESETS, renderScan } from '../../tools/document-scanner/filters';
 import { DEFAULT_QUAD, FULL_QUAD, detectDocument, measureQuad, warpQuad } from '../../tools/document-scanner/geometry';
 import { PAGE_SIZES, buildPdf } from '../../tools/document-scanner/pdf';
 import { canvasToBlob } from '../../tools/image/codecs';
+import { yieldToMain } from '../../tools/yieldToMain';
+import { saveBlob } from '../../tools/files';
 
 const TOOL = tools.find((tool) => tool.id === 'document-scanner');
 
@@ -177,16 +179,6 @@ function cardSheet(pair, output, settings) {
   return { sheet, paper };
 }
 
-
-function saveBlob(blob, name) {
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = name;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 10_000);
-}
-
 const nextFrame = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 export default function DocumentScanner() {
@@ -299,15 +291,21 @@ export default function DocumentScanner() {
   // Thumbnails for every page, debounced so slider drags stay smooth.
   useEffect(() => {
     if (pages.length === 0) return undefined;
-    const timer = setTimeout(() => {
+    let stale = false;
+    const timer = setTimeout(async () => {
       const next = {};
       for (const page of pages) {
+        await yieldToMain();
+        if (stale) return;
         const scan = renderScan(flatten(page, page.preview, output, THUMB_MAX), settings);
         next[page.id] = scan.toDataURL('image/jpeg', 0.7);
       }
       setThumbs(next);
     }, 180);
-    return () => clearTimeout(timer);
+    return () => {
+      stale = true;
+      clearTimeout(timer);
+    };
   }, [pages, settings, output]);
 
   async function download() {

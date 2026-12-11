@@ -11,6 +11,8 @@ import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
 import PageGrid from '../../tools/pdf/PageGrid';
+import { yieldToMain } from '../../tools/yieldToMain';
+import { saveBlob } from '../../tools/files';
 
 const TOOL = tools.find((tool) => tool.id === 'images-to-pdf');
 
@@ -70,6 +72,7 @@ export default function ImagesToPdf() {
     const failed = [];
     const added = [];
     for (const file of files) {
+      await yieldToMain();
       const convert = needsConversion(file);
       if (!convert && !IMAGE_TYPES.includes(file.type)) {
         failed.push(fill(p.drop.invalid, { name: file.name }));
@@ -150,12 +153,7 @@ export default function ImagesToPdf() {
       const items = pages.map((page) => ({ ...sources[page.sourceId], rotation: page.rotation }));
       const name = `${pages.length === 1 ? sources[pages[0].sourceId].name.replace(/\.[^.]+$/, '') : 'images'}.pdf`;
       const bytes = await imagesToPdf(items, { ...options, margin: MARGINS[options.margin] });
-      const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = name;
-      link.click();
-      setTimeout(() => URL.revokeObjectURL(url), 10_000);
+      saveBlob(new Blob([bytes], { type: 'application/pdf' }), name);
       setStatus({ ok: fill(p.actions.done, { file: name }) });
     } catch (error) {
       console.error(error);

@@ -337,6 +337,10 @@ export default {
       name: 'Sumă de control fișiere',
       description: 'MD5, SHA-1, SHA-256, SHA-512, BLAKE3 și CRC32 pentru fișiere sau text; verifică descărcările.',
     },
+    'file-compressor': {
+      name: 'Compresor fișiere (ZIP, GZIP)',
+      description: 'Pune fișiere într-o arhivă ZIP sau GZIP, ori deschide una și scoate fișierele din ea.',
+    },
     'color-converter': {
       name: 'Convertor de culori',
       description: 'Conversie între HEX, RGB, HSL, CMYK, Lab și OKLCH, cu nuanțe și armonii.',
@@ -371,6 +375,14 @@ export default {
     },
   },
   tool: {
+    pip: {
+      open: 'Ține deasupra',
+    },
+    share: {
+      saved: 'Am salvat {name}',
+      send: 'Trimite',
+      close: 'Închide',
+    },
     feedbackLink: 'Ceva nu merge? Trimite feedback',
     credits: 'Construit cu software open-source:',
     howHeading: 'Cum funcționează',
@@ -2610,6 +2622,63 @@ export default {
       { q: 'De ce verific o sumă de control?', a: 'Dacă hash-ul descărcării corespunde cu cel publicat de autor, fișierul a ajuns complet și nemodificat. Un singur bit schimbat dă un hash complet diferit.' },
       { q: 'Ce algoritm folosesc?', a: 'Pe cel listat pe pagina de descărcare, de obicei SHA-256. Pentru fișierele tale, SHA-256 sau BLAKE3 (foarte rapid).' },
       { q: 'Există o limită de mărime?', a: 'Practic nu: fișierele sunt citite în bucăți de 8 MB, deci merg și imagini ISO de mai mulți gigaocteți. Viteza depinde de dispozitiv.' },
+    ],
+  },
+  archive: {
+    lead: 'Pune mai multe fișiere într-un ZIP sau comprimă un fișier cu GZIP, ori deschide o arhivă ZIP, GZ sau TGZ și salvează ce e în ea. Totul se face în browser.',
+    modeLabel: 'Mod',
+    modes: { compress: 'Comprimă', extract: 'Dezarhivează' },
+    drop: {
+      title: 'Trage aici fișierele de comprimat',
+      hint: 'sau apasă ca să alegi fișiere, ori lipește cu Ctrl+V',
+      formats: 'Orice tip de fișier',
+    },
+    dropArchive: {
+      title: 'Trage aici o arhivă',
+      hint: 'sau apasă ca să alegi una',
+      formats: 'ZIP, GZ sau TGZ',
+    },
+    remove: 'Elimină',
+    total: '{n} fișiere · {size}',
+    format: 'Format arhivă',
+    formats: { zip: 'ZIP (mai multe fișiere)', gzip: 'GZIP (un fișier)' },
+    gzipOne: 'GZIP conține un singur fișier. Alege ZIP pentru mai multe.',
+    level: 'Compresie',
+    levels: {
+      store: 'Fără',
+      fast: 'Rapidă',
+      normal: 'Normală',
+      max: 'Maximă',
+    },
+    levelHint: 'Pozele, video-urile, PDF-urile și arhivele sunt deja comprimate, așa că sunt păstrate ca atare.',
+    name: 'Numele arhivei',
+    compress: 'Comprimă și descarcă',
+    working: 'Se lucrează…',
+    result: '{in} → {out}.',
+    saved: 'Cu {pct}% mai mică.',
+    notSmaller: 'Nu a scăzut: fișierele sunt deja comprimate.',
+    error: 'Arhiva nu a putut fi creată.',
+    invalid: 'Nu e o arhivă ZIP sau GZIP, sau e deteriorată.',
+    entries: '{name}: {n} fișiere',
+    download: 'Descarcă',
+    downloadAll: 'Descarcă toate cele {n}',
+    privacy: 'Fișierele tale rămân în browser.',
+    how: [
+      { title: 'Adaugă fișiere', text: 'Trage, lipește sau alege orice fișiere. Ca să deschizi o arhivă, treci la Dezarhivează.' },
+      { title: 'Alege formatul', text: 'ZIP ține mai multe fișiere; GZIP comprimă unul singur. Alege cât de tare să comprime.' },
+      { title: 'Descarcă', text: 'Arhiva se face în browser și se descarcă, cu spațiul câștigat afișat.' },
+    ],
+    faq: [
+      {
+        q: 'ZIP sau GZIP?',
+        a: 'ZIP ține mai multe fișiere împreună și se deschide pe orice calculator sau telefon. GZIP comprimă un singur fișier și e des folosit pe Linux și pe web.',
+      },
+      {
+        q: 'De ce fișierul meu aproape nu s-a micșorat?',
+        a: 'JPG, PNG, MP4, PDF și fișierele Office sunt deja comprimate în interior. A le comprima din nou nu câștigă aproape nimic, așa că sunt păstrate ca atare.',
+      },
+      { q: 'Poate deschide fișiere TGZ?', a: 'Da. Un TGZ e un TAR într-un GZIP: primești fișierul .tar, pe care majoritatea sistemelor îl deschid cu dublu clic.' },
+      { q: 'Fișierele mele sunt încărcate pe server?', a: 'Nu. Compresia și dezarhivarea rulează în browser și merg offline după prima vizită.' },
     ],
   },
   colorConverter: {
@@ -5158,6 +5227,10 @@ export default {
         title: 'Calculator checksum – MD5, SHA-256 pentru fișiere',
         description: 'Calculează sume de control MD5, SHA-1, SHA-256, SHA-512, SHA-3, BLAKE3 și CRC32 pentru fișiere sau text și verifică descărcările. Fișiere mari, fără upload.',
       },
+      'file-compressor': {
+        title: 'Compresor ZIP online – arhivează și dezarhivează gratuit',
+        description: 'Comprimă fișiere în arhive ZIP sau GZIP și dezarhivează ZIP, GZ și TGZ direct în browser. Alegi nivelul de compresie. Gratuit, fără upload, merge și offline.',
+      },
       'color-converter': {
         title: 'Convertor culori – HEX în RGB, HSL, CMYK online',
         description: 'Convertește culori între HEX, RGB, HSL, HSV, CMYK, Lab, LCH și OKLCH, cu nuanțe deschise și închise și armonii de culori. Convertor de coduri de culoare gratuit.',
@@ -5225,6 +5298,7 @@ export default {
       cv: 'Un CV tipărit cu LaTeX (Clasic, Modern sau Academic) din datele tale sau din propriul .tex, ca PDF.',
       metadata: 'Vezi și elimină GPS-ul, camera și alte metadate din poze.',
       checksum: 'Hash-uri MD5, SHA și BLAKE3, verificate cu o valoare așteptată.',
+      archive: 'Arhive ZIP sau GZIP din fișiere și foldere, plus dezarhivare.',
       pdfSign: 'Pune o semnătură sau o ștampilă pe paginile alese.',
       imagesToPdf: 'Imagini într-un singur PDF, câte una pe pagină.',
       invoice: 'Factură, proformă sau ofertă ca PDF, cu TVA pe fiecare cotă.',

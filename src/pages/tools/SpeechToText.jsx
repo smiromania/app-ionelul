@@ -12,6 +12,7 @@ import { copyText, saveText } from '../../tools/files';
 import { LANGUAGES, SPEECH_MODELS } from '../../tools/speech/models';
 import { clock, normalizeChunks, toSrt, toText, toTimestamped, toVtt } from '../../tools/speech/subtitles';
 import { LANGUAGES as TRANSLATE_LANGUAGES, M2M, detectLanguage, route, routeSize } from '../../tools/translate/languages';
+import JobPip from '../../components/tool/JobPip';
 
 const TOOL = tools.find((tool) => tool.id === 'speech-to-text');
 const ACCEPT = 'audio/*,video/*,.mp3,.m4a,.aac,.wav,.ogg,.oga,.opus,.flac,.webm,.mp4,.mov,.mkv,.amr,.3gp';
@@ -482,6 +483,12 @@ export default function SpeechToText() {
                 <button type="button" className="social-btn" onClick={cancel}>
                   <TbPlayerStop aria-hidden="true" /> {s.cancel}
                 </button>
+                {status.stage === 'running' && status.total > 1 && (
+                  <JobPip
+                    value={status.done / status.total}
+                    text={s.running.replace('{done}', status.done).replace('{total}', status.total).replace('{eta}', formatTime(status.eta, s.time))}
+                  />
+                )}
               </div>
             ) : (
               <button type="button" className="contact-btn" onClick={transcribe} disabled={!audio || loading || !!recording}>

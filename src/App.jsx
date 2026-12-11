@@ -8,6 +8,7 @@ import RelatedTools from './components/RelatedTools';
 import RouteScroll from './components/RouteScroll';
 import { playMatrixWave } from './components/matrixWave';
 import AccessibilityMenu from './components/AccessibilityMenu';
+import ShareToast from './components/ShareToast';
 import Footer from './components/Footer';
 import Feedback from './pages/Feedback';
 import Home from './pages/Home';
@@ -98,6 +99,22 @@ function AnimatedRoutes() {
 
   useEffect(() => () => wave.current?.cancel(), []);
 
+  // Fetches a page's code as soon as the reader shows intent to open it.
+  useEffect(() => {
+    const warm = new Set();
+    const onIntent = (event) => {
+      const link = event.target.closest?.('a[href]');
+      if (!link || link.origin !== window.location.origin || warm.has(link.pathname)) return;
+      warm.add(link.pathname);
+      preloadPage(link.pathname);
+    };
+    const events = ['pointerover', 'focusin', 'touchstart'];
+    for (const type of events) document.addEventListener(type, onIntent, { passive: true });
+    return () => {
+      for (const type of events) document.removeEventListener(type, onIntent);
+    };
+  }, []);
+
   useEffect(() => {
     document.documentElement.toggleAttribute('data-route-leaving', leaving);
   }, [leaving]);
@@ -165,6 +182,7 @@ function Shell() {
       </div>
 
       <AccessibilityMenu />
+      <ShareToast />
       <Loading hidden={introDone} />
     </>
   );

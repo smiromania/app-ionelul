@@ -171,6 +171,10 @@ export default {
       name: 'Suma kontrolna pliku',
       description: 'MD5, SHA-1, SHA-256, SHA-512, BLAKE3 i CRC32 plików lub tekstu; weryfikuj pobrane pliki.',
     },
+    'file-compressor': {
+      name: 'Kompresor plików (ZIP, GZIP)',
+      description: 'Spakuj pliki do archiwum ZIP lub GZIP albo otwórz archiwum i wyjmij z niego pliki.',
+    },
     'color-converter': {
       name: 'Konwerter kolorów',
       description: 'Konwertuj między HEX, RGB, HSL, CMYK, Lab i OKLCH, z jaśniejszymi i ciemniejszymi odcieniami oraz harmoniami.',
@@ -290,6 +294,14 @@ export default {
     },
   },
   tool: {
+    pip: {
+      open: 'Zawsze na wierzchu',
+    },
+    share: {
+      saved: 'Zapisano {name}',
+      send: 'Udostępnij',
+      close: 'Zamknij',
+    },
     feedbackLink: 'Coś nie działa? Wyślij opinię',
     credits: 'Zbudowane z oprogramowania open source:',
     howHeading: 'Jak to działa',
@@ -2532,6 +2544,63 @@ export default {
       { q: 'Czy jest limit rozmiaru?', a: 'Praktycznie nie: pliki są czytane w kawałkach po 8 MB, więc działają nawet wielogigabajtowe obrazy ISO. Szybkość zależy od urządzenia.' },
     ],
   },
+  archive: {
+    lead: 'Spakuj kilka plików do ZIP lub skompresuj jeden plik GZIP-em albo otwórz archiwum ZIP, GZ lub TGZ i zapisz jego zawartość. Wszystko dzieje się w przeglądarce.',
+    modeLabel: 'Tryb',
+    modes: { compress: 'Kompresuj', extract: 'Rozpakuj' },
+    drop: {
+      title: 'Upuść tu pliki do kompresji',
+      hint: 'lub kliknij, aby wybrać pliki, albo wklej Ctrl+V',
+      formats: 'Dowolny typ pliku',
+    },
+    dropArchive: {
+      title: 'Upuść tu archiwum do otwarcia',
+      hint: 'lub kliknij, aby je wybrać',
+      formats: 'ZIP, GZ lub TGZ',
+    },
+    remove: 'Usuń',
+    total: 'Pliki: {n} · {size}',
+    format: 'Format archiwum',
+    formats: { zip: 'ZIP (wiele plików)', gzip: 'GZIP (jeden plik)' },
+    gzipOne: 'GZIP mieści jeden plik. Dla kilku wybierz ZIP.',
+    level: 'Kompresja',
+    levels: {
+      store: 'Brak',
+      fast: 'Szybka',
+      normal: 'Normalna',
+      max: 'Maksymalna',
+    },
+    levelHint: 'Zdjęcia, filmy, PDF-y i archiwa są już skompresowane, więc zapisuje się je bez zmian.',
+    name: 'Nazwa archiwum',
+    compress: 'Kompresuj i pobierz',
+    working: 'Trwa przetwarzanie…',
+    result: '{in} → {out}.',
+    saved: 'Mniejsze o {pct}%.',
+    notSmaller: 'Nie zmniejszyło się: pliki są już skompresowane.',
+    error: 'Nie udało się utworzyć archiwum.',
+    invalid: 'To nie jest archiwum ZIP ani GZIP albo jest uszkodzone.',
+    entries: '{name}: plików {n}',
+    download: 'Pobierz',
+    downloadAll: 'Pobierz wszystkie ({n})',
+    privacy: 'Twoje pliki zostają w przeglądarce.',
+    how: [
+      { title: 'Dodaj pliki', text: 'Upuść, wklej lub wybierz dowolne pliki. Aby otworzyć archiwum, przejdź do Rozpakuj.' },
+      { title: 'Wybierz format', text: 'ZIP mieści wiele plików, GZIP kompresuje jeden. Wybierz siłę kompresji.' },
+      { title: 'Pobierz', text: 'Archiwum powstaje w przeglądarce i jest pobierane, z informacją o zaoszczędzonym miejscu.' },
+    ],
+    faq: [
+      {
+        q: 'ZIP czy GZIP?',
+        a: 'ZIP trzyma wiele plików razem i otwiera się na każdym komputerze i telefonie. GZIP kompresuje jeden plik i jest popularny w Linuksie i w sieci.',
+      },
+      {
+        q: 'Dlaczego mój plik prawie się nie zmniejszył?',
+        a: 'JPG, PNG, MP4, PDF i pliki Office są już skompresowane. Ponowna kompresja prawie nic nie daje, więc są zapisywane bez zmian.',
+      },
+      { q: 'Czy otwiera pliki TGZ?', a: 'Tak. TGZ to TAR w GZIP: dostajesz plik .tar, który większość systemów otwiera dwuklikiem.' },
+      { q: 'Czy moje pliki są wysyłane?', a: 'Nie. Kompresja i rozpakowywanie działają w przeglądarce, a po pierwszej wizycie także offline.' },
+    ],
+  },
   colorConverter: {
     lead: 'Konwertuj dowolny kolor między HEX, RGB, HSL, HWB, HSV, CMYK, Lab, LCH, OKLab i OKLCH oraz uzyskaj jego jaśniejsze i ciemniejsze odcienie i harmonie.',
     formatsHeading: 'Formaty',
@@ -3304,6 +3373,10 @@ export default {
         title: 'Suma kontrolna pliku online – MD5, SHA-256, SHA-512',
         description: 'Oblicz sumy kontrolne MD5, SHA-1, SHA-256, SHA-512, SHA-3, BLAKE3 i CRC32 plików lub tekstu i zweryfikuj pobrane pliki. Także duże pliki. Bez przesyłania.',
       },
+      'file-compressor': {
+        title: 'Kompresja ZIP i rozpakowywanie online – za darmo, bez wysyłania',
+        description: 'Kompresuj pliki do ZIP lub GZIP i rozpakowuj pliki ZIP, GZ i TGZ w przeglądarce. Wybierz poziom kompresji. Za darmo, bez wysyłania, działa też offline.',
+      },
       'color-converter': {
         title: 'Konwerter kolorów – HEX na RGB, HSL, CMYK, OKLCH',
         description: 'Konwertuj kolory między HEX, RGB, HSL, HSV, CMYK, Lab, LCH i OKLCH, z jaśniejszymi i ciemniejszymi odcieniami oraz harmoniami. Darmowy konwerter kodów kolorów.',
@@ -3454,6 +3527,7 @@ export default {
       cv: 'CV złożone w LaTeX (Klasyczny, Nowoczesny lub Akademicki) z Twoich danych lub z własnego .tex, jako PDF.',
       metadata: 'Zobacz i usuń GPS, aparat i inne metadane zdjęć.',
       checksum: 'Skróty MD5, SHA i BLAKE3, porównane z oczekiwaną wartością.',
+      archive: 'Archiwa ZIP lub GZIP z plików i folderów oraz rozpakowywanie.',
       pdfSign: 'Umieść podpis lub pieczątkę na wybranych stronach.',
       imagesToPdf: 'Obrazy w jednym PDF, po jednym na stronę.',
       invoice: 'Faktura, proforma lub oferta jako PDF, z VAT dla każdej stawki.',

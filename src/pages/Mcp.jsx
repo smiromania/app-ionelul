@@ -71,6 +71,7 @@ const TOOLS = [
   { key: 'timestamp', names: ['timestamp_convert'], tool: 'timestamp-converter' },
   { key: 'color', names: ['color_convert'], tool: 'color-converter' },
   { key: 'checksum', names: ['file_checksum'], tool: 'file-checksum' },
+  { key: 'archive', names: ['archive_create', 'archive_extract'], tool: 'file-compressor' },
 ];
 
 function CodeBlock({ code, label, copyLabel, copiedLabel }) {

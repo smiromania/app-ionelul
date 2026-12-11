@@ -171,6 +171,10 @@ export default {
       name: 'Fájl-ellenőrzőösszeg',
       description: 'Fájlok vagy szöveg MD5, SHA-1, SHA-256, SHA-512, BLAKE3 és CRC32 értéke; letöltések ellenőrzése.',
     },
+    'file-compressor': {
+      name: 'Fájltömörítő (ZIP, GZIP)',
+      description: 'Fájlok ZIP vagy GZIP archívumba csomagolása, vagy egy archívum megnyitása és kibontása.',
+    },
     'color-converter': {
       name: 'Színátalakító',
       description: 'Átalakítás HEX, RGB, HSL, CMYK, Lab és OKLCH között, világosabb és sötétebb árnyalatokkal, harmóniákkal.',
@@ -290,6 +294,14 @@ export default {
     },
   },
   tool: {
+    pip: {
+      open: 'Mindig felül',
+    },
+    share: {
+      saved: '{name} mentve',
+      send: 'Megosztás',
+      close: 'Bezárás',
+    },
     feedbackLink: 'Valami nem működik? Küldj visszajelzést',
     credits: 'Nyílt forráskódú szoftverekkel készült:',
     howHeading: 'Hogyan működik',
@@ -2531,6 +2543,63 @@ export default {
       { q: 'Van méretkorlát?', a: 'Gyakorlatilag nincs: a fájlok 8 MB-os darabokban kerülnek beolvasásra, így a több gigabájtos ISO-k is működnek. A sebesség az eszközödtől függ.' },
     ],
   },
+  archive: {
+    lead: 'Csomagoljon több fájlt egy ZIP-be vagy tömörítsen egy fájlt GZIP-pel, illetve nyisson meg egy ZIP, GZ vagy TGZ archívumot és mentse a tartalmát. Minden a böngészőben történik.',
+    modeLabel: 'Mód',
+    modes: { compress: 'Tömörítés', extract: 'Kibontás' },
+    drop: {
+      title: 'Húzza ide a tömörítendő fájlokat',
+      hint: 'vagy kattintson a fájlok kiválasztásához, vagy illessze be Ctrl+V-vel',
+      formats: 'Bármilyen fájltípus',
+    },
+    dropArchive: {
+      title: 'Húzza ide a megnyitandó archívumot',
+      hint: 'vagy kattintson a kiválasztásához',
+      formats: 'ZIP, GZ vagy TGZ',
+    },
+    remove: 'Eltávolítás',
+    total: '{n} fájl · {size}',
+    format: 'Archívum formátuma',
+    formats: { zip: 'ZIP (több fájl)', gzip: 'GZIP (egy fájl)' },
+    gzipOne: 'A GZIP egyetlen fájlt tartalmaz. Több fájlhoz válassza a ZIP-et.',
+    level: 'Tömörítés',
+    levels: {
+      store: 'Nincs',
+      fast: 'Gyors',
+      normal: 'Normál',
+      max: 'Maximális',
+    },
+    levelHint: 'A fotók, videók, PDF-ek és archívumok már tömörítettek, ezért változatlanul kerülnek be.',
+    name: 'Az archívum neve',
+    compress: 'Tömörítés és letöltés',
+    working: 'Feldolgozás…',
+    result: '{in} → {out}.',
+    saved: '{pct}%-kal kisebb.',
+    notSmaller: 'Nem lett kisebb: a fájlok már tömörítettek.',
+    error: 'Az archívumot nem sikerült létrehozni.',
+    invalid: 'Ez nem ZIP vagy GZIP archívum, vagy sérült.',
+    entries: '{name}: {n} fájl',
+    download: 'Letöltés',
+    downloadAll: 'Mind a(z) {n} letöltése',
+    privacy: 'A fájlok a böngészőjében maradnak.',
+    how: [
+      { title: 'Fájlok hozzáadása', text: 'Húzzon be, illesszen be vagy válasszon ki bármilyen fájlt. Archívum megnyitásához váltson a Kibontásra.' },
+      { title: 'Formátum választása', text: 'A ZIP több fájlt tárol, a GZIP egyet tömörít. Válassza ki a tömörítés erősségét.' },
+      { title: 'Letöltés', text: 'Az archívum a böngészőben készül és letöltődik, a megtakarított hellyel együtt.' },
+    ],
+    faq: [
+      {
+        q: 'ZIP vagy GZIP?',
+        a: 'A ZIP több fájlt tart együtt, és bármely számítógépen és telefonon megnyílik. A GZIP egyetlen fájlt tömörít, Linuxon és a weben gyakori.',
+      },
+      {
+        q: 'Miért alig lett kisebb a fájlom?',
+        a: 'A JPG, PNG, MP4, PDF és Office-fájlok belül már tömörítettek. Újratömörítésük szinte semmit sem hoz, ezért változatlanul kerülnek be.',
+      },
+      { q: 'Meg tudja nyitni a TGZ fájlokat?', a: 'Igen. A TGZ egy GZIP-be tett TAR: a .tar fájlt kapja meg, amelyet a legtöbb rendszer dupla kattintással megnyit.' },
+      { q: 'Feltöltődnek a fájljaim?', a: 'Nem. A tömörítés és a kibontás a böngészőben fut, és az első látogatás után offline is működik.' },
+    ],
+  },
   colorConverter: {
     lead: 'Bármely szín átalakítása HEX, RGB, HSL, HWB, HSV, CMYK, Lab, LCH, OKLab és OKLCH között, világosabb és sötétebb árnyalataival és harmóniáival.',
     formatsHeading: 'Formátumok',
@@ -3303,6 +3372,10 @@ export default {
         title: 'Ellenőrzőösszeg számítás – MD5, SHA-256, SHA-512',
         description: 'Fájlok vagy szöveg MD5, SHA-1, SHA-256, SHA-512, SHA-3, BLAKE3 és CRC32 hash értéke, letöltések ellenőrzése. Nagy fájlokkal is. Ingyenes, feltöltés nélkül.',
       },
+      'file-compressor': {
+        title: 'ZIP tömörítés és kibontás online – ingyen, feltöltés nélkül',
+        description: 'Tömörítsen fájlokat ZIP vagy GZIP formátumba, és bontson ki ZIP, GZ és TGZ fájlokat a böngészőben. Választható tömörítési szint. Ingyenes, feltöltés nélkül, offline is.',
+      },
       'color-converter': {
         title: 'Színkód átalakító – HEX RGB, HSL, CMYK, OKLCH',
         description: 'Színek átváltása HEX, RGB, HSL, HSV, CMYK, Lab, LCH és OKLCH között, világosabb és sötétebb árnyalatokkal, színharmóniákkal. Ingyenes online színkód átalakító.',
@@ -3453,6 +3526,7 @@ export default {
       cv: 'LaTeX-szel szedett önéletrajz (Klasszikus, Modern vagy Akadémiai) az adataidból vagy saját .tex-ből, PDF-ben.',
       metadata: 'A GPS, a fényképező és más fotó-metaadatok megtekintése és törlése.',
       checksum: 'MD5-, SHA- és BLAKE3-hash, összevetve egy várt értékkel.',
+      archive: 'ZIP vagy GZIP archívum fájlokból és mappákból, és kibontás.',
       pdfSign: 'Aláírás vagy pecsét képének elhelyezése a kiválasztott oldalakon.',
       imagesToPdf: 'Képek egyetlen PDF-be, oldalanként egy.',
       invoice: 'Számla, díjbekérő vagy árajánlat PDF-ben, kulcsonkénti ÁFA-val.',

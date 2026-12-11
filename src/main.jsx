@@ -24,3 +24,10 @@ loadLocale(localeFromPath(window.location.pathname)).then(() => {
     createRoot(container).render(tree)
   }
 })
+
+// Offline support (dist/sw.js, written by scripts/build-sw.js). Not in `vite dev`.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {})
+  })
+}

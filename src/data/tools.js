@@ -81,6 +81,7 @@ export const tools = [
   { id: 'barcode-generator', category: 'utility', path: '/barcode-generator', version: '1.1.0', copy: 'barcode' },
   { id: 'password-generator', category: 'utility', path: '/password-generator', version: '1.0.0', copy: 'password' },
   { id: 'file-checksum', category: 'utility', path: '/file-checksum', version: '1.0.0', copy: 'checksum' },
+  { id: 'file-compressor', category: 'utility', path: '/file-compressor', version: '1.0.0', copy: 'archive' },
   { id: 'color-converter', category: 'utility', path: '/color-converter', version: '1.0.1', copy: 'colorConverter' },
   { id: 'contrast-checker', category: 'utility', path: '/contrast-checker', version: '1.0.1', copy: 'contrastChecker' },
   { id: 'color-palette', category: 'utility', path: '/color-palette', version: '1.2.0', copy: 'colorPalette' },

@@ -1,5 +1,7 @@
 /** Small file helpers shared by the text, colour and utility tools. */
 
+export const SAVED_EVENT = 'ionelul:file-saved';
+
 export function saveBlob(blob, name) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
@@ -7,6 +9,8 @@ export function saveBlob(blob, name) {
   link.download = name;
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 10_000);
+  // ShareToast offers to send the same file on to another app.
+  window.dispatchEvent(new CustomEvent(SAVED_EVENT, { detail: { blob, name } }));
 }
 
 export const saveText = (text, name, type = 'text/plain') => saveBlob(new Blob([text], { type: `${type};charset=utf-8` }), name);

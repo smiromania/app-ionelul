@@ -6,6 +6,7 @@ import './shims/dom.js';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { register as anonymize } from './tools/anonymize.js';
+import { register as archive } from './tools/archive.js';
 import { register as audio } from './tools/audio.js';
 import { register as background } from './tools/background.js';
 import { register as codes } from './tools/codes.js';
@@ -32,6 +33,6 @@ console.log = console.info = console.warn = console.debug = console.error;
 
 /* global __VERSION__ -- set by build.mjs */
 const server = new McpServer({ name: 'app-ionelul', version: __VERSION__ });
-for (const register of [pdf, office, anonymize, deadline, letters, efactura, cv, files, text, translate, utility, nutrition, codes, images, background, invoice, ocr, video, audio, speech, upscale]) register(server);
+for (const register of [pdf, office, anonymize, deadline, letters, efactura, cv, files, text, translate, utility, archive, nutrition, codes, images, background, invoice, ocr, video, audio, speech, upscale]) register(server);
 
 await server.connect(new StdioServerTransport());

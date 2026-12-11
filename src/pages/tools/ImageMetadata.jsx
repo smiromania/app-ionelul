@@ -9,6 +9,8 @@ import useSeo from '../../hooks/useSeo';
 import { intlLocale } from '../../i18n/locales';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
+import { yieldToMain } from '../../tools/yieldToMain';
+import { saveBlob } from '../../tools/files';
 
 const TOOL = tools.find((tool) => tool.id === 'image-metadata');
 const ACCEPT = ['image/jpeg', 'image/png', 'image/webp', 'image/avif', 'image/tiff', 'image/gif', ...CONVERTED_ACCEPT].join(',');
@@ -82,6 +84,7 @@ export default function ImageMetadata() {
     const added = [];
     const failed = [];
     for (const file of files) {
+      await yieldToMain();
       try {
         const { tags, orientation } = await readMetadata(file);
         const preview = needsConversion(file) ? await toBrowserImage(file) : file;
@@ -120,14 +123,7 @@ export default function ImageMetadata() {
     return { bytes: new Uint8Array(await blob.arrayBuffer()), name: item.name.replace(/(\.[^.]+)?$/, '-clean.jpg'), type: 'image/jpeg' };
   }
 
-  function save(blob, name) {
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = name;
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 10_000);
-  }
+  const save = saveBlob;
 
   async function downloadClean(item) {
     setBusy(true);
@@ -145,6 +141,7 @@ export default function ImageMetadata() {
       const { zipSync } = await import('fflate');
       const files = {};
       for (const item of items) {
+        await yieldToMain();
         const out = await clean(item);
         let name = out.name;
         for (let n = 2; files[name]; n++) name = out.name.replace(/(\.[^.]+)$/, `-${n}$1`);

@@ -161,6 +161,7 @@ const CREDITS = {
     { name: 'PDF.js', url: 'https://github.com/mozilla/pdf.js', license: 'Apache-2.0' },
     { name: 'fflate', url: 'https://github.com/101arrowz/fflate', license: 'MIT' },
   ],
+  fflate: [{ name: 'fflate', url: 'https://github.com/101arrowz/fflate', license: 'MIT' }],
   hashwasm: [{ name: 'hash-wasm', url: 'https://github.com/Daninet/hash-wasm', license: 'MIT' }],
   heic: [
     { name: 'libheif via heic-to', url: 'https://github.com/strukturag/libheif', license: 'LGPL-3.0' },

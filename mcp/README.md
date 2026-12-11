@@ -111,6 +111,8 @@ Requires Node.js 20 or newer. `@latest` makes npx check for a new version each t
 | `timestamp_convert` | Unix timestamps and wall times across time zones |
 | `color_convert` | Colour formats, WCAG contrast and the nearest passing colour |
 | `file_checksum` | MD5, SHA-1/2/3, BLAKE3, CRC32, xxHash64; verify against a hash or `SHA256SUMS` |
+| `archive_create` | ZIP from files and folders (level: none to maximum), or GZIP for one file |
+| `archive_extract` | Extract ZIP, GZ or TGZ into a folder; `../` entries are skipped |
 
 Outputs never replace an existing file unless the call passes `overwrite: true`.
 

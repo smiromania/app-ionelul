@@ -10,6 +10,7 @@ import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
 import { formatBytes, saveBlob } from '../../tools/image/codecs';
 import { ACCEPT, AUDIO_LABELS, CONTAINERS, VIDEO_LABELS, canCopy, isCanceled, prepare, probe, supported } from '../../tools/media/videoConvert';
+import JobPip from '../../components/tool/JobPip';
 
 const TOOL = tools.find((tool) => tool.id === 'video-converter');
 const HEIGHTS = [0, 2160, 1440, 1080, 720, 480, 360, 240, 180];
@@ -251,6 +252,7 @@ export default function VideoConverter() {
                 )}
               </div>
               {progress !== null && <progress className="vc-progress" max={1} value={progress.share} aria-label={s.progressLabel} />}
+              {progress !== null && <JobPip value={progress.share} text={`${s.progressLabel}: ${percent}%`} />}
               {error && (
                 <p className="form-status form-status--error" role="alert">
                   {error}

@@ -10,6 +10,7 @@ import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
 import { formatBytes, saveBlob } from '../../tools/image/codecs';
 import { VIDEO_ACCEPT, isCanceled, prepare, probe, supported } from '../../tools/media/convert';
+import JobPip from '../../components/tool/JobPip';
 
 const TOOL = tools.find((tool) => tool.id === 'video-compressor');
 const HEIGHTS = [0, 1080, 720, 480, 360, 240];
@@ -196,6 +197,7 @@ export default function VideoCompressor() {
                 )}
               </div>
               {progress !== null && <progress className="vc-progress" max={1} value={progress} aria-label={s.progressLabel} />}
+              {progress !== null && <JobPip value={progress} text={`${s.progressLabel}: ${Math.round(progress * 100)}%`} />}
               {error && (
                 <p className="form-status form-status--error" role="alert">
                   {error}

@@ -15,6 +15,8 @@ export default defineConfig({
     trace: 'on-first-retry',
     locale: 'en-GB',
     timezoneId: 'Europe/Bucharest',
+    // The offline cache would answer requests the tests mock or block; offline.spec.js turns it on.
+    serviceWorkers: 'block',
   },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] }, testIgnore: /\.webkit\.spec\.js$/ },

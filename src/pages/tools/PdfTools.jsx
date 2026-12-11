@@ -52,6 +52,8 @@ import { userRectToVisual } from '../../tools/pdf/coords';
 import SignaturePad from '../../tools/pdf/SignaturePad';
 import { trimCanvas, typedSignature, uploadedSignature } from '../../tools/pdf/signature';
 import { chunk, parseRanges } from '../../tools/pdf/ranges';
+import { yieldToMain } from '../../tools/yieldToMain';
+import { saveBlob } from '../../tools/files';
 
 const TOOL = tools.find((tool) => tool.id === 'pdf-tools');
 
@@ -102,12 +104,7 @@ function formatBytes(bytes) {
 }
 
 function saveFile(data, name, type) {
-  const url = URL.createObjectURL(data instanceof Blob ? data : new Blob([data], { type }));
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = name;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 10_000);
+  saveBlob(data instanceof Blob ? data : new Blob([data], { type }), name);
 }
 
 async function imageThumb(file) {
@@ -263,6 +260,7 @@ export default function PdfTools() {
     const added = { sources: {}, pages: [] };
     let colorIndex = Object.keys(stateRef.current.sources).length;
     for (const file of files) {
+      await yieldToMain();
       const color = FILE_COLORS[colorIndex % FILE_COLORS.length];
       try {
         if (isPdfFile(file)) {

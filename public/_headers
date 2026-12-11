@@ -24,6 +24,10 @@
   #   loading its cached loader script from a blob: URL inside the worker.
   Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://www.googletagmanager.com https://www.google-analytics.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self' blob: data: https://*.google-analytics.com https://*.analytics.google.com https://formsubmit.co https://huggingface.co https://*.huggingface.co https://*.hf.co https://cdn.jsdelivr.net https://api.frankfurter.dev https://world.openfoodfacts.org; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
 
+# The service worker must be re-checked on every visit, or updates stall.
+/sw.js
+  Cache-Control: no-cache
+
 # Hashed build assets never change under the same name: cache them hard.
 /assets/*
   Cache-Control: public, max-age=31536000, immutable

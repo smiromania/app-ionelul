@@ -171,6 +171,10 @@ export default {
       name: 'Dosya Sağlama Toplamı',
       description: 'Dosya veya metinlerin MD5, SHA-1, SHA-256, SHA-512, BLAKE3 ve CRC32 değerleri; indirmeleri doğrulayın.',
     },
+    'file-compressor': {
+      name: 'Dosya Sıkıştırıcı (ZIP, GZIP)',
+      description: 'Dosyaları ZIP veya GZIP arşivine koyun ya da bir arşivi açıp dosyalarını çıkarın.',
+    },
     'color-converter': {
       name: 'Renk Dönüştürücü',
       description: 'HEX, RGB, HSL, CMYK, Lab ve OKLCH arasında dönüştürün; açık tonlar, koyu tonlar ve uyumlarla.',
@@ -293,6 +297,14 @@ export default {
     },
   },
   tool: {
+    pip: {
+      open: 'Üstte tut',
+    },
+    share: {
+      saved: '{name} kaydedildi',
+      send: 'Paylaş',
+      close: 'Kapat',
+    },
     feedbackLink: 'Bir şey çalışmıyor mu? Geri bildirim gönderin',
     credits: 'Açık kaynak yazılımlarla geliştirildi:',
     howHeading: 'Nasıl çalışır?',
@@ -2529,6 +2541,63 @@ export default {
       { q: 'Boyut sınırı var mı?', a: 'Pratikte yok: dosyalar 8 MB’lık parçalar hâlinde okunur, bu yüzden birkaç gigabaytlık ISO’lar da çalışır. Hız cihazınıza bağlıdır.' },
     ],
   },
+  archive: {
+    lead: 'Birden çok dosyayı bir ZIP’e koyun veya bir dosyayı GZIP ile sıkıştırın; ya da bir ZIP, GZ veya TGZ arşivini açıp içindekileri kaydedin. Her şey tarayıcınızda olur.',
+    modeLabel: 'Mod',
+    modes: { compress: 'Sıkıştır', extract: 'Arşivden çıkar' },
+    drop: {
+      title: 'Sıkıştırılacak dosyaları buraya bırakın',
+      hint: 'veya dosya seçmek için tıklayın ya da Ctrl+V ile yapıştırın',
+      formats: 'Her dosya türü',
+    },
+    dropArchive: {
+      title: 'Açılacak arşivi buraya bırakın',
+      hint: 'veya seçmek için tıklayın',
+      formats: 'ZIP, GZ veya TGZ',
+    },
+    remove: 'Kaldır',
+    total: '{n} dosya · {size}',
+    format: 'Arşiv biçimi',
+    formats: { zip: 'ZIP (birden çok dosya)', gzip: 'GZIP (tek dosya)' },
+    gzipOne: 'GZIP yalnızca bir dosya içerir. Birden çok dosya için ZIP seçin.',
+    level: 'Sıkıştırma',
+    levels: {
+      store: 'Yok',
+      fast: 'Hızlı',
+      normal: 'Normal',
+      max: 'En yüksek',
+    },
+    levelHint: 'Fotoğraflar, videolar, PDF’ler ve arşivler zaten sıkıştırılmıştır; olduğu gibi saklanır.',
+    name: 'Arşiv adı',
+    compress: 'Sıkıştır ve indir',
+    working: 'İşleniyor…',
+    result: '{in} → {out}.',
+    saved: '%{pct} daha küçük.',
+    notSmaller: 'Küçülmedi: dosyalar zaten sıkıştırılmış.',
+    error: 'Arşiv oluşturulamadı.',
+    invalid: 'Bu bir ZIP veya GZIP arşivi değil ya da bozuk.',
+    entries: '{name}: {n} dosya',
+    download: 'İndir',
+    downloadAll: '{n} dosyanın hepsini indir',
+    privacy: 'Dosyalarınız tarayıcınızda kalır.',
+    how: [
+      { title: 'Dosya ekleyin', text: 'Herhangi bir dosyayı bırakın, yapıştırın veya seçin. Bir arşivi açmak için Arşivden çıkar’a geçin.' },
+      { title: 'Biçim seçin', text: 'ZIP birden çok dosya tutar, GZIP tek dosyayı sıkıştırır. Ne kadar sıkıştırılacağını seçin.' },
+      { title: 'İndirin', text: 'Arşiv tarayıcınızda oluşturulur ve kazanılan alanla birlikte indirilir.' },
+    ],
+    faq: [
+      {
+        q: 'ZIP mi, GZIP mi?',
+        a: 'ZIP birden çok dosyayı bir arada tutar ve her bilgisayarda ve telefonda açılır. GZIP tek bir dosyayı sıkıştırır; Linux’ta ve web’de yaygındır.',
+      },
+      {
+        q: 'Dosyam neden neredeyse hiç küçülmedi?',
+        a: 'JPG, PNG, MP4, PDF ve Office dosyaları zaten içten sıkıştırılmıştır. Yeniden sıkıştırmak neredeyse hiçbir şey kazandırmaz; bu yüzden olduğu gibi saklanır.',
+      },
+      { q: 'TGZ dosyalarını açabilir mi?', a: 'Evet. TGZ, GZIP içindeki bir TAR’dır: çoğu sistemin çift tıklamayla açtığı .tar dosyasını alırsınız.' },
+      { q: 'Dosyalarım yükleniyor mu?', a: 'Hayır. Sıkıştırma ve arşivden çıkarma tarayıcınızda çalışır ve ilk ziyaretten sonra çevrimdışı da çalışır.' },
+    ],
+  },
   colorConverter: {
     lead: 'Herhangi bir rengi HEX, RGB, HSL, HWB, HSV, CMYK, Lab, LCH, OKLab ve OKLCH arasında dönüştürün; açık tonlarını, koyu tonlarını ve uyumlarını görün.',
     formatsHeading: 'Formatlar',
@@ -3301,6 +3370,10 @@ export default {
         title: 'Dosya Hash Hesaplama – MD5, SHA-256, SHA-512',
         description: 'Dosya veya metinlerin MD5, SHA-1, SHA-256, SHA-512, SHA-3, BLAKE3 ve CRC32 değerlerini hesaplayın, indirmeleri doğrulayın. Büyük dosyalarla çalışır. Yükleme yok.',
       },
+      'file-compressor': {
+        title: 'ZIP Sıkıştırma ve Arşiv Açma – Ücretsiz, Yüklemesiz',
+        description: 'Dosyaları ZIP veya GZIP olarak sıkıştırın, ZIP, GZ ve TGZ dosyalarını tarayıcınızda açın. Sıkıştırma düzeyini seçin. Ücretsiz, yükleme yok, çevrimdışı da çalışır.',
+      },
       'color-converter': {
         title: 'Renk Kodu Dönüştürücü – HEX’ten RGB, HSL, CMYK',
         description: 'Renkleri HEX, RGB, HSL, HSV, CMYK, Lab, LCH ve OKLCH arasında dönüştürün; açık ve koyu tonlar, renk uyumlarıyla. Ücretsiz online renk kodu dönüştürücü.',
@@ -3451,6 +3524,7 @@ export default {
       cv: 'LaTeX ile dizilmiş özgeçmiş (Klasik, Modern veya Akademik), bilgilerinizden ya da kendi .tex dosyanızdan, PDF olarak.',
       metadata: 'Fotoğraflardaki GPS, kamera ve diğer meta verileri görme ve silme.',
       checksum: 'Beklenen değerle karşılaştırılan MD5, SHA ve BLAKE3 özetleri.',
+      archive: 'Dosya ve klasörlerden ZIP veya GZIP arşivleri ve arşiv açma.',
       pdfSign: 'Seçilen sayfalara imza veya kaşe görseli ekleyin.',
       imagesToPdf: 'Görselleri tek PDF’de, her sayfaya bir tane.',
       invoice: 'Fatura, proforma veya teklif PDF olarak, orana göre KDV ile.',
