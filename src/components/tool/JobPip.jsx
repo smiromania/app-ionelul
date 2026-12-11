@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { TbPictureInPicture } from 'react-icons/tb';
+import useJobActivity from '../../hooks/useJobActivity';
 import useI18n from '../../i18n/useI18n';
 
 const PIP_STYLE = `
@@ -15,7 +16,9 @@ const PIP_STYLE = `
 /**
  * Moves a long job's progress into an always-on-top mini window (Document
  * Picture-in-Picture), so the reader can switch tabs or apps and still watch it.
- * The window closes on its own when the job ends and this unmounts.
+ * The window closes on its own when the job ends and this unmounts. While
+ * mounted it also keeps the screen awake and badges the app icon at the end
+ * (see useJobActivity).
  *
  * @param {object} props
  * @param {number} props.value  Progress, 0 to 1.
@@ -26,6 +29,7 @@ export default function JobPip({ value, text }) {
   const s = t.tool.pip;
   const [win, setWin] = useState(null);
   const supported = typeof window !== 'undefined' && Boolean(window.documentPictureInPicture);
+  useJobActivity();
 
   useEffect(() => () => win?.close(), [win]);
 

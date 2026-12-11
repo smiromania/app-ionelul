@@ -63,4 +63,37 @@ test.describe('Progress on top', () => {
     await expect(page.getByRole('button', { name: 'Cancel' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Keep on top' })).toHaveCount(0);
   });
+
+  test('keeps the screen awake while converting and badges the app if the job ends in the background', async ({ page }) => {
+    // Given a browser with Wake Lock and Badging, whose page can be sent to the background
+    await page.addInitScript(() => {
+      window.__log = [];
+      window.__hidden = false;
+      Object.defineProperty(document, 'hidden', { configurable: true, get: () => window.__hidden });
+      Object.defineProperty(navigator, 'wakeLock', {
+        configurable: true,
+        value: { request: async () => (window.__log.push('lock'), { release: async () => window.__log.push('release') }) },
+      });
+      navigator.setAppBadge = async () => window.__log.push('badge');
+      navigator.clearAppBadge = async () => window.__log.push('clear');
+    });
+    await page.goto('/video-converter');
+    await page.locator('input[type="file"]').setInputFiles(media('h264.mp4'));
+    await page.getByLabel('Format', { exact: true }).selectOption('webm');
+
+    // When the conversion runs while the reader is in another tab, and they come back after it ends
+    await page.getByRole('button', { name: 'Convert', exact: true }).click();
+    await expect.poll(() => page.evaluate(() => window.__log)).toContain('lock');
+    await page.evaluate(() => {
+      window.__hidden = true;
+    });
+    await expect(page.getByRole('button', { name: 'Download video' })).toBeVisible({ timeout: 60_000 });
+    await page.evaluate(() => {
+      window.__hidden = false;
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+
+    // Then the screen lock was taken and released, the icon was badged at the end and cleared on return
+    expect(await page.evaluate(() => window.__log)).toEqual(['lock', 'release', 'badge', 'clear']);
+  });
 });
