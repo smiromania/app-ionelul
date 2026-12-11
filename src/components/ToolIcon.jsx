@@ -69,6 +69,19 @@ import {
   TbVolume,
   TbHexagonLetterL,
   TbPresentation,
+  TbAperture,
+  TbBrush,
+  TbComponents,
+  TbFileSpreadsheet,
+  TbFileText,
+  TbNews,
+  TbPhoto,
+  TbPresentationAnalytics,
+  TbRulerMeasure,
+  TbSparkles,
+  TbSphere,
+  TbVectorSpline,
+  TbWaveSine,
 } from 'react-icons/tb';
 
 const ICONS = {
@@ -142,6 +155,20 @@ const ICONS = {
   'text-on-image': TbTypography,
   'photo-editor': TbPhotoEdit,
   'image-watermark': TbDroplet,
+  photocraft: TbPhoto,
+  lightcraft: TbAperture,
+  vectorcraft: TbVectorSpline,
+  figcraft: TbComponents,
+  designcraft: TbNews,
+  effectcraft: TbSparkles,
+  materialcraft: TbSphere,
+  texturecraft: TbBrush,
+  wordcraft: TbFileText,
+  gridcraft: TbFileSpreadsheet,
+  deckcraft: TbPresentationAnalytics,
+  pdfcraft: TbFileTypePdf,
+  soundcraft: TbWaveSine,
+  cadcraft: TbRulerMeasure,
 };
 
 export default function ToolIcon({ id, ...props }) {

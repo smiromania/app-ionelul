@@ -65,6 +65,11 @@ export default {
     text: 'Text',
     audio: 'Audio',
     utility: 'Werkzeuge',
+    design: 'Design',
+    motion: 'Animation & 3D',
+    office: 'Büro',
+    studio: 'Audiostudio',
+    cad: 'CAD & Konstruktion',
   },
   tools: {
     'background-remover': {
@@ -294,6 +299,62 @@ export default {
     'calorie-tracker': {
       name: 'Kalorienzähler & Kalorienrechner',
       description: 'Tagesbedarf an Kalorien und Makros berechnen, Mahlzeiten erfassen, Barcodes scannen und Rezeptideen bekommen, privat im Browser.',
+    },
+    photocraft: {
+      name: 'PhotoCraft – Bildbearbeitung',
+      description: 'Vollständige Bildbearbeitung im Browser: Ebenen, Masken, Einstellungsebenen, Filter und PSD-Dateien. Kostenlos, Open Source, ohne Upload.',
+    },
+    lightcraft: {
+      name: 'LightCraft – RAW-Entwickler',
+      description: 'RAW-Fotos im Browser entwickeln: Belichtung, Farbe, Kurven, Masken, Vorgaben und Stapelbearbeitung der eigenen Fotobibliothek. Kostenlos.',
+    },
+    vectorcraft: {
+      name: 'VectorCraft – Vektorgrafik-Editor',
+      description: 'Vektorillustrationen, Logos und Icons im Browser zeichnen: Zeichenstift, Formen, Verläufe, Text und Export als SVG oder PDF. Kostenlos.',
+    },
+    figcraft: {
+      name: 'FigCraft – UI-Design & Prototypen',
+      description: 'Oberflächen für Apps und Websites im Browser gestalten: Frames, Komponenten, Auto-Layout, Prototypen und Code-Export. Kostenlos.',
+    },
+    designcraft: {
+      name: 'DesignCraft – Layout & DTP',
+      description: 'Broschüren, Magazine, Flyer und Bücher im Browser setzen: Musterseiten, Textrahmen, Formate und druckfertiges PDF. Kostenlos, Open Source.',
+    },
+    effectcraft: {
+      name: 'EffectCraft – Motion Graphics & VFX',
+      description: 'Titel, Motion Graphics und visuelle Effekte im Browser animieren: Ebenen, Keyframes, Effekte und Export als Lottie oder Video. Kostenlos.',
+    },
+    materialcraft: {
+      name: 'MaterialCraft – Material-Designer',
+      description: 'PBR-Materialien und nahtlose Texturen mit Nodes im Browser erstellen, mit 3D-Livevorschau und Maps für jede Game-Engine. Kostenlos.',
+    },
+    texturecraft: {
+      name: 'TextureCraft – 3D-Texturmalerei',
+      description: 'Texturen direkt auf 3D-Modelle malen, im Browser: PBR-Ebenen, Smart Materials, gebackene Maps und Export für Game-Engines. Kostenlos.',
+    },
+    wordcraft: {
+      name: 'WordCraft – Textverarbeitung',
+      description: 'Dokumente im Browser schreiben und formatieren, DOCX öffnen und speichern: Formatvorlagen, Tabellen, Änderungen verfolgen und PDF-Export.',
+    },
+    gridcraft: {
+      name: 'GridCraft – Tabellenkalkulation',
+      description: 'Tabellenkalkulation im Browser, die XLSX öffnet und speichert: Formeln, Tabellen, Diagramme, bedingte Formatierung. Kostenlos, Open Source.',
+    },
+    deckcraft: {
+      name: 'DeckCraft – Präsentationen',
+      description: 'Präsentationen im Browser erstellen: Designs, Layouts, Formen, Übergänge und Vollbild-Bildschirmpräsentation, mit PPTX und PDF. Kostenlos.',
+    },
+    pdfcraft: {
+      name: 'PdfCraft – PDF-Editor',
+      description: 'PDFs im Browser lesen und bearbeiten: Text und Bilder, Anmerkungen, Formulare, Seiten, OCR und Signaturen, ohne Upload. Kostenlos.',
+    },
+    soundcraft: {
+      name: 'SoundCraft – Audio-Workstation (DAW)',
+      description: 'Musik im Browser aufnehmen, schneiden und mischen: Mehrspur-Audio, MIDI, eingebaute Synths, Mixer mit Plugins und Automation. Kostenlos.',
+    },
+    cadcraft: {
+      name: 'CADCraft – CAD-Zeichnen',
+      description: 'Technische Pläne in 2D und 3D im Browser zeichnen und DWG- und DXF-Dateien öffnen: Layer, Fang, Bemaßung und PDF-Export. Kostenlos.',
     },
   },
   tool: {
@@ -4775,5 +4836,111 @@ export default {
       { q: 'Was ist mit alten .ppt-Dateien?', a: 'Sie nutzen ein älteres Binärformat, das dieses Tool nicht liest. Öffnen Sie sie in PowerPoint und speichern Sie sie zuerst als .pptx.' },
       { q: 'Wird meine Präsentation hochgeladen?', a: 'Nein. Sie wird in Ihrem Browser gelesen und umgewandelt.' },
     ],
+  },
+  craft: {
+    start: '{name} öffnen',
+    download: 'Beim ersten Mal etwa {mb} MB Download. Danach behält der Browser die App und sie startet schneller.',
+    desktop: 'Gemacht für einen Computer mit Maus und Tastatur. Auf dem Handy läuft es, aber der Bildschirm ist dafür klein.',
+    fullscreen: 'Vollbild',
+    newTab: 'In neuem Tab öffnen',
+    source: 'Quellcode',
+    privacy: 'Läuft in Ihrem Browser: Dateien werden von Ihrem Gerät geöffnet und dort gespeichert. Nichts wird hochgeladen, außer Sie nutzen selbst eine Online-Funktion.',
+    requirements: 'Benötigt ein aktuelles Chrome, Edge, Firefox oder Safari (16.4 oder neuer) mit WebGPU oder WebGL2.',
+    frameTitle: '{name}, die vollständige App',
+    how: {
+      open: { title: '{name} öffnen', text: 'Klicken Sie auf {name} öffnen. Die App lädt in der Seite, beim ersten Mal etwa {mb} MB.' },
+      save: { title: 'Arbeit speichern', text: 'Speichern oder exportieren Sie auf Ihr Gerät. Formate: {formats}.' },
+    },
+    faq: [
+      {
+        q: 'Ist {name} kostenlos?',
+        a: 'Ja. {name} ist Open-Source-Software (Apache-2.0) des ArtCraft-Teams. Hier läuft es ohne Konto, ohne Wasserzeichen und ohne Limits.',
+      },
+      {
+        q: 'Werden meine Dateien hochgeladen?',
+        a: 'Nein. {name} läuft in Ihrem Browser: Dateien werden von Ihrem Gerät geöffnet und dort gespeichert. Nur Online-Funktionen, die Sie selbst nutzen, etwa Teilen oder KI mit eigenem Schlüssel, verbinden sich mit dem Internet.',
+      },
+      { q: 'Welche Dateiformate werden unterstützt?', a: '{formats}.' },
+      {
+        q: 'Welchen Browser brauche ich?',
+        a: 'Ein aktuelles Chrome, Edge, Firefox oder Safari 16.4+ auf einem Computer. Es nutzt WebGPU, wenn der Browser es hat, sonst WebGL2.',
+      },
+      {
+        q: 'Ist es fertig?',
+        a: '{name} wird aktiv entwickelt. Es ist schon nutzbar, aber speichern Sie oft und melden Sie Probleme auf seiner GitHub-Seite.',
+      },
+    ],
+  },
+  craftApps: {
+    photocraft: {
+      lead: 'Eine vollständige Bildbearbeitung mit Ebenen, direkt im Browser. Öffnen Sie PSD-, TIFF-, Krita- oder GIMP-Dateien, bearbeiten Sie mit Ebenen, Masken, Einstellungsebenen und Filtern und speichern Sie als PSD oder exportieren Sie ein Bild.',
+      doTitle: 'Mit Ebenen bearbeiten',
+      doText: 'Retuschieren, malen, auswählen und maskieren, Einstellungsebenen und Filter stapeln, Text und Formen hinzufügen. Jede Einstellungsebene bleibt bearbeitbar.',
+    },
+    lightcraft: {
+      lead: 'Eine nicht-destruktive Fotobibliothek und ein RAW-Entwickler. Importieren Sie Ihre Fotos, entwickeln Sie sie mit Belichtung, Tonwert, Farbe und lokalen Masken, synchronisieren Sie Bearbeitungen und exportieren Sie JPEG, TIFF oder PNG.',
+      doTitle: 'Fotos entwickeln',
+      doText: 'Licht, Farbe, Kurven und Details anpassen, lokale Masken malen, Fotos bewerten und sortieren und eine Bearbeitung auf eine ganze Auswahl übertragen.',
+    },
+    vectorcraft: {
+      lead: 'Eine App für Vektorillustration im Browser. Zeichnen Sie mit Zeichenstift und Formen, kombinieren Sie Pfade, fügen Sie Verläufe, Angleichungen und Text hinzu und exportieren Sie SVG, PDF oder Bilder in jeder Größe.',
+      doTitle: 'Zeichnen und gestalten',
+      doText: 'Zeichenstift, Formen, boolesche Operationen, Verläufe, Angleichungen, Perspektivraster und Text auf Zeichenflächen jeder Größe nutzen.',
+    },
+    figcraft: {
+      lead: 'Ein Werkzeug für Interface-Design und Prototypen. Bauen Sie Screens mit Frames, Komponenten und Auto-Layout, verknüpfen Sie sie zu einem klickbaren Prototyp und exportieren Sie Bilder, einen HTML-Prototyp oder Code.',
+      doTitle: 'Screens gestalten',
+      doText: 'Frames mit Auto-Layout anordnen, Komponenten und Variablen wiederverwenden, Screens mit Interaktionen verbinden und den Prototyp testen.',
+    },
+    designcraft: {
+      lead: 'Ein Studio für Desktop-Publishing und Seitenlayout. Gestalten Sie Broschüren, Magazine, Plakate und Bücher mit Musterseiten, verketteten Textrahmen und Formaten und exportieren Sie druckfertige PDFs.',
+      doTitle: 'Seiten setzen',
+      doText: 'Text und Bilder in Rahmen platzieren, Text über Seiten fließen lassen, Absatz- und Zeichenformate anwenden und das Dokument vor dem Druck prüfen.',
+    },
+    effectcraft: {
+      lead: 'Ein Studio für Motion Graphics und Compositing. Animieren Sie Ebenen mit Keyframes und Expressions, stapeln Sie Effekte, nutzen Sie 3D-Kameras und Lichter und rendern Sie Videos oder Lottie-Animationen.',
+      doTitle: 'Animieren',
+      doText: 'Kompositionen aus Ebenen bauen, sie in der Zeitleiste mit Keyframes animieren und Effekte, Masken und 3D-Kameras hinzufügen.',
+    },
+    materialcraft: {
+      lead: 'Ein Node-basierter Designer für prozedurale Materialien. Verbinden Sie Rausch-, Muster- und Filter-Nodes, sehen Sie das Material live in 2D und auf einem 3D-Modell und exportieren Sie Basisfarbe, Normal-, Roughness- und Height-Maps.',
+      doTitle: 'Material bauen',
+      doText: 'Nodes im Graphen verbinden, ihre Parameter anpassen und das Ergebnis in der 3D-Vorschau sehen.',
+    },
+    texturecraft: {
+      lead: 'Eine App zum Malen von 3D-Texturen. Laden Sie ein Modell, malen Sie PBR-Materialien in Ebenen mit Masken direkt darauf, backen Sie Mesh-Maps und exportieren Sie Texturen für jede Engine.',
+      doTitle: 'Auf das Modell malen',
+      doText: 'Materialien mit Pinseln auf das 3D-Modell malen, Ebenen und Masken stapeln und Smart Materials nutzen, die von den gebackenen Maps gesteuert werden.',
+    },
+    wordcraft: {
+      lead: 'Eine Textverarbeitung mit dem gewohnten Menüband. Schreiben und formatieren Sie Dokumente mit Formatvorlagen, Tabellen, Bildern, Änderungsverfolgung und Verweisen, öffnen und speichern Sie DOCX und exportieren Sie PDF.',
+      doTitle: 'Schreiben und formatieren',
+      doText: 'Formatvorlagen, Tabellen, Bilder, Kopf- und Fußzeilen, Kommentare und Änderungsverfolgung nutzen, wie in einer Desktop-Textverarbeitung.',
+    },
+    gridcraft: {
+      lead: 'Eine schnelle Tabellenkalkulation. Arbeiten Sie mit Formeln, Tabellen, Diagrammen und bedingter Formatierung, öffnen und speichern Sie XLSX, CSV und ODS und exportieren Sie PDF.',
+      doTitle: 'Rechnen und Diagramme',
+      doText: 'Daten und Formeln eingeben, Zellen und Tabellen formatieren und Diagramme aus Ihren Daten erstellen.',
+    },
+    deckcraft: {
+      lead: 'Eine Präsentations-App. Gestalten Sie Folien mit Designs, Layouts, Formen, Diagrammen und Übergängen, öffnen und speichern Sie PowerPoint-PPTX, exportieren Sie PDF und präsentieren Sie im Vollbild.',
+      doTitle: 'Folien bauen',
+      doText: 'Design wählen, Folien, Text, Bilder, Formen und Diagramme hinzufügen, Notizen und Übergänge ergänzen und die Präsentation starten.',
+    },
+    pdfcraft: {
+      lead: 'Ein PDF-Reader und -Editor. Bearbeiten Sie Text und Bilder, kommentieren Sie, füllen Sie Formulare aus, organisieren Sie Seiten, erkennen Sie Text in Scans und schützen Sie Dokumente, alles auf Ihrem Gerät.',
+      doTitle: 'PDF bearbeiten',
+      doText: 'Ein PDF öffnen und das Werkzeugfenster nutzen: Inhalte bearbeiten, kommentieren, Formulare ausfüllen, Seiten ordnen, drehen oder teilen und OCR ausführen.',
+    },
+    soundcraft: {
+      lead: 'Eine digitale Audio-Workstation. Nehmen Sie Mehrspur-Audio und MIDI auf und bearbeiten Sie es, spielen Sie eingebaute Synthesizer, mischen Sie mit Plugins, Sends und Automation und exportieren Sie Ihren Song als Audiodatei.',
+      doTitle: 'Aufnehmen und mischen',
+      doText: 'Clips auf Spuren anordnen, MIDI in der Piano Roll bearbeiten, den Mix abgleichen und im Mix-Fenster automatisieren.',
+    },
+    cadcraft: {
+      lead: 'Eine 2D- und 3D-CAD-Anwendung. Zeichnen Sie präzise Pläne mit Befehlszeile, Objektfang, Layern und Bemaßungen, öffnen und speichern Sie DWG- und DXF-Zeichnungen und exportieren Sie PDF, SVG oder PNG.',
+      doTitle: 'Präzise zeichnen',
+      doText: 'Befehle eintippen oder Werkzeuge wählen, Punkte fangen, die Zeichnung in Layern ordnen und Bemaßungen und Text hinzufügen.',
+    },
   },
 };

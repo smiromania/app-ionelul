@@ -24,6 +24,17 @@
   #   loading its cached loader script from a blob: URL inside the worker.
   Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://www.googletagmanager.com https://www.google-analytics.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self' blob: data: https://*.google-analytics.com https://*.analytics.google.com https://formsubmit.co https://huggingface.co https://*.huggingface.co https://*.hf.co https://cdn.jsdelivr.net https://api.frankfurter.dev https://world.openfoodfacts.org; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
 
+# The Craft apps (public/craft/, scripts/fetch-craft-apps.js) run framed by
+# their tool page, on this origin: SAMEORIGIN and frame-ancestors 'self'
+# instead of DENY and 'none'. connect-src, img-src and font-src allow any
+# https: host for the online features people choose inside them (sharing,
+# AI with their own key, web fonts). Scripts stay 'self' only.
+/craft/*
+  ! X-Frame-Options
+  ! Content-Security-Policy
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: data:; font-src 'self' data: https:; connect-src 'self' blob: data: https:; frame-ancestors 'self'; base-uri 'self'; form-action 'self'
+
 # The service worker must be re-checked on every visit, or updates stall.
 /sw.js
   Cache-Control: no-cache

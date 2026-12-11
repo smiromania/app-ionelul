@@ -70,6 +70,11 @@ export default {
     text: 'Texte',
     audio: 'Audio',
     utility: 'Utilitaires',
+    design: 'Design',
+    motion: 'Animation et 3D',
+    office: 'Bureautique',
+    studio: 'Studio audio',
+    cad: 'CAO et dessin technique',
   },
   tools: {
     'background-remover': {
@@ -299,6 +304,62 @@ export default {
     'calorie-tracker': {
       name: 'Calculateur et suivi de calories',
       description: 'Calculez vos calories et macros du jour, notez vos repas, scannez les codes-barres et trouvez des idées de recettes, en privé dans le navigateur.',
+    },
+    photocraft: {
+      name: 'PhotoCraft – Éditeur photo',
+      description: 'Un éditeur photo complet dans le navigateur : calques, masques, calques de réglage, filtres et fichiers PSD. Gratuit, libre, sans envoi.',
+    },
+    lightcraft: {
+      name: 'LightCraft – Développement RAW',
+      description: 'Développez vos photos RAW dans le navigateur : exposition, couleur, courbes, masques, préréglages et retouches par lot. Gratuit et libre.',
+    },
+    vectorcraft: {
+      name: 'VectorCraft – Éditeur vectoriel',
+      description: 'Dessinez illustrations vectorielles, logos et icônes dans le navigateur : plume, formes, dégradés, texte et export SVG ou PDF. Gratuit.',
+    },
+    figcraft: {
+      name: 'FigCraft – Design UI et prototypage',
+      description: 'Concevez des interfaces d’apps et de sites dans le navigateur : frames, composants, auto layout, prototypes et export de code. Gratuit.',
+    },
+    designcraft: {
+      name: 'DesignCraft – Mise en page et PAO',
+      description: 'Mettez en page brochures, magazines, flyers et livres dans le navigateur : gabarits, blocs de texte, styles et PDF prêt à imprimer.',
+    },
+    effectcraft: {
+      name: 'EffectCraft – Motion design et VFX',
+      description: 'Animez titres, motion design et effets visuels dans le navigateur : calques, images clés, effets et export Lottie ou vidéo. Gratuit et libre.',
+    },
+    materialcraft: {
+      name: 'MaterialCraft – Création de matériaux',
+      description: 'Créez des matériaux PBR et des textures sans raccord avec des nœuds dans le navigateur, aperçu 3D en direct et maps pour tout moteur.',
+    },
+    texturecraft: {
+      name: 'TextureCraft – Peinture de textures 3D',
+      description: 'Peignez des textures directement sur des modèles 3D dans le navigateur : calques PBR, smart materials, maps cuites et export. Gratuit.',
+    },
+    wordcraft: {
+      name: 'WordCraft – Traitement de texte',
+      description: 'Rédigez et mettez en forme des documents dans le navigateur, ouvrez et enregistrez des DOCX : styles, tableaux, suivi des modifications et PDF.',
+    },
+    gridcraft: {
+      name: 'GridCraft – Tableur',
+      description: 'Un tableur dans le navigateur qui ouvre et enregistre des XLSX : formules, tableaux, graphiques et mise en forme conditionnelle. Gratuit.',
+    },
+    deckcraft: {
+      name: 'DeckCraft – Présentations',
+      description: 'Créez des présentations dans le navigateur : thèmes, dispositions, formes, transitions et diaporama plein écran, avec PPTX et PDF. Gratuit.',
+    },
+    pdfcraft: {
+      name: 'PdfCraft – Éditeur PDF',
+      description: 'Lisez et modifiez des PDF dans le navigateur : texte et images, annotations, formulaires, pages, OCR et signatures, sans envoi. Gratuit.',
+    },
+    soundcraft: {
+      name: 'SoundCraft – Station audio (DAW)',
+      description: 'Enregistrez, montez et mixez de la musique dans le navigateur : audio multipiste, MIDI, synthés, console avec plugins et automation.',
+    },
+    cadcraft: {
+      name: 'CADCraft – Dessin CAO',
+      description: 'Dessinez des plans techniques 2D et 3D dans le navigateur et ouvrez des DWG et DXF : calques, accrochage, cotes et export PDF. Gratuit.',
     },
   },
   tool: {
@@ -4784,5 +4845,111 @@ export default {
       { q: 'Et les anciens fichiers .ppt ?', a: 'Ils utilisent un ancien format binaire que cet outil ne lit pas. Ouvrez-les dans PowerPoint et enregistrez-les d’abord en .pptx.' },
       { q: 'Ma présentation est-elle envoyée sur un serveur ?', a: 'Non. Elle est lue et convertie dans votre navigateur.' },
     ],
+  },
+  craft: {
+    start: 'Ouvrir {name}',
+    download: 'Environ {mb} Mo à télécharger la première fois. Ensuite, le navigateur le garde et il démarre plus vite.',
+    desktop: 'Conçu pour un ordinateur avec souris et clavier. Sur un téléphone, il fonctionne, mais l’écran est petit.',
+    fullscreen: 'Plein écran',
+    newTab: 'Ouvrir dans un nouvel onglet',
+    source: 'Code source',
+    privacy: 'Il fonctionne dans votre navigateur : les fichiers s’ouvrent depuis votre appareil et y sont enregistrés. Rien n’est envoyé, sauf si vous utilisez vous-même une fonction en ligne.',
+    requirements: 'Nécessite un Chrome, Edge, Firefox ou Safari (16.4 ou plus) récent, avec WebGPU ou WebGL2.',
+    frameTitle: '{name}, l’application complète',
+    how: {
+      open: { title: 'Ouvrez {name}', text: 'Cliquez sur Ouvrir {name}. L’application se charge dans la page, environ {mb} Mo la première fois.' },
+      save: { title: 'Enregistrez votre travail', text: 'Enregistrez ou exportez sur votre appareil. Formats : {formats}.' },
+    },
+    faq: [
+      {
+        q: '{name} est-il gratuit ?',
+        a: 'Oui. {name} est un logiciel libre (Apache-2.0) de l’équipe ArtCraft. Ici, il fonctionne sans compte, sans filigrane et sans limite.',
+      },
+      {
+        q: 'Mes fichiers sont-ils envoyés ?',
+        a: 'Non. {name} fonctionne dans votre navigateur : les fichiers s’ouvrent depuis votre appareil et y sont enregistrés. Seules les fonctions en ligne que vous choisissez, comme le partage ou l’IA avec votre propre clé, se connectent à Internet.',
+      },
+      { q: 'Quels formats de fichiers sont pris en charge ?', a: '{formats}.' },
+      {
+        q: 'De quel navigateur ai-je besoin ?',
+        a: 'Un Chrome, Edge, Firefox ou Safari 16.4+ récent, sur ordinateur. Il utilise WebGPU si le navigateur le propose, sinon WebGL2.',
+      },
+      {
+        q: 'Est-il terminé ?',
+        a: '{name} est en développement actif. Il est déjà utilisable, mais enregistrez souvent et signalez les problèmes sur sa page GitHub.',
+      },
+    ],
+  },
+  craftApps: {
+    photocraft: {
+      lead: 'Un éditeur photo complet avec calques, dans votre navigateur. Ouvrez des fichiers PSD, TIFF, Krita ou GIMP, retouchez avec calques, masques, calques de réglage et filtres, puis enregistrez en PSD ou exportez une image.',
+      doTitle: 'Retouchez avec des calques',
+      doText: 'Retouchez, peignez, sélectionnez et masquez, empilez calques de réglage et filtres, ajoutez texte et formes. Chaque calque de réglage reste modifiable.',
+    },
+    lightcraft: {
+      lead: 'Une photothèque et un développeur RAW non destructif. Importez vos photos, développez-les avec exposition, tons, couleur et masques locaux, synchronisez les réglages et exportez en JPEG, TIFF ou PNG.',
+      doTitle: 'Développez vos photos',
+      doText: 'Réglez lumière, couleur, courbes et détails, peignez des masques locaux, notez et triez vos photos, copiez un réglage sur toute une sélection.',
+    },
+    vectorcraft: {
+      lead: 'Une application d’illustration vectorielle dans le navigateur. Dessinez à la plume et avec les formes, combinez des tracés, ajoutez dégradés, fusions et texte, puis exportez en SVG, PDF ou image à toute taille.',
+      doTitle: 'Dessinez et créez',
+      doText: 'Utilisez la plume, les formes, les opérations booléennes, les dégradés, les fusions, les grilles de perspective et le texte, sur des plans de travail de toute taille.',
+    },
+    figcraft: {
+      lead: 'Un outil de design d’interface et de prototypage. Créez des écrans avec frames, composants et auto layout, reliez-les en prototype cliquable et exportez des images, un prototype HTML ou du code.',
+      doTitle: 'Concevez les écrans',
+      doText: 'Disposez les frames en auto layout, réutilisez composants et variables, puis reliez les écrans par des interactions et testez le prototype.',
+    },
+    designcraft: {
+      lead: 'Un studio de PAO et de mise en page. Créez brochures, magazines, affiches et livres avec gabarits, blocs de texte chaînés et styles, puis exportez un PDF prêt pour l’impression.',
+      doTitle: 'Mettez en page',
+      doText: 'Placez texte et images dans des blocs, faites couler le texte d’une page à l’autre, appliquez des styles de paragraphe et de caractère et vérifiez le document avant impression.',
+    },
+    effectcraft: {
+      lead: 'Un studio de motion design et de compositing. Animez des calques avec images clés et expressions, empilez des effets, utilisez caméras et lumières 3D et rendez des vidéos ou des animations Lottie.',
+      doTitle: 'Animez',
+      doText: 'Construisez des compositions de calques, animez-les sur la timeline avec des images clés et ajoutez effets, masques et caméras 3D.',
+    },
+    materialcraft: {
+      lead: 'Un éditeur de matériaux procéduraux à nœuds. Reliez des nœuds de bruit, de motif et de filtre, voyez le matériau en direct en 2D et sur un modèle 3D, et exportez couleur de base, normal, rugosité et hauteur.',
+      doTitle: 'Créez un matériau',
+      doText: 'Reliez des nœuds dans le graphe, ajustez leurs paramètres et suivez le résultat sur l’aperçu 3D.',
+    },
+    texturecraft: {
+      lead: 'Une application de peinture de textures 3D. Chargez un modèle, peignez-y des matériaux PBR en calques avec masques, cuisez les maps du maillage et exportez les textures pour tout moteur.',
+      doTitle: 'Peignez sur le modèle',
+      doText: 'Peignez des matériaux sur le modèle 3D au pinceau, empilez calques et masques et utilisez des smart materials pilotés par les maps cuites.',
+    },
+    wordcraft: {
+      lead: 'Un traitement de texte avec le ruban habituel. Rédigez et mettez en forme avec styles, tableaux, images, suivi des modifications et références, ouvrez et enregistrez des DOCX et exportez en PDF.',
+      doTitle: 'Rédigez et mettez en forme',
+      doText: 'Utilisez styles, tableaux, images, en-têtes et pieds de page, commentaires et suivi des modifications, comme dans un traitement de texte de bureau.',
+    },
+    gridcraft: {
+      lead: 'Un tableur rapide. Travaillez avec formules, tableaux, graphiques et mise en forme conditionnelle, ouvrez et enregistrez des XLSX, CSV et ODS, et exportez en PDF.',
+      doTitle: 'Calculez et tracez',
+      doText: 'Saisissez données et formules, mettez en forme cellules et tableaux et créez des graphiques à partir de vos données.',
+    },
+    deckcraft: {
+      lead: 'Une application de présentation. Créez des diapositives avec thèmes, dispositions, formes, graphiques et transitions, ouvrez et enregistrez des PowerPoint PPTX, exportez en PDF et présentez en plein écran.',
+      doTitle: 'Créez vos diapositives',
+      doText: 'Choisissez un thème, ajoutez diapositives, texte, images, formes et graphiques, des notes et des transitions, puis lancez le diaporama.',
+    },
+    pdfcraft: {
+      lead: 'Un lecteur et éditeur de PDF. Modifiez texte et images, annotez et commentez, remplissez des formulaires, organisez les pages, reconnaissez le texte des scans et protégez vos documents, le tout sur votre appareil.',
+      doTitle: 'Modifiez le PDF',
+      doText: 'Ouvrez un PDF et utilisez le panneau d’outils : modifier le contenu, commenter, remplir des formulaires, réordonner, pivoter ou scinder les pages et lancer l’OCR.',
+    },
+    soundcraft: {
+      lead: 'Une station audio numérique. Enregistrez et montez de l’audio multipiste et du MIDI, jouez des synthés intégrés, mixez avec plugins, envois et automation, et exportez votre morceau en fichier audio.',
+      doTitle: 'Enregistrez et mixez',
+      doText: 'Disposez les clips sur les pistes, éditez le MIDI dans le piano roll, équilibrez le mix et automatisez-le dans la fenêtre Mix.',
+    },
+    cadcraft: {
+      lead: 'Une application de CAO 2D et 3D. Dessinez des plans précis avec la ligne de commande, l’accrochage aux objets, les calques et les cotes, ouvrez et enregistrez des DWG et DXF et exportez en PDF, SVG ou PNG.',
+      doTitle: 'Dessinez avec précision',
+      doText: 'Tapez des commandes ou choisissez des outils, accrochez-vous aux points, organisez le dessin en calques et ajoutez cotes et texte.',
+    },
   },
 };

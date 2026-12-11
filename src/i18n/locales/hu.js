@@ -65,6 +65,11 @@ export default {
     text: 'Szöveg',
     audio: 'Hang',
     utility: 'Segédeszközök',
+    design: 'Tervezés',
+    motion: 'Animáció és 3D',
+    office: 'Iroda',
+    studio: 'Hangstúdió',
+    cad: 'CAD és műszaki rajz',
   },
   tools: {
     'background-remover': {
@@ -291,6 +296,62 @@ export default {
     'calorie-tracker': {
       name: 'Kalóriakalkulátor és -napló',
       description: 'Számold ki a napi kalóriát és makrókat, vezesd az étkezéseid, olvass be vonalkódot és kapj receptötleteket, privátan a böngészőben.',
+    },
+    photocraft: {
+      name: 'PhotoCraft – Fotószerkesztő',
+      description: 'Teljes fotószerkesztő a böngészőben: rétegek, maszkok, korrekciós rétegek, szűrők és PSD-fájlok. Ingyenes, nyílt forráskódú.',
+    },
+    lightcraft: {
+      name: 'LightCraft – RAW-előhívó',
+      description: 'Hívj elő RAW fotókat a böngészőben: expozíció, szín, görbék, maszkok, előbeállítások és tömeges szerkesztés. Ingyenes.',
+    },
+    vectorcraft: {
+      name: 'VectorCraft – Vektorgrafikus szerkesztő',
+      description: 'Rajzolj vektoros illusztrációkat, logókat és ikonokat a böngészőben: toll, alakzatok, színátmenetek, szöveg, SVG vagy PDF export.',
+    },
+    figcraft: {
+      name: 'FigCraft – UI-tervezés és prototípus',
+      description: 'Tervezz alkalmazás- és weboldal-felületeket a böngészőben: keretek, komponensek, auto layout, prototípusok és kódexport.',
+    },
+    designcraft: {
+      name: 'DesignCraft – Kiadványszerkesztés',
+      description: 'Tördelj brosúrákat, magazinokat, szórólapokat és könyveket a böngészőben: mesteroldalak, szövegkeretek, stílusok, nyomdakész PDF.',
+    },
+    effectcraft: {
+      name: 'EffectCraft – Motion graphics és VFX',
+      description: 'Animálj feliratokat, motion graphicsot és vizuális effekteket a böngészőben: rétegek, kulcskockák, effektek, Lottie vagy videó export.',
+    },
+    materialcraft: {
+      name: 'MaterialCraft – Anyagtervező',
+      description: 'Készíts PBR anyagokat és varratmentes textúrákat csomópontokkal a böngészőben, élő 3D előnézettel és térképekkel bármely játékmotorhoz.',
+    },
+    texturecraft: {
+      name: 'TextureCraft – 3D textúrafestés',
+      description: 'Fess textúrákat közvetlenül 3D modellekre a böngészőben: PBR rétegek, okos anyagok, sütött térképek és export játékmotorokhoz.',
+    },
+    wordcraft: {
+      name: 'WordCraft – Szövegszerkesztő',
+      description: 'Írj és formázz dokumentumokat a böngészőben, nyiss meg és ments DOCX-et: stílusok, táblázatok, változáskövetés, hivatkozások és PDF.',
+    },
+    gridcraft: {
+      name: 'GridCraft – Táblázatkezelő',
+      description: 'Táblázatkezelő a böngészőben, amely XLSX-et nyit és ment: képletek, táblázatok, diagramok és feltételes formázás. Ingyenes.',
+    },
+    deckcraft: {
+      name: 'DeckCraft – Bemutatók',
+      description: 'Készíts bemutatókat a böngészőben: témák, elrendezések, alakzatok, áttűnések és teljes képernyős vetítés, PPTX-szel és PDF-fel.',
+    },
+    pdfcraft: {
+      name: 'PdfCraft – PDF-szerkesztő',
+      description: 'Olvass és szerkessz PDF-et a böngészőben: szöveg és képek, jegyzetek, űrlapok, oldalak, OCR és aláírás, feltöltés nélkül.',
+    },
+    soundcraft: {
+      name: 'SoundCraft – Hangstúdió (DAW)',
+      description: 'Vegyél fel, szerkessz és keverj zenét a böngészőben: többsávos hang, MIDI, beépített szintik, keverő pluginokkal és automatizálással.',
+    },
+    cadcraft: {
+      name: 'CADCraft – CAD-rajzoló',
+      description: 'Rajzolj 2D és 3D műszaki terveket a böngészőben, és nyiss meg DWG és DXF fájlokat: rétegek, illesztés, méretezés és PDF export.',
     },
   },
   tool: {
@@ -4731,5 +4792,111 @@ export default {
       { q: 'Mi a helyzet a régi .ppt fájlokkal?', a: 'Régebbi bináris formátumot használnak, amelyet ez az eszköz nem olvas. Nyisd meg őket PowerPointban, és előbb mentsd .pptx-ként.' },
       { q: 'Feltöltődik a prezentációm?', a: 'Nem. A böngésződben olvassa be és alakítja át.' },
     ],
+  },
+  craft: {
+    start: '{name} megnyitása',
+    download: 'Első alkalommal kb. {mb} MB letöltés. Utána a böngésző megőrzi, és gyorsabban indul.',
+    desktop: 'Egérrel és billentyűzettel használt számítógépre készült. Telefonon is működik, de kicsi hozzá a képernyő.',
+    fullscreen: 'Teljes képernyő',
+    newTab: 'Megnyitás új lapon',
+    source: 'Forráskód',
+    privacy: 'A böngésződben fut: a fájlokat a saját eszközödről nyitod meg, és oda is mented. Semmi nem töltődik fel, hacsak nem használsz te magad online funkciót.',
+    requirements: 'Friss Chrome, Edge, Firefox vagy Safari (16.4 vagy újabb) kell hozzá, WebGPU-val vagy WebGL2-vel.',
+    frameTitle: '{name}, a teljes alkalmazás',
+    how: {
+      open: {
+        title: 'Nyisd meg: {name}',
+        text: 'Kattints a(z) {name} megnyitása gombra. Az alkalmazás az oldalon töltődik be, első alkalommal kb. {mb} MB.',
+      },
+      save: { title: 'Mentsd a munkát', text: 'Ments vagy exportálj a saját eszközödre. Formátumok: {formats}.' },
+    },
+    faq: [
+      {
+        q: 'Ingyenes a(z) {name}?',
+        a: 'Igen. A(z) {name} az ArtCraft csapat nyílt forráskódú szoftvere (Apache-2.0). Itt fiók, vízjel és korlátok nélkül fut.',
+      },
+      {
+        q: 'Feltöltődnek a fájljaim?',
+        a: 'Nem. A(z) {name} a böngésződben fut: a fájlokat a saját eszközödről nyitod meg, és oda mented. Csak az általad választott online funkciók, például a megosztás vagy a saját kulcsos AI, csatlakoznak az internethez.',
+      },
+      { q: 'Milyen fájlformátumokat kezel?', a: '{formats}.' },
+      {
+        q: 'Milyen böngésző kell?',
+        a: 'Friss Chrome, Edge, Firefox vagy Safari 16.4+ számítógépen. WebGPU-t használ, ha a böngésző támogatja, különben WebGL2-t.',
+      },
+      { q: 'Kész van?', a: 'A(z) {name} aktív fejlesztés alatt áll. Már használható, de ments gyakran, és jelezd a hibákat a GitHub-oldalán.' },
+    ],
+  },
+  craftApps: {
+    photocraft: {
+      lead: 'Teljes, rétegalapú fotószerkesztő a böngésződben. Nyiss meg PSD, TIFF, Krita vagy GIMP fájlokat, szerkeszd rétegekkel, maszkokkal, korrekciós rétegekkel és szűrőkkel, majd mentsd PSD-be vagy exportálj képet.',
+      doTitle: 'Szerkessz rétegekkel',
+      doText: 'Retusálj, fess, jelölj ki és maszkolj, halmozz korrekciós rétegeket és szűrőket, adj hozzá szöveget és alakzatokat. Minden korrekciós réteg szerkeszthető marad.',
+    },
+    lightcraft: {
+      lead: 'Roncsolásmentes fotókönyvtár és RAW-előhívó. Importáld a fotóidat, hívd elő őket expozícióval, tónussal, színnel és helyi maszkokkal, szinkronizáld a szerkesztéseket, és exportálj JPEG, TIFF vagy PNG formátumba.',
+      doTitle: 'Hívd elő a fotókat',
+      doText: 'Állítsd a fényt, színt, görbéket és részleteket, fess helyi maszkokat, értékeld és rendezd a képeket, és másold a szerkesztést egy teljes kijelölésre.',
+    },
+    vectorcraft: {
+      lead: 'Vektoros illusztrációs alkalmazás a böngészőben. Rajzolj tollal és alakzatokkal, kombinálj útvonalakat, adj hozzá színátmeneteket, átmeneteket és szöveget, és exportálj SVG-t, PDF-et vagy bármekkora képet.',
+      doTitle: 'Rajzolj és tervezz',
+      doText: 'Használd a tollat, az alakzatokat, a logikai műveleteket, a színátmeneteket, az átmeneteket, a perspektívarácsot és a szöveget bármekkora rajztáblán.',
+    },
+    figcraft: {
+      lead: 'Felülettervező és prototípuskészítő eszköz. Építs képernyőket keretekből, komponensekből és auto layoutból, kösd össze őket kattintható prototípussá, és exportálj képeket, HTML-prototípust vagy kódot.',
+      doTitle: 'Tervezd meg a képernyőket',
+      doText: 'Rendezd a kereteket auto layouttal, használd újra a komponenseket és változókat, kösd össze a képernyőket interakciókkal, és próbáld ki a prototípust.',
+    },
+    designcraft: {
+      lead: 'Kiadványszerkesztő és tördelőstúdió. Tervezz brosúrákat, magazinokat, plakátokat és könyveket mesteroldalakkal, összefűzött szövegkeretekkel és stílusokkal, majd exportálj nyomdakész PDF-et.',
+      doTitle: 'Tördeld az oldalakat',
+      doText: 'Helyezz szöveget és képeket keretekbe, folyasd a szöveget oldalról oldalra, alkalmazz bekezdés- és karakterstílusokat, és ellenőrizd a dokumentumot nyomtatás előtt.',
+    },
+    effectcraft: {
+      lead: 'Motion graphics és kompozitáló stúdió. Animálj rétegeket kulcskockákkal és kifejezésekkel, halmozz effekteket, használj 3D kamerákat és fényeket, és renderelj videót vagy Lottie animációt.',
+      doTitle: 'Animálj',
+      doText: 'Építs kompozíciókat rétegekből, animáld őket az idővonalon kulcskockákkal, és adj hozzá effekteket, maszkokat és 3D kamerákat.',
+    },
+    materialcraft: {
+      lead: 'Csomópont-alapú procedurális anyagtervező. Kösd össze a zaj-, minta- és szűrőcsomópontokat, nézd élőben az anyagot 2D-ben és 3D modellen, és exportáld az alapszín-, normal-, roughness- és magasságtérképeket.',
+      doTitle: 'Építs anyagot',
+      doText: 'Kösd össze a csomópontokat a gráfban, állítsd a paramétereiket, és nézd az eredményt a 3D előnézetben.',
+    },
+    texturecraft: {
+      lead: '3D textúrafestő alkalmazás. Tölts be egy modellt, fess rá PBR anyagokat rétegekben, maszkokkal, süsd ki a háló térképeit, és exportálj textúrákat bármely motorhoz.',
+      doTitle: 'Fess a modellre',
+      doText: 'Fess anyagokat ecsetekkel a 3D modellre, halmozz rétegeket és maszkokat, és használj a sütött térképekre épülő okos anyagokat.',
+    },
+    wordcraft: {
+      lead: 'Szövegszerkesztő a megszokott menüszalaggal. Írj és formázz stílusokkal, táblázatokkal, képekkel, változáskövetéssel és hivatkozásokkal, nyiss meg és ments DOCX-et, és exportálj PDF-et.',
+      doTitle: 'Írj és formázz',
+      doText: 'Használj stílusokat, táblázatokat, képeket, fej- és lábléceket, megjegyzéseket és változáskövetést, mint egy asztali szövegszerkesztőben.',
+    },
+    gridcraft: {
+      lead: 'Gyors táblázatkezelő. Dolgozz képletekkel, táblázatokkal, diagramokkal és feltételes formázással, nyiss meg és ments XLSX, CSV és ODS fájlokat, és exportálj PDF-et.',
+      doTitle: 'Számolj és ábrázolj',
+      doText: 'Írd be az adatokat és képleteket, formázd a cellákat és táblázatokat, és készíts diagramokat az adataidból.',
+    },
+    deckcraft: {
+      lead: 'Bemutatókészítő alkalmazás. Tervezz diákat témákkal, elrendezésekkel, alakzatokkal, diagramokkal és áttűnésekkel, nyiss meg és ments PowerPoint PPTX fájlokat, exportálj PDF-et, és vetíts teljes képernyőn.',
+      doTitle: 'Készítsd el a diákat',
+      doText: 'Válassz témát, adj hozzá diákat, szöveget, képeket, alakzatokat és diagramokat, jegyzeteket és áttűnéseket, és indítsd a vetítést.',
+    },
+    pdfcraft: {
+      lead: 'PDF-olvasó és -szerkesztő. Szerkessz szöveget és képeket, jegyzetelj és kommentelj, tölts ki űrlapokat, rendezd az oldalakat, ismerd fel a szöveget a szkennelt lapokon, és védd a dokumentumokat, mindezt a saját eszközödön.',
+      doTitle: 'Szerkeszd a PDF-et',
+      doText: 'Nyiss meg egy PDF-et, és használd az eszközpanelt: tartalom szerkesztése, megjegyzések, űrlapkitöltés, oldalak sorrendje, forgatása vagy szétvágása és OCR.',
+    },
+    soundcraft: {
+      lead: 'Digitális hangmunkaállomás. Vegyél fel és szerkessz többsávos hangot és MIDI-t, játssz a beépített szintetizátorokon, keverj pluginokkal, küldésekkel és automatizálással, és exportáld a dalt hangfájlba.',
+      doTitle: 'Vegyél fel és keverj',
+      doText: 'Rendezd a klipeket a sávokon, szerkeszd a MIDI-t a piano rollban, állítsd be a keverést, és automatizáld a Mix ablakban.',
+    },
+    cadcraft: {
+      lead: '2D és 3D CAD alkalmazás. Rajzolj pontos terveket parancssorral, tárgyraszterrel, rétegekkel és méretezéssel, nyiss meg és ments DWG és DXF rajzokat, és exportálj PDF-et, SVG-t vagy PNG-t.',
+      doTitle: 'Rajzolj pontosan',
+      doText: 'Írj be parancsokat vagy válassz eszközt, illeszd a pontokra, rendezd a rajzot rétegekbe, és adj hozzá méreteket és szöveget.',
+    },
   },
 };

@@ -10,6 +10,7 @@
  */
 import { DEFAULT_LOCALE, LOCALES, LOCALE_INFO, localizePath } from '../i18n/locales.js';
 import { messages } from '../i18n/messages.js';
+import { craftCopy } from '../data/craftApps.js';
 import { tools } from '../data/tools.js';
 
 export const SITE_URL = 'https://app.ionelul.com';
@@ -87,6 +88,11 @@ const APP_CATEGORY = {
   text: 'UtilitiesApplication',
   audio: 'MultimediaApplication',
   utility: 'UtilitiesApplication',
+  design: 'DesignApplication',
+  motion: 'MultimediaApplication',
+  office: 'BusinessApplication',
+  studio: 'MultimediaApplication',
+  cad: 'DesignApplication',
 };
 const DESIGN_TOOLS = ['color-converter', 'contrast-checker', 'color-palette'];
 const SECURITY_TOOLS = ['password-generator', 'file-checksum'];
@@ -135,7 +141,7 @@ export function pageJsonLd(locale, key) {
   if (!tool) return undefined;
   const { name } = t.tools[key];
   const { description } = pageMeta(locale, key);
-  const copy = t[tool.copy] ?? {};
+  const copy = tool.craft ? craftCopy(t, key) : (t[tool.copy] ?? {});
   const url = canonicalUrl(localizePath(locale, tool.path));
   const graph = [
     {

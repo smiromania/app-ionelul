@@ -65,6 +65,11 @@ export default {
     text: 'Tekst',
     audio: 'Audio',
     utility: 'Hulpmiddelen',
+    design: 'Ontwerp',
+    motion: 'Animatie & 3D',
+    office: 'Kantoor',
+    studio: 'Audiostudio',
+    cad: 'CAD & tekenen',
   },
   tools: {
     'background-remover': {
@@ -294,6 +299,62 @@ export default {
     'calorie-tracker': {
       name: 'Calorieteller & calorieberekening',
       description: 'Bereken je dagelijkse calorieën en macro’s, houd maaltijden bij, scan barcodes en krijg receptideeën, privé in je browser.',
+    },
+    photocraft: {
+      name: 'PhotoCraft – Fotobewerker',
+      description: 'Een volledige fotobewerker in je browser: lagen, maskers, aanpassingslagen, filters en PSD-bestanden. Gratis, open source, zonder upload.',
+    },
+    lightcraft: {
+      name: 'LightCraft – RAW-ontwikkelaar',
+      description: 'Ontwikkel RAW-foto’s in je browser: belichting, kleur, curven, maskers, voorinstellingen en bewerkingen in bulk. Gratis, open source.',
+    },
+    vectorcraft: {
+      name: 'VectorCraft – Vectortekenprogramma',
+      description: 'Teken vectorillustraties, logo’s en iconen in je browser: pen, vormen, verlopen, tekst en export naar SVG of PDF. Gratis.',
+    },
+    figcraft: {
+      name: 'FigCraft – UI-ontwerp & prototypes',
+      description: 'Ontwerp interfaces voor apps en websites in je browser: frames, componenten, auto layout, prototypes en code-export. Gratis.',
+    },
+    designcraft: {
+      name: 'DesignCraft – Opmaak & DTP',
+      description: 'Maak brochures, tijdschriften, flyers en boeken op in je browser: basispagina’s, tekstkaders, stijlen en drukklare PDF. Gratis.',
+    },
+    effectcraft: {
+      name: 'EffectCraft – Motion graphics & VFX',
+      description: 'Animeer titels, motion graphics en visuele effecten in je browser: lagen, keyframes, effecten en export als Lottie of video. Gratis.',
+    },
+    materialcraft: {
+      name: 'MaterialCraft – Materiaalontwerper',
+      description: 'Maak PBR-materialen en naadloze texturen met nodes in je browser, met live 3D-voorbeeld en maps voor elke game-engine. Gratis.',
+    },
+    texturecraft: {
+      name: 'TextureCraft – 3D-texturen schilderen',
+      description: 'Schilder texturen direct op 3D-modellen in je browser: PBR-lagen, smart materials, gebakken maps en export voor game-engines. Gratis.',
+    },
+    wordcraft: {
+      name: 'WordCraft – Tekstverwerker',
+      description: 'Schrijf en maak documenten op in je browser, open en bewaar DOCX: stijlen, tabellen, wijzigingen bijhouden, verwijzingen en PDF. Gratis.',
+    },
+    gridcraft: {
+      name: 'GridCraft – Spreadsheet',
+      description: 'Spreadsheets in je browser die XLSX openen en opslaan: formules, tabellen, grafieken en voorwaardelijke opmaak. Gratis en open source.',
+    },
+    deckcraft: {
+      name: 'DeckCraft – Presentaties',
+      description: 'Maak presentaties in je browser: thema’s, indelingen, vormen, overgangen en diavoorstelling op volledig scherm, met PPTX en PDF. Gratis.',
+    },
+    pdfcraft: {
+      name: 'PdfCraft – PDF-editor',
+      description: 'Lees en bewerk PDF’s in je browser: tekst en afbeeldingen, aantekeningen, formulieren, pagina’s, OCR en handtekeningen, zonder upload.',
+    },
+    soundcraft: {
+      name: 'SoundCraft – Audiowerkstation (DAW)',
+      description: 'Neem muziek op, bewerk en mix in je browser: multitrack-audio, MIDI, ingebouwde synths, mixer met plug-ins en automatisering. Gratis.',
+    },
+    cadcraft: {
+      name: 'CADCraft – CAD-tekenen',
+      description: 'Teken technische plannen in 2D en 3D in je browser en open DWG- en DXF-bestanden: lagen, snappen, maatvoering en PDF-export. Gratis.',
     },
   },
   tool: {
@@ -4753,5 +4814,108 @@ export default {
       { q: 'En oude .ppt-bestanden?', a: 'Die gebruiken een ouder binair formaat dat deze tool niet leest. Open ze in PowerPoint en sla ze eerst op als .pptx.' },
       { q: 'Wordt mijn presentatie geüpload?', a: 'Nee. Ze wordt in je browser gelezen en omgezet.' },
     ],
+  },
+  craft: {
+    start: '{name} openen',
+    download: 'De eerste keer ongeveer {mb} MB downloaden. Daarna bewaart je browser het en start het sneller.',
+    desktop: 'Gemaakt voor een computer met muis en toetsenbord. Op een telefoon werkt het, maar het scherm is er klein voor.',
+    fullscreen: 'Volledig scherm',
+    newTab: 'In nieuw tabblad openen',
+    source: 'Broncode',
+    privacy: 'Het draait in je browser: bestanden worden van je apparaat geopend en daar opgeslagen. Er wordt niets geüpload, tenzij je zelf een onlinefunctie gebruikt.',
+    requirements: 'Vereist een recente Chrome, Edge, Firefox of Safari (16.4 of nieuwer) met WebGPU of WebGL2.',
+    frameTitle: '{name}, de volledige app',
+    how: {
+      open: { title: 'Open {name}', text: 'Klik op {name} openen. De app laadt in de pagina, de eerste keer ongeveer {mb} MB.' },
+      save: { title: 'Bewaar je werk', text: 'Sla op of exporteer naar je apparaat. Formaten: {formats}.' },
+    },
+    faq: [
+      {
+        q: 'Is {name} gratis?',
+        a: 'Ja. {name} is opensourcesoftware (Apache-2.0) van het ArtCraft-team. Hier werkt het zonder account, zonder watermerk en zonder limieten.',
+      },
+      {
+        q: 'Worden mijn bestanden geüpload?',
+        a: 'Nee. {name} draait in je browser: bestanden worden van je apparaat geopend en daar opgeslagen. Alleen onlinefuncties die je zelf kiest, zoals delen of AI met je eigen sleutel, maken verbinding met internet.',
+      },
+      { q: 'Welke bestandsformaten worden ondersteund?', a: '{formats}.' },
+      {
+        q: 'Welke browser heb ik nodig?',
+        a: 'Een recente Chrome, Edge, Firefox of Safari 16.4+ op een computer. Het gebruikt WebGPU als de browser dat heeft, anders WebGL2.',
+      },
+      { q: 'Is het af?', a: '{name} wordt actief ontwikkeld. Het is al bruikbaar, maar sla vaak op en meld problemen op de GitHub-pagina.' },
+    ],
+  },
+  craftApps: {
+    photocraft: {
+      lead: 'Een volledige fotobewerker met lagen, in je browser. Open PSD-, TIFF-, Krita- of GIMP-bestanden, bewerk met lagen, maskers, aanpassingslagen en filters, en sla op als PSD of exporteer een afbeelding.',
+      doTitle: 'Bewerk met lagen',
+      doText: 'Retoucheer, schilder, selecteer en maskeer, stapel aanpassingslagen en filters en voeg tekst en vormen toe. Elke aanpassingslaag blijft bewerkbaar.',
+    },
+    lightcraft: {
+      lead: 'Een niet-destructieve fotobibliotheek en RAW-ontwikkelaar. Importeer je foto’s, ontwikkel ze met belichting, toon, kleur en lokale maskers, synchroniseer bewerkingen en exporteer JPEG, TIFF of PNG.',
+      doTitle: 'Ontwikkel je foto’s',
+      doText: 'Pas licht, kleur, curven en details aan, schilder lokale maskers, beoordeel en sorteer foto’s en kopieer een bewerking naar een hele selectie.',
+    },
+    vectorcraft: {
+      lead: 'Een app voor vectorillustratie in je browser. Teken met de pen en vormen, combineer paden, voeg verlopen, overvloeiingen en tekst toe en exporteer SVG, PDF of afbeeldingen op elk formaat.',
+      doTitle: 'Teken en ontwerp',
+      doText: 'Gebruik de pen, vormen, booleaanse bewerkingen, verlopen, overvloeiingen, perspectiefrasters en tekst op tekengebieden van elk formaat.',
+    },
+    figcraft: {
+      lead: 'Een tool voor interface-ontwerp en prototyping. Bouw schermen met frames, componenten en auto layout, koppel ze tot een klikbaar prototype en exporteer afbeeldingen, een HTML-prototype of code.',
+      doTitle: 'Ontwerp schermen',
+      doText: 'Zet frames neer met auto layout, hergebruik componenten en variabelen, verbind schermen met interacties en bekijk het prototype.',
+    },
+    designcraft: {
+      lead: 'Een studio voor desktop publishing en pagina-opmaak. Ontwerp brochures, tijdschriften, posters en boeken met basispagina’s, gekoppelde tekstkaders en stijlen, en exporteer drukklare PDF’s.',
+      doTitle: 'Maak pagina’s op',
+      doText: 'Plaats tekst en afbeeldingen in kaders, laat tekst over pagina’s doorlopen, pas alinea- en tekenstijlen toe en controleer het document voor het drukken.',
+    },
+    effectcraft: {
+      lead: 'Een studio voor motion graphics en compositing. Animeer lagen met keyframes en expressies, stapel effecten, gebruik 3D-camera’s en -lampen en render video of Lottie-animaties.',
+      doTitle: 'Animeer',
+      doText: 'Bouw composities uit lagen, animeer ze op de tijdlijn met keyframes en voeg effecten, maskers en 3D-camera’s toe.',
+    },
+    materialcraft: {
+      lead: 'Een node-gebaseerde ontwerper voor procedurele materialen. Verbind ruis-, patroon- en filternodes, zie het materiaal live in 2D en op een 3D-model en exporteer basiskleur-, normal-, roughness- en height-maps.',
+      doTitle: 'Bouw een materiaal',
+      doText: 'Verbind nodes in de graaf, pas hun parameters aan en zie het resultaat in het 3D-voorbeeld.',
+    },
+    texturecraft: {
+      lead: 'Een app om 3D-texturen te schilderen. Laad een model, schilder er PBR-materialen op in lagen met maskers, bak mesh-maps en exporteer texturen voor elke engine.',
+      doTitle: 'Schilder op het model',
+      doText: 'Schilder materialen op het 3D-model met penselen, stapel lagen en maskers en gebruik smart materials die door de gebakken maps worden gestuurd.',
+    },
+    wordcraft: {
+      lead: 'Een tekstverwerker met het vertrouwde lint. Schrijf en maak op met stijlen, tabellen, afbeeldingen, wijzigingen bijhouden en verwijzingen, open en bewaar DOCX en exporteer PDF.',
+      doTitle: 'Schrijf en maak op',
+      doText: 'Gebruik stijlen, tabellen, afbeeldingen, kop- en voetteksten, opmerkingen en wijzigingen bijhouden, net als in een desktoptekstverwerker.',
+    },
+    gridcraft: {
+      lead: 'Een snelle spreadsheetapp. Werk met formules, tabellen, grafieken en voorwaardelijke opmaak, open en bewaar XLSX, CSV en ODS en exporteer PDF.',
+      doTitle: 'Reken en maak grafieken',
+      doText: 'Voer gegevens en formules in, maak cellen en tabellen op en bouw grafieken van je gegevens.',
+    },
+    deckcraft: {
+      lead: 'Een presentatieapp. Ontwerp dia’s met thema’s, indelingen, vormen, grafieken en overgangen, open en bewaar PowerPoint-PPTX, exporteer PDF en presenteer op volledig scherm.',
+      doTitle: 'Bouw je dia’s',
+      doText: 'Kies een thema, voeg dia’s, tekst, afbeeldingen, vormen en grafieken toe, met notities en overgangen, en start de diavoorstelling.',
+    },
+    pdfcraft: {
+      lead: 'Een PDF-lezer en -editor. Bewerk tekst en afbeeldingen, maak aantekeningen, vul formulieren in, orden pagina’s, herken tekst in scans en beveilig documenten, allemaal op je eigen apparaat.',
+      doTitle: 'Bewerk de PDF',
+      doText: 'Open een PDF en gebruik het gereedschapspaneel: inhoud bewerken, opmerkingen plaatsen, formulieren invullen, pagina’s ordenen, draaien of splitsen en OCR uitvoeren.',
+    },
+    soundcraft: {
+      lead: 'Een digitaal audiowerkstation. Neem multitrack-audio en MIDI op en bewerk ze, speel ingebouwde synthesizers, mix met plug-ins, sends en automatisering en exporteer je nummer als audiobestand.',
+      doTitle: 'Neem op en mix',
+      doText: 'Plaats clips op sporen, bewerk MIDI in de pianorol, breng de mix in balans en automatiseer hem in het Mix-venster.',
+    },
+    cadcraft: {
+      lead: 'Een 2D- en 3D-CAD-programma. Teken nauwkeurige plannen met de opdrachtregel, objectsnappen, lagen en maatvoering, open en bewaar DWG- en DXF-tekeningen en exporteer PDF, SVG of PNG.',
+      doTitle: 'Teken nauwkeurig',
+      doText: 'Typ opdrachten of kies gereedschap, snap naar punten, orden de tekening in lagen en voeg maten en tekst toe.',
+    },
   },
 };

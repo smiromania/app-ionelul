@@ -203,7 +203,7 @@ const CREDITS = {
  */
 export default function ToolFooter({ tool, credits, how, faq }) {
   const { t, to } = useI18n();
-  const list = CREDITS[credits] ?? [];
+  const list = Array.isArray(credits) ? credits : (CREDITS[credits] ?? []);
 
   return (
     <>

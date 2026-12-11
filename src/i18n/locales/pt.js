@@ -65,6 +65,11 @@ export default {
     text: 'Texto',
     audio: 'Áudio',
     utility: 'Utilitários',
+    design: 'Design',
+    motion: 'Animação e 3D',
+    office: 'Escritório',
+    studio: 'Estúdio de áudio',
+    cad: 'CAD e desenho técnico',
   },
   tools: {
     'background-remover': {
@@ -291,6 +296,62 @@ export default {
     'calorie-tracker': {
       name: 'Calculadora e diário de calorias',
       description: 'Calcule as calorias e macros diários, registe refeições, leia códigos de barras e receba ideias de receitas, em privado no navegador.',
+    },
+    photocraft: {
+      name: 'PhotoCraft – Editor de fotos',
+      description: 'Um editor de fotos completo no navegador: camadas, máscaras, camadas de ajuste, filtros e arquivos PSD. Grátis, livre e sem upload.',
+    },
+    lightcraft: {
+      name: 'LightCraft – Revelação RAW',
+      description: 'Revele fotos RAW no navegador: exposição, cor, curvas, máscaras, predefinições e edição em lote da sua biblioteca. Grátis e livre.',
+    },
+    vectorcraft: {
+      name: 'VectorCraft – Editor de gráficos vetoriais',
+      description: 'Desenhe ilustrações vetoriais, logos e ícones no navegador: caneta, formas, gradientes, texto e exportação SVG ou PDF. Grátis.',
+    },
+    figcraft: {
+      name: 'FigCraft – Design de UI e protótipos',
+      description: 'Crie interfaces de apps e sites no navegador: frames, componentes, auto layout, protótipos e exportação de código. Grátis e livre.',
+    },
+    designcraft: {
+      name: 'DesignCraft – Diagramação e DTP',
+      description: 'Diagrame folhetos, revistas, panfletos e livros no navegador: páginas-mestre, caixas de texto, estilos e PDF pronto para impressão.',
+    },
+    effectcraft: {
+      name: 'EffectCraft – Motion graphics e VFX',
+      description: 'Anime títulos, motion graphics e efeitos visuais no navegador: camadas, keyframes, efeitos e exportação Lottie ou vídeo. Grátis.',
+    },
+    materialcraft: {
+      name: 'MaterialCraft – Designer de materiais',
+      description: 'Crie materiais PBR e texturas contínuas com nós no navegador, com prévia 3D ao vivo e mapas para qualquer engine de jogo. Grátis.',
+    },
+    texturecraft: {
+      name: 'TextureCraft – Pintura de texturas 3D',
+      description: 'Pinte texturas direto em modelos 3D no navegador: camadas PBR, smart materials, mapas assados e exportação para engines de jogo.',
+    },
+    wordcraft: {
+      name: 'WordCraft – Processador de texto',
+      description: 'Escreva e formate documentos no navegador, abra e salve DOCX: estilos, tabelas, controle de alterações, referências e PDF. Grátis.',
+    },
+    gridcraft: {
+      name: 'GridCraft – Planilha',
+      description: 'Planilhas no navegador que abrem e salvam XLSX: fórmulas, tabelas, gráficos e formatação condicional. Grátis e de código aberto.',
+    },
+    deckcraft: {
+      name: 'DeckCraft – Apresentações',
+      description: 'Crie apresentações no navegador: temas, layouts, formas, transições e apresentação em tela cheia, com PPTX e PDF. Grátis e livre.',
+    },
+    pdfcraft: {
+      name: 'PdfCraft – Editor de PDF',
+      description: 'Leia e edite PDFs no navegador: texto e imagens, anotações, formulários, páginas, OCR e assinaturas, sem upload. Grátis e livre.',
+    },
+    soundcraft: {
+      name: 'SoundCraft – Estação de áudio (DAW)',
+      description: 'Grave, edite e mixe música no navegador: áudio multipista, MIDI, sintetizadores, mixer com plugins e automação. Grátis e livre.',
+    },
+    cadcraft: {
+      name: 'CADCraft – Desenho CAD',
+      description: 'Desenhe plantas técnicas 2D e 3D no navegador e abra arquivos DWG e DXF: camadas, snap, cotas e exportação PDF. Grátis e livre.',
     },
   },
   tool: {
@@ -4741,5 +4802,111 @@ export default {
       { q: 'E os arquivos .ppt antigos?', a: 'Eles usam um formato binário antigo que esta ferramenta não lê. Abra-os no PowerPoint e salve antes como .pptx.' },
       { q: 'Minha apresentação é enviada?', a: 'Não. Ela é lida e convertida no seu navegador.' },
     ],
+  },
+  craft: {
+    start: 'Abrir {name}',
+    download: 'Cerca de {mb} MB para baixar na primeira vez. Depois, o navegador guarda o app e ele abre mais rápido.',
+    desktop: 'Feito para computador com mouse e teclado. No celular funciona, mas a tela fica pequena.',
+    fullscreen: 'Tela cheia',
+    newTab: 'Abrir em nova aba',
+    source: 'Código-fonte',
+    privacy: 'Roda no seu navegador: os arquivos são abertos do seu dispositivo e salvos nele. Nada é enviado, a não ser que você use uma função on-line.',
+    requirements: 'Requer Chrome, Edge, Firefox ou Safari (16.4 ou mais recente) atualizado, com WebGPU ou WebGL2.',
+    frameTitle: '{name}, o app completo',
+    how: {
+      open: { title: 'Abra o {name}', text: 'Clique em Abrir {name}. O app carrega na página, cerca de {mb} MB na primeira vez.' },
+      save: { title: 'Salve seu trabalho', text: 'Salve ou exporte para o seu dispositivo. Formatos: {formats}.' },
+    },
+    faq: [
+      {
+        q: 'O {name} é gratuito?',
+        a: 'Sim. O {name} é software livre (Apache-2.0) da equipe ArtCraft. Aqui ele funciona sem conta, sem marca d’água e sem limites.',
+      },
+      {
+        q: 'Meus arquivos são enviados?',
+        a: 'Não. O {name} roda no seu navegador: os arquivos são abertos do seu dispositivo e salvos nele. Só as funções on-line que você escolher usar, como compartilhar ou IA com sua própria chave, se conectam à internet.',
+      },
+      { q: 'Quais formatos de arquivo ele aceita?', a: '{formats}.' },
+      {
+        q: 'De qual navegador eu preciso?',
+        a: 'Chrome, Edge, Firefox ou Safari 16.4+ recente, no computador. Ele usa WebGPU quando o navegador tem e WebGL2 nos outros casos.',
+      },
+      {
+        q: 'Ele está pronto?',
+        a: 'O {name} está em desenvolvimento ativo. Já dá para usar, mas salve com frequência e relate problemas na página dele no GitHub.',
+      },
+    ],
+  },
+  craftApps: {
+    photocraft: {
+      lead: 'Um editor de fotos completo com camadas, no navegador. Abra arquivos PSD, TIFF, Krita ou GIMP, edite com camadas, máscaras, camadas de ajuste e filtros, e salve em PSD ou exporte uma imagem.',
+      doTitle: 'Edite com camadas',
+      doText: 'Retoque, pinte, selecione e mascare, empilhe camadas de ajuste e filtros e adicione texto e formas. Cada camada de ajuste continua editável.',
+    },
+    lightcraft: {
+      lead: 'Uma biblioteca de fotos e um revelador RAW não destrutivo. Importe suas fotos, revele com exposição, tons, cor e máscaras locais, sincronize as edições e exporte JPEG, TIFF ou PNG.',
+      doTitle: 'Revele suas fotos',
+      doText: 'Ajuste luz, cor, curvas e detalhes, pinte máscaras locais, classifique e ordene as fotos e copie uma edição para uma seleção inteira.',
+    },
+    vectorcraft: {
+      lead: 'Um app de ilustração vetorial no navegador. Desenhe com a caneta e as formas, combine caminhos, adicione gradientes, mesclagens e texto, e exporte SVG, PDF ou imagens em qualquer tamanho.',
+      doTitle: 'Desenhe e crie',
+      doText: 'Use a caneta, as formas, as operações booleanas, os gradientes, as mesclagens, as grades de perspectiva e o texto em pranchetas de qualquer tamanho.',
+    },
+    figcraft: {
+      lead: 'Uma ferramenta de design de interfaces e prototipagem. Monte telas com frames, componentes e auto layout, ligue tudo em um protótipo clicável e exporte imagens, um protótipo HTML ou código.',
+      doTitle: 'Desenhe as telas',
+      doText: 'Organize os frames com auto layout, reutilize componentes e variáveis, conecte as telas com interações e teste o protótipo.',
+    },
+    designcraft: {
+      lead: 'Um estúdio de editoração e diagramação. Crie folhetos, revistas, cartazes e livros com páginas-mestre, caixas de texto encadeadas e estilos, e exporte PDF pronto para imprimir.',
+      doTitle: 'Diagrame as páginas',
+      doText: 'Coloque texto e imagens em caixas, faça o texto fluir entre as páginas, aplique estilos de parágrafo e de caractere e confira o documento antes de imprimir.',
+    },
+    effectcraft: {
+      lead: 'Um estúdio de motion graphics e composição. Anime camadas com keyframes e expressões, combine efeitos, use câmeras e luzes 3D e renderize vídeos ou animações Lottie.',
+      doTitle: 'Anime',
+      doText: 'Monte composições de camadas, anime na timeline com keyframes e adicione efeitos, máscaras e câmeras 3D.',
+    },
+    materialcraft: {
+      lead: 'Um designer de materiais procedurais baseado em nós. Conecte nós de ruído, padrões e filtros, veja o material ao vivo em 2D e em um modelo 3D e exporte mapas de cor base, normal, rugosidade e altura.',
+      doTitle: 'Crie um material',
+      doText: 'Conecte nós no grafo, ajuste os parâmetros e veja o resultado na prévia 3D.',
+    },
+    texturecraft: {
+      lead: 'Um app de pintura de texturas 3D. Carregue um modelo, pinte materiais PBR direto nele em camadas com máscaras, asse os mapas da malha e exporte texturas para qualquer engine.',
+      doTitle: 'Pinte no modelo',
+      doText: 'Pinte materiais no modelo 3D com pincéis, empilhe camadas e máscaras e use smart materials guiados pelos mapas assados.',
+    },
+    wordcraft: {
+      lead: 'Um processador de texto com a faixa de opções de sempre. Escreva e formate com estilos, tabelas, imagens, controle de alterações e referências, abra e salve DOCX e exporte PDF.',
+      doTitle: 'Escreva e formate',
+      doText: 'Use estilos, tabelas, imagens, cabeçalhos e rodapés, comentários e controle de alterações, como em um processador de texto de desktop.',
+    },
+    gridcraft: {
+      lead: 'Um app de planilhas rápido. Trabalhe com fórmulas, tabelas, gráficos e formatação condicional, abra e salve XLSX, CSV e ODS e exporte PDF.',
+      doTitle: 'Calcule e crie gráficos',
+      doText: 'Digite dados e fórmulas, formate células e tabelas e crie gráficos a partir dos seus dados.',
+    },
+    deckcraft: {
+      lead: 'Um app de apresentações. Crie slides com temas, layouts, formas, gráficos e transições, abra e salve arquivos PowerPoint PPTX, exporte PDF e apresente em tela cheia.',
+      doTitle: 'Monte seus slides',
+      doText: 'Escolha um tema, adicione slides, texto, imagens, formas e gráficos, notas e transições, e inicie a apresentação.',
+    },
+    pdfcraft: {
+      lead: 'Um leitor e editor de PDF. Edite texto e imagens, faça anotações e comentários, preencha formulários, organize páginas, reconheça texto em digitalizações e proteja documentos, tudo no seu dispositivo.',
+      doTitle: 'Edite o PDF',
+      doText: 'Abra um PDF e use o painel de ferramentas: editar o conteúdo, comentar, preencher formulários, reordenar, girar ou dividir páginas e executar OCR.',
+    },
+    soundcraft: {
+      lead: 'Uma estação de trabalho de áudio digital. Grave e edite áudio multipista e MIDI, toque os sintetizadores incluídos, mixe com plugins, envios e automação e exporte sua música para um arquivo de áudio.',
+      doTitle: 'Grave e mixe',
+      doText: 'Organize clipes nas faixas, edite MIDI no piano roll, equilibre a mixagem e automatize na janela Mix.',
+    },
+    cadcraft: {
+      lead: 'Um aplicativo CAD 2D e 3D. Desenhe plantas precisas com a linha de comando, snap em objetos, camadas e cotas, abra e salve desenhos DWG e DXF e exporte PDF, SVG ou PNG.',
+      doTitle: 'Desenhe com precisão',
+      doText: 'Digite comandos ou escolha ferramentas, use snap em pontos, organize o desenho em camadas e adicione cotas e texto.',
+    },
   },
 };

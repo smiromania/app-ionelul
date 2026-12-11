@@ -65,6 +65,11 @@ export default {
     text: 'Metin',
     audio: 'Ses',
     utility: 'Yardımcı araçlar',
+    design: 'Tasarım',
+    motion: 'Animasyon ve 3D',
+    office: 'Ofis',
+    studio: 'Ses stüdyosu',
+    cad: 'CAD ve teknik çizim',
   },
   tools: {
     'background-remover': {
@@ -294,6 +299,62 @@ export default {
     'calorie-tracker': {
       name: 'Kalori hesaplayıcı ve günlüğü',
       description: 'Günlük kalori ve makrolarınızı hesaplayın, öğünleri kaydedin, barkod okutun ve tarif fikirleri alın; tarayıcınızda, gizli şekilde.',
+    },
+    photocraft: {
+      name: 'PhotoCraft – Fotoğraf düzenleyici',
+      description: 'Tarayıcıda tam bir fotoğraf düzenleyici: katmanlar, maskeler, ayar katmanları, filtreler ve PSD dosyaları. Ücretsiz, açık kaynak.',
+    },
+    lightcraft: {
+      name: 'LightCraft – RAW geliştirici',
+      description: 'RAW fotoğrafları tarayıcıda geliştirin: pozlama, renk, eğriler, maskeler, ön ayarlar ve kitaplığınızda toplu düzenleme. Ücretsiz.',
+    },
+    vectorcraft: {
+      name: 'VectorCraft – Vektör grafik düzenleyici',
+      description: 'Tarayıcıda vektör illüstrasyon, logo ve simge çizin: kalem, şekiller, degradeler, metin ve SVG veya PDF dışa aktarma. Ücretsiz.',
+    },
+    figcraft: {
+      name: 'FigCraft – UI tasarımı ve prototip',
+      description: 'Tarayıcıda uygulama ve web sitesi arayüzleri tasarlayın: çerçeveler, bileşenler, auto layout, prototipler ve kod dışa aktarma.',
+    },
+    designcraft: {
+      name: 'DesignCraft – Sayfa düzeni ve DTP',
+      description: 'Tarayıcıda broşür, dergi, el ilanı ve kitap dizin: ana sayfalar, metin çerçeveleri, stiller ve baskıya hazır PDF. Ücretsiz.',
+    },
+    effectcraft: {
+      name: 'EffectCraft – Hareketli grafik ve VFX',
+      description: 'Tarayıcıda başlık, hareketli grafik ve görsel efekt canlandırın: katmanlar, anahtar kareler, efektler, Lottie veya video çıktısı.',
+    },
+    materialcraft: {
+      name: 'MaterialCraft – Malzeme tasarımcısı',
+      description: 'Tarayıcıda düğümlerle PBR malzemeler ve dikişsiz dokular oluşturun; canlı 3D önizleme ve her oyun motoru için haritalar.',
+    },
+    texturecraft: {
+      name: 'TextureCraft – 3D doku boyama',
+      description: 'Tarayıcıda dokuları doğrudan 3D modellerin üzerine boyayın: PBR katmanlar, akıllı malzemeler, pişirilmiş haritalar ve dışa aktarma.',
+    },
+    wordcraft: {
+      name: 'WordCraft – Kelime işlemci',
+      description: 'Tarayıcıda belge yazın ve biçimlendirin, DOCX açıp kaydedin: stiller, tablolar, değişiklik izleme, kaynaklar ve PDF çıktısı.',
+    },
+    gridcraft: {
+      name: 'GridCraft – Elektronik tablo',
+      description: 'Tarayıcıda XLSX açıp kaydeden elektronik tablolar: formüller, tablolar, grafikler ve koşullu biçimlendirme. Ücretsiz, açık kaynak.',
+    },
+    deckcraft: {
+      name: 'DeckCraft – Sunumlar',
+      description: 'Tarayıcıda sunum hazırlayın: temalar, düzenler, şekiller, geçişler ve tam ekran gösteri, PPTX ve PDF ile. Ücretsiz, açık kaynak.',
+    },
+    pdfcraft: {
+      name: 'PdfCraft – PDF düzenleyici',
+      description: 'Tarayıcıda PDF okuyun ve düzenleyin: metin ve görseller, açıklamalar, formlar, sayfalar, OCR ve imzalar, yükleme olmadan.',
+    },
+    soundcraft: {
+      name: 'SoundCraft – Ses iş istasyonu (DAW)',
+      description: 'Tarayıcıda müzik kaydedin, düzenleyin ve miksleyin: çok kanallı ses, MIDI, yerleşik synth’ler, eklentili ve otomasyonlu mikser.',
+    },
+    cadcraft: {
+      name: 'CADCraft – CAD çizimi',
+      description: 'Tarayıcıda 2D ve 3D teknik planlar çizin, DWG ve DXF dosyalarını açın: katmanlar, yakalama, ölçülendirme ve PDF çıktısı.',
     },
   },
   tool: {
@@ -4735,5 +4796,111 @@ export default {
       { q: 'Peki eski .ppt dosyaları?', a: 'Bu aracın okumadığı eski bir ikili biçim kullanırlar. Onları PowerPoint’te açıp önce .pptx olarak kaydedin.' },
       { q: 'Sunumum yükleniyor mu?', a: 'Hayır. Tarayıcınızda okunur ve dönüştürülür.' },
     ],
+  },
+  craft: {
+    start: '{name} uygulamasını aç',
+    download: 'İlk seferde yaklaşık {mb} MB indirilir. Sonra tarayıcı uygulamayı saklar ve daha hızlı açılır.',
+    desktop: 'Fare ve klavyeli bir bilgisayar için yapıldı. Telefonda çalışır ama ekran küçük kalır.',
+    fullscreen: 'Tam ekran',
+    newTab: 'Yeni sekmede aç',
+    source: 'Kaynak kodu',
+    privacy: 'Tarayıcınızda çalışır: dosyalar cihazınızdan açılır ve yine cihazınıza kaydedilir. Kendiniz çevrimiçi bir özellik kullanmadıkça hiçbir şey yüklenmez.',
+    requirements: 'WebGPU veya WebGL2 destekli güncel bir Chrome, Edge, Firefox ya da Safari (16.4 veya üstü) gerekir.',
+    frameTitle: '{name}, uygulamanın tamamı',
+    how: {
+      open: { title: '{name} uygulamasını açın', text: '{name} uygulamasını aç düğmesine basın. Uygulama sayfada yüklenir, ilk seferde yaklaşık {mb} MB.' },
+      save: { title: 'Çalışmanızı kaydedin', text: 'Cihazınıza kaydedin veya dışa aktarın. Biçimler: {formats}.' },
+    },
+    faq: [
+      {
+        q: '{name} ücretsiz mi?',
+        a: 'Evet. {name}, ArtCraft ekibinin açık kaynaklı (Apache-2.0) yazılımıdır. Burada hesap, filigran ve sınır olmadan çalışır.',
+      },
+      {
+        q: 'Dosyalarım yükleniyor mu?',
+        a: 'Hayır. {name} tarayıcınızda çalışır: dosyalar cihazınızdan açılır ve yine cihazınıza kaydedilir. Yalnızca sizin seçtiğiniz çevrimiçi özellikler, örneğin paylaşma veya kendi anahtarınızla yapay zekâ, internete bağlanır.',
+      },
+      { q: 'Hangi dosya biçimlerini destekliyor?', a: '{formats}.' },
+      {
+        q: 'Hangi tarayıcı gerekli?',
+        a: 'Bilgisayarda güncel bir Chrome, Edge, Firefox veya Safari 16.4+. Tarayıcıda varsa WebGPU, yoksa WebGL2 kullanır.',
+      },
+      {
+        q: 'Tamamlandı mı?',
+        a: '{name} aktif olarak geliştiriliyor. Şimdiden kullanılabilir, ama sık sık kaydedin ve sorunları GitHub sayfasında bildirin.',
+      },
+    ],
+  },
+  craftApps: {
+    photocraft: {
+      lead: 'Tarayıcıda çalışan, katmanlı, tam bir fotoğraf düzenleyici. PSD, TIFF, Krita veya GIMP dosyalarını açın; katmanlar, maskeler, ayar katmanları ve filtrelerle düzenleyin, PSD olarak kaydedin veya görüntü olarak dışa aktarın.',
+      doTitle: 'Katmanlarla düzenleyin',
+      doText: 'Rötuş yapın, boyayın, seçin ve maskeleyin, ayar katmanları ve filtreler ekleyin, metin ve şekil koyun. Her ayar katmanı düzenlenebilir kalır.',
+    },
+    lightcraft: {
+      lead: 'Tahribatsız bir fotoğraf kitaplığı ve RAW geliştirici. Fotoğraflarınızı içe aktarın, pozlama, ton, renk ve yerel maskelerle geliştirin, düzenlemeleri eşitleyin ve JPEG, TIFF veya PNG olarak dışa aktarın.',
+      doTitle: 'Fotoğraflarınızı geliştirin',
+      doText: 'Işığı, rengi, eğrileri ve ayrıntıyı ayarlayın, yerel maskeler boyayın, fotoğrafları puanlayıp sıralayın ve bir düzenlemeyi tüm seçime kopyalayın.',
+    },
+    vectorcraft: {
+      lead: 'Tarayıcıda bir vektör illüstrasyon uygulaması. Kalem ve şekillerle çizin, yolları birleştirin, degrade, karışım ve metin ekleyin; SVG, PDF veya her boyutta görüntü olarak dışa aktarın.',
+      doTitle: 'Çizin ve tasarlayın',
+      doText: 'Her boyuttaki çizim yüzeylerinde kalemi, şekilleri, mantıksal işlemleri, degradeleri, karışımları, perspektif ızgaralarını ve metni kullanın.',
+    },
+    figcraft: {
+      lead: 'Arayüz tasarımı ve prototipleme aracı. Çerçeveler, bileşenler ve auto layout ile ekranlar oluşturun, bunları tıklanabilir bir prototipe bağlayın ve görüntü, HTML prototip veya kod olarak dışa aktarın.',
+      doTitle: 'Ekranları tasarlayın',
+      doText: 'Çerçeveleri auto layout ile yerleştirin, bileşenleri ve değişkenleri yeniden kullanın, ekranları etkileşimlerle bağlayın ve prototipi deneyin.',
+    },
+    designcraft: {
+      lead: 'Masaüstü yayıncılık ve sayfa düzeni stüdyosu. Ana sayfalar, bağlantılı metin çerçeveleri ve stillerle broşür, dergi, afiş ve kitap tasarlayın; baskıya hazır PDF olarak dışa aktarın.',
+      doTitle: 'Sayfaları dizin',
+      doText: 'Metin ve görselleri çerçevelere yerleştirin, metni sayfalar arasında akıtın, paragraf ve karakter stilleri uygulayın ve baskıdan önce belgeyi kontrol edin.',
+    },
+    effectcraft: {
+      lead: 'Hareketli grafik ve kompozit stüdyosu. Katmanları anahtar kareler ve ifadelerle canlandırın, efektleri üst üste koyun, 3D kamera ve ışıklar kullanın ve video veya Lottie animasyonu oluşturun.',
+      doTitle: 'Canlandırın',
+      doText: 'Katmanlardan kompozisyonlar kurun, zaman çizelgesinde anahtar karelerle canlandırın ve efekt, maske ve 3D kamera ekleyin.',
+    },
+    materialcraft: {
+      lead: 'Düğüm tabanlı bir prosedürel malzeme tasarımcısı. Gürültü, desen ve filtre düğümlerini bağlayın, malzemeyi 2D ve bir 3D model üzerinde canlı görün; temel renk, normal, pürüzlülük ve yükseklik haritalarını dışa aktarın.',
+      doTitle: 'Bir malzeme kurun',
+      doText: 'Graftaki düğümleri bağlayın, parametrelerini ayarlayın ve sonucu 3D önizlemede izleyin.',
+    },
+    texturecraft: {
+      lead: 'Bir 3D doku boyama uygulaması. Bir model yükleyin, üzerine maskeli katmanlarla PBR malzemeler boyayın, örgü haritalarını pişirin ve her motor için doku dışa aktarın.',
+      doTitle: 'Modelin üzerine boyayın',
+      doText: 'Fırçalarla 3D modelin üzerine malzeme boyayın, katman ve maskeleri üst üste koyun ve pişirilmiş haritalarla çalışan akıllı malzemeler kullanın.',
+    },
+    wordcraft: {
+      lead: 'Alışık olduğunuz şeritli bir kelime işlemci. Stiller, tablolar, resimler, değişiklik izleme ve başvurularla yazın ve biçimlendirin; DOCX açıp kaydedin, PDF olarak dışa aktarın.',
+      doTitle: 'Yazın ve biçimlendirin',
+      doText: 'Masaüstü kelime işlemcide olduğu gibi stilleri, tabloları, resimleri, üst ve alt bilgileri, yorumları ve değişiklik izlemeyi kullanın.',
+    },
+    gridcraft: {
+      lead: 'Hızlı bir elektronik tablo uygulaması. Formüller, tablolar, grafikler ve koşullu biçimlendirmeyle çalışın; XLSX, CSV ve ODS açıp kaydedin, PDF olarak dışa aktarın.',
+      doTitle: 'Hesaplayın ve grafik çizin',
+      doText: 'Veri ve formül girin, hücreleri ve tabloları biçimlendirin ve verilerinizden grafik oluşturun.',
+    },
+    deckcraft: {
+      lead: 'Bir sunum uygulaması. Temalar, düzenler, şekiller, grafikler ve geçişlerle slaytlar tasarlayın; PowerPoint PPTX dosyalarını açıp kaydedin, PDF olarak dışa aktarın ve tam ekran sunun.',
+      doTitle: 'Slaytlarınızı hazırlayın',
+      doText: 'Bir tema seçin; slayt, metin, resim, şekil ve grafik, notlar ve geçişler ekleyin ve gösteriyi başlatın.',
+    },
+    pdfcraft: {
+      lead: 'Bir PDF okuyucu ve düzenleyici. Metin ve görselleri düzenleyin, açıklama ve yorum ekleyin, form doldurun, sayfaları düzenleyin, taramalardaki metni tanıyın ve belgeleri koruyun; hepsi kendi cihazınızda.',
+      doTitle: 'PDF’yi düzenleyin',
+      doText: 'Bir PDF açın ve araç panelini kullanın: içeriği düzenleme, yorum ekleme, form doldurma, sayfaları sıralama, döndürme veya bölme ve OCR.',
+    },
+    soundcraft: {
+      lead: 'Bir dijital ses iş istasyonu. Çok kanallı ses ve MIDI kaydedip düzenleyin, yerleşik synth’leri çalın, eklentiler, gönderimler ve otomasyonla miksleyin ve şarkınızı ses dosyası olarak dışa aktarın.',
+      doTitle: 'Kaydedin ve miksleyin',
+      doText: 'Klipleri kanallara yerleştirin, MIDI’yi piano roll’da düzenleyin, miksi dengeleyin ve Mix penceresinde otomatikleştirin.',
+    },
+    cadcraft: {
+      lead: 'Bir 2D ve 3D CAD uygulaması. Komut satırı, nesne yakalama, katmanlar ve ölçülerle hassas planlar çizin; DWG ve DXF çizimlerini açıp kaydedin, PDF, SVG veya PNG olarak dışa aktarın.',
+      doTitle: 'Hassas çizin',
+      doText: 'Komut yazın veya araç seçin, noktalara yakalayın, çizimi katmanlara ayırın ve ölçü ile metin ekleyin.',
+    },
   },
 };

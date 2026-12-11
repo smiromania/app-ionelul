@@ -65,6 +65,11 @@ export default {
     text: 'Text',
     audio: 'Zvuk',
     utility: 'Utility',
+    design: 'Design',
+    motion: 'Animace a 3D',
+    office: 'Kancelář',
+    studio: 'Zvukové studio',
+    cad: 'CAD a technické kreslení',
   },
   tools: {
     'background-remover': {
@@ -294,6 +299,62 @@ export default {
     'calorie-tracker': {
       name: 'Kalkulačka a deník kalorií',
       description: 'Spočítejte si denní kalorie a makra, zapisujte jídla, skenujte čárové kódy a získejte nápady na recepty, soukromě v prohlížeči.',
+    },
+    photocraft: {
+      name: 'PhotoCraft – Editor fotek',
+      description: 'Plnohodnotný editor fotek v prohlížeči: vrstvy, masky, vrstvy úprav, filtry a soubory PSD. Zdarma, open source, bez nahrávání.',
+    },
+    lightcraft: {
+      name: 'LightCraft – Vyvolávání RAW',
+      description: 'Vyvolávejte fotky RAW v prohlížeči: expozice, barvy, křivky, masky, předvolby a hromadné úpravy vlastní knihovny. Zdarma.',
+    },
+    vectorcraft: {
+      name: 'VectorCraft – Editor vektorové grafiky',
+      description: 'Kreslete vektorové ilustrace, loga a ikony v prohlížeči: pero, tvary, přechody, text a export do SVG nebo PDF. Zdarma.',
+    },
+    figcraft: {
+      name: 'FigCraft – Návrh UI a prototypy',
+      description: 'Navrhujte rozhraní aplikací a webů v prohlížeči: rámce, komponenty, auto layout, prototypy a export kódu. Zdarma, open source.',
+    },
+    designcraft: {
+      name: 'DesignCraft – Sazba a DTP',
+      description: 'Sázejte brožury, časopisy, letáky a knihy v prohlížeči: vzorové stránky, textové rámce, styly a PDF připravené k tisku.',
+    },
+    effectcraft: {
+      name: 'EffectCraft – Motion graphics a VFX',
+      description: 'Animujte titulky, motion graphics a vizuální efekty v prohlížeči: vrstvy, klíčové snímky, efekty a export Lottie nebo videa.',
+    },
+    materialcraft: {
+      name: 'MaterialCraft – Návrh materiálů',
+      description: 'Tvořte PBR materiály a bezešvé textury z uzlů v prohlížeči, s živým 3D náhledem a mapami pro jakýkoli herní engine. Zdarma.',
+    },
+    texturecraft: {
+      name: 'TextureCraft – Malování 3D textur',
+      description: 'Malujte textury přímo na 3D modely v prohlížeči: PBR vrstvy, chytré materiály, zapečené mapy a export pro herní enginy.',
+    },
+    wordcraft: {
+      name: 'WordCraft – Textový editor',
+      description: 'Pište a formátujte dokumenty v prohlížeči, otevírejte a ukládejte DOCX: styly, tabulky, sledování změn, odkazy a export PDF.',
+    },
+    gridcraft: {
+      name: 'GridCraft – Tabulkový procesor',
+      description: 'Tabulky v prohlížeči, které otevírají a ukládají XLSX: vzorce, tabulky, grafy a podmíněné formátování. Zdarma a open source.',
+    },
+    deckcraft: {
+      name: 'DeckCraft – Prezentace',
+      description: 'Tvořte prezentace v prohlížeči: motivy, rozvržení, tvary, přechody a prezentace na celou obrazovku, s PPTX a PDF. Zdarma.',
+    },
+    pdfcraft: {
+      name: 'PdfCraft – Editor PDF',
+      description: 'Čtěte a upravujte PDF v prohlížeči: text a obrázky, anotace, formuláře, stránky, OCR a podpisy, bez nahrávání. Zdarma.',
+    },
+    soundcraft: {
+      name: 'SoundCraft – Zvuková stanice (DAW)',
+      description: 'Nahrávejte, upravujte a mixujte hudbu v prohlížeči: vícestopý zvuk, MIDI, syntezátory, mixážní pult s pluginy a automatizací.',
+    },
+    cadcraft: {
+      name: 'CADCraft – Kreslení CAD',
+      description: 'Kreslete technické výkresy 2D a 3D v prohlížeči a otevírejte soubory DWG a DXF: hladiny, uchopení, kóty a export PDF.',
     },
   },
   tool: {
@@ -4728,5 +4789,108 @@ export default {
       { q: 'A staré soubory .ppt?', a: 'Používají starší binární formát, který tento nástroj nečte. Otevřete je v PowerPointu a nejprve uložte jako .pptx.' },
       { q: 'Nahrává se moje prezentace na server?', a: 'Ne. Čte se a převádí ve vašem prohlížeči.' },
     ],
+  },
+  craft: {
+    start: 'Otevřít {name}',
+    download: 'Poprvé zhruba {mb} MB ke stažení. Potom si ho prohlížeč pamatuje a spouští se rychleji.',
+    desktop: 'Určeno pro počítač s myší a klávesnicí. Na telefonu funguje, ale obrazovka je na něj malá.',
+    fullscreen: 'Celá obrazovka',
+    newTab: 'Otevřít v nové kartě',
+    source: 'Zdrojový kód',
+    privacy: 'Běží ve vašem prohlížeči: soubory se otevírají z vašeho zařízení a ukládají se do něj. Nic se nenahrává, pokud sami nepoužijete online funkci.',
+    requirements: 'Vyžaduje aktuální Chrome, Edge, Firefox nebo Safari (16.4 nebo novější) s WebGPU nebo WebGL2.',
+    frameTitle: '{name}, celá aplikace',
+    how: {
+      open: { title: 'Otevřete {name}', text: 'Klikněte na Otevřít {name}. Aplikace se načte na stránce, poprvé zhruba {mb} MB.' },
+      save: { title: 'Uložte svou práci', text: 'Uložte nebo exportujte do svého zařízení. Formáty: {formats}.' },
+    },
+    faq: [
+      {
+        q: 'Je {name} zdarma?',
+        a: 'Ano. {name} je open-source software (Apache-2.0) od týmu ArtCraft. Tady běží bez účtu, bez vodoznaku a bez omezení.',
+      },
+      {
+        q: 'Nahrávají se moje soubory?',
+        a: 'Ne. {name} běží ve vašem prohlížeči: soubory se otevírají z vašeho zařízení a ukládají se do něj. K internetu se připojují jen online funkce, které sami použijete, například sdílení nebo AI s vlastním klíčem.',
+      },
+      { q: 'Jaké formáty souborů podporuje?', a: '{formats}.' },
+      {
+        q: 'Jaký prohlížeč potřebuji?',
+        a: 'Aktuální Chrome, Edge, Firefox nebo Safari 16.4+ na počítači. Používá WebGPU, pokud ho prohlížeč má, jinak WebGL2.',
+      },
+      { q: 'Je hotový?', a: '{name} se aktivně vyvíjí. Už se dá používat, ale ukládejte často a hlaste problémy na jeho stránce GitHub.' },
+    ],
+  },
+  craftApps: {
+    photocraft: {
+      lead: 'Plnohodnotný editor fotek s vrstvami, přímo v prohlížeči. Otevřete soubory PSD, TIFF, Krita nebo GIMP, upravujte vrstvami, maskami, vrstvami úprav a filtry a uložte do PSD nebo exportujte obrázek.',
+      doTitle: 'Upravujte ve vrstvách',
+      doText: 'Retušujte, malujte, vybírejte a maskujte, skládejte vrstvy úprav a filtry, přidávejte text a tvary. Každá vrstva úprav zůstává upravitelná.',
+    },
+    lightcraft: {
+      lead: 'Nedestruktivní knihovna fotek a vyvolávač RAW. Importujte fotky, vyvolejte je expozicí, tóny, barvou a lokálními maskami, synchronizujte úpravy a exportujte JPEG, TIFF nebo PNG.',
+      doTitle: 'Vyvolejte fotky',
+      doText: 'Upravte světlo, barvy, křivky a detaily, malujte lokální masky, hodnoťte a řaďte fotky a zkopírujte úpravu na celý výběr.',
+    },
+    vectorcraft: {
+      lead: 'Aplikace pro vektorovou ilustraci v prohlížeči. Kreslete perem a tvary, kombinujte cesty, přidávejte přechody, prolnutí a text a exportujte SVG, PDF nebo obrázky v libovolné velikosti.',
+      doTitle: 'Kreslete a navrhujte',
+      doText: 'Používejte pero, tvary, booleovské operace, přechody, prolnutí, perspektivní mřížky a text na kreslicích plátnech libovolné velikosti.',
+    },
+    figcraft: {
+      lead: 'Nástroj pro návrh rozhraní a prototypování. Stavějte obrazovky z rámců, komponent a auto layoutu, propojte je v klikací prototyp a exportujte obrázky, prototyp v HTML nebo kód.',
+      doTitle: 'Navrhněte obrazovky',
+      doText: 'Rozvrhněte rámce pomocí auto layoutu, znovu použijte komponenty a proměnné, propojte obrazovky interakcemi a vyzkoušejte prototyp.',
+    },
+    designcraft: {
+      lead: 'Studio pro DTP a sazbu stránek. Navrhujte brožury, časopisy, plakáty a knihy se vzorovými stránkami, propojenými textovými rámci a styly a exportujte PDF připravené k tisku.',
+      doTitle: 'Sázejte stránky',
+      doText: 'Vkládejte text a obrázky do rámců, nechte text plynout mezi stránkami, používejte styly odstavců a znaků a zkontrolujte dokument před tiskem.',
+    },
+    effectcraft: {
+      lead: 'Studio pro motion graphics a kompozici. Animujte vrstvy klíčovými snímky a výrazy, skládejte efekty, používejte 3D kamery a světla a renderujte video nebo animace Lottie.',
+      doTitle: 'Animujte',
+      doText: 'Sestavte kompozice z vrstev, animujte je na časové ose klíčovými snímky a přidejte efekty, masky a 3D kamery.',
+    },
+    materialcraft: {
+      lead: 'Uzlový editor procedurálních materiálů. Propojujte uzly šumu, vzorů a filtrů, sledujte materiál živě ve 2D i na 3D modelu a exportujte mapy základní barvy, normál, drsnosti a výšky.',
+      doTitle: 'Sestavte materiál',
+      doText: 'Propojte uzly v grafu, upravte jejich parametry a sledujte výsledek v 3D náhledu.',
+    },
+    texturecraft: {
+      lead: 'Aplikace pro malování 3D textur. Načtěte model, malujte na něj PBR materiály ve vrstvách s maskami, zapečte mapy sítě a exportujte textury pro jakýkoli engine.',
+      doTitle: 'Malujte na model',
+      doText: 'Malujte materiály štětci na 3D model, skládejte vrstvy a masky a používejte chytré materiály řízené zapečenými mapami.',
+    },
+    wordcraft: {
+      lead: 'Textový editor se známým pásem karet. Pište a formátujte se styly, tabulkami, obrázky, sledováním změn a odkazy, otevírejte a ukládejte DOCX a exportujte PDF.',
+      doTitle: 'Pište a formátujte',
+      doText: 'Používejte styly, tabulky, obrázky, záhlaví a zápatí, komentáře a sledování změn jako v desktopovém textovém editoru.',
+    },
+    gridcraft: {
+      lead: 'Rychlý tabulkový procesor. Pracujte se vzorci, tabulkami, grafy a podmíněným formátováním, otevírejte a ukládejte XLSX, CSV a ODS a exportujte PDF.',
+      doTitle: 'Počítejte a tvořte grafy',
+      doText: 'Zadejte data a vzorce, naformátujte buňky a tabulky a vytvořte z dat grafy.',
+    },
+    deckcraft: {
+      lead: 'Aplikace pro prezentace. Navrhujte snímky s motivy, rozvrženími, tvary, grafy a přechody, otevírejte a ukládejte soubory PowerPoint PPTX, exportujte PDF a prezentujte na celou obrazovku.',
+      doTitle: 'Sestavte snímky',
+      doText: 'Vyberte motiv, přidejte snímky, text, obrázky, tvary a grafy, poznámky a přechody a spusťte prezentaci.',
+    },
+    pdfcraft: {
+      lead: 'Čtečka a editor PDF. Upravujte text a obrázky, přidávejte poznámky a komentáře, vyplňujte formuláře, uspořádejte stránky, rozpoznávejte text ve skenech a chraňte dokumenty, vše ve svém zařízení.',
+      doTitle: 'Upravte PDF',
+      doText: 'Otevřete PDF a použijte panel nástrojů: úprava obsahu, komentáře, vyplňování formulářů, pořadí, otočení nebo rozdělení stránek a OCR.',
+    },
+    soundcraft: {
+      lead: 'Digitální zvuková pracovní stanice. Nahrávejte a upravujte vícestopý zvuk a MIDI, hrajte na vestavěné syntezátory, mixujte s pluginy, sendy a automatizací a exportujte skladbu do zvukového souboru.',
+      doTitle: 'Nahrávejte a mixujte',
+      doText: 'Rozmístěte klipy na stopy, upravte MIDI v piano rollu, vyvažte mix a automatizujte ho v okně Mix.',
+    },
+    cadcraft: {
+      lead: 'Aplikace CAD pro 2D a 3D. Kreslete přesné výkresy s příkazovým řádkem, uchopováním objektů, hladinami a kótami, otevírejte a ukládejte výkresy DWG a DXF a exportujte PDF, SVG nebo PNG.',
+      doTitle: 'Kreslete přesně',
+      doText: 'Pište příkazy nebo vybírejte nástroje, uchopujte body, uspořádejte výkres do hladin a přidejte kóty a text.',
+    },
   },
 };
