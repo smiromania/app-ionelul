@@ -20,6 +20,7 @@ import useI18n from './i18n/useI18n';
 import { prerenderedRoutes } from './seo/siteMeta';
 import { TOOL_PAGES } from './pages/tools/loaders';
 import { tools } from './data/tools';
+import { CRAFT_BY_ID } from './data/craftApps';
 import './App.css';
 
 
@@ -157,6 +158,8 @@ function AnimatedRoutes() {
 
 function Shell() {
   const { t } = useI18n();
+  // The Craft apps get the whole screen: a slim navbar and no footer.
+  const craft = CRAFT_BY_ID[stripLocale(useLocation().pathname).replace(/^\/|\/$/g, '')];
 
   // Decorative intro overlay, dismissed on the first animation frame after
   // mount so it never holds back Largest Contentful Paint.
@@ -173,12 +176,12 @@ function Shell() {
         {t.skipLink}
       </a>
 
-      <div className="app-container">
-        <Navbar />
+      <div className={craft ? 'app-container app-container--craft' : 'app-container'}>
+        <Navbar craft={craft} />
         <main className="content" id="main">
           <AnimatedRoutes />
         </main>
-        <Footer />
+        {!craft && <Footer />}
       </div>
 
       <AccessibilityMenu />
