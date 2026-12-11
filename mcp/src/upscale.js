@@ -17,7 +17,7 @@ export const MODELS = {
   general: { file: 'realesr-general-x4v3.onnx', sha256: 'f6fd15399101c464784f4452da3ec401b447dd12aadd21c0ed079a0d3426b23c' },
   anime: { file: 'realesr-animevideov3.onnx', sha256: '743f7afee385a9faa47b047febb53dc9305218079098b361c86c816229c22b00' },
 };
-const ORT_VERSION = '1.30.0';
+const ORT_VERSION = '1.31.1';
 const SOURCE = process.env.IONELUL_UPSCALE_MODELS ?? 'https://app.ionelul.com/models/upscale/';
 /** Kept part of each tile and the context around it, in input pixels (as in the app). */
 const CORE = 256;
