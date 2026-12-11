@@ -163,6 +163,9 @@ public/pyodide/
 public/ffmpeg/
 public/clang/
 
+# Unpacked from the Craft apps' releases by scripts/fetch-craft-apps.js
+public/craft/
+
 # Built from git history by scripts/build-changelog.mjs
 src/data/changelog.json
 

@@ -7,6 +7,12 @@
  * these imports. On the client, React keeps that HTML on screen until the
  * page's code arrives, then hydrates it.
  */
+import { createElement } from 'react';
+import { CRAFT_APPS } from '../../data/craftApps';
+
+/** The Craft apps share one page, told which app it shows. */
+const craft = (id) => () => import('./CraftApp.jsx').then(({ default: CraftApp }) => ({ default: () => createElement(CraftApp, { id }) }));
+
 export const TOOL_PAGES = {
   'background-remover': () => import('./BackgroundRemover.jsx'),
   'document-scanner': () => import('./DocumentScanner.jsx'),
@@ -78,6 +84,7 @@ export const TOOL_PAGES = {
   'text-on-image': () => import('./TextOnImage.jsx'),
   'photo-editor': () => import('./PhotoEditor.jsx'),
   'image-watermark': () => import('./ImageWatermark.jsx'),
+  ...Object.fromEntries(CRAFT_APPS.map((app) => [app.id, craft(app.id)])),
 };
 
 const started = new Set();

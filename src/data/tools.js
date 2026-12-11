@@ -15,7 +15,9 @@
  * `wide` gives the tool the whole row on desktop: its related tools go below
  * it instead of in a column beside it.
  */
-export const CATEGORIES = ['image', 'document', 'legal', 'text', 'audio', 'utility'];
+import { CRAFT_APPS } from './craftApps.js';
+
+export const CATEGORIES = ['image', 'document', 'legal', 'text', 'audio', 'utility', 'design', 'motion', 'office', 'studio', 'cad'];
 
 /** Shown first on the home page, in this order; they stay in their own category too. */
 export const FEATURED = ['background-remover', 'document-scanner', 'ocr', 'pdf-tools', 'text-to-speech', 'behaviour-analysis'];
@@ -91,4 +93,6 @@ export const tools = [
   { id: 'video-background-remover', category: 'utility', path: '/video-background-remover', version: '1.1.1', copy: 'videoBgRemover', wide: true },
   { id: 'video-watermark-remover', category: 'utility', path: '/video-watermark-remover', version: '1.2.0', copy: 'videoWatermarkRemover', wide: true },
   { id: 'behaviour-analysis', category: 'utility', path: '/behaviour-analysis', version: '1.0.1', copy: 'behaviourAnalysis', wide: true },
+  // The Craft apps (src/data/craftApps.js): their version is the release they run.
+  ...CRAFT_APPS.map((app) => ({ id: app.id, category: app.category, path: `/${app.id}`, version: app.version, copy: app.id, wide: true, craft: true })),
 ];

@@ -76,6 +76,7 @@ export default {
     resultsCount: '{n} unealtă/unelte găsite',
     noResults: 'Nicio unealtă nu se potrivește. Încearcă alt cuvânt sau trimite un mesaj ca s-o cerem.',
     soon: 'În curând',
+    new: 'Nou',
     open: 'Deschide',
     feedbackHeading: 'Îți lipsește ceva?',
     feedbackText:
@@ -91,6 +92,11 @@ export default {
     text: 'Text',
     audio: 'Audio',
     utility: 'Utilitare',
+    design: 'Design',
+    motion: 'Animație și 3D',
+    office: 'Birou',
+    studio: 'Studio audio',
+    cad: 'CAD și proiectare',
   },
   tools: {
     'background-remover': {
@@ -372,6 +378,62 @@ export default {
     'barcode-generator': {
       name: 'Generator de coduri de bare',
       description: 'EAN-13, UPC, Code 128, GS1-128, ITF-14, Data Matrix și altele, la dimensiuni exacte de print, unul sau sute deodată.',
+    },
+    photocraft: {
+      name: 'PhotoCraft – Editor foto',
+      description: 'Editor foto complet în browser: straturi, măști, straturi de ajustare, filtre și fișiere PSD. Gratuit și open source, nimic nu se încarcă.',
+    },
+    lightcraft: {
+      name: 'LightCraft – Editor foto RAW',
+      description: 'Developează poze RAW în browser: expunere, culoare, curbe, măști, presetări și editări în serie pe propria bibliotecă. Gratuit, open source.',
+    },
+    vectorcraft: {
+      name: 'VectorCraft – Editor de grafică vectorială',
+      description: 'Desenează ilustrații vectoriale, logouri și iconițe în browser: peniță, forme, degradeuri, text și export SVG sau PDF. Gratuit, open source.',
+    },
+    figcraft: {
+      name: 'FigCraft – Design UI și prototipuri',
+      description: 'Proiectează interfețe de aplicații și site-uri în browser: frame-uri, componente, auto layout, prototipuri și export de cod. Gratuit.',
+    },
+    designcraft: {
+      name: 'DesignCraft – Paginare și DTP',
+      description: 'Paginează broșuri, reviste, fluturași și cărți în browser: pagini master, casete de text, stiluri și PDF gata de tipar. Gratuit, open source.',
+    },
+    effectcraft: {
+      name: 'EffectCraft – Motion graphics și VFX',
+      description: 'Animează titluri, motion graphics și efecte vizuale în browser: straturi, keyframe-uri, efecte și export Lottie sau video. Gratuit, open source.',
+    },
+    materialcraft: {
+      name: 'MaterialCraft – Designer de materiale',
+      description: 'Creează materiale PBR și texturi fără margini cu noduri în browser, cu previzualizare 3D live și hărți pentru orice motor de joc. Gratuit.',
+    },
+    texturecraft: {
+      name: 'TextureCraft – Pictură de texturi 3D',
+      description: 'Pictează texturi direct pe modele 3D în browser: straturi PBR, materiale inteligente, hărți coapte și export pentru motoare de joc. Gratuit.',
+    },
+    wordcraft: {
+      name: 'WordCraft – Procesor de text',
+      description: 'Scrie și formatează documente în browser, deschide și salvează DOCX: stiluri, tabele, urmărirea modificărilor, referințe și export PDF.',
+    },
+    gridcraft: {
+      name: 'GridCraft – Foaie de calcul',
+      description: 'Foi de calcul în browser care deschid și salvează XLSX: formule, tabele, grafice, formatare condiționată și date. Gratuit și open source.',
+    },
+    deckcraft: {
+      name: 'DeckCraft – Prezentări',
+      description: 'Fă prezentări în browser: teme, aranjamente, forme, tranziții și prezentare pe tot ecranul, cu fișiere PPTX și PDF. Gratuit, open source.',
+    },
+    pdfcraft: {
+      name: 'PdfCraft – Editor PDF',
+      description: 'Citește și editează PDF-uri în browser: text și imagini, adnotări, formulare, pagini, OCR și semnături, fără încărcare. Gratuit, open source.',
+    },
+    soundcraft: {
+      name: 'SoundCraft – Studio audio (DAW)',
+      description: 'Înregistrează, editează și mixează muzică în browser: audio multipistă, MIDI, sintetizatoare, mixer cu pluginuri și automatizare. Gratuit.',
+    },
+    cadcraft: {
+      name: 'CADCraft – Desen CAD',
+      description: 'Desenează planuri tehnice 2D și 3D în browser și deschide fișiere DWG și DXF: straturi, snap, cote și export PDF. Gratuit și open source.',
     },
   },
   tool: {
@@ -5270,6 +5332,7 @@ export default {
     sendAnother: 'Trimite altul',
   },
   mcp: {
+    craftLink: 'Aplicațiile Craft',
     heading: 'Unelte pentru asistentul tău AI',
     lead:
       'Uneltele pentru fișiere de pe acest site, ca server MCP pentru Claude, Cursor și alți asistenți AI. Ceri în cuvinte simple, iar asistentul unește PDF-uri, convertește documente sau verifică o e-Factură. Rulează pe calculatorul tău, deci fișierele nu pleacă de acolo.',
@@ -5299,6 +5362,7 @@ export default {
       metadata: 'Vezi și elimină GPS-ul, camera și alte metadate din poze.',
       checksum: 'Hash-uri MD5, SHA și BLAKE3, verificate cu o valoare așteptată.',
       archive: 'Arhive ZIP sau GZIP din fișiere și foldere, plus dezarhivare.',
+      craft: 'Cele 14 aplicații Craft, fără interfață, pe Mac: le listezi uneltele proprii și le apelezi (foto, vectori, design, documente, tabele, prezentări, PDF, audio, CAD).',
       pdfSign: 'Pune o semnătură sau o ștampilă pe paginile alese.',
       imagesToPdf: 'Imagini într-un singur PDF, câte una pe pagină.',
       invoice: 'Factură, proformă sau ofertă ca PDF, cu TVA pe fiecare cotă.',
@@ -5391,5 +5455,118 @@ export default {
     heading: 'Eroare de sistem',
     text: 'Unealta sau pagina cerută nu a fost găsită pe acest server.',
     back: 'Înapoi la unelte',
+  },
+  news: {
+    label: 'Unelte noi',
+    title: '14 aplicații noi',
+    text: 'Editare foto, RAW, grafică vectorială și UI, animație, documente, tabele, prezentări, PDF, audio și CAD — editoare complete, direct în browser.',
+    cta: 'Vezi aplicațiile noi',
+    close: 'Închide',
+  },
+  craft: {
+    start: 'Deschide {name}',
+    download: 'Aproximativ {mb} MB de descărcat prima dată. Apoi browserul îl păstrează și pornește mai repede.',
+    desktop: 'Gândit pentru un calculator cu mouse și tastatură. Pe telefon merge, dar ecranul e mic pentru el.',
+    fullscreen: 'Ecran complet',
+    newTab: 'Deschide într-un tab nou',
+    source: 'Cod sursă',
+    privacy: 'Rulează în browser: fișierele se deschid de pe dispozitivul tău și se salvează tot acolo. Nu se încarcă nimic decât dacă folosești tu o funcție online.',
+    requirements: 'Necesită Chrome, Edge, Firefox sau Safari (16.4 sau mai nou) recent, cu WebGPU sau WebGL2.',
+    frameTitle: '{name}, aplicația completă',
+    how: {
+      open: { title: 'Deschide {name}', text: 'Apasă Deschide {name}. Aplicația se încarcă în pagină, aproximativ {mb} MB prima dată.' },
+      save: { title: 'Salvează lucrarea', text: 'Salvează sau exportă pe dispozitivul tău. Formate: {formats}.' },
+    },
+    faq: [
+      {
+        q: 'Este {name} gratuit?',
+        a: 'Da. {name} este software open source (Apache-2.0) făcut de echipa ArtCraft. Aici rulează fără cont, fără filigran și fără limite.',
+      },
+      {
+        q: 'Fișierele mele sunt încărcate undeva?',
+        a: 'Nu. {name} rulează în browser: fișierele se deschid de pe dispozitivul tău și se salvează tot acolo. Doar funcțiile online pe care alegi să le folosești, cum ar fi partajarea sau AI cu propria cheie, se conectează la internet.',
+      },
+      { q: 'Ce formate de fișiere suportă?', a: '{formats}.' },
+      {
+        q: 'De ce browser am nevoie?',
+        a: 'Un Chrome, Edge, Firefox sau Safari 16.4+ recent, pe calculator. Folosește WebGPU când browserul îl are și WebGL2 în rest.',
+      },
+      {
+        q: 'Este gata?',
+        a: '{name} este în dezvoltare activă. Se poate folosi deja, dar salvează des și raportează problemele pe pagina lui de GitHub.',
+      },
+    ],
+  },
+  craftApps: {
+    photocraft: {
+      lead: 'Un editor foto complet, cu straturi, care rulează în browser. Deschide fișiere PSD, TIFF, Krita sau GIMP, editează cu straturi, măști, straturi de ajustare și filtre, apoi salvează ca PSD sau exportă o imagine.',
+      doTitle: 'Editează cu straturi',
+      doText: 'Retușează, pictează, selectează și maschează, pune straturi de ajustare și filtre, adaugă text și forme. Fiecare strat de ajustare rămâne editabil.',
+    },
+    lightcraft: {
+      lead: 'O bibliotecă foto și un developer RAW nedistructiv. Importă pozele, developează-le cu expunere, ton, culoare și măști locale, sincronizează editările pe mai multe poze și exportă JPEG, TIFF sau PNG.',
+      doTitle: 'Developează pozele',
+      doText: 'Ajustează lumina, culoarea, curbele și detaliile, pictează măști locale, notează și sortează pozele, copiază o editare pe o selecție întreagă.',
+    },
+    vectorcraft: {
+      lead: 'O aplicație de ilustrație vectorială în browser. Desenează cu penița și formele, combină trasee, adaugă degradeuri, tranziții și text, apoi exportă SVG, PDF sau imagini la orice mărime.',
+      doTitle: 'Desenează și creează',
+      doText: 'Folosește penița, formele, operațiile booleene, degradeurile, tranzițiile, grilele de perspectivă și textul, pe planșe de orice mărime.',
+    },
+    figcraft: {
+      lead: 'O unealtă de design de interfețe și prototipuri. Construiește ecrane cu frame-uri, componente și auto layout, leagă-le într-un prototip clicabil și exportă imagini, un prototip HTML sau cod.',
+      doTitle: 'Proiectează ecranele',
+      doText: 'Așază frame-urile cu auto layout, refolosește componente și variabile, apoi leagă ecranele cu interacțiuni și previzualizează prototipul.',
+    },
+    designcraft: {
+      lead: 'Un studio de paginare și DTP. Creează broșuri, reviste, afișe și cărți cu pagini master, casete de text înlănțuite și stiluri, apoi exportă PDF gata de tipar.',
+      doTitle: 'Paginează',
+      doText: 'Pune text și imagini în casete, curge textul între pagini, aplică stiluri de paragraf și de caracter și verifică documentul înainte de tipar.',
+    },
+    effectcraft: {
+      lead: 'Un studio de motion graphics și compoziție. Animează straturi cu keyframe-uri și expresii, combină efecte, folosește camere și lumini 3D și randează video sau animații Lottie.',
+      doTitle: 'Animează',
+      doText: 'Construiește compoziții din straturi, animează-le pe timeline cu keyframe-uri și adaugă efecte, măști și camere 3D.',
+    },
+    materialcraft: {
+      lead: 'Un designer de materiale procedurale pe bază de noduri. Leagă noduri de zgomot, modele și filtre, vezi materialul live în 2D și pe un model 3D și exportă hărțile de culoare, normal, rugozitate și înălțime.',
+      doTitle: 'Construiește un material',
+      doText: 'Leagă noduri în graf, ajustează-le parametrii și urmărește rezultatul pe previzualizarea 3D.',
+    },
+    texturecraft: {
+      lead: 'O aplicație de pictură de texturi 3D. Încarcă un model, pictează materiale PBR direct pe el, în straturi cu măști, coace hărțile mesh-ului și exportă texturi pentru orice motor.',
+      doTitle: 'Pictează pe model',
+      doText: 'Pictează materiale pe modelul 3D cu pensule, combină straturi și măști și folosește materiale inteligente bazate pe hărțile coapte.',
+    },
+    wordcraft: {
+      lead: 'Un procesor de text cu panglica obișnuită. Scrie și formatează documente cu stiluri, tabele, imagini, urmărirea modificărilor și referințe, deschide și salvează DOCX și exportă PDF.',
+      doTitle: 'Scrie și formatează',
+      doText: 'Folosește stiluri, tabele, imagini, antete și subsoluri, comentarii și urmărirea modificărilor, ca într-un procesor de text desktop.',
+    },
+    gridcraft: {
+      lead: 'O aplicație rapidă de foi de calcul. Lucrează cu formule, tabele, grafice și formatare condiționată, deschide și salvează XLSX, CSV și ODS și exportă PDF.',
+      doTitle: 'Calculează și fă grafice',
+      doText: 'Introdu date și formule, formatează celulele și tabelele și construiește grafice din date.',
+    },
+    deckcraft: {
+      lead: 'O aplicație de prezentări. Creează slide-uri cu teme, aranjamente, forme, grafice și tranziții, deschide și salvează fișiere PowerPoint PPTX, exportă PDF și prezintă pe tot ecranul.',
+      doTitle: 'Construiește slide-urile',
+      doText: 'Alege o temă, adaugă slide-uri, text, imagini, forme și grafice, pune note și tranziții și pornește prezentarea.',
+    },
+    pdfcraft: {
+      lead: 'Un cititor și editor de PDF. Editează text și imagini, adnotează și comentează, completează formulare, organizează paginile, recunoaște textul din scanări și protejează documente, totul pe dispozitivul tău.',
+      doTitle: 'Editează PDF-ul',
+      doText: 'Deschide un PDF și folosește panoul de unelte: editează conținutul, comentează, completează formulare, reordonează, rotește sau împarte pagini și rulează OCR.',
+    },
+    soundcraft: {
+      lead: 'O stație de lucru audio digitală. Înregistrează și editează audio multipistă și MIDI, cântă la sintetizatoarele incluse, mixează cu pluginuri, trimiteri și automatizare și exportă piesa ca fișier audio.',
+      doTitle: 'Înregistrează și mixează',
+      doText: 'Aranjează clipurile pe piste, editează MIDI în piano roll, echilibrează mixul și automatizează-l în fereastra Mix.',
+    },
+    cadcraft: {
+      lead: 'O aplicație CAD 2D și 3D. Desenează planuri precise cu linia de comandă, snap pe obiecte, straturi și cote, deschide și salvează desene DWG și DXF și exportă PDF, SVG sau PNG.',
+      doTitle: 'Desenează precis',
+      doText: 'Scrie comenzi sau alege unelte, prinde-te de puncte cu snap, organizează desenul în straturi și adaugă cote și text.',
+    },
   },
 };

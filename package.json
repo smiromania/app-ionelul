@@ -4,9 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "predev": "node scripts/copy-vendor-assets.js && node scripts/build-changelog.mjs",
+    "predev": "node scripts/copy-vendor-assets.js && node scripts/fetch-craft-apps.js && node scripts/build-changelog.mjs",
     "dev": "vite",
-    "prebuild": "node scripts/copy-vendor-assets.js && node scripts/build-changelog.mjs",
+    "prebuild": "node scripts/copy-vendor-assets.js && CRAFT_REQUIRED=1 node scripts/fetch-craft-apps.js && node scripts/build-changelog.mjs",
     "build": "vite build && vite build --ssr src/entry-server.jsx --outDir .ssr && node scripts/prerender.js && node scripts/build-sw.js",
     "prerender": "node scripts/prerender.js",
     "preview": "node scripts/serve-dist.js",

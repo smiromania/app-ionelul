@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { TbArrowRight } from 'react-icons/tb';
+import { useIsNew } from '../data/newTools';
 import useI18n from '../i18n/useI18n';
 import ToolIcon from './ToolIcon';
 import { preloadTool } from '../pages/tools/loaders';
@@ -13,9 +14,11 @@ export default function ToolCard({ tool, idPrefix = 'tool' }) {
   const { t, to } = useI18n();
   const { name, description } = t.tools[tool.id];
   const headingId = `${idPrefix}-${tool.id}`;
+  const fresh = useIsNew(tool.id);
 
   const body = (
     <>
+      {fresh && tool.version && <span className="tool-card__new">{t.home.new}</span>}
       <span className="tool-card__icon">
         <ToolIcon id={tool.id} />
       </span>
