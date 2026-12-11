@@ -36,3 +36,24 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 14
+
+  mcp:
+    # Native libraries load differently on Linux than on macOS, where the server is developed.
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      - run: npm ci
+        env:
+          ONNXRUNTIME_NODE_INSTALL: skip
+      # The MCP tests read the OCR and LaTeX files the app build copies into public/.
+      - run: node scripts/copy-vendor-assets.js
+      - run: npm ci
+        working-directory: mcp
+      - run: npm test
+        working-directory: mcp

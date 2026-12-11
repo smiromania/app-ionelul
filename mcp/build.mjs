@@ -21,16 +21,22 @@ const REPLACED = {
 
 // Packages installed into the cache on first use get the version the build was tested with.
 // Some packages don't export their package.json, so it is read from the first node_modules that has it.
-const installedVersion = (name) => {
+const installedPackage = (name) => {
   for (const dir of createRequire(path.join(here, 'package.json')).resolve.paths(name)) {
     try {
-      return JSON.parse(readFileSync(path.join(dir, name, 'package.json'), 'utf8')).version;
+      return JSON.parse(readFileSync(path.join(dir, name, 'package.json'), 'utf8'));
     } catch {
       // not installed here; try the next folder up
     }
   }
   throw new Error(`${name} is not installed`);
 };
+const transformers = installedPackage('@huggingface/transformers');
+// One process can load only one libonnxruntime.so on Linux: upscaling must use the ONNX Runtime that Transformers.js brings.
+const ortNode = transformers.dependencies['onnxruntime-node'];
+if (installedPackage('onnxruntime-node').version !== ortNode) {
+  throw new Error(`mcp/package.json must pin onnxruntime-node to ${ortNode}, the version @huggingface/transformers@${transformers.version} uses`);
+}
 
 const LOCALES = path.join(here, '../src/i18n/locales');
 
@@ -86,8 +92,8 @@ const { metafile } = await build({
   // npm_package_version is unset under npx, so the version is baked in.
   define: {
     __VERSION__: JSON.stringify(JSON.parse(await readFile(path.join(here, 'package.json'), 'utf8')).version),
-    __ORT_NODE_VERSION__: JSON.stringify(installedVersion('onnxruntime-node')),
-    __TRANSFORMERS_VERSION__: JSON.stringify(installedVersion('@huggingface/transformers')),
+    __ORT_NODE_VERSION__: JSON.stringify(ortNode),
+    __TRANSFORMERS_VERSION__: JSON.stringify(transformers.version),
   },
   loader: { '.txt': 'text' },
   plugins: [nodeVersions],
