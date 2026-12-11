@@ -1,5 +1,6 @@
 /**
- * Builds src/data/changelog.json from the git history of src/data/tools.js:
+ * Builds src/data/changelog.json from the git history of src/data/tools.js
+ * and src/data/craftApps.js (the Craft apps keep their versions there):
  * each day a tool went live or had its `version` bumped. Only tool ids,
  * versions and dates go in, nothing from commit messages or branches.
  *
@@ -15,7 +16,7 @@ import { join } from 'node:path';
 
 const ROOT = join(import.meta.dirname, '..');
 const OUT = join(ROOT, 'src', 'data', 'changelog.json');
-const SOURCE = 'src/data/tools.js';
+const SOURCES = ['src/data/tools.js', 'src/data/craftApps.js'];
 
 const git = (...args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
 
@@ -38,13 +39,21 @@ function history() {
       console.warn('build-changelog: shallow clone could not be deepened; the changelog starts where the history does');
     }
   }
-  const commits = git('log', '--first-parent', '--reverse', '--format=%H %cI', '--', SOURCE).trim().split('\n').filter(Boolean);
+  const commits = git('log', '--first-parent', '--reverse', '--format=%H %cI', '--', ...SOURCES).trim().split('\n').filter(Boolean);
+  // A file missing from a revision (craftApps.js before it existed) has no tools.
+  const read = (hash, file) => {
+    try {
+      return git('show', `${hash}:${file}`);
+    } catch {
+      return '';
+    }
+  };
 
   const days = new Map();
   let previous = new Map();
   for (const commit of commits) {
     const [hash, when] = commit.split(' ');
-    const current = versions(git('show', `${hash}:${SOURCE}`));
+    const current = versions(SOURCES.map((file) => read(hash, file)).join('\n'));
     const date = when.slice(0, 10);
     const day = days.get(date) ?? new Map();
     for (const [id, version] of current) {
