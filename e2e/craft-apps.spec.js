@@ -53,4 +53,18 @@ test.describe('Craft apps', () => {
     expect(toolHeaders['content-security-policy']).toContain("frame-ancestors 'none'");
   });
 
+  test('the home page lists the Craft apps in their new categories', async ({ page }) => {
+    // Given the home page
+    await page.goto('/');
+
+    // When the new categories are read
+    const category = (name) => page.getByRole('region', { name: `# ${name}`, exact: true });
+
+    // Then each one holds its apps
+    await expect(category('Design').getByRole('link', { name: /PhotoCraft/ })).toBeVisible();
+    await expect(category('Motion & 3D').getByRole('link', { name: /EffectCraft/ })).toBeVisible();
+    await expect(category('Office').getByRole('link', { name: /PdfCraft/ })).toBeVisible();
+    await expect(category('Audio studio').getByRole('link', { name: /SoundCraft/ })).toBeVisible();
+    await expect(category('CAD & drafting').getByRole('link', { name: /CADCraft/ })).toBeVisible();
+  });
 });
