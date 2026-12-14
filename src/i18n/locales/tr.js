@@ -4824,7 +4824,7 @@ export default {
     faq: [
       {
         q: '{name} ücretsiz mi?',
-        a: 'Evet. {name}, ArtCraft ekibinin açık kaynaklı (Apache-2.0) yazılımıdır. Burada hesap, filigran ve sınır olmadan çalışır.',
+        a: 'Evet. {name}, ArtCraft ekibinin açık kaynaklı (MIT / Apache-2.0) yazılımıdır. Burada hesap, filigran ve sınır olmadan çalışır.',
       },
       {
         q: 'Dosyalarım yükleniyor mu?',

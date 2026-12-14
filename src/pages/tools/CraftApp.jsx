@@ -50,7 +50,7 @@ export default function CraftApp({ id }) {
             </div>
             <ToolFooter
               tool={tool}
-              credits={[{ name: `${app.name} ${app.version} (ArtCraft)`, url: craftRepo(app), license: 'Apache-2.0' }]}
+              credits={[{ name: `${app.name} ${app.version} (ArtCraft)`, url: craftRepo(app), license: 'MIT OR Apache-2.0' }]}
               how={copy.how}
               faq={copy.faq}
             />

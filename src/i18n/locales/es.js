@@ -4845,7 +4845,7 @@ export default {
     faq: [
       {
         q: '¿{name} es gratis?',
-        a: 'Sí. {name} es software libre (Apache-2.0) del equipo de ArtCraft. Aquí funciona sin cuenta, sin marca de agua y sin límites.',
+        a: 'Sí. {name} es software libre (MIT / Apache-2.0) del equipo de ArtCraft. Aquí funciona sin cuenta, sin marca de agua y sin límites.',
       },
       {
         q: '¿Se suben mis archivos?',

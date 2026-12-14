@@ -5480,7 +5480,7 @@ export default {
     faq: [
       {
         q: 'Este {name} gratuit?',
-        a: 'Da. {name} este software open source (Apache-2.0) făcut de echipa ArtCraft. Aici rulează fără cont, fără filigran și fără limite.',
+        a: 'Da. {name} este software open source (MIT / Apache-2.0) făcut de echipa ArtCraft. Aici rulează fără cont, fără filigran și fără limite.',
       },
       {
         q: 'Fișierele mele sunt încărcate undeva?',

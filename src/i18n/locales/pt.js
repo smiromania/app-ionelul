@@ -4830,7 +4830,7 @@ export default {
     faq: [
       {
         q: 'O {name} é gratuito?',
-        a: 'Sim. O {name} é software livre (Apache-2.0) da equipe ArtCraft. Aqui ele funciona sem conta, sem marca d’água e sem limites.',
+        a: 'Sim. O {name} é software livre (MIT / Apache-2.0) da equipe ArtCraft. Aqui ele funciona sem conta, sem marca d’água e sem limites.',
       },
       {
         q: 'Meus arquivos são enviados?',

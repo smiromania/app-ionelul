@@ -4852,7 +4852,7 @@ export default {
     faq: [
       {
         q: '{name} è gratuito?',
-        a: 'Sì. {name} è software open source (Apache-2.0) del team ArtCraft. Qui funziona senza account, senza filigrana e senza limiti.',
+        a: 'Sì. {name} è software open source (MIT / Apache-2.0) del team ArtCraft. Qui funziona senza account, senza filigrana e senza limiti.',
       },
       {
         q: 'I miei file vengono caricati?',

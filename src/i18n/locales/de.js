@@ -4864,7 +4864,7 @@ export default {
     faq: [
       {
         q: 'Ist {name} kostenlos?',
-        a: 'Ja. {name} ist Open-Source-Software (Apache-2.0) des ArtCraft-Teams. Hier läuft es ohne Konto, ohne Wasserzeichen und ohne Limits.',
+        a: 'Ja. {name} ist Open-Source-Software (MIT / Apache-2.0) des ArtCraft-Teams. Hier läuft es ohne Konto, ohne Wasserzeichen und ohne Limits.',
       },
       {
         q: 'Werden meine Dateien hochgeladen?',

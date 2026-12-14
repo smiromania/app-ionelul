@@ -4873,7 +4873,7 @@ export default {
     faq: [
       {
         q: '{name} est-il gratuit ?',
-        a: 'Oui. {name} est un logiciel libre (Apache-2.0) de l’équipe ArtCraft. Ici, il fonctionne sans compte, sans filigrane et sans limite.',
+        a: 'Oui. {name} est un logiciel libre (MIT / Apache-2.0) de l’équipe ArtCraft. Ici, il fonctionne sans compte, sans filigrane et sans limite.',
       },
       {
         q: 'Mes fichiers sont-ils envoyés ?',

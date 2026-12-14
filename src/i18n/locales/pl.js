@@ -4842,7 +4842,7 @@ export default {
     faq: [
       {
         q: 'Czy {name} jest darmowy?',
-        a: 'Tak. {name} to oprogramowanie open source (Apache-2.0) zespołu ArtCraft. Tutaj działa bez konta, bez znaku wodnego i bez limitów.',
+        a: 'Tak. {name} to oprogramowanie open source (MIT / Apache-2.0) zespołu ArtCraft. Tutaj działa bez konta, bez znaku wodnego i bez limitów.',
       },
       {
         q: 'Czy moje pliki są wysyłane?',

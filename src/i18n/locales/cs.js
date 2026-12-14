@@ -4817,7 +4817,7 @@ export default {
     faq: [
       {
         q: 'Je {name} zdarma?',
-        a: 'Ano. {name} je open-source software (Apache-2.0) od týmu ArtCraft. Tady běží bez účtu, bez vodoznaku a bez omezení.',
+        a: 'Ano. {name} je open-source software (MIT / Apache-2.0) od týmu ArtCraft. Tady běží bez účtu, bez vodoznaku a bez omezení.',
       },
       {
         q: 'Nahrávají se moje soubory?',

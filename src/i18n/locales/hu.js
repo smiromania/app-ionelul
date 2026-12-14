@@ -4823,7 +4823,7 @@ export default {
     faq: [
       {
         q: 'Ingyenes a(z) {name}?',
-        a: 'Igen. A(z) {name} az ArtCraft csapat nyílt forráskódú szoftvere (Apache-2.0). Itt fiók, vízjel és korlátok nélkül fut.',
+        a: 'Igen. A(z) {name} az ArtCraft csapat nyílt forráskódú szoftvere (MIT / Apache-2.0). Itt fiók, vízjel és korlátok nélkül fut.',
       },
       {
         q: 'Feltöltődnek a fájljaim?',

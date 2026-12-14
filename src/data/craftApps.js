@@ -1,5 +1,5 @@
 /**
- * The Craft apps (github.com/storytold, Apache-2.0, by the ArtCraft team)
+ * The Craft apps (github.com/storytold, MIT or Apache-2.0, by the ArtCraft team)
  * embedded as tools. Each release's web build is unpacked into
  * public/craft/<id>/ by scripts/fetch-craft-apps.js and runs in an iframe on
  * the tool's page.

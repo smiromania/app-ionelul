@@ -4842,7 +4842,7 @@ export default {
     faq: [
       {
         q: 'Is {name} gratis?',
-        a: 'Ja. {name} is opensourcesoftware (Apache-2.0) van het ArtCraft-team. Hier werkt het zonder account, zonder watermerk en zonder limieten.',
+        a: 'Ja. {name} is opensourcesoftware (MIT / Apache-2.0) van het ArtCraft-team. Hier werkt het zonder account, zonder watermerk en zonder limieten.',
       },
       {
         q: 'Worden mijn bestanden geüpload?',

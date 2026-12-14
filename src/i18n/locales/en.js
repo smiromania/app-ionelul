@@ -5469,7 +5469,7 @@ export default {
     faq: [
       {
         q: 'Is {name} free?',
-        a: 'Yes. {name} is open-source software (Apache-2.0) by the ArtCraft team. Here it runs with no account, no watermark and no limits.',
+        a: 'Yes. {name} is open-source software (MIT or Apache-2.0) by the ArtCraft team. Here it runs with no account, no watermark and no limits.',
       },
       {
         q: 'Are my files uploaded?',

@@ -1,5 +1,5 @@
 /**
- * The Craft apps (github.com/storytold, Apache-2.0): each release ships a
+ * The Craft apps (github.com/storytold, MIT or Apache-2.0): each release ships a
  * headless CLI with its own MCP server. The first call for an app downloads
  * its CLI into the cache; after that its server runs as a child process and
  * these tools pass calls through to it.
