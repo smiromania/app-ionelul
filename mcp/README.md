@@ -118,7 +118,7 @@ Requires Node.js 20 or newer. `@latest` makes npx check for a new version each t
 
 | Tool | What it does |
 | --- | --- |
-| `craft_apps` | The Craft apps (photos, RAW, vectors, UI design, layout, motion, materials, textures, documents, spreadsheets, presentations, PDF, audio, CAD) and whether each runs here |
+| `craft_apps` | The Craft apps (photos, RAW, vectors, UI design, layout, video, motion, materials, textures, documents, spreadsheets, presentations, PDF, audio, CAD) and whether each runs here |
 | `craft_tools` | One app's own tools, searchable, with their input schemas on request |
 | `craft_call` | Calls one of those tools; the app stays open headless between calls |
 

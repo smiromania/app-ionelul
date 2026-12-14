@@ -1648,9 +1648,9 @@ describe('speech', { skip: !hasFfmpeg && 'ffmpeg is not installed' }, () => {
 });
 
 describe('craft', () => {
-  test('craft_apps lists the fourteen apps with the folders they may use', async () => {
+  test('craft_apps lists the fifteen apps with the folders they may use', async () => {
     // Given
-    const ids = ['photocraft', 'lightcraft', 'vectorcraft', 'figcraft', 'designcraft', 'effectcraft', 'materialcraft', 'texturecraft', 'wordcraft', 'gridcraft', 'deckcraft', 'pdfcraft', 'soundcraft', 'cadcraft'];
+    const ids = ['photocraft', 'lightcraft', 'vectorcraft', 'figcraft', 'designcraft', 'filmcraft', 'effectcraft', 'materialcraft', 'texturecraft', 'wordcraft', 'gridcraft', 'deckcraft', 'pdfcraft', 'soundcraft', 'cadcraft'];
 
     // When
     const { text, isError } = await call('craft_apps', {});

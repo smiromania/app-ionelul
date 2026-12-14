@@ -321,6 +321,10 @@ export default {
       name: 'DesignCraft – Sazba a DTP',
       description: 'Sázejte brožury, časopisy, letáky a knihy v prohlížeči: vzorové stránky, textové rámce, styly a PDF připravené k tisku.',
     },
+    filmcraft: {
+      name: 'FilmCraft – Editor videa',
+      description: 'Střihejte videa v prohlížeči na vícestopé časové ose: střihy, přechody, korekce barev, titulky, popisky a zvuk, s exportem MP4. Zdarma, open source.',
+    },
     effectcraft: {
       name: 'EffectCraft – Motion graphics a VFX',
       description: 'Animujte titulky, motion graphics a vizuální efekty v prohlížeči: vrstvy, klíčové snímky, efekty a export Lottie nebo videa.',
@@ -3590,7 +3594,7 @@ export default {
       metadata: 'Zobrazení a odstranění GPS, fotoaparátu a dalších metadat fotek.',
       checksum: 'Hashe MD5, SHA a BLAKE3, porovnané s očekávanou hodnotou.',
       archive: 'Archivy ZIP nebo GZIP ze souborů a složek a rozbalení.',
-      craft: '14 aplikací Craft bez rozhraní na vašem Macu: vypište jejich vlastní nástroje a volejte je (fotky, vektory, design, dokumenty, tabulky, prezentace, PDF, zvuk, CAD).',
+      craft: '15 aplikací Craft bez rozhraní na vašem Macu: vypište jejich vlastní nástroje a volejte je (fotky, vektory, design, dokumenty, tabulky, prezentace, PDF, video, zvuk, CAD).',
       pdfSign: 'Vložte obrázek podpisu nebo razítka na vybrané stránky.',
       imagesToPdf: 'Obrázky do jednoho PDF, jeden na stránku.',
       invoice: 'Faktura, proforma nebo nabídka jako PDF, s DPH podle sazeb.',
@@ -4795,8 +4799,8 @@ export default {
   },
   news: {
     label: 'Nové nástroje',
-    title: '14 nových aplikací',
-    text: 'Fotky, RAW, vektorová grafika a UI, animace, dokumenty, tabulky, prezentace, PDF, zvuk a CAD – plnohodnotné editory přímo v prohlížeči.',
+    title: '15 nových aplikací',
+    text: 'Fotky, RAW, vektorová grafika a UI, animace, dokumenty, tabulky, prezentace, PDF, video, zvuk a CAD – plnohodnotné editory přímo v prohlížeči.',
     cta: 'Zobrazit nové aplikace',
     close: 'Zavřít',
   },
@@ -4856,6 +4860,11 @@ export default {
       lead: 'Studio pro DTP a sazbu stránek. Navrhujte brožury, časopisy, plakáty a knihy se vzorovými stránkami, propojenými textovými rámci a styly a exportujte PDF připravené k tisku.',
       doTitle: 'Sázejte stránky',
       doText: 'Vkládejte text a obrázky do rámců, nechte text plynout mezi stránkami, používejte styly odstavců a znaků a zkontrolujte dokument před tiskem.',
+    },
+    filmcraft: {
+      lead: 'Nelineární editor videa. Střihejte na vícestopé časové ose, upravujte barvy, přidávejte titulky, popisky, přechody a zvukové efekty a exportujte H.264 MP4, ProRes nebo GIF – s vlastními kodeky, bez FFmpeg.',
+      doTitle: 'Střihejte',
+      doText: 'Importujte klipy, nastříhejte je na časové ose, přidejte přechody, titulky a popisky, pak upravte barvy a smíchejte zvuk.',
     },
     effectcraft: {
       lead: 'Studio pro motion graphics a kompozici. Animujte vrstvy klíčovými snímky a výrazy, skládejte efekty, používejte 3D kamery a světla a renderujte video nebo animace Lottie.',

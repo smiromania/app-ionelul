@@ -321,6 +321,10 @@ export default {
       name: 'DesignCraft – Maquetación y autoedición',
       description: 'Maqueta folletos, revistas, flyers y libros en el navegador: páginas maestras, marcos de texto, estilos y PDF listo para imprenta.',
     },
+    filmcraft: {
+      name: 'FilmCraft – Editor de vídeo',
+      description: 'Edita vídeos en tu navegador en una línea de tiempo multipista: cortes, transiciones, corrección de color, títulos, subtítulos y audio, con exportación MP4. Gratis, código abierto.',
+    },
     effectcraft: {
       name: 'EffectCraft – Motion graphics y VFX',
       description: 'Anima títulos, motion graphics y efectos visuales en el navegador: capas, fotogramas clave, efectos y exportación Lottie o vídeo. Gratis.',
@@ -3590,7 +3594,7 @@ export default {
       metadata: 'Ve y quita el GPS, la cámara y otros metadatos de las fotos.',
       checksum: 'Hashes MD5, SHA y BLAKE3, comprobados con un valor esperado.',
       archive: 'Archivos ZIP o GZIP a partir de ficheros y carpetas, y extracción.',
-      craft: 'Las 14 aplicaciones Craft sin interfaz en tu Mac: lista sus propias herramientas y llámalas (foto, vectores, diseño, documentos, hojas de cálculo, presentaciones, PDF, audio, CAD).',
+      craft: 'Las 15 aplicaciones Craft sin interfaz en tu Mac: lista sus propias herramientas y llámalas (foto, vectores, diseño, documentos, hojas de cálculo, presentaciones, PDF, vídeo, audio, CAD).',
       pdfSign: 'Coloca una firma o un sello en las páginas elegidas.',
       imagesToPdf: 'Imágenes en un solo PDF, una por página.',
       invoice: 'Factura, proforma o presupuesto en PDF, con IVA por tipo.',
@@ -4823,8 +4827,8 @@ export default {
   },
   news: {
     label: 'Herramientas nuevas',
-    title: '14 aplicaciones nuevas',
-    text: 'Foto, RAW, diseño vectorial y de UI, animación, documentos, hojas de cálculo, presentaciones, PDF, audio y CAD: editores completos, en tu navegador.',
+    title: '15 aplicaciones nuevas',
+    text: 'Foto, RAW, diseño vectorial y de UI, animación, documentos, hojas de cálculo, presentaciones, PDF, vídeo, audio y CAD: editores completos, en tu navegador.',
     cta: 'Ver las aplicaciones nuevas',
     close: 'Cerrar',
   },
@@ -4887,6 +4891,11 @@ export default {
       lead: 'Un estudio de autoedición y maquetación. Diseña folletos, revistas, carteles y libros con páginas maestras, marcos de texto enlazados y estilos, y exporta un PDF listo para imprimir.',
       doTitle: 'Maqueta las páginas',
       doText: 'Coloca texto e imágenes en marcos, haz fluir el texto entre páginas, aplica estilos de párrafo y de carácter y revisa el documento antes de imprimir.',
+    },
+    filmcraft: {
+      lead: 'Un editor de vídeo no lineal. Corta en una línea de tiempo multipista, corrige el color, añade títulos, subtítulos, transiciones y efectos de audio, y exporta MP4 H.264, ProRes o GIF, con códecs propios y sin FFmpeg.',
+      doTitle: 'Edita',
+      doText: 'Importa los clips, córtalos en la línea de tiempo, añade transiciones, títulos y subtítulos, y después corrige el color y mezcla el sonido.',
     },
     effectcraft: {
       lead: 'Un estudio de motion graphics y composición. Anima capas con fotogramas clave y expresiones, apila efectos, usa cámaras y luces 3D y renderiza vídeo o animaciones Lottie.',

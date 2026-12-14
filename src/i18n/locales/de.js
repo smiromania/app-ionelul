@@ -321,6 +321,10 @@ export default {
       name: 'DesignCraft – Layout & DTP',
       description: 'Broschüren, Magazine, Flyer und Bücher im Browser setzen: Musterseiten, Textrahmen, Formate und druckfertiges PDF. Kostenlos, Open Source.',
     },
+    filmcraft: {
+      name: 'FilmCraft – Videoeditor',
+      description: 'Bearbeiten Sie Videos im Browser auf einer mehrspurigen Timeline: Schnitte, Übergänge, Farbkorrektur, Titel, Untertitel und Audio, mit MP4-Export. Kostenlos, Open Source.',
+    },
     effectcraft: {
       name: 'EffectCraft – Motion Graphics & VFX',
       description: 'Titel, Motion Graphics und visuelle Effekte im Browser animieren: Ebenen, Keyframes, Effekte und Export als Lottie oder Video. Kostenlos.',
@@ -3597,7 +3601,7 @@ export default {
       metadata: 'GPS, Kamera und andere Foto-Metadaten ansehen und entfernen.',
       checksum: 'MD5-, SHA- und BLAKE3-Hashes, mit einem erwarteten Wert abgeglichen.',
       archive: 'ZIP- oder GZIP-Archive aus Dateien und Ordnern, und Entpacken.',
-      craft: 'Die 14 Craft-Apps ohne Oberfläche auf Ihrem Mac: ihre eigenen Werkzeuge auflisten und aufrufen (Foto, Vektor, Design, Dokumente, Tabellen, Folien, PDF, Audio, CAD).',
+      craft: 'Die 15 Craft-Apps ohne Oberfläche auf Ihrem Mac: ihre eigenen Werkzeuge auflisten und aufrufen (Foto, Vektor, Design, Dokumente, Tabellen, Folien, PDF, Video, Audio, CAD).',
       pdfSign: 'Unterschrift oder Stempel als Bild auf gewählte Seiten setzen.',
       imagesToPdf: 'Bilder in ein PDF, eines pro Seite.',
       invoice: 'Rechnung, Proforma oder Angebot als PDF, mit MwSt. je Satz.',
@@ -4842,8 +4846,8 @@ export default {
   },
   news: {
     label: 'Neue Werkzeuge',
-    title: '14 neue Apps',
-    text: 'Foto, RAW, Vektor- und UI-Design, Animation, Dokumente, Tabellen, Folien, PDF, Audio und CAD – vollständige Editoren direkt im Browser.',
+    title: '15 neue Apps',
+    text: 'Foto, RAW, Vektor- und UI-Design, Animation, Dokumente, Tabellen, Folien, PDF, Video, Audio und CAD – vollständige Editoren direkt im Browser.',
     cta: 'Neue Apps ansehen',
     close: 'Schließen',
   },
@@ -4906,6 +4910,11 @@ export default {
       lead: 'Ein Studio für Desktop-Publishing und Seitenlayout. Gestalten Sie Broschüren, Magazine, Plakate und Bücher mit Musterseiten, verketteten Textrahmen und Formaten und exportieren Sie druckfertige PDFs.',
       doTitle: 'Seiten setzen',
       doText: 'Text und Bilder in Rahmen platzieren, Text über Seiten fließen lassen, Absatz- und Zeichenformate anwenden und das Dokument vor dem Druck prüfen.',
+    },
+    filmcraft: {
+      lead: 'Ein nichtlinearer Videoeditor. Schneiden Sie auf einer mehrspurigen Timeline, korrigieren Sie Farben, fügen Sie Titel, Untertitel, Übergänge und Audioeffekte hinzu und exportieren Sie H.264-MP4, ProRes oder GIF – mit eigenen Codecs, ohne FFmpeg.',
+      doTitle: 'Schneiden',
+      doText: 'Importieren Sie Clips, schneiden Sie sie auf der Timeline, fügen Sie Übergänge, Titel und Untertitel hinzu und korrigieren Sie dann Farbe und Ton.',
     },
     effectcraft: {
       lead: 'Ein Studio für Motion Graphics und Compositing. Animieren Sie Ebenen mit Keyframes und Expressions, stapeln Sie Effekte, nutzen Sie 3D-Kameras und Lichter und rendern Sie Videos oder Lottie-Animationen.',

@@ -318,6 +318,10 @@ export default {
       name: 'DesignCraft – Kiadványszerkesztés',
       description: 'Tördelj brosúrákat, magazinokat, szórólapokat és könyveket a böngészőben: mesteroldalak, szövegkeretek, stílusok, nyomdakész PDF.',
     },
+    filmcraft: {
+      name: 'FilmCraft – Videószerkesztő',
+      description: 'Szerkessz videókat a böngészőben többsávos idővonalon: vágások, átmenetek, színkorrekció, címek, feliratok és hang, MP4-exporttal. Ingyenes, nyílt forráskódú.',
+    },
     effectcraft: {
       name: 'EffectCraft – Motion graphics és VFX',
       description: 'Animálj feliratokat, motion graphicsot és vizuális effekteket a böngészőben: rétegek, kulcskockák, effektek, Lottie vagy videó export.',
@@ -3590,7 +3594,7 @@ export default {
       metadata: 'A GPS, a fényképező és más fotó-metaadatok megtekintése és törlése.',
       checksum: 'MD5-, SHA- és BLAKE3-hash, összevetve egy várt értékkel.',
       archive: 'ZIP vagy GZIP archívum fájlokból és mappákból, és kibontás.',
-      craft: 'A 14 Craft-alkalmazás felület nélkül a Maceden: listázd a saját eszközeiket és hívd meg őket (fotó, vektor, tervezés, dokumentum, táblázat, dia, PDF, hang, CAD).',
+      craft: 'A 15 Craft-alkalmazás felület nélkül a Maceden: listázd a saját eszközeiket és hívd meg őket (fotó, vektor, tervezés, dokumentum, táblázat, dia, PDF, videó, hang, CAD).',
       pdfSign: 'Aláírás vagy pecsét képének elhelyezése a kiválasztott oldalakon.',
       imagesToPdf: 'Képek egyetlen PDF-be, oldalanként egy.',
       invoice: 'Számla, díjbekérő vagy árajánlat PDF-ben, kulcsonkénti ÁFA-val.',
@@ -4798,8 +4802,8 @@ export default {
   },
   news: {
     label: 'Új eszközök',
-    title: '14 új alkalmazás',
-    text: 'Fotó, RAW, vektor- és UI-tervezés, animáció, dokumentumok, táblázatok, diák, PDF, hang és CAD – teljes szerkesztők, közvetlenül a böngésződben.',
+    title: '15 új alkalmazás',
+    text: 'Fotó, RAW, vektor- és UI-tervezés, animáció, dokumentumok, táblázatok, diák, PDF, videó, hang és CAD – teljes szerkesztők, közvetlenül a böngésződben.',
     cta: 'Nézd meg az új alkalmazásokat',
     close: 'Bezárás',
   },
@@ -4862,6 +4866,11 @@ export default {
       lead: 'Kiadványszerkesztő és tördelőstúdió. Tervezz brosúrákat, magazinokat, plakátokat és könyveket mesteroldalakkal, összefűzött szövegkeretekkel és stílusokkal, majd exportálj nyomdakész PDF-et.',
       doTitle: 'Tördeld az oldalakat',
       doText: 'Helyezz szöveget és képeket keretekbe, folyasd a szöveget oldalról oldalra, alkalmazz bekezdés- és karakterstílusokat, és ellenőrizd a dokumentumot nyomtatás előtt.',
+    },
+    filmcraft: {
+      lead: 'Nemlineáris videószerkesztő. Vágj többsávos idővonalon, korrigáld a színeket, adj hozzá címeket, feliratokat, átmeneteket és hangeffekteket, majd exportálj H.264 MP4-be, ProRes-be vagy GIF-be – saját kodekekkel, FFmpeg nélkül.',
+      doTitle: 'Vágj',
+      doText: 'Importáld a klipeket, vágd őket az idővonalon, adj hozzá átmeneteket, címeket és feliratokat, majd korrigáld a színeket és keverd a hangot.',
     },
     effectcraft: {
       lead: 'Motion graphics és kompozitáló stúdió. Animálj rétegeket kulcskockákkal és kifejezésekkel, halmozz effekteket, használj 3D kamerákat és fényeket, és renderelj videót vagy Lottie animációt.',

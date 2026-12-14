@@ -321,6 +321,10 @@ export default {
       name: 'DesignCraft – Sayfa düzeni ve DTP',
       description: 'Tarayıcıda broşür, dergi, el ilanı ve kitap dizin: ana sayfalar, metin çerçeveleri, stiller ve baskıya hazır PDF. Ücretsiz.',
     },
+    filmcraft: {
+      name: 'FilmCraft – Video düzenleyici',
+      description: 'Videolarınızı tarayıcıda çok kanallı bir zaman çizelgesinde düzenleyin: kesmeler, geçişler, renk düzenleme, başlıklar, altyazılar ve ses, MP4 dışa aktarımıyla. Ücretsiz, açık kaynak.',
+    },
     effectcraft: {
       name: 'EffectCraft – Hareketli grafik ve VFX',
       description: 'Tarayıcıda başlık, hareketli grafik ve görsel efekt canlandırın: katmanlar, anahtar kareler, efektler, Lottie veya video çıktısı.',
@@ -3588,7 +3592,7 @@ export default {
       metadata: 'Fotoğraflardaki GPS, kamera ve diğer meta verileri görme ve silme.',
       checksum: 'Beklenen değerle karşılaştırılan MD5, SHA ve BLAKE3 özetleri.',
       archive: 'Dosya ve klasörlerden ZIP veya GZIP arşivleri ve arşiv açma.',
-      craft: '14 Craft uygulaması Mac\'inizde arayüzsüz: kendi araçlarını listeleyin ve çağırın (fotoğraf, vektör, tasarım, belge, tablo, sunum, PDF, ses, CAD).',
+      craft: '15 Craft uygulaması Mac\'inizde arayüzsüz: kendi araçlarını listeleyin ve çağırın (fotoğraf, vektör, tasarım, belge, tablo, sunum, PDF, video, ses, CAD).',
       pdfSign: 'Seçilen sayfalara imza veya kaşe görseli ekleyin.',
       imagesToPdf: 'Görselleri tek PDF’de, her sayfaya bir tane.',
       invoice: 'Fatura, proforma veya teklif PDF olarak, orana göre KDV ile.',
@@ -4802,8 +4806,8 @@ export default {
   },
   news: {
     label: 'Yeni araçlar',
-    title: '14 yeni uygulama',
-    text: 'Fotoğraf, RAW, vektör ve arayüz tasarımı, animasyon, belgeler, tablolar, sunumlar, PDF, ses ve CAD: tam donanımlı düzenleyiciler, doğrudan tarayıcınızda.',
+    title: '15 yeni uygulama',
+    text: 'Fotoğraf, RAW, vektör ve arayüz tasarımı, animasyon, belgeler, tablolar, sunumlar, PDF, video, ses ve CAD: tam donanımlı düzenleyiciler, doğrudan tarayıcınızda.',
     cta: 'Yeni uygulamaları görün',
     close: 'Kapat',
   },
@@ -4866,6 +4870,11 @@ export default {
       lead: 'Masaüstü yayıncılık ve sayfa düzeni stüdyosu. Ana sayfalar, bağlantılı metin çerçeveleri ve stillerle broşür, dergi, afiş ve kitap tasarlayın; baskıya hazır PDF olarak dışa aktarın.',
       doTitle: 'Sayfaları dizin',
       doText: 'Metin ve görselleri çerçevelere yerleştirin, metni sayfalar arasında akıtın, paragraf ve karakter stilleri uygulayın ve baskıdan önce belgeyi kontrol edin.',
+    },
+    filmcraft: {
+      lead: 'Doğrusal olmayan bir video düzenleyici. Çok kanallı zaman çizelgesinde kesin, rengi düzenleyin, başlık, altyazı, geçiş ve ses efektleri ekleyin; H.264 MP4, ProRes veya GIF olarak dışa aktarın. Kendi codec’leriyle, FFmpeg olmadan.',
+      doTitle: 'Düzenleyin',
+      doText: 'Klipleri içe aktarın, zaman çizelgesinde kesin, geçiş, başlık ve altyazı ekleyin, ardından rengi düzenleyip sesi miksleyin.',
     },
     effectcraft: {
       lead: 'Hareketli grafik ve kompozit stüdyosu. Katmanları anahtar kareler ve ifadelerle canlandırın, efektleri üst üste koyun, 3D kamera ve ışıklar kullanın ve video veya Lottie animasyonu oluşturun.',

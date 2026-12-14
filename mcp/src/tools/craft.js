@@ -124,7 +124,7 @@ export function register(server) {
     {
       title: 'List the Craft apps',
       description:
-        'Lists the Craft apps: open-source desktop-class editors (photos, RAW, vectors, UI design, page layout, motion graphics, materials, 3D textures, ' +
+        'Lists the Craft apps: open-source desktop-class editors (photos, RAW, vectors, UI design, page layout, video editing, motion graphics, materials, 3D textures, ' +
         'documents, spreadsheets, presentations, PDF, audio, CAD) whose own tools craft_tools and craft_call reach. Says which run on this machine.',
       inputSchema: {},
       annotations: { readOnlyHint: true },

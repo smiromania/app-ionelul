@@ -399,6 +399,10 @@ export default {
       name: 'DesignCraft – Paginare și DTP',
       description: 'Paginează broșuri, reviste, fluturași și cărți în browser: pagini master, casete de text, stiluri și PDF gata de tipar. Gratuit, open source.',
     },
+    filmcraft: {
+      name: 'FilmCraft – Editor video',
+      description: 'Editează videoclipuri în browser pe un timeline cu mai multe piste: tăieturi, tranziții, corecție de culoare, titluri, subtitrări și audio, cu export MP4. Gratuit, open source.',
+    },
     effectcraft: {
       name: 'EffectCraft – Motion graphics și VFX',
       description: 'Animează titluri, motion graphics și efecte vizuale în browser: straturi, keyframe-uri, efecte și export Lottie sau video. Gratuit, open source.',
@@ -5362,7 +5366,7 @@ export default {
       metadata: 'Vezi și elimină GPS-ul, camera și alte metadate din poze.',
       checksum: 'Hash-uri MD5, SHA și BLAKE3, verificate cu o valoare așteptată.',
       archive: 'Arhive ZIP sau GZIP din fișiere și foldere, plus dezarhivare.',
-      craft: 'Cele 14 aplicații Craft, fără interfață, pe Mac: le listezi uneltele proprii și le apelezi (foto, vectori, design, documente, tabele, prezentări, PDF, audio, CAD).',
+      craft: 'Cele 15 aplicații Craft, fără interfață, pe Mac: le listezi uneltele proprii și le apelezi (foto, vectori, design, documente, tabele, prezentări, PDF, video, audio, CAD).',
       pdfSign: 'Pune o semnătură sau o ștampilă pe paginile alese.',
       imagesToPdf: 'Imagini într-un singur PDF, câte una pe pagină.',
       invoice: 'Factură, proformă sau ofertă ca PDF, cu TVA pe fiecare cotă.',
@@ -5458,8 +5462,8 @@ export default {
   },
   news: {
     label: 'Unelte noi',
-    title: '14 aplicații noi',
-    text: 'Editare foto, RAW, grafică vectorială și UI, animație, documente, tabele, prezentări, PDF, audio și CAD — editoare complete, direct în browser.',
+    title: '15 aplicații noi',
+    text: 'Editare foto, RAW, grafică vectorială și UI, animație, documente, tabele, prezentări, PDF, video, audio și CAD — editoare complete, direct în browser.',
     cta: 'Vezi aplicațiile noi',
     close: 'Închide',
   },
@@ -5522,6 +5526,11 @@ export default {
       lead: 'Un studio de paginare și DTP. Creează broșuri, reviste, afișe și cărți cu pagini master, casete de text înlănțuite și stiluri, apoi exportă PDF gata de tipar.',
       doTitle: 'Paginează',
       doText: 'Pune text și imagini în casete, curge textul între pagini, aplică stiluri de paragraf și de caracter și verifică documentul înainte de tipar.',
+    },
+    filmcraft: {
+      lead: 'Un editor video neliniar. Tai pe un timeline cu mai multe piste, corectezi culoarea, adaugi titluri, subtitrări, tranziții și efecte audio și exporți MP4 H.264, ProRes sau GIF, cu codecuri proprii, fără FFmpeg.',
+      doTitle: 'Editează',
+      doText: 'Importă clipurile, taie-le pe timeline, adaugă tranziții, titluri și subtitrări, apoi corectează culoarea și mixează sunetul.',
     },
     effectcraft: {
       lead: 'Un studio de motion graphics și compoziție. Animează straturi cu keyframe-uri și expresii, combină efecte, folosește camere și lumini 3D și randează video sau animații Lottie.',

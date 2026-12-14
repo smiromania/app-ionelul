@@ -326,6 +326,10 @@ export default {
       name: 'DesignCraft – Mise en page et PAO',
       description: 'Mettez en page brochures, magazines, flyers et livres dans le navigateur : gabarits, blocs de texte, styles et PDF prêt à imprimer.',
     },
+    filmcraft: {
+      name: 'FilmCraft – Montage vidéo',
+      description: 'Montez vos vidéos dans le navigateur sur une timeline multipiste : coupes, transitions, étalonnage, titres, sous-titres et audio, avec export MP4. Gratuit, open source.',
+    },
     effectcraft: {
       name: 'EffectCraft – Motion design et VFX',
       description: 'Animez titres, motion design et effets visuels dans le navigateur : calques, images clés, effets et export Lottie ou vidéo. Gratuit et libre.',
@@ -3604,7 +3608,7 @@ export default {
       metadata: 'Voir et retirer le GPS, l’appareil et les autres métadonnées des photos.',
       checksum: 'Empreintes MD5, SHA et BLAKE3, comparées à une valeur attendue.',
       archive: 'Archives ZIP ou GZIP à partir de fichiers et dossiers, et extraction.',
-      craft: 'Les 14 applications Craft sans interface sur votre Mac : listez leurs propres outils et appelez-les (photo, vectoriel, design, documents, tableurs, présentations, PDF, audio, CAO).',
+      craft: 'Les 15 applications Craft sans interface sur votre Mac : listez leurs propres outils et appelez-les (photo, vectoriel, design, documents, tableurs, présentations, PDF, vidéo, audio, CAO).',
       pdfSign: 'Placer une signature ou un tampon sur les pages choisies.',
       imagesToPdf: 'Des images dans un seul PDF, une par page.',
       invoice: 'Facture, proforma ou devis en PDF, avec la TVA par taux.',
@@ -4851,8 +4855,8 @@ export default {
   },
   news: {
     label: 'Nouveaux outils',
-    title: '14 nouvelles applications',
-    text: 'Photo, RAW, dessin vectoriel et UI, animation, documents, tableurs, présentations, PDF, audio et CAO — des éditeurs complets, directement dans votre navigateur.',
+    title: '15 nouvelles applications',
+    text: 'Photo, RAW, dessin vectoriel et UI, animation, documents, tableurs, présentations, PDF, vidéo, audio et CAO — des éditeurs complets, directement dans votre navigateur.',
     cta: 'Voir les nouvelles applications',
     close: 'Fermer',
   },
@@ -4915,6 +4919,11 @@ export default {
       lead: 'Un studio de PAO et de mise en page. Créez brochures, magazines, affiches et livres avec gabarits, blocs de texte chaînés et styles, puis exportez un PDF prêt pour l’impression.',
       doTitle: 'Mettez en page',
       doText: 'Placez texte et images dans des blocs, faites couler le texte d’une page à l’autre, appliquez des styles de paragraphe et de caractère et vérifiez le document avant impression.',
+    },
+    filmcraft: {
+      lead: 'Un logiciel de montage vidéo non linéaire. Coupez sur une timeline multipiste, étalonnez la couleur, ajoutez titres, sous-titres, transitions et effets audio, et exportez en MP4 H.264, ProRes ou GIF, avec ses propres codecs, sans FFmpeg.',
+      doTitle: 'Monter',
+      doText: 'Importez vos clips, coupez-les sur la timeline, ajoutez transitions, titres et sous-titres, puis étalonnez la couleur et mixez le son.',
     },
     effectcraft: {
       lead: 'Un studio de motion design et de compositing. Animez des calques avec images clés et expressions, empilez des effets, utilisez caméras et lumières 3D et rendez des vidéos ou des animations Lottie.',

@@ -318,6 +318,10 @@ export default {
       name: 'DesignCraft – Diagramação e DTP',
       description: 'Diagrame folhetos, revistas, panfletos e livros no navegador: páginas-mestre, caixas de texto, estilos e PDF pronto para impressão.',
     },
+    filmcraft: {
+      name: 'FilmCraft – Editor de vídeo',
+      description: 'Edite vídeos no navegador em uma linha do tempo com várias trilhas: cortes, transições, correção de cor, títulos, legendas e áudio, com exportação MP4. Grátis, código aberto.',
+    },
     effectcraft: {
       name: 'EffectCraft – Motion graphics e VFX',
       description: 'Anime títulos, motion graphics e efeitos visuais no navegador: camadas, keyframes, efeitos e exportação Lottie ou vídeo. Grátis.',
@@ -3587,7 +3591,7 @@ export default {
       metadata: 'Veja e remova GPS, câmera e outros metadados das fotos.',
       checksum: 'Hashes MD5, SHA e BLAKE3, conferidos com um valor esperado.',
       archive: 'Arquivos ZIP ou GZIP a partir de ficheiros e pastas, e extração.',
-      craft: 'Os 14 apps Craft sem interface no seu Mac: liste as ferramentas de cada um e chame-as (foto, vetores, design, documentos, planilhas, apresentações, PDF, áudio, CAD).',
+      craft: 'Os 15 apps Craft sem interface no seu Mac: liste as ferramentas de cada um e chame-as (foto, vetores, design, documentos, planilhas, apresentações, PDF, vídeo, áudio, CAD).',
       pdfSign: 'Coloque uma assinatura ou carimbo nas páginas escolhidas.',
       imagesToPdf: 'Imagens em um só PDF, uma por página.',
       invoice: 'Fatura, proforma ou orçamento em PDF, com IVA por taxa.',
@@ -4808,8 +4812,8 @@ export default {
   },
   news: {
     label: 'Ferramentas novas',
-    title: '14 apps novos',
-    text: 'Foto, RAW, design vetorial e de UI, animação, documentos, planilhas, apresentações, PDF, áudio e CAD: editores completos, direto no navegador.',
+    title: '15 apps novos',
+    text: 'Foto, RAW, design vetorial e de UI, animação, documentos, planilhas, apresentações, PDF, vídeo, áudio e CAD: editores completos, direto no navegador.',
     cta: 'Ver os apps novos',
     close: 'Fechar',
   },
@@ -4872,6 +4876,11 @@ export default {
       lead: 'Um estúdio de editoração e diagramação. Crie folhetos, revistas, cartazes e livros com páginas-mestre, caixas de texto encadeadas e estilos, e exporte PDF pronto para imprimir.',
       doTitle: 'Diagrame as páginas',
       doText: 'Coloque texto e imagens em caixas, faça o texto fluir entre as páginas, aplique estilos de parágrafo e de caractere e confira o documento antes de imprimir.',
+    },
+    filmcraft: {
+      lead: 'Um editor de vídeo não linear. Corte em uma linha do tempo com várias trilhas, corrija a cor, adicione títulos, legendas, transições e efeitos de áudio e exporte MP4 H.264, ProRes ou GIF, com codecs próprios e sem FFmpeg.',
+      doTitle: 'Edite',
+      doText: 'Importe os clipes, corte-os na linha do tempo, adicione transições, títulos e legendas e depois corrija a cor e mixe o som.',
     },
     effectcraft: {
       lead: 'Um estúdio de motion graphics e composição. Anime camadas com keyframes e expressões, combine efeitos, use câmeras e luzes 3D e renderize vídeos ou animações Lottie.',
