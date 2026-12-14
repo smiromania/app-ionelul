@@ -3594,7 +3594,7 @@ export default {
       metadata: 'A GPS, a fényképező és más fotó-metaadatok megtekintése és törlése.',
       checksum: 'MD5-, SHA- és BLAKE3-hash, összevetve egy várt értékkel.',
       archive: 'ZIP vagy GZIP archívum fájlokból és mappákból, és kibontás.',
-      craft: 'A 15 Craft-alkalmazás felület nélkül a Maceden: listázd a saját eszközeiket és hívd meg őket (fotó, vektor, tervezés, dokumentum, táblázat, dia, PDF, videó, hang, CAD).',
+      craft: 'A 15 Craft-alkalmazás felület nélkül: listázd a saját eszközeiket és hívd meg őket (fotó, vektor, tervezés, dokumentum, táblázat, dia, PDF, videó, hang, CAD).',
       pdfSign: 'Aláírás vagy pecsét képének elhelyezése a kiválasztott oldalakon.',
       imagesToPdf: 'Képek egyetlen PDF-be, oldalanként egy.',
       invoice: 'Számla, díjbekérő vagy árajánlat PDF-ben, kulcsonkénti ÁFA-val.',

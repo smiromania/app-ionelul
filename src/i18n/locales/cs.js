@@ -3594,7 +3594,7 @@ export default {
       metadata: 'Zobrazení a odstranění GPS, fotoaparátu a dalších metadat fotek.',
       checksum: 'Hashe MD5, SHA a BLAKE3, porovnané s očekávanou hodnotou.',
       archive: 'Archivy ZIP nebo GZIP ze souborů a složek a rozbalení.',
-      craft: '15 aplikací Craft bez rozhraní na vašem Macu: vypište jejich vlastní nástroje a volejte je (fotky, vektory, design, dokumenty, tabulky, prezentace, PDF, video, zvuk, CAD).',
+      craft: '15 aplikací Craft bez rozhraní: vypište jejich vlastní nástroje a volejte je (fotky, vektory, design, dokumenty, tabulky, prezentace, PDF, video, zvuk, CAD).',
       pdfSign: 'Vložte obrázek podpisu nebo razítka na vybrané stránky.',
       imagesToPdf: 'Obrázky do jednoho PDF, jeden na stránku.',
       invoice: 'Faktura, proforma nebo nabídka jako PDF, s DPH podle sazeb.',

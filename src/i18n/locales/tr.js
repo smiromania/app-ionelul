@@ -3592,7 +3592,7 @@ export default {
       metadata: 'Fotoğraflardaki GPS, kamera ve diğer meta verileri görme ve silme.',
       checksum: 'Beklenen değerle karşılaştırılan MD5, SHA ve BLAKE3 özetleri.',
       archive: 'Dosya ve klasörlerden ZIP veya GZIP arşivleri ve arşiv açma.',
-      craft: '15 Craft uygulaması Mac\'inizde arayüzsüz: kendi araçlarını listeleyin ve çağırın (fotoğraf, vektör, tasarım, belge, tablo, sunum, PDF, video, ses, CAD).',
+      craft: '15 Craft uygulaması arayüzsüz: kendi araçlarını listeleyin ve çağırın (fotoğraf, vektör, tasarım, belge, tablo, sunum, PDF, video, ses, CAD).',
       pdfSign: 'Seçilen sayfalara imza veya kaşe görseli ekleyin.',
       imagesToPdf: 'Görselleri tek PDF’de, her sayfaya bir tane.',
       invoice: 'Fatura, proforma veya teklif PDF olarak, orana göre KDV ile.',

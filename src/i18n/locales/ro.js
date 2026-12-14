@@ -5366,7 +5366,7 @@ export default {
       metadata: 'Vezi și elimină GPS-ul, camera și alte metadate din poze.',
       checksum: 'Hash-uri MD5, SHA și BLAKE3, verificate cu o valoare așteptată.',
       archive: 'Arhive ZIP sau GZIP din fișiere și foldere, plus dezarhivare.',
-      craft: 'Cele 15 aplicații Craft, fără interfață, pe Mac: le listezi uneltele proprii și le apelezi (foto, vectori, design, documente, tabele, prezentări, PDF, video, audio, CAD).',
+      craft: 'Cele 15 aplicații Craft, fără interfață: le listezi uneltele proprii și le apelezi (foto, vectori, design, documente, tabele, prezentări, PDF, video, audio, CAD).',
       pdfSign: 'Pune o semnătură sau o ștampilă pe paginile alese.',
       imagesToPdf: 'Imagini într-un singur PDF, câte una pe pagină.',
       invoice: 'Factură, proformă sau ofertă ca PDF, cu TVA pe fiecare cotă.',

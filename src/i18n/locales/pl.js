@@ -3595,7 +3595,7 @@ export default {
       metadata: 'Zobacz i usuń GPS, aparat i inne metadane zdjęć.',
       checksum: 'Skróty MD5, SHA i BLAKE3, porównane z oczekiwaną wartością.',
       archive: 'Archiwa ZIP lub GZIP z plików i folderów oraz rozpakowywanie.',
-      craft: '15 aplikacji Craft bez interfejsu na Twoim Macu: wypisz ich własne narzędzia i wywołuj je (zdjęcia, wektory, projekty, dokumenty, arkusze, prezentacje, PDF, wideo, audio, CAD).',
+      craft: '15 aplikacji Craft bez interfejsu: wypisz ich własne narzędzia i wywołuj je (zdjęcia, wektory, projekty, dokumenty, arkusze, prezentacje, PDF, wideo, audio, CAD).',
       pdfSign: 'Umieść podpis lub pieczątkę na wybranych stronach.',
       imagesToPdf: 'Obrazy w jednym PDF, po jednym na stronę.',
       invoice: 'Faktura, proforma lub oferta jako PDF, z VAT dla każdej stawki.',

@@ -3601,7 +3601,7 @@ export default {
       metadata: 'GPS, camera en andere fotometadata bekijken en verwijderen.',
       checksum: 'MD5-, SHA- en BLAKE3-hashes, vergeleken met een verwachte waarde.',
       archive: 'ZIP- of GZIP-archieven van bestanden en mappen, en uitpakken.',
-      craft: 'De 15 Craft-apps zonder interface op je Mac: bekijk hun eigen tools en roep ze aan (foto, vector, ontwerp, documenten, spreadsheets, presentaties, PDF, video, audio, CAD).',
+      craft: 'De 15 Craft-apps zonder interface: bekijk hun eigen tools en roep ze aan (foto, vector, ontwerp, documenten, spreadsheets, presentaties, PDF, video, audio, CAD).',
       pdfSign: 'Plaats een handtekening of stempel op gekozen pagina’s.',
       imagesToPdf: 'Afbeeldingen in één PDF, één per pagina.',
       invoice: 'Factuur, proforma of offerte als PDF, met btw per tarief.',
