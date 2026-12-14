@@ -160,6 +160,7 @@ const ICONS = {
   vectorcraft: TbVectorSpline,
   figcraft: TbComponents,
   designcraft: TbNews,
+  filmcraft: TbMovie,
   effectcraft: TbSparkles,
   materialcraft: TbSphere,
   texturecraft: TbBrush,

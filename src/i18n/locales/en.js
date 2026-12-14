@@ -401,6 +401,10 @@ export default {
       name: 'DesignCraft – Page Layout & DTP',
       description: 'Lay out brochures, magazines, flyers and books in your browser: master pages, text frames, styles and print-ready PDF. Free, open source.',
     },
+    filmcraft: {
+      name: 'FilmCraft – Video Editor',
+      description: 'Edit videos in your browser on a multi-track timeline: cuts, transitions, color grading, titles, captions and audio, with MP4 export. Free, open source.',
+    },
     effectcraft: {
       name: 'EffectCraft – Motion Graphics & VFX',
       description: 'Animate titles, motion graphics and visual effects in your browser: layers, keyframes, effects and Lottie or video export. Free, open source.',
@@ -5351,7 +5355,7 @@ export default {
       metadata: 'See and remove GPS, camera and other photo metadata.',
       checksum: 'MD5, SHA and BLAKE3 hashes, checked against an expected value.',
       archive: 'ZIP or GZIP archives from files and folders, and extraction.',
-      craft: 'The 14 Craft apps headless on your Mac: list their own tools and call them (photos, vectors, design, documents, spreadsheets, slides, PDF, audio, CAD).',
+      craft: 'The 15 Craft apps without their interface: list their own tools and call them (photos, vectors, design, documents, spreadsheets, slides, PDF, video, audio, CAD).',
       pdfSign: 'Place a signature or stamp image on chosen pages.',
       imagesToPdf: 'Images to one PDF, one per page.',
       invoice: 'An invoice, proforma or quote as PDF, with VAT per rate.',
@@ -5447,8 +5451,8 @@ export default {
   },
   news: {
     label: 'New tools',
-    title: '14 new apps',
-    text: 'Photo, RAW, vector and UI design, motion, documents, spreadsheets, slides, PDF, audio and CAD — full editors, right in your browser.',
+    title: '15 new apps',
+    text: 'Photo, RAW, vector and UI design, motion, documents, spreadsheets, slides, PDF, video, audio and CAD — full editors, right in your browser.',
     cta: 'See the new apps',
     close: 'Close',
   },
@@ -5469,7 +5473,7 @@ export default {
     faq: [
       {
         q: 'Is {name} free?',
-        a: 'Yes. {name} is open-source software (Apache-2.0) by the ArtCraft team. Here it runs with no account, no watermark and no limits.',
+        a: 'Yes. {name} is open-source software (MIT or Apache-2.0) by the ArtCraft team. Here it runs with no account, no watermark and no limits.',
       },
       {
         q: 'Are my files uploaded?',
@@ -5511,6 +5515,11 @@ export default {
       lead: 'A desktop publishing and page layout studio. Design brochures, magazines, posters and books with master pages, threaded text frames and styles, and export print-ready PDF.',
       doTitle: 'Lay out pages',
       doText: 'Place text and images in frames, flow text between pages, apply paragraph and character styles, and check the document before printing.',
+    },
+    filmcraft: {
+      lead: 'A non-linear video editor. Cut on a multi-track timeline, grade color, add titles, captions, transitions and audio effects, and export H.264 MP4, ProRes or GIF, with codecs of its own and no FFmpeg.',
+      doTitle: 'Edit',
+      doText: 'Import clips, cut them on the timeline, add transitions, titles and captions, then grade the color and mix the sound.',
     },
     effectcraft: {
       lead: 'A motion graphics and compositing studio. Animate layers with keyframes and expressions, stack effects, light 3D layers with cameras, and render video or Lottie animations.',

@@ -318,6 +318,10 @@ export default {
       name: 'DesignCraft – Skład i DTP',
       description: 'Składaj broszury, magazyny, ulotki i książki w przeglądarce: strony wzorcowe, ramki tekstowe, style i PDF gotowy do druku.',
     },
+    filmcraft: {
+      name: 'FilmCraft – Edytor wideo',
+      description: 'Montuj filmy w przeglądarce na wielościeżkowej osi czasu: cięcia, przejścia, korekcja kolorów, napisy, tytuły i dźwięk, z eksportem MP4. Za darmo, open source.',
+    },
     effectcraft: {
       name: 'EffectCraft – Motion graphics i VFX',
       description: 'Animuj napisy, motion graphics i efekty wizualne w przeglądarce: warstwy, klatki kluczowe, efekty i eksport Lottie lub wideo.',
@@ -3591,7 +3595,7 @@ export default {
       metadata: 'Zobacz i usuń GPS, aparat i inne metadane zdjęć.',
       checksum: 'Skróty MD5, SHA i BLAKE3, porównane z oczekiwaną wartością.',
       archive: 'Archiwa ZIP lub GZIP z plików i folderów oraz rozpakowywanie.',
-      craft: '14 aplikacji Craft bez interfejsu na Twoim Macu: wypisz ich własne narzędzia i wywołuj je (zdjęcia, wektory, projekty, dokumenty, arkusze, prezentacje, PDF, audio, CAD).',
+      craft: '15 aplikacji Craft bez interfejsu: wypisz ich własne narzędzia i wywołuj je (zdjęcia, wektory, projekty, dokumenty, arkusze, prezentacje, PDF, wideo, audio, CAD).',
       pdfSign: 'Umieść podpis lub pieczątkę na wybranych stronach.',
       imagesToPdf: 'Obrazy w jednym PDF, po jednym na stronę.',
       invoice: 'Faktura, proforma lub oferta jako PDF, z VAT dla każdej stawki.',
@@ -4820,8 +4824,8 @@ export default {
   },
   news: {
     label: 'Nowe narzędzia',
-    title: '14 nowych aplikacji',
-    text: 'Zdjęcia, RAW, grafika wektorowa i UI, animacja, dokumenty, arkusze, prezentacje, PDF, audio i CAD — pełne edytory prosto w przeglądarce.',
+    title: '15 nowych aplikacji',
+    text: 'Zdjęcia, RAW, grafika wektorowa i UI, animacja, dokumenty, arkusze, prezentacje, PDF, wideo, audio i CAD — pełne edytory prosto w przeglądarce.',
     cta: 'Zobacz nowe aplikacje',
     close: 'Zamknij',
   },
@@ -4842,7 +4846,7 @@ export default {
     faq: [
       {
         q: 'Czy {name} jest darmowy?',
-        a: 'Tak. {name} to oprogramowanie open source (Apache-2.0) zespołu ArtCraft. Tutaj działa bez konta, bez znaku wodnego i bez limitów.',
+        a: 'Tak. {name} to oprogramowanie open source (MIT / Apache-2.0) zespołu ArtCraft. Tutaj działa bez konta, bez znaku wodnego i bez limitów.',
       },
       {
         q: 'Czy moje pliki są wysyłane?',
@@ -4884,6 +4888,11 @@ export default {
       lead: 'Studio DTP i składu stron. Projektuj broszury, magazyny, plakaty i książki ze stronami wzorcowymi, połączonymi ramkami tekstu i stylami, eksportuj PDF gotowy do druku.',
       doTitle: 'Składaj strony',
       doText: 'Umieszczaj tekst i obrazy w ramkach, przelewaj tekst między stronami, stosuj style akapitowe i znakowe i sprawdzaj dokument przed drukiem.',
+    },
+    filmcraft: {
+      lead: 'Nieliniowy edytor wideo. Tnij na wielościeżkowej osi czasu, koryguj kolory, dodawaj tytuły, napisy, przejścia i efekty dźwiękowe, a potem eksportuj MP4 H.264, ProRes lub GIF — z własnymi kodekami, bez FFmpeg.',
+      doTitle: 'Montuj',
+      doText: 'Zaimportuj klipy, potnij je na osi czasu, dodaj przejścia, tytuły i napisy, a potem skoryguj kolory i zmiksuj dźwięk.',
     },
     effectcraft: {
       lead: 'Studio motion graphics i kompozycji. Animuj warstwy klatkami kluczowymi i wyrażeniami, łącz efekty, używaj kamer i świateł 3D i renderuj wideo lub animacje Lottie.',

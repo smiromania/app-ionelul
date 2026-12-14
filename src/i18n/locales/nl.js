@@ -321,6 +321,10 @@ export default {
       name: 'DesignCraft – Opmaak & DTP',
       description: 'Maak brochures, tijdschriften, flyers en boeken op in je browser: basispagina’s, tekstkaders, stijlen en drukklare PDF. Gratis.',
     },
+    filmcraft: {
+      name: 'FilmCraft – Video-editor',
+      description: 'Bewerk video’s in je browser op een tijdlijn met meerdere sporen: knippen, overgangen, kleurcorrectie, titels, ondertitels en audio, met MP4-export. Gratis, open source.',
+    },
     effectcraft: {
       name: 'EffectCraft – Motion graphics & VFX',
       description: 'Animeer titels, motion graphics en visuele effecten in je browser: lagen, keyframes, effecten en export als Lottie of video. Gratis.',
@@ -3597,7 +3601,7 @@ export default {
       metadata: 'GPS, camera en andere fotometadata bekijken en verwijderen.',
       checksum: 'MD5-, SHA- en BLAKE3-hashes, vergeleken met een verwachte waarde.',
       archive: 'ZIP- of GZIP-archieven van bestanden en mappen, en uitpakken.',
-      craft: 'De 14 Craft-apps zonder interface op je Mac: bekijk hun eigen tools en roep ze aan (foto, vector, ontwerp, documenten, spreadsheets, presentaties, PDF, audio, CAD).',
+      craft: 'De 15 Craft-apps zonder interface: bekijk hun eigen tools en roep ze aan (foto, vector, ontwerp, documenten, spreadsheets, presentaties, PDF, video, audio, CAD).',
       pdfSign: 'Plaats een handtekening of stempel op gekozen pagina’s.',
       imagesToPdf: 'Afbeeldingen in één PDF, één per pagina.',
       invoice: 'Factuur, proforma of offerte als PDF, met btw per tarief.',
@@ -4820,8 +4824,8 @@ export default {
   },
   news: {
     label: 'Nieuwe tools',
-    title: '14 nieuwe apps',
-    text: 'Foto, RAW, vector- en UI-ontwerp, animatie, documenten, spreadsheets, presentaties, PDF, audio en CAD: volledige editors, gewoon in je browser.',
+    title: '15 nieuwe apps',
+    text: 'Foto, RAW, vector- en UI-ontwerp, animatie, documenten, spreadsheets, presentaties, PDF, video, audio en CAD: volledige editors, gewoon in je browser.',
     cta: 'Bekijk de nieuwe apps',
     close: 'Sluiten',
   },
@@ -4842,7 +4846,7 @@ export default {
     faq: [
       {
         q: 'Is {name} gratis?',
-        a: 'Ja. {name} is opensourcesoftware (Apache-2.0) van het ArtCraft-team. Hier werkt het zonder account, zonder watermerk en zonder limieten.',
+        a: 'Ja. {name} is opensourcesoftware (MIT / Apache-2.0) van het ArtCraft-team. Hier werkt het zonder account, zonder watermerk en zonder limieten.',
       },
       {
         q: 'Worden mijn bestanden geüpload?',
@@ -4881,6 +4885,11 @@ export default {
       lead: 'Een studio voor desktop publishing en pagina-opmaak. Ontwerp brochures, tijdschriften, posters en boeken met basispagina’s, gekoppelde tekstkaders en stijlen, en exporteer drukklare PDF’s.',
       doTitle: 'Maak pagina’s op',
       doText: 'Plaats tekst en afbeeldingen in kaders, laat tekst over pagina’s doorlopen, pas alinea- en tekenstijlen toe en controleer het document voor het drukken.',
+    },
+    filmcraft: {
+      lead: 'Een niet-lineaire video-editor. Knip op een tijdlijn met meerdere sporen, corrigeer kleur, voeg titels, ondertitels, overgangen en audio-effecten toe en exporteer H.264-MP4, ProRes of GIF, met eigen codecs en zonder FFmpeg.',
+      doTitle: 'Monteer',
+      doText: 'Importeer clips, knip ze op de tijdlijn, voeg overgangen, titels en ondertitels toe en corrigeer daarna kleur en geluid.',
     },
     effectcraft: {
       lead: 'Een studio voor motion graphics en compositing. Animeer lagen met keyframes en expressies, stapel effecten, gebruik 3D-camera’s en -lampen en render video of Lottie-animaties.',

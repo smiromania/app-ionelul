@@ -321,6 +321,10 @@ export default {
       name: 'DesignCraft – Impaginazione e DTP',
       description: 'Impagina brochure, riviste, volantini e libri nel browser: pagine mastro, cornici di testo, stili e PDF pronto per la stampa. Gratis.',
     },
+    filmcraft: {
+      name: 'FilmCraft – Editor video',
+      description: 'Monta video nel browser su una timeline multitraccia: tagli, transizioni, correzione colore, titoli, sottotitoli e audio, con esportazione MP4. Gratis, open source.',
+    },
     effectcraft: {
       name: 'EffectCraft – Motion graphics e VFX',
       description: 'Anima titoli, motion graphics ed effetti visivi nel browser: livelli, keyframe, effetti ed esportazione Lottie o video. Gratis.',
@@ -3594,7 +3598,7 @@ export default {
       metadata: 'Vedi e rimuovi GPS, fotocamera e altri metadati delle foto.',
       checksum: 'Hash MD5, SHA e BLAKE3, confrontati con un valore atteso.',
       archive: 'Archivi ZIP o GZIP da file e cartelle, ed estrazione.',
-      craft: 'Le 14 app Craft senza interfaccia sul tuo Mac: elenca i loro strumenti e chiamali (foto, vettoriale, design, documenti, fogli di calcolo, presentazioni, PDF, audio, CAD).',
+      craft: 'Le 15 app Craft senza interfaccia: elenca i loro strumenti e chiamali (foto, vettoriale, design, documenti, fogli di calcolo, presentazioni, PDF, video, audio, CAD).',
       pdfSign: 'Applica una firma o un timbro alle pagine scelte.',
       imagesToPdf: 'Immagini in un solo PDF, una per pagina.',
       invoice: 'Fattura, proforma o preventivo in PDF, con IVA per aliquota.',
@@ -4830,8 +4834,8 @@ export default {
   },
   news: {
     label: 'Nuovi strumenti',
-    title: '14 nuove app',
-    text: 'Foto, RAW, grafica vettoriale e UI, animazione, documenti, fogli di calcolo, presentazioni, PDF, audio e CAD: editor completi, direttamente nel browser.',
+    title: '15 nuove app',
+    text: 'Foto, RAW, grafica vettoriale e UI, animazione, documenti, fogli di calcolo, presentazioni, PDF, video, audio e CAD: editor completi, direttamente nel browser.',
     cta: 'Scopri le nuove app',
     close: 'Chiudi',
   },
@@ -4852,7 +4856,7 @@ export default {
     faq: [
       {
         q: '{name} è gratuito?',
-        a: 'Sì. {name} è software open source (Apache-2.0) del team ArtCraft. Qui funziona senza account, senza filigrana e senza limiti.',
+        a: 'Sì. {name} è software open source (MIT / Apache-2.0) del team ArtCraft. Qui funziona senza account, senza filigrana e senza limiti.',
       },
       {
         q: 'I miei file vengono caricati?',
@@ -4891,6 +4895,11 @@ export default {
       lead: 'Uno studio di desktop publishing e impaginazione. Crea brochure, riviste, manifesti e libri con pagine mastro, cornici di testo concatenate e stili, ed esporta PDF pronti per la stampa.',
       doTitle: 'Impagina',
       doText: 'Inserisci testo e immagini nelle cornici, fai scorrere il testo tra le pagine, applica stili di paragrafo e di carattere e controlla il documento prima della stampa.',
+    },
+    filmcraft: {
+      lead: 'Un editor video non lineare. Taglia su una timeline multitraccia, correggi il colore, aggiungi titoli, sottotitoli, transizioni ed effetti audio ed esporta MP4 H.264, ProRes o GIF, con codec propri e senza FFmpeg.',
+      doTitle: 'Monta',
+      doText: 'Importa le clip, tagliale sulla timeline, aggiungi transizioni, titoli e sottotitoli, poi correggi il colore e mixa l’audio.',
     },
     effectcraft: {
       lead: 'Uno studio di motion graphics e compositing. Anima livelli con keyframe ed espressioni, combina effetti, usa telecamere e luci 3D e renderizza video o animazioni Lottie.',
