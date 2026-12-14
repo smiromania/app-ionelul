@@ -11,7 +11,7 @@
  */
 export const CRAFT_APPS = [
   { id: 'photocraft', name: 'PhotoCraft', category: 'design', version: '0.24.6', mb: 35, formats: 'PSD, PSB, TIFF, Krita, GIMP XCF, OpenRaster, PNG, JPEG, WebP, GIF, HEIC, OpenEXR, HDR, SVG' },
-  { id: 'lightcraft', name: 'LightCraft', category: 'design', version: '0.22.0', mb: 80, formats: 'RAW (Canon, Nikon, Sony, Fujifilm, Panasonic, Pentax, Olympus, DNG), JPEG, PNG, TIFF, WebP' },
+  { id: 'lightcraft', name: 'LightCraft', category: 'design', version: '0.23.0', mb: 80, formats: 'RAW (Canon, Nikon, Sony, Fujifilm, Panasonic, Pentax, Olympus, DNG), JPEG, PNG, TIFF, WebP' },
   { id: 'vectorcraft', name: 'VectorCraft', category: 'design', version: '0.25.3', mb: 74, formats: 'SVG, SVGZ, PDF, AI (PDF-compatible), EPS, PNG, JPEG, WebP' },
   { id: 'figcraft', name: 'FigCraft', category: 'design', version: '0.20.0', mb: 13, formats: '.figcraft, .fig, SVG, PNG, JPEG, WebP, PDF, HTML prototype, CSS / React / SwiftUI / Flutter code' },
   { id: 'designcraft', name: 'DesignCraft', category: 'design', version: '0.22.0', mb: 32, formats: 'IDML, INDD (import), PDF, PDF/X, PNG, PPTX' },
