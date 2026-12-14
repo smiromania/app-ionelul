@@ -1658,7 +1658,9 @@ describe('craft', () => {
     // Then
     assert.equal(isError, false);
     for (const id of ids) assert.match(text, new RegExp(`^${id}: `, 'm'));
-    assert.match(text, /Files are read and written only inside: /);
+    assert.match(text, /^photocraft: .*\(confined to the folders below\)\.$/m);
+    assert.match(text, /^filmcraft: .*\(any file you can open\)\.$/m);
+    assert.match(text, /Folders the confined apps may read and write: /);
   });
 
   test('craft_tools names the apps when the app is unknown', async () => {

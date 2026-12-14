@@ -29,9 +29,11 @@ const available = (id) => Boolean(build?.apps.includes(id));
 const roots = () => (process.env.CRAFT_ROOTS ? process.env.CRAFT_ROOTS.split(path.delimiter).filter(Boolean).map(resolve) : [os.homedir()]);
 const both = (read, write) => roots().flatMap((root) => [read, root, write, root]);
 
-/** Each server's arguments: headless, confined to the roots where it can be. */
+/** Each server's arguments: headless, confined to the roots where it can be (LightCraft, GridCraft and FilmCraft can't). */
 const ARGS = {
-  photocraft: () => ['--headless'],
+  photocraft: () => ['--headless', ...both('--automation-read-root', '--automation-write-root')],
+  effectcraft: () => both('--automation-read-root', '--automation-write-root'),
+  cadcraft: () => both('--automation-read-root', '--automation-write-root'),
   vectorcraft: () => both('--automation-read-root', '--automation-write-root'),
   figcraft: () => both('--automation-read-root', '--automation-write-root'),
   designcraft: () => both('--automation-read-root', '--automation-write-root'),
@@ -134,9 +136,10 @@ export function register(server) {
       for (const app of CRAFT_APPS) {
         const cached = await stat(path.join(CACHE, 'craft', `${app.id}-${app.version}`)).then(() => true, () => false);
         const where = available(app.id) ? (cached ? 'installed' : 'downloads on first use') : `not on ${process.platform}; browser only`;
-        lines.push(`${app.id}: ${app.name} ${app.version} [${app.category}], ${where}. Files: ${app.formats}.`);
+        const files = ARGS[app.id] ? 'confined to the folders below' : 'any file you can open';
+        lines.push(`${app.id}: ${app.name} ${app.version} [${app.category}], ${where}. Files: ${app.formats} (${files}).`);
       }
-      lines.push('', `Files are read and written only inside: ${roots().join(', ')} (set CRAFT_ROOTS to change).`);
+      lines.push('', `Folders the confined apps may read and write: ${roots().join(', ')} (set CRAFT_ROOTS to change).`);
       return reply(lines.join('\n'));
     },
   );
