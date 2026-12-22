@@ -40,4 +40,23 @@ test.describe('Romanian salary calculator', () => {
     await page.getByLabel('Amount per month (lei)').fill(String(gross));
     expect(await digits(page.getByTestId('salary-result'))).toBe(2981);
   });
+
+  test('raises the net pay with dependants, age under 26 and children in school', async ({ page }) => {
+    // Given a gross salary of 5,000 lei
+    await page.getByLabel('Amount per month (lei)').fill('5000');
+    const net = page.getByTestId('salary-result');
+    const plain = await digits(net);
+
+    // When a dependant, the age and a child in school are added
+    await page.getByLabel('Dependants').selectOption('1');
+    const withDependant = await digits(net);
+    await page.getByLabel('I am under 26').check();
+    const young = await digits(net);
+    await page.getByLabel('Children in school (under 18)').fill('1');
+
+    // Then each of them leaves more money
+    expect(withDependant).toBeGreaterThan(plain);
+    expect(young).toBeGreaterThan(withDependant);
+    expect(await digits(net)).toBe(young + 10);
+  });
 });
