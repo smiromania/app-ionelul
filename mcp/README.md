@@ -37,6 +37,7 @@ Requires Node.js 20 or newer. `@latest` makes npx check for a new version each t
 | `pdf_form_read` / `pdf_form_fill` | Read and fill AcroForm fields, diacritics included |
 | `pdf_to_excel` | Tables found from the text layout, to `.xlsx` or `.csv` |
 | `pdf_to_word` | Editable `.docx` rebuilt from the text layer |
+| `pdf_compare` | Words added, removed and changed between two versions of a PDF, with their pages; optional side-by-side PDF with the changes marked, and CSV |
 | `office_to_pdf` | `.docx`, `.xlsx`, `.pptx`, `.odp` to PDF without Office |
 | `document_anonymize` | Hide names, addresses, national ID numbers (CNP, PESEL, SSN…), phones, e-mails, IBANs in `.docx` or text; returns only counts, never the originals |
 | `legal_deadline` | Last day of a legal term: Romanian procedure codes, Civil Code, EU Regulation 1182/71 or plain days, with public holidays of 17 countries, explained step by step |
@@ -45,6 +46,8 @@ Requires Node.js 20 or newer. `@latest` makes npx check for a new version each t
 | `efactura_read` | Read a Romanian e-Factura (XML or ANAF SPV `.zip`) and check its totals |
 | `efactura_to_pdf` | Readable A4 PDF of each invoice |
 | `invoice_to_pdf` | Invoice, proforma or quote PDF with VAT per rate and a logo, in 14 languages |
+| `romanian_salary` | Romanian pay from gross, net or employer's cost: CAS, CASS, deductions, tax, CAM, for the 2026 and 2027 rules |
+| `romanian_business_tax` | What is left in a year as PFA, SRL (1% or 16%) or employee from the same income |
 | `cv_to_pdf` | CV typeset with XeLaTeX from structured details (Classic, Modern or Academic template, projects and awards, section titles in 14 languages) or your own `.tex` |
 | `ocr_image` | Text from scans, screenshots and photos, in 14 languages |
 
@@ -78,6 +81,8 @@ Requires Node.js 20 or newer. `@latest` makes npx check for a new version each t
 | `video_remove_watermark` | Remove a logo, channel watermark, date stamp or burnt-in text that stays in place: areas given in pixels or found automatically by comparing frames, filled from around them (delogo) or blurred; MP4, sound kept |
 | `audio_denoise` | Remove background noise (fans, traffic, hum, keyboard) with RNNoise from any audio or video; WAV/MP3/M4A/FLAC/OGG, or the video with its sound cleaned |
 | `speech_to_text` | Transcribe any audio or video with Whisper AI into text, SRT or WebVTT subtitles; about 100 languages detected automatically, or translated into English |
+| `text_to_speech` | Text or a `.txt`/`.md` file read by natural AI voices (Supertonic 3, 31 languages, 10 voices, dialogues) into WAV/MP3/M4A/FLAC/OGG, with SRT or WebVTT subtitles |
+| `audio_separate` | A song split into vocals, drums, bass and other instruments with HTDemucs: karaoke, a cappella, or a mix at your own volumes |
 
 ### Nutrition
 
@@ -128,9 +133,11 @@ The Craft apps are [storytold](https://github.com/storytold)'s open-source edito
 
 `cv_to_pdf` needs a LaTeX engine: the first call downloads it (~21 MB) from app.ionelul.com, checks it against the sha256 in the server, and caches it in `~/.cache/app-ionelul-mcp/latex`. Only the engine is downloaded; your CV stays on your machine. Set `IONELUL_LATEX_ASSETS` to a folder or URL to load it from somewhere else.
 
-`video_convert`, `video_to_gif`, `video_upscale`, `video_frames`, `video_remove_background`, `video_remove_watermark`, `audio_denoise` and `speech_to_text` use the `ffmpeg` installed on your machine (`brew install ffmpeg`, `sudo apt install ffmpeg` or `winget install ffmpeg`); set `FFMPEG_PATH` to use another binary. ffmpeg itself is not bundled or downloaded.
+`video_convert`, `video_to_gif`, `video_upscale`, `video_frames`, `video_remove_background`, `video_remove_watermark`, `audio_denoise`, `speech_to_text`, `text_to_speech` and `audio_separate` use the `ffmpeg` installed on your machine (`brew install ffmpeg`, `sudo apt install ffmpeg` or `winget install ffmpeg`); set `FFMPEG_PATH` to use another binary. ffmpeg itself is not bundled or downloaded.
 
 `image_upscale` and `video_upscale` run Real-ESRGAN on ONNX Runtime. To keep the server small, ONNX Runtime (about 113 MB) is not part of the package: the first upscale installs it with npm into `~/.cache/app-ionelul-mcp`, and the model (2.5 or 4.9 MB) is downloaded from app.ionelul.com, checked against its sha256 and cached there too. Set `IONELUL_UPSCALE_MODELS` to a folder or URL to load the models from somewhere else.
+
+`text_to_speech` and `audio_separate` run on the same ONNX Runtime. Their models are downloaded from the Hugging Face hub on first use, checked against their sha256 and cached in `~/.cache/app-ionelul-mcp`: Supertonic 3 (398 MB, OpenRAIL-M, whose [licence](https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE) forbids harmful uses such as impersonation) and HTDemucs (181 MB, MIT).
 
 `image_remove_background`, `speech_to_text` and `translate` run the web app's AI models (ormbg, Whisper, OPUS-MT and M2M100) with Transformers.js on ONNX Runtime. Like ONNX Runtime for upscaling, Transformers.js (about 450 MB with ONNX Runtime) is not part of the package: the first call installs it with npm into `~/.cache/app-ionelul-mcp`, and each model is downloaded from the Hugging Face hub into `~/.cache/app-ionelul-mcp/huggingface`. Your files stay on your machine.
 
