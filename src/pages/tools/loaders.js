@@ -71,6 +71,7 @@ export const TOOL_PAGES = {
   'pptx-to-pdf': () => import('./PptxToPdf.jsx'),
   'logo-maker': () => import('./LogoMaker.jsx'),
   'text-to-speech': () => import('./TextToSpeech.jsx'),
+  'salary-calculator': () => import('./SalaryCalculator.jsx'),
   'video-to-gif': () => import('./VideoToGif.jsx'),
   'video-frame-extractor': () => import('./VideoFrames.jsx'),
   'video-background-remover': () => import('./VideoBackgroundRemover.jsx'),

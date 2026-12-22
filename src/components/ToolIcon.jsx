@@ -1,4 +1,5 @@
 import {
+  TbCashBanknote,
   TbArrowsExchange,
   TbBrain,
   TbDropletOff,
@@ -141,6 +142,7 @@ const ICONS = {
   'pptx-to-pdf': TbPresentation,
   'logo-maker': TbHexagonLetterL,
   'text-to-speech': TbVolume,
+  'salary-calculator': TbCashBanknote,
   'video-to-gif': TbVideo,
   'video-frame-extractor': TbSlideshow,
   'video-background-remover': TbUserScan,

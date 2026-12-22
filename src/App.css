@@ -7514,3 +7514,105 @@ html[data-route-leaving] .route-view {
 .mcp-tools__item--new .mcp-tools__names {
   padding-right: 3.5rem;
 }
+
+/* Romanian salary calculator */
+.sal-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 0.9rem;
+  color: var(--text-muted);
+}
+.sal-total strong {
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  color: var(--lime);
+}
+.sal-bar {
+  display: flex;
+  height: 18px;
+  margin: 1rem 0 0.6rem;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+}
+.sal-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+.sal-legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+.sal-raise.panel-group__title {
+  margin-top: 1.6rem;
+}
+.sal-scroll {
+  overflow-x: auto;
+}
+.sal-table {
+  width: 100%;
+  margin-bottom: 1rem;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+.sal-table th,
+.sal-table td {
+  padding: 0.5rem 0.6rem;
+  text-align: right;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--panel-border);
+  font-variant-numeric: tabular-nums;
+}
+.sal-table th:first-child {
+  text-align: left;
+  white-space: normal;
+}
+.sal-table tbody th {
+  font-weight: 400;
+}
+.sal-table .sal-strong :is(th, td) {
+  font-weight: 700;
+}
+.sal-table .sal-minor :is(th, td) {
+  color: var(--text-muted);
+}
+.sal-plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.sal-best {
+  border-color: var(--lime);
+}
+.sal-plan-net {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.sal-plan-net small {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+.sal-plans dl {
+  margin: 0.6rem 0;
+}
+.sal-plans dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.25rem 0;
+  font-size: 0.88rem;
+}
+.sal-plans dd {
+  margin: 0;
+  white-space: nowrap;
+}
