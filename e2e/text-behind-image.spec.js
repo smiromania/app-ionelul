@@ -58,4 +58,23 @@ test.describe('Text behind subject', () => {
     // Then it covers the subject too
     await expect.poll(async () => (await greenShare(page)).subject).toBeGreaterThan(500);
   });
+
+  test('downloads the photo at full size, and the subject on its own', async ({ page }) => {
+    // Given a photo with text
+    await open(page);
+
+    // When both files are downloaded
+    let download = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Download', exact: true }).click();
+    const photo = await download;
+    download = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Subject only (PNG)' }).click();
+    const subject = await download;
+
+    // Then they have the photo's size
+    expect(photo.suggestedFilename()).toBe('photo-text.png');
+    expect(subject.suggestedFilename()).toBe('photo-subject.png');
+    expect(await imageInfo(page, await downloaded(photo))).toMatchObject({ width: 600, height: 400 });
+    expect(await imageInfo(page, await downloaded(subject))).toMatchObject({ width: 600, height: 400 });
+  });
 });
