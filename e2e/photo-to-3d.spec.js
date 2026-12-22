@@ -65,4 +65,17 @@ test.describe('Photo to 3D', () => {
     expect(info.duration).toBeCloseTo(2, 1);
     expect(info.long).toBe(240);
   });
+
+  test('saves an animated GIF', async ({ page }) => {
+    // Given a photo with depth
+    await open(page);
+
+    // When the GIF is saved
+    const gif = await saved(page, 'GIF');
+
+    // Then it is a looping GIF
+    expect(gif.name).toBe('photo-3d.gif');
+    expect(gif.buffer.subarray(0, 6).toString()).toBe('GIF89a');
+    expect(gif.buffer.includes('NETSCAPE2.0')).toBe(true);
+  });
 });
