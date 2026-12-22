@@ -84,4 +84,16 @@ test.describe('Codec lab', () => {
     expect(lines).toHaveLength(frames + 1);
     expect(lines[1]).toMatch(/^1,key,0\.000000,/);
   });
+
+  test('measures the decoding speed', async ({ page }) => {
+    // Given an open video
+    await open(page, 'Inspect a file');
+    await page.locator('input[type="file"]').setInputFiles(video);
+
+    // When the speed is measured
+    await page.getByRole('button', { name: 'Measure', exact: true }).click();
+
+    // Then the software decoder has a result
+    await expect(fact(page, 'codec-speed', 'Software')).toHaveText(/^[\d,]+ frames\/s, [\d,.]+× real time$/);
+  });
 });
