@@ -95,4 +95,15 @@ test.describe('Auto subtitles', () => {
     expect(file.subarray(4, 8).toString()).toBe('ftyp');
     expect(file.includes('mp4a') || file.includes('Opus')).toBe(true);
   });
+
+  test('refuses a file without subtitles', async ({ page }) => {
+    // Given an open video
+    await open(page);
+
+    // When a file without subtitles is opened
+    await page.locator('input[accept=".srt,.vtt"]').setInputFiles({ name: 'notes.srt', mimeType: 'application/x-subrip', buffer: Buffer.from('just notes') });
+
+    // Then the page says so
+    await expect(page.getByRole('alert')).toHaveText('No subtitles were found in that file.');
+  });
 });
