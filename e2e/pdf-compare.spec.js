@@ -106,4 +106,27 @@ test.describe('Compare PDF', () => {
     await page.getByRole('button', { name: 'List of changes (CSV)' }).click();
     expect((await downloaded(await download)).toString('utf8')).toContain('"1","Changed","1","1","400","450"');
   });
+
+  test('shows differences in pictures with the overlay', async ({ page }) => {
+    // Given two PDFs without text, one with a drawing
+    const make = async (name, draw) => {
+      const doc = await PDFDocument.create();
+      const sheet = doc.addPage([400, 400]);
+      if (draw) sheet.drawImage(await doc.embedPng(pngFile(50, 50, [0, 0, 0]).buffer), { x: 100, y: 100, width: 200, height: 200 });
+      return { name, mimeType: 'application/pdf', buffer: Buffer.from(await doc.save()) };
+    };
+    await page.goto('/pdf-compare');
+    await page.locator('input[type="file"]').setInputFiles([await make('a.pdf', false), await make('b.pdf', true)]);
+    await page.getByLabel('Read scanned pages (OCR)').uncheck();
+    await page.getByRole('button', { name: 'Compare', exact: true }).click();
+    await expect(page.getByText('Pages without text that were not compared: 2.')).toBeVisible();
+
+    // When the overlay is opened
+    await page.getByRole('button', { name: 'Overlay' }).click();
+
+    // Then the drawing shows as new, on a quarter of the page
+    await expect(page.getByText(/Different area: 2[45]/)).toBeVisible();
+    const [r, g] = await page.locator('.pcmp-page').evaluate((canvas) => [...canvas.getContext('2d').getImageData(canvas.width / 2, canvas.height / 2, 1, 1).data]);
+    expect(g).toBeGreaterThan(r + 50);
+  });
 });
