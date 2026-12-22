@@ -62,4 +62,13 @@ test.describe('Compare PDF', () => {
     expect((await tints(0)).green).toBe(0);
     expect((await tints(1)).red).toBe(0);
   });
+
+  test('says so when the text is the same', async ({ page }) => {
+    // Given the same document twice, When it is compared
+    await compare(page, OLD, OLD);
+
+    // Then no change is reported
+    await expect(page.getByRole('heading', { name: 'The text is the same' })).toBeVisible();
+    await expect(page.getByText('100% of the words are the same.')).toBeVisible();
+  });
 });
