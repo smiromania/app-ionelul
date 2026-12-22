@@ -52,4 +52,17 @@ test.describe('AI voice generator', () => {
     expect(wav.length).toBe(44 + 44100 * 2);
     expect(wavPeak(wav)).toBeCloseTo(0.5, 1);
   });
+
+  test('tries only the first part', async ({ page }) => {
+    // Given a text of two paragraphs
+    await page.goto('/ai-voice-generator');
+    await page.getByLabel('Text to read').fill('First part.\n\nSecond part.');
+
+    // When the first part is tried
+    await page.getByRole('button', { name: 'Try the first part' }).click();
+    await expect(page.locator('audio')).toBeVisible();
+
+    // Then only that part is read
+    expect((await saved(page, 'Download SRT')).toString('utf8')).not.toContain('Second part.');
+  });
 });
