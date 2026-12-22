@@ -85,6 +85,10 @@ export function makeMatcher({ query, caseSensitive, wholeWord, pattern }) {
   return new RegExp(wholeWord ? `(?<![\\p{L}\\d])${body}(?![\\p{L}\\d])` : body, `gu${caseSensitive ? '' : 'i'}`);
 }
 
+/** Rough width of a character in a sans-serif font, for Node, which has no canvas. */
+const roughWidth = (char) => (/[\s.,:;'|!iIjl]/.test(char) ? 0.28 : /[()[\]\-frt"]/.test(char) ? 0.34 : /[mwMW@%]/.test(char) ? 0.88 : /[A-Z]/.test(char) ? 0.69 : 0.55);
+const roughContext = { measureText: (text) => ({ width: [...text].reduce((sum, char) => sum + roughWidth(char), 0) }) };
+
 let measureContext = null;
 /**
  * Where a substring starts and ends inside a text run, as fractions of the
@@ -92,7 +96,7 @@ let measureContext = null;
  * ("i" vs "W"), so widths are measured with the run's font family.
  */
 function spanFraction(text, start, end, fontFamily) {
-  measureContext ??= document.createElement('canvas').getContext('2d');
+  measureContext ??= typeof document === 'undefined' ? roughContext : document.createElement('canvas').getContext('2d');
   measureContext.font = `100px ${fontFamily || 'sans-serif'}`;
   const total = measureContext.measureText(text).width;
   if (!total) return [start / text.length, end / text.length];

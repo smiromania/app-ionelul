@@ -10,6 +10,7 @@ import { register as archive } from './tools/archive.js';
 import { register as audio } from './tools/audio.js';
 import { register as background } from './tools/background.js';
 import { register as codes } from './tools/codes.js';
+import { register as compare } from './tools/compare.js';
 import { register as craft } from './tools/craft.js';
 import { register as deadline } from './tools/deadline.js';
 import { register as cv } from './tools/cv.js';
@@ -22,9 +23,12 @@ import { register as nutrition } from './tools/nutrition.js';
 import { register as ocr } from './tools/ocr.js';
 import { register as office } from './tools/office.js';
 import { register as pdf } from './tools/pdf.js';
+import { register as salary } from './tools/salary.js';
 import { register as speech } from './tools/speech.js';
+import { register as stems } from './tools/stems.js';
 import { register as text } from './tools/text.js';
 import { register as translate } from './tools/translate.js';
+import { register as voice } from './tools/voice.js';
 import { register as upscale } from './tools/upscale.js';
 import { register as utility } from './tools/utility.js';
 import { register as video } from './tools/video.js';
@@ -34,6 +38,6 @@ console.log = console.info = console.warn = console.debug = console.error;
 
 /* global __VERSION__ -- set by build.mjs */
 const server = new McpServer({ name: 'app-ionelul', version: __VERSION__ });
-for (const register of [pdf, office, anonymize, deadline, letters, efactura, cv, files, text, translate, utility, archive, nutrition, codes, images, background, invoice, ocr, video, audio, speech, upscale, craft]) register(server);
+for (const register of [pdf, compare, office, anonymize, deadline, letters, efactura, cv, files, text, translate, utility, archive, nutrition, codes, images, background, invoice, salary, ocr, video, audio, speech, voice, stems, upscale, craft]) register(server);
 
 await server.connect(new StdioServerTransport());

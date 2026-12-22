@@ -80,6 +80,7 @@ export const TOOL_PAGES = {
   'photo-to-3d': () => import('./PhotoTo3d.jsx'),
   'ai-voice-generator': () => import('./AiVoice.jsx'),
   'codec-lab': () => import('./CodecLab.jsx'),
+  'car-diagnostics': () => import('./CarDiagnostics.jsx'),
   'video-to-gif': () => import('./VideoToGif.jsx'),
   'video-frame-extractor': () => import('./VideoFrames.jsx'),
   'video-background-remover': () => import('./VideoBackgroundRemover.jsx'),

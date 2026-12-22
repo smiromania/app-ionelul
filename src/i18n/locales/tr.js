@@ -309,6 +309,10 @@ export default {
       name: 'Codec Laboratuvarı',
       description: 'Bir videoyu kare kare inceleyin; H.264, H.265, VP8, VP9 ve AV1’i karşılaştırın.',
     },
+    'car-diagnostics': {
+      name: 'Araç Arıza Tespiti (OBD2)',
+      description: 'Aracınızın arıza kodlarını ve sensörlerini OBD2 adaptörüyle tarayıcıda okuyun.',
+    },
     'behaviour-analysis': {
       name: 'Davranış analizi demosu',
       description: 'Bir lisans tezinden araştırma demosu: zamansal bir CNN, videodaki ya da canlı kameradaki yüz hareketini atipik davranış açısından puanlar. Teşhis değildir.',
@@ -3584,6 +3588,10 @@ export default {
         title: 'Codec Laboratuvarı – WebCodecs ile Karşılaştırma',
         description: 'Video karelerini inceleyin; H.264, HEVC, VP9 ve AV1’i boyut, hız, PSNR ve SSIM ile karşılaştırın, canlıda paket kaybını deneyin. Ücretsiz.',
       },
+      'car-diagnostics': {
+        title: 'Tarayıcıda Ücretsiz OBD2 Arıza Tespiti – Arıza Kodu Okuma',
+        description: 'ELM327 adaptörünü Bluetooth veya USB ile bağlayın; arıza kodlarını, sensörleri ve dijital göstergeyi tarayıcıda görün. Ücretsiz, kurulum ve hesap gerekmez.',
+      },
       'behaviour-analysis': {
         title: 'Davranış analizi demosu – yüz videosunda zamansal CNN, tarayıcıda',
         description: 'Lisans tezi demosu: MediaPipe yüz noktaları ve zamansal bir CNN, baş hareketini atipik davranış açısından bir videodan ya da web kameranızdan puanlar. Tarayıcıda çalışır. Tıbbi teşhis değildir.',
@@ -3682,6 +3690,10 @@ export default {
       videoBackground: 'Bir videodan yeşil perdeyi veya düz arka planı kaldırın: şeffaf WebM ya da yeni renk. ffmpeg gerekir.',
       videoWatermark: 'Videodan yerinde duran logo, filigran veya tarih damgasını kaldırın: verilen ya da otomatik bulunan alanlar, doldurulur veya bulanıklaştırılır. ffmpeg gerekir.',
       audioDenoise: 'Bir kayıttan ya da videonun sesinden arka plan gürültüsünü kaldırın. ffmpeg gerekir.',
+      pdfCompare: 'Bir PDF’nin iki sürümü arasında nelerin değiştiği, farklar yan yana işaretli olarak.',
+      salary: 'Brüt, net veya toplam maliyetten Romanya maaşı ve PFA, SRL ile maaşlı çalışmanın karşılaştırması.',
+      voice: 'Metni 31 dilde doğal yapay zekâ sesleriyle okuyun; altyazılı ses dosyası olarak. ffmpeg gerekir.',
+      stems: 'Bir şarkıyı yapay zekâ ile vokal, davul, bas ve diğer enstrümanlara ayırın; karaoke veya alıştırma için. ffmpeg gerekir.',
       qr: 'Bağlantı, Wi-Fi, kişi ve etkinlikler için QR kod, SVG veya PNG olarak.',
       barcode: 'EAN, Code 128, Data Matrix ve diğer barkodlar, baskı boyutunda.',
       codeRead: 'Bir görseldeki tüm QR kodları ve barkodları okuma.',
@@ -5132,6 +5144,29 @@ export default {
       { q: 'Dosyalarım yükleniyor mu?', a: 'Hayır. Her şey cihazınızda çalışır.' },
     ],
   },
+  obd: {
+    lead: 'OBD2 girişine takılı bir ELM327 veya STN adaptörüyle aracınızın hızını, sıcaklıklarını ve arıza kodlarını canlı görün. Aracın adı Bord ve kendi sitesinde çalışır: obd.ionelul.com.',
+    open: 'Bord’u aç',
+    hint: 'Yeni sekmede, Rumence veya İngilizce açılır. Adaptörünüz yok mu? Orada simüle edilmiş bir arabayla deneyin.',
+    shot: 'Simüle edilmiş bir arabanın devir, hız ve sıcaklıklarını gösteren Bord paneli',
+    connect: 'Bu tarayıcıdaki adaptörler',
+    yes: 'Kullanılabilir',
+    no: 'Burada kullanılamıyor: Chrome veya Edge kullanın',
+    classic: 'Klasik Bluetooth veya USB kablosu',
+    wifi: 'Bilgisayarınızda küçük bir programla',
+    how: [
+      { title: 'Adaptörü takın', text: 'Genellikle gösterge panelinin altındaki OBD2 girişine takın ve kontağı açın.' },
+      { title: 'Bağlanın', text: 'Bord’u açın, Bluetooth, USB veya Wi-Fi’yi seçin ve listeden adaptörünüzü belirleyin.' },
+      { title: 'Okuyun ve kaydedin', text: 'Göstergeyi ve açıklamalı arıza kodlarını görün, emisyon testlerini kontrol edin ve bir sürüşü CSV olarak dışa aktarın.' },
+    ],
+    faq: [
+      { q: 'Hangi arabalarla çalışır?', a: 'Standart OBD2’li arabalarla: AB’de 2001’den itibaren çoğu benzinli, 2004’ten itibaren çoğu dizel araç ve ABD’de 1996’dan itibaren çoğu araç. 700’den fazla model için ek sensörlü profiller de var.' },
+      { q: 'Hangi adaptör gerekir?', a: 'Bluetooth, USB veya Wi-Fi bağlantılı bir ELM327 ya da STN adaptörü.' },
+      { q: 'Arabaya zarar verebilir mi?', a: 'Bord salt okunur modda başlar. Yazma işlemi Expert seviyesi, duran bir araba ve onay gerektirir; modül programlama ise engellidir. Gerçek bir arabayla değil, simülatörle doğrulandı. Sürüş sırasında kullanmayın.' },
+      { q: 'iPhone’da çalışır mı?', a: 'Safari’de çalışmaz. Bluetooth LE adaptörü, Bluefy gibi Web Bluetooth destekli bir tarayıcıda çalışabilir.' },
+      { q: 'Arabamın verileri yükleniyor mu?', a: 'Hayır. Tarayıcınızda kalır.' },
+    ],
+  },
   behaviourAnalysis: {
     lead: 'Lisans tezimin demosu. Evrişimli bir ağ yüzünüzün art arda beş karesine birden bakar; böylece durağan bir resim yerine hareketi görür ve bunun eğitim videolarında etiketlenen atipik davranışa (ani baş hareketleri, başka yere bakma, kıpırdanma) ne kadar benzediğini puanlar. Her şey tarayıcınızda çalışır.',
     recording: 'Kendinizi tezdeki gönüllüler gibi kaydedin: göz hareketleriniz görünsün diye kameraya yakın oturun, ekrana bakın ve kıpırdamadan durmaya çalışın.',
@@ -5329,8 +5364,8 @@ export default {
   },
   news: {
     label: 'Yeni araçlar',
-    title: '9 yeni araç',
-    text: 'Video codec laboratuvarı, şarkıdan vokal kaldırma, yapay zekâ sesleri, otomatik altyazı, 3D fotoğraflar, kişinin arkasında metin, PDF karşılaştırma, prompter ve Romanya maaş hesaplayıcı.',
+    title: '10 yeni araç',
+    text: 'OBD2 ile araç arıza tespiti, video codec laboratuvarı, şarkıdan vokal kaldırma, yapay zekâ sesleri, otomatik altyazı, 3D fotoğraflar, kişinin arkasında metin, PDF karşılaştırma, prompter ve Romanya maaş hesaplayıcı.',
     cta: 'Yeni araçları görün',
     close: 'Kapat',
   },

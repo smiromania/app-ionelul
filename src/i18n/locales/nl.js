@@ -309,6 +309,10 @@ export default {
       name: 'Codeclab',
       description: 'Bekijk een video beeld voor beeld en vergelijk H.264, H.265, VP8, VP9 en AV1.',
     },
+    'car-diagnostics': {
+      name: 'Autodiagnose (OBD2)',
+      description: 'Lees foutcodes en sensoren van je auto uit in de browser, via een OBD2-adapter.',
+    },
     'behaviour-analysis': {
       name: 'Demo gedragsanalyse',
       description: 'Onderzoeksdemo uit een bachelorscriptie: een temporeel CNN beoordeelt gezichtsbewegingen in een video of live via de camera op afwijkend gedrag. Geen diagnose.',
@@ -3593,6 +3597,10 @@ export default {
         title: 'Codeclab – Videocodecs vergelijken met WebCodecs',
         description: 'Bekijk videobeelden, vergelijk H.264, HEVC, VP9 en AV1 op grootte, snelheid, PSNR en SSIM en test live coderen met pakketverlies. Gratis.',
       },
+      'car-diagnostics': {
+        title: 'Gratis OBD2-autodiagnose in de browser – foutcodes uitlezen',
+        description: 'Verbind een ELM327-adapter via bluetooth of USB en bekijk foutcodes, sensoren en een digitaal dashboard in je browser. Gratis, zonder installatie of account.',
+      },
       'behaviour-analysis': {
         title: 'Demo gedragsanalyse – temporeel CNN op gezichtsvideo, in de browser',
         description: 'Demo van een bachelorscriptie: MediaPipe-gezichtspunten en een temporeel CNN beoordelen hoofdbewegingen op afwijkend gedrag, vanuit een video of je webcam. Werkt in je browser. Geen medische diagnose.',
@@ -3691,6 +3699,10 @@ export default {
       videoBackground: 'Een greenscreen of effen achtergrond uit een video halen: transparante WebM of een nieuwe kleur. Vereist ffmpeg.',
       videoWatermark: 'Een vast logo, watermerk of datumstempel uit een video halen: opgegeven of automatisch gevonden gebieden, opgevuld of vervaagd. Vereist ffmpeg.',
       audioDenoise: 'Achtergrondgeluid uit een opname of het geluid van een video halen. Vereist ffmpeg.',
+      pdfCompare: 'Wat er is veranderd tussen twee versies van een pdf, met de verschillen naast elkaar gemarkeerd.',
+      salary: 'Een Roemeens salaris vanuit bruto, netto of totale kosten, en PFA, SRL en loondienst vergeleken.',
+      voice: 'Tekst laten voorlezen met natuurlijke AI-stemmen in 31 talen, als audiobestand met ondertitels. Vereist ffmpeg.',
+      stems: 'Een nummer met AI splitsen in zang, drums, bas en andere instrumenten, voor karaoke of om te oefenen. Vereist ffmpeg.',
       qr: 'QR-codes voor links, wifi, contacten en afspraken, als SVG of PNG.',
       barcode: 'EAN, Code 128, Data Matrix en andere barcodes, op drukformaat.',
       codeRead: 'Alle QR-codes en barcodes in een afbeelding lezen.',
@@ -5149,6 +5161,32 @@ export default {
       { q: 'Worden mijn bestanden geüpload?', a: 'Nee. Alles draait op je apparaat.' },
     ],
   },
+  obd: {
+    lead: 'Bekijk live de snelheid, temperaturen en foutcodes van je auto, via een ELM327- of STN-adapter in de OBD2-poort. De tool heet Bord en draait op een eigen site, obd.ionelul.com.',
+    open: 'Bord openen',
+    hint: 'Opent in een nieuw tabblad, in het Roemeens of Engels. Geen adapter? Probeer het daar met een gesimuleerde auto.',
+    shot: 'Het dashboard van Bord met toerental, snelheid en temperaturen van een gesimuleerde auto',
+    connect: 'Adapters in deze browser',
+    yes: 'Beschikbaar',
+    no: 'Hier niet beschikbaar: gebruik Chrome of Edge',
+    classic: 'Bluetooth Classic of USB-kabel',
+    wifi: 'Met een klein programma op je computer',
+    how: [
+      { title: 'Sluit de adapter aan', text: 'Steek hem in de OBD2-poort, meestal onder het dashboard, en zet het contact aan.' },
+      { title: 'Maak verbinding', text: 'Open Bord, kies bluetooth, USB of wifi en selecteer je adapter in de lijst.' },
+      { title: 'Lees uit en neem op', text: 'Bekijk het dashboard en de foutcodes met uitleg, controleer de emissietests en exporteer een rit als CSV.' },
+    ],
+    faq: [
+      { q: 'Met welke auto’s werkt het?', a: 'Met auto’s met standaard OBD2: de meeste benzineauto’s in de EU vanaf 2001 en diesels vanaf 2004, en de meeste Amerikaanse auto’s vanaf 1996. Voor meer dan 700 modellen zijn er ook profielen met extra sensoren.' },
+      { q: 'Welke adapter heb ik nodig?', a: 'Een ELM327- of STN-adapter met bluetooth, USB of wifi.' },
+      {
+        q: 'Kan het de auto beschadigen?',
+        a: 'Bord start in de alleen-lezenmodus. Schrijven vereist het niveau Expert, een stilstaande auto en een bevestiging, en modules programmeren is geblokkeerd. Het is gecontroleerd met een simulator, niet met een echte auto. Bedien het niet tijdens het rijden.',
+      },
+      { q: 'Werkt het op een iPhone?', a: 'Niet in Safari. Een Bluetooth LE-adapter kan werken in een browser met Web Bluetooth, zoals Bluefy.' },
+      { q: 'Worden de gegevens van mijn auto geüpload?', a: 'Nee. Ze blijven in je browser.' },
+    ],
+  },
   behaviourAnalysis: {
     lead: 'De demo van mijn bachelorscriptie. Een convolutioneel netwerk bekijkt steeds vijf opeenvolgende beelden van je gezicht, dus het ziet beweging in plaats van een stilstaand beeld, en beoordeelt hoeveel die lijkt op het afwijkende gedrag (plotselinge hoofdbewegingen, wegkijken, friemelen) dat in de trainingsvideo’s is gelabeld. Alles werkt in je browser.',
     recording: 'Neem jezelf op zoals de vrijwilligers van de scriptie: ga dicht bij de camera zitten zodat je oogbewegingen zichtbaar zijn, kijk naar het scherm en probeer stil te zitten.',
@@ -5355,8 +5393,8 @@ export default {
   },
   news: {
     label: 'Nieuwe tools',
-    title: '9 nieuwe tools',
-    text: 'Videocodeclab, zang verwijderen, AI-stemmen, automatische ondertitels, foto’s in 3D, tekst achter een persoon, pdf’s vergelijken, teleprompter en een Roemeense salariscalculator.',
+    title: '10 nieuwe tools',
+    text: 'OBD2-autodiagnose, videocodeclab, zang verwijderen, AI-stemmen, automatische ondertitels, foto’s in 3D, tekst achter een persoon, pdf’s vergelijken, teleprompter en een Roemeense salariscalculator.',
     cta: 'Bekijk de nieuwe tools',
     close: 'Sluiten',
   },

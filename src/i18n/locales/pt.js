@@ -306,6 +306,10 @@ export default {
       name: 'Laboratório de codecs',
       description: 'Examine um vídeo quadro a quadro e compare H.264, H.265, VP8, VP9 e AV1.',
     },
+    'car-diagnostics': {
+      name: 'Diagnóstico do carro (OBD2)',
+      description: 'Leia os códigos de falha e os sensores do carro no navegador, com um adaptador OBD2.',
+    },
     'behaviour-analysis': {
       name: 'Demo de análise comportamental',
       description: 'Demo de pesquisa de um trabalho de conclusão de curso: uma CNN temporal avalia o movimento do rosto em um vídeo ou na câmera ao vivo para detectar comportamento atípico. Não é um diagnóstico.',
@@ -3583,6 +3587,10 @@ export default {
         title: 'Laboratório de codecs – Compare codecs com WebCodecs',
         description: 'Examine os quadros de um vídeo, compare H.264, HEVC, VP9 e AV1 por tamanho, velocidade, PSNR e SSIM e teste o ao vivo com perdas. Grátis.',
       },
+      'car-diagnostics': {
+        title: 'Diagnóstico OBD2 grátis no navegador – leia códigos de falha',
+        description: 'Conecte um adaptador ELM327 por Bluetooth ou USB e veja códigos de falha, sensores e um painel digital no navegador. Grátis, sem instalar e sem conta.',
+      },
       'behaviour-analysis': {
         title: 'Demo de análise comportamental – CNN temporal em vídeo do rosto, no navegador',
         description: 'Demo de um trabalho de conclusão de curso: os pontos faciais do MediaPipe e uma CNN temporal avaliam o movimento da cabeça para detectar comportamento atípico, a partir de um vídeo ou da sua webcam. Funciona no navegador. Não é um diagnóstico médico.',
@@ -3681,6 +3689,10 @@ export default {
       videoBackground: 'Remova um chroma key ou fundo liso de um vídeo: WebM transparente ou uma cor nova. Requer ffmpeg.',
       videoWatermark: 'Remova de um vídeo um logotipo, marca d’água ou data fixa: áreas indicadas ou encontradas automaticamente, preenchidas ou desfocadas. Requer ffmpeg.',
       audioDenoise: 'Remova o ruído de fundo de uma gravação ou do som de um vídeo. Requer ffmpeg.',
+      pdfCompare: 'O que mudou entre duas versões de um PDF, com as diferenças marcadas lado a lado.',
+      salary: 'Um salário romeno a partir do bruto, do líquido ou do custo total, e a comparação entre PFA, SRL e emprego.',
+      voice: 'Leia um texto com vozes de IA naturais em 31 idiomas, como arquivo de áudio com legendas. Requer ffmpeg.',
+      stems: 'Separe uma música em voz, bateria, baixo e outros instrumentos com IA, para karaokê ou para praticar. Requer ffmpeg.',
       qr: 'Códigos QR para links, Wi-Fi, contatos e eventos, em SVG ou PNG.',
       barcode: 'EAN, Code 128, Data Matrix e outros códigos de barras, em tamanho de impressão.',
       codeRead: 'Leia todos os códigos QR e de barras de uma imagem.',
@@ -5146,6 +5158,32 @@ export default {
       { q: 'Meus arquivos são enviados?', a: 'Não. Tudo roda no seu dispositivo.' },
     ],
   },
+  obd: {
+    lead: 'Veja ao vivo a velocidade, as temperaturas e os códigos de falha do carro, com um adaptador ELM327 ou STN na porta OBD2. A ferramenta se chama Bord e funciona no próprio site, obd.ionelul.com.',
+    open: 'Abrir o Bord',
+    hint: 'Abre em uma nova aba, em romeno ou inglês. Não tem adaptador? Experimente lá com um carro simulado.',
+    shot: 'O painel do Bord com rotação, velocidade e temperaturas de um carro simulado',
+    connect: 'Adaptadores neste navegador',
+    yes: 'Disponível',
+    no: 'Não disponível aqui: use o Chrome ou o Edge',
+    classic: 'Bluetooth clássico ou cabo USB',
+    wifi: 'Com um pequeno programa no computador',
+    how: [
+      { title: 'Encaixe o adaptador', text: 'Coloque-o na porta OBD2, normalmente sob o painel, e ligue a ignição.' },
+      { title: 'Conecte', text: 'Abra o Bord, escolha Bluetooth, USB ou Wi-Fi e selecione o adaptador na lista.' },
+      { title: 'Leia e grave', text: 'Veja o painel e os códigos de falha explicados, confira os testes de emissões e exporte uma viagem em CSV.' },
+    ],
+    faq: [
+      { q: 'Com quais carros funciona?', a: 'Com os que têm OBD2 padrão: a maioria dos carros a gasolina na UE desde 2001 e a diesel desde 2004, e a maioria dos carros dos EUA desde 1996. Mais de 700 modelos também têm perfis com sensores extras.' },
+      { q: 'De qual adaptador preciso?', a: 'De um adaptador ELM327 ou STN com Bluetooth, USB ou Wi-Fi.' },
+      {
+        q: 'Pode danificar o carro?',
+        a: 'O Bord começa no modo somente leitura. A escrita exige o nível Expert, o carro parado e uma confirmação, e a programação de módulos é bloqueada. Foi verificado com um simulador, não com um carro real. Não o use enquanto dirige.',
+      },
+      { q: 'Funciona no iPhone?', a: 'Não no Safari. Um adaptador Bluetooth LE pode funcionar em um navegador com Web Bluetooth, como o Bluefy.' },
+      { q: 'Os dados do meu carro são enviados?', a: 'Não. Eles ficam no seu navegador.' },
+    ],
+  },
   behaviourAnalysis: {
     lead: 'A demo do meu trabalho de conclusão de curso. Uma rede convolucional olha cinco quadros seguidos do seu rosto de cada vez, então vê o movimento e não uma imagem parada, e avalia o quanto ele se parece com o comportamento atípico (movimentos bruscos da cabeça, olhar para outro lado, inquietação) rotulado nos vídeos de treino. Tudo funciona no seu navegador.',
     recording: 'Grave-se como os voluntários do trabalho: sente-se perto da câmera para que os movimentos dos seus olhos fiquem visíveis, olhe para a tela e tente ficar parado.',
@@ -5343,8 +5381,8 @@ export default {
   },
   news: {
     label: 'Ferramentas novas',
-    title: '9 ferramentas novas',
-    text: 'Laboratório de codecs de vídeo, remover a voz de músicas, vozes com IA, legendas automáticas, fotos em 3D, texto atrás de uma pessoa, comparar PDF, teleprompter e calculadora de salário da Romênia.',
+    title: '10 ferramentas novas',
+    text: 'Diagnóstico do carro por OBD2, laboratório de codecs de vídeo, remover a voz de músicas, vozes com IA, legendas automáticas, fotos em 3D, texto atrás de uma pessoa, comparar PDF, teleprompter e calculadora de salário da Romênia.',
     cta: 'Ver as ferramentas novas',
     close: 'Fechar',
   },

@@ -50,6 +50,7 @@ test.describe('Wide workspace tools', () => {
     ['Photo to 3D', '/photo-to-3d'],
     ['AI voice generator', '/ai-voice-generator'],
     ['Codec lab', '/codec-lab'],
+    ['Car diagnostics', '/car-diagnostics'],
   ]) {
     test(`${name} takes the whole row, with related tools below`, async ({ page }) => {
       await expectWholeRow(page, path);

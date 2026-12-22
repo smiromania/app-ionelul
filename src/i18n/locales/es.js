@@ -309,6 +309,10 @@ export default {
       name: 'Laboratorio de códecs',
       description: 'Examina un vídeo fotograma a fotograma y compara H.264, H.265, VP8, VP9 y AV1.',
     },
+    'car-diagnostics': {
+      name: 'Diagnóstico del coche (OBD2)',
+      description: 'Lee los códigos de avería y los sensores de tu coche en el navegador, con un adaptador OBD2.',
+    },
     'behaviour-analysis': {
       name: 'Demo de análisis del comportamiento',
       description: 'Demo de investigación de un trabajo de fin de grado: una CNN temporal puntúa el movimiento de la cara en un vídeo o con la cámara en directo para detectar comportamiento atípico. No es un diagnóstico.',
@@ -3586,6 +3590,10 @@ export default {
         title: 'Laboratorio de códecs – Comparar códecs con WebCodecs',
         description: 'Examina los fotogramas de un vídeo, compara H.264, HEVC, VP9 y AV1 por tamaño, velocidad, PSNR y SSIM y prueba el directo con pérdidas. Gratis.',
       },
+      'car-diagnostics': {
+        title: 'Diagnóstico OBD2 gratis en el navegador – leer códigos de avería',
+        description: 'Conecta un adaptador ELM327 por Bluetooth o USB y mira códigos de avería, sensores y un cuadro digital en el navegador. Gratis, sin instalar y sin cuenta.',
+      },
       'behaviour-analysis': {
         title: 'Demo de análisis del comportamiento – CNN temporal en vídeo facial, en el navegador',
         description: 'Demo de un trabajo de fin de grado: los puntos faciales de MediaPipe y una CNN temporal puntúan el movimiento de la cabeza para detectar comportamiento atípico, desde un vídeo o tu webcam. Funciona en el navegador. No es un diagnóstico médico.',
@@ -3684,6 +3692,10 @@ export default {
       videoBackground: 'Quita un croma o un fondo liso de un vídeo: WebM transparente o un color nuevo. Requiere ffmpeg.',
       videoWatermark: 'Quita de un vídeo un logo, una marca de agua o una fecha fija: zonas indicadas o encontradas solas, rellenadas o difuminadas. Requiere ffmpeg.',
       audioDenoise: 'Elimina el ruido de fondo de una grabación o del sonido de un vídeo. Requiere ffmpeg.',
+      pdfCompare: 'Qué cambió entre dos versiones de un PDF, con las diferencias marcadas en paralelo.',
+      salary: 'Un salario rumano a partir del bruto, el neto o el coste total, y la comparación entre PFA, SRL y empleo.',
+      voice: 'Lee un texto con voces de IA naturales en 31 idiomas, como archivo de audio con subtítulos. Requiere ffmpeg.',
+      stems: 'Separa una canción en voz, batería, bajo y otros instrumentos con IA, para karaoke o para practicar. Requiere ffmpeg.',
       qr: 'Códigos QR para enlaces, Wi-Fi, contactos y eventos, en SVG o PNG.',
       barcode: 'EAN, Code 128, Data Matrix y otros códigos de barras, a tamaño de impresión.',
       codeRead: 'Lee todos los códigos QR y de barras de una imagen.',
@@ -5152,6 +5164,35 @@ export default {
       { q: '¿Se suben mis archivos?', a: 'No. Todo se ejecuta en tu dispositivo.' },
     ],
   },
+  obd: {
+    lead: 'Mira en directo la velocidad, las temperaturas y los códigos de avería de tu coche, con un adaptador ELM327 o STN en el puerto OBD2. La herramienta se llama Bord y funciona en su propio sitio, obd.ionelul.com.',
+    open: 'Abrir Bord',
+    hint: 'Se abre en una pestaña nueva, en rumano o inglés. ¿No tienes adaptador? Pruébalo allí con un coche simulado.',
+    shot: 'El cuadro de Bord con las revoluciones, la velocidad y las temperaturas de un coche simulado',
+    connect: 'Adaptadores en este navegador',
+    yes: 'Disponible',
+    no: 'No disponible aquí: usa Chrome o Edge',
+    classic: 'Bluetooth clásico o cable USB',
+    wifi: 'Con un pequeño programa en tu ordenador',
+    how: [
+      { title: 'Conecta el adaptador', text: 'Ponlo en el puerto OBD2, normalmente bajo el salpicadero, y da el contacto.' },
+      { title: 'Establece la conexión', text: 'Abre Bord, elige Bluetooth, USB o Wi-Fi y selecciona tu adaptador en la lista.' },
+      { title: 'Lee y graba', text: 'Mira el cuadro y los códigos de avería explicados, comprueba las pruebas de emisiones y exporta un viaje en CSV.' },
+    ],
+    faq: [
+      {
+        q: '¿Con qué coches funciona?',
+        a: 'Con los que tienen OBD2 estándar: la mayoría de los de gasolina en la UE desde 2001 y diésel desde 2004, y la mayoría de los de EE. UU. desde 1996. Más de 700 modelos tienen además perfiles con sensores adicionales.',
+      },
+      { q: '¿Qué adaptador necesito?', a: 'Un adaptador ELM327 o STN con Bluetooth, USB o Wi-Fi.' },
+      {
+        q: '¿Puede dañar el coche?',
+        a: 'Bord empieza en modo de solo lectura. Escribir exige el nivel Expert, el coche parado y una confirmación, y la programación de módulos está bloqueada. Se ha comprobado con un simulador, no con un coche real. No lo uses mientras conduces.',
+      },
+      { q: '¿Funciona en iPhone?', a: 'No en Safari. Un adaptador Bluetooth LE puede funcionar en un navegador con Web Bluetooth, como Bluefy.' },
+      { q: '¿Se suben los datos de mi coche?', a: 'No. Se quedan en tu navegador.' },
+    ],
+  },
   behaviourAnalysis: {
     lead: 'La demo de mi trabajo de fin de grado. Una red convolucional mira cinco fotogramas seguidos de tu cara a la vez, así que ve el movimiento y no una imagen fija, y puntúa cuánto se parece al comportamiento atípico (movimientos bruscos de cabeza, mirar a otro lado, inquietud) etiquetado en los vídeos de entrenamiento. Todo funciona en tu navegador.',
     recording: 'Grábate como los voluntarios del trabajo: siéntate cerca de la cámara para que se vean los movimientos de tus ojos, mira la pantalla e intenta quedarte quieto.',
@@ -5358,8 +5399,8 @@ export default {
   },
   news: {
     label: 'Herramientas nuevas',
-    title: '9 herramientas nuevas',
-    text: 'Laboratorio de códecs de vídeo, quitar la voz de canciones, voces con IA, subtítulos automáticos, fotos en 3D, texto detrás de una persona, comparar PDF, teleprónter y calculadora de salario de Rumanía.',
+    title: '10 herramientas nuevas',
+    text: 'Diagnóstico del coche por OBD2, laboratorio de códecs de vídeo, quitar la voz de canciones, voces con IA, subtítulos automáticos, fotos en 3D, texto detrás de una persona, comparar PDF, teleprónter y calculadora de salario de Rumanía.',
     cta: 'Ver las herramientas nuevas',
     close: 'Cerrar',
   },

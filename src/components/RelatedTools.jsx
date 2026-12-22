@@ -61,6 +61,7 @@ const ALSO = {
   'photo-to-3d': ['text-behind-image', 'gif-maker', 'photo-restorer', 'image-upscaler'],
   'ai-voice-generator': ['text-to-speech', 'auto-subtitles', 'translator', 'vocal-remover'],
   'codec-lab': ['video-converter', 'video-frame-extractor', 'screen-recorder', 'auto-subtitles'],
+  'car-diagnostics': ['unit-converter', 'qr-scanner', 'codec-lab', 'calorie-tracker'],
   'office-to-pdf': ['pdf-tools', 'pptx-to-pdf', 'images-to-pdf'],
 };
 const MAX = 4;

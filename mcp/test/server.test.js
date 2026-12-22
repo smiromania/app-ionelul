@@ -19,10 +19,12 @@ let client;
 let dir;
 
 const at = (name) => path.join(dir, name);
-const call = async (name, args) => {
-  const result = await client.callTool({ name, arguments: args });
+const call = async (name, args, options) => {
+  const result = await client.callTool({ name, arguments: args }, undefined, options);
   return { text: result.content.map((c) => c.text).join('\n'), isError: !!result.isError };
 };
+/** For calls that download an AI model first. */
+const DOWNLOADS = { timeout: 300_000 };
 const pageCount = async (file, password) =>
   (await PDFDocument.load(await readFile(file), password ? { password } : {})).getPageCount();
 
@@ -213,6 +215,10 @@ describe('server', () => {
       'currency_convert', 'logo_create', 'image_remove_background', 'speech_to_text', 'translate',
       'nutrition_targets', 'food_search', 'meal_nutrition', 'food_barcode', 'recipe_suggest',
       'archive_create', 'archive_extract',
+      'romanian_salary', 'romanian_business_tax',
+      'pdf_compare',
+      'text_to_speech',
+      'audio_separate',
       'craft_apps', 'craft_tools', 'craft_call',
     ].sort());
   });
@@ -1644,6 +1650,171 @@ describe('speech', { skip: !hasFfmpeg && 'ffmpeg is not installed' }, () => {
     // Then
     assert.equal(result.isError, true);
     assert.match(result.text, /ffmpeg found no sound to read/);
+  });
+});
+
+describe('romanian pay', () => {
+  test('romanian_salary works out the net of the minimum wage with its tax-free part', async () => {
+    // Given
+    const wage = { amount: 4325, period: '2026-2' };
+
+    // When
+    const result = await call('romanian_salary', wage);
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /^Tax-free part of the minimum wage: 200 lei a month/m);
+    assert.match(result.text, /^Net: 2,699 lei a month, 32,388 lei a year$/m);
+    assert.match(result.text, /^Employer’s cost: 4,418 lei a month/m);
+  });
+
+  test('romanian_salary finds the gross for a wanted net and warns below the minimum wage', async () => {
+    // When
+    const net = await call('romanian_salary', { amount: 6000, from: 'net', period: '2026-2' });
+    const low = await call('romanian_salary', { amount: 3000, period: '2026-2' });
+
+    // Then
+    assert.match(net.text, /^Gross: 10,257 lei a month/m);
+    assert.match(net.text, /^Net: 6,000 lei a month/m);
+    assert.match(low.text, /3,000 lei gross is below the minimum wage/);
+  });
+
+  test('romanian_business_tax ranks the ways to earn the same income', async () => {
+    // Given
+    const year = { income: 150000, expenses: 20000, period: '2026-2' };
+
+    // When
+    const { text, isError } = await call('romanian_business_tax', year);
+
+    // Then
+    assert.equal(isError, false, text);
+    const left = [...text.matchAll(/^(.+): ([\d,]+) lei left/gm)].map(([, name, sum]) => [name, Number(sum.replaceAll(',', ''))]);
+    assert.deepEqual(left, [
+      ['Company (SRL), 1% micro-company', 98220],
+      ['Company (SRL), 16% profit tax', 86868],
+      ['Sole trader (PFA)', 83430],
+      ['Employee, 10,595 lei gross a month', 74364],
+    ]);
+  });
+});
+
+describe('pdf_compare', () => {
+  test('pdf_compare lists the changes and writes a marked report and a CSV', async () => {
+    // Given
+    await textPdf(at('v1.pdf'), [['The rent is 500 euro a month.', 'The tenant pays the bills.'], ['Signed in Cluj.']]);
+    await textPdf(at('v2.pdf'), [['The rent is 650 euro a month.', 'The tenant pays all the bills.'], ['Signed in Cluj.']]);
+
+    // When
+    const result = await call('pdf_compare', { before: at('v1.pdf'), after: at('v2.pdf'), report: at('compared.pdf'), csv: at('compared.csv') });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /% the same text, 2 changes \(1 changed, 1 added, 0 removed\)/);
+    assert.match(result.text, /^1\. p\. 1 \/ 1: "500" became "650"$/m);
+    assert.match(result.text, /^2\. p\. 1 \/ 1: added "all"$/m);
+    assert.equal(await pageCount(at('compared.pdf')), 2);
+    assert.match(await readFile(at('compared.csv'), 'utf8'), /"1","changed","1","1","500","650"/);
+  });
+
+  test('pdf_compare finds no changes in the same text with other page breaks', async () => {
+    // Given
+    await textPdf(at('flow1.pdf'), [['One two three', 'four five six']]);
+    await textPdf(at('flow2.pdf'), [['One two three'], ['four five six']]);
+
+    // When
+    const result = await call('pdf_compare', { before: at('flow1.pdf'), after: at('flow2.pdf') });
+
+    // Then
+    assert.match(result.text, /: 100% the same text, 0 changes/);
+  });
+
+  test('pdf_compare says when a PDF has no text and which one needs a password', async () => {
+    // Given
+    await textPdf(at('blank.pdf'), [[]]);
+    await textPdf(at('open.pdf'), [['Hello']]);
+    await call('pdf_edit', { file: at('open.pdf'), output: at('compare-locked.pdf'), protect: { userPassword: 'secret' } });
+
+    // When
+    const blank = await call('pdf_compare', { before: at('blank.pdf'), after: at('blank.pdf') });
+    const locked = await call('pdf_compare', { before: at('open.pdf'), after: at('compare-locked.pdf') });
+    const unlocked = await call('pdf_compare', { before: at('open.pdf'), after: at('compare-locked.pdf'), after_password: 'secret' });
+
+    // Then
+    assert.equal(blank.isError, true);
+    assert.match(blank.text, /Neither PDF has text/);
+    assert.equal(locked.isError, true);
+    assert.match(locked.text, /compare-locked\.pdf: password required/);
+    assert.match(unlocked.text, /100% the same text/);
+  });
+});
+
+describe('text_to_speech', { skip: !hasFfmpeg && 'ffmpeg is not installed' }, () => {
+  test('text_to_speech reads a dialogue that can be understood and writes its subtitles', async () => {
+    // Given
+    const text = '[F1] The invoice is due on Friday.\n[M2] Please send the signed contract to the office.';
+
+    // When
+    const result = await call('text_to_speech', { text, output: at('dialogue.mp3'), subtitles: 'srt' }, DOWNLOADS);
+    const heard = await call('speech_to_text', { file: at('dialogue.mp3'), model: 'tiny', language: 'en' }, DOWNLOADS);
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /dialogue\.mp3, \d+ kB: \d+\.\d s in en \(detected\), voice F1, M2/);
+    assert.match(await readFile(at('dialogue.srt'), 'utf8'), /^1\n00:00:00,000 --> .+\nThe invoice is due on Friday\.\n\n2\n.+\nPlease send the signed contract to the office\.\n$/);
+    assert.match(heard.text, /invoice[^]*Friday[^]*contract[^]*office/i);
+  });
+
+  test('text_to_speech asks for an output and one source before it downloads anything', async () => {
+    // When
+    const noOutput = await call('text_to_speech', { text: 'Hello' });
+    const both = await call('text_to_speech', { text: 'Hello', file: at('a.txt'), output: at('hello.mp3') });
+    const format = await call('text_to_speech', { text: 'Hello', output: at('hello.xyz') });
+
+    // Then
+    assert.match(noOutput.text, /Pass output/);
+    assert.match(both.text, /not both/);
+    assert.match(format.text, /Pick an output ending in wav, mp3/);
+    assert.ok([noOutput, both, format].every((result) => result.isError));
+  });
+});
+
+describe('audio_separate', { skip: !hasFfmpeg && 'ffmpeg is not installed' }, () => {
+  /** Mean volume in dB of a file's sound after a filter. */
+  const volume = (file, filter) => {
+    const { stderr } = spawnSync('ffmpeg', ['-i', file, '-af', `${filter},volumedetect`, '-f', 'null', '-'], { encoding: 'utf8' });
+    return Number(stderr.match(/mean_volume: (-?[\d.]+) dB/)[1]);
+  };
+  const BASS = 'bandpass=f=70:w=20';
+  const VOICE = 'highpass=f=300';
+
+  test('audio_separate parts a voice from a bass note', async () => {
+    // Given
+    const speech = fileURLToPath(new URL('fixtures/speech-en.mp3', import.meta.url));
+    execFileSync('ffmpeg', ['-v', 'error', '-i', speech, '-f', 'lavfi', '-i', 'sine=frequency=70:duration=6', '-filter_complex', '[0]apad=whole_dur=6[v];[1]volume=2[b];[v][b]amix=inputs=2:normalize=0,aformat=channel_layouts=stereo', at('song.wav')]);
+
+    // When
+    const result = await call('audio_separate', { file: at('song.wav'), format: 'wav' }, DOWNLOADS);
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /song\.wav: 6\.0 s separated/);
+    assert.ok(volume(at('song-instrumental.wav'), BASS) - volume(at('song-vocals.wav'), BASS) > 15);
+    assert.ok(volume(at('song-vocals.wav'), VOICE) - volume(at('song-instrumental.wav'), VOICE) > 8);
+  });
+
+  test('audio_separate refuses a wrong range and existing files', async () => {
+    // Given
+    await writeFile(at('tune.wav'), 'x');
+    await writeFile(at('tune-vocals.mp3'), 'keep');
+
+    // When
+    const range = await call('audio_separate', { file: at('tune.wav'), start: 5, end: 4 });
+    const kept = await call('audio_separate', { file: at('tune.wav'), parts: ['vocals'] });
+
+    // Then
+    assert.match(range.text, /end must be after start/);
+    assert.match(kept.text, /tune-vocals\.mp3 already exists/);
+    assert.equal(await readFile(at('tune-vocals.mp3'), 'utf8'), 'keep');
   });
 });
 

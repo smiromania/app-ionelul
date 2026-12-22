@@ -265,6 +265,10 @@ export default {
       name: 'Codec Lab',
       description: 'See inside a video frame by frame and compare H.264, H.265, VP8, VP9 and AV1.',
     },
+    'car-diagnostics': {
+      name: 'Car Diagnostics (OBD2)',
+      description: 'Read your car’s trouble codes and sensors in the browser, through an OBD2 adapter.',
+    },
     'behaviour-analysis': {
       name: 'Behaviour Analysis Demo',
       description: 'Research demo from a bachelor thesis: a temporal CNN scores face movement in a video or live camera for atypical behaviour. Not a diagnosis.',
@@ -4272,6 +4276,32 @@ export default {
       { q: 'Are my files uploaded?', a: 'No. Everything runs on your device.' },
     ],
   },
+  obd: {
+    lead: 'See your car’s speed, temperatures and trouble codes live, through an ELM327 or STN adapter in the OBD2 port. The tool is called Bord and runs on its own site, obd.ionelul.com.',
+    open: 'Open Bord',
+    hint: 'It opens in a new tab, in Romanian or English. No adapter? Try it there with a simulated car.',
+    shot: 'The Bord dashboard with engine speed, speed and temperatures from a simulated car',
+    connect: 'Adapters in this browser',
+    yes: 'Available',
+    no: 'Not available here: use Chrome or Edge',
+    classic: 'Bluetooth Classic or USB cable',
+    wifi: 'With a small program on your computer',
+    how: [
+      { title: 'Plug in the adapter', text: 'Put it in the OBD2 port, usually under the dashboard, and turn the ignition on.' },
+      { title: 'Connect', text: 'Open Bord, choose Bluetooth, USB or Wi-Fi and pick your adapter from the list.' },
+      { title: 'Read and record', text: 'See the dashboard and the trouble codes with explanations, check the emission tests and export a drive as CSV.' },
+    ],
+    faq: [
+      { q: 'Which cars work?', a: 'Cars with standard OBD2: most petrol cars in the EU since 2001 and diesels since 2004, and most US cars since 1996. More than 700 models also have profiles with extra sensors.' },
+      { q: 'Which adapter do I need?', a: 'An ELM327 or STN adapter with Bluetooth, USB or Wi-Fi.' },
+      {
+        q: 'Can it harm the car?',
+        a: 'Bord starts in read-only mode. Writing needs the Expert level, a stopped car and a confirmation, and module programming is blocked. It was checked with a simulator, not with a real car. Do not operate it while driving.',
+      },
+      { q: 'Does it work on iPhone?', a: 'Not in Safari. A Bluetooth LE adapter can work in a browser with Web Bluetooth, such as Bluefy.' },
+      { q: 'Is my car’s data uploaded?', a: 'No. It stays in your browser.' },
+    ],
+  },
   behaviourAnalysis: {
     lead: 'The demo of my bachelor thesis. A convolutional network looks at five consecutive frames of your face at a time, so it sees movement rather than a still picture, and scores how much it looks like the atypical behaviour (sudden head moves, looking away, fidgeting) labelled in the training videos. Everything runs in your browser.',
     recording: 'Record like the thesis volunteers did: sit close to the camera so your eye movements are visible, look at the screen and try to keep still.',
@@ -5646,6 +5676,10 @@ export default {
         title: 'Codec Lab – Compare Video Codecs with WebCodecs',
         description: 'Inspect video frames, compare H.264, HEVC, VP9 and AV1 by size, speed, PSNR and SSIM, and test live encoding with packet loss. Free, in your browser.',
       },
+      'car-diagnostics': {
+        title: 'Free OBD2 Car Diagnostics in the Browser – Read Trouble Codes',
+        description: 'Connect an ELM327 adapter by Bluetooth or USB and see trouble codes, live sensors and a digital dashboard in your browser. Free, no install, no account.',
+      },
       'behaviour-analysis': {
         title: 'Behaviour Analysis Demo – Temporal CNN on Face Video, in the Browser',
         description: 'Bachelor thesis demo: MediaPipe face landmarks and a temporal CNN score head movement for atypical behaviour, from a video or your webcam. Runs in your browser. Not a medical diagnosis.',
@@ -5896,6 +5930,10 @@ export default {
       videoBackground: 'Remove a green screen or plain background from a video: transparent WebM or a new colour. Needs ffmpeg.',
       videoWatermark: 'Remove a logo, watermark or date stamp that stays in place from a video: given areas or found automatically, filled or blurred. Needs ffmpeg.',
       audioDenoise: 'Remove background noise from a recording or a video’s sound. Needs ffmpeg.',
+      pdfCompare: 'What changed between two versions of a PDF, with the changes marked side by side.',
+      salary: 'A Romanian salary from gross, net or total cost, and PFA, SRL and employment compared.',
+      voice: 'Read text aloud with natural AI voices in 31 languages, as an audio file with subtitles. Needs ffmpeg.',
+      stems: 'Split a song into vocals, drums, bass and other instruments with AI, for karaoke or practice. Needs ffmpeg.',
       qr: 'QR codes for links, Wi-Fi, contacts and events, as SVG or PNG.',
       barcode: 'EAN, Code 128, Data Matrix and other barcodes, at print size.',
       codeRead: 'Read every QR code and barcode in an image.',
@@ -5974,8 +6012,8 @@ export default {
   },
   news: {
     label: 'New tools',
-    title: '9 new tools',
-    text: 'Video codec lab, vocal remover, AI voices, automatic subtitles, photos in 3D, text behind a person, PDF compare, teleprompter and a Romanian salary calculator.',
+    title: '10 new tools',
+    text: 'OBD2 car diagnostics, video codec lab, vocal remover, AI voices, automatic subtitles, photos in 3D, text behind a person, PDF compare, teleprompter and a Romanian salary calculator.',
     cta: 'See the new tools',
     close: 'Close',
   },

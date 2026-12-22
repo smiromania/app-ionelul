@@ -8083,3 +8083,25 @@ html[data-route-leaving] .route-view {
   max-width: 100%;
   margin-bottom: 0.8rem;
 }
+
+/* Car diagnostics: the page that leads to Bord */
+.obd-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--lime-border);
+  border-radius: var(--radius-md);
+}
+
+.obd-connect {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.obd-connect strong,
+.obd-connect span {
+  display: block;
+}

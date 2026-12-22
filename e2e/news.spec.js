@@ -12,7 +12,7 @@ test.describe('News of the new tools', () => {
     await page.route(/^https?:\/\/(?!localhost[:/])/, (route) => route.abort());
     await page.goto('/');
     const toast = page.getByRole('complementary', { name: 'New tools' });
-    await expect(toast).toContainText('9 new tools');
+    await expect(toast).toContainText('10 new tools');
 
     // When it is closed and the site visited again
     await toast.getByRole('button', { name: 'Close' }).click();
