@@ -41,6 +41,14 @@ test.describe('Wide workspace tools', () => {
     ['AI image upscaler', '/image-upscaler'],
     ['Markdown editor', '/markdown-editor'],
     ['Text diff', '/text-diff'],
+    ['Salary calculator', '/salary-calculator'],
+    ['Teleprompter', '/teleprompter'],
+    ['PDF compare', '/pdf-compare'],
+    ['Text behind subject', '/text-behind-image'],
+    ['Auto subtitles', '/auto-subtitles'],
+    ['Vocal remover', '/vocal-remover'],
+    ['Photo to 3D', '/photo-to-3d'],
+    ['AI voice generator', '/ai-voice-generator'],
   ]) {
     test(`${name} takes the whole row, with related tools below`, async ({ page }) => {
       await expectWholeRow(page, path);
