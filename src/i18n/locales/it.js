@@ -5368,9 +5368,9 @@ export default {
   },
   news: {
     label: 'Nuovi strumenti',
-    title: '15 nuove app',
-    text: 'Foto, RAW, grafica vettoriale e UI, animazione, documenti, fogli di calcolo, presentazioni, PDF, video, audio e CAD: editor completi, direttamente nel browser.',
-    cta: 'Scopri le nuove app',
+    title: '9 nuovi strumenti',
+    text: 'Laboratorio dei codec video, rimozione della voce dai brani, voci AI, sottotitoli automatici, foto in 3D, testo dietro una persona, confronto PDF, teleprompter e calcolo dello stipendio in Romania.',
+    cta: 'Scopri i nuovi strumenti',
     close: 'Chiudi',
   },
   craft: {

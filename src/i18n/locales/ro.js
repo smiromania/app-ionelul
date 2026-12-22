@@ -5990,9 +5990,9 @@ export default {
   },
   news: {
     label: 'Unelte noi',
-    title: '15 aplicații noi',
-    text: 'Editare foto, RAW, grafică vectorială și UI, animație, documente, tabele, prezentări, PDF, video, audio și CAD — editoare complete, direct în browser.',
-    cta: 'Vezi aplicațiile noi',
+    title: '9 unelte noi',
+    text: 'Laborator de codecuri video, eliminare voce din melodii, voci AI, subtitrări automate, fotografii în 3D, text în spatele persoanei, comparare PDF, teleprompter și calculator de salariu.',
+    cta: 'Vezi uneltele noi',
     close: 'Închide',
   },
   craft: {

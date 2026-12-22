@@ -5389,9 +5389,9 @@ export default {
   },
   news: {
     label: 'Nouveaux outils',
-    title: '15 nouvelles applications',
-    text: 'Photo, RAW, dessin vectoriel et UI, animation, documents, tableurs, présentations, PDF, vidéo, audio et CAO — des éditeurs complets, directement dans votre navigateur.',
-    cta: 'Voir les nouvelles applications',
+    title: '9 nouveaux outils',
+    text: 'Labo des codecs vidéo, suppression de la voix, voix IA, sous-titres automatiques, photos en 3D, texte derrière une personne, comparaison de PDF, téléprompteur et calculateur de salaire roumain.',
+    cta: 'Voir les nouveaux outils',
     close: 'Fermer',
   },
   craft: {

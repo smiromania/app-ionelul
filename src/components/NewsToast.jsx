@@ -2,7 +2,6 @@ import { useSyncExternalStore } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { TbSparkles, TbX } from 'react-icons/tb';
 import { NEWS_ID, NEWS_KEY } from '../data/news';
-import { followSection } from '../hooks/followSection';
 import useI18n from '../i18n/useI18n';
 
 let closedHere = false;
@@ -40,8 +39,7 @@ export default function NewsToast({ hidden }) {
 
   function show() {
     close();
-    navigate({ pathname: to('/'), hash: '#category-design' });
-    followSection('category-design');
+    navigate(to('/changelog'));
   }
 
   if (!open || hidden) return null;

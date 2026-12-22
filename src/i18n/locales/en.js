@@ -5974,9 +5974,9 @@ export default {
   },
   news: {
     label: 'New tools',
-    title: '15 new apps',
-    text: 'Photo, RAW, vector and UI design, motion, documents, spreadsheets, slides, PDF, video, audio and CAD — full editors, right in your browser.',
-    cta: 'See the new apps',
+    title: '9 new tools',
+    text: 'Video codec lab, vocal remover, AI voices, automatic subtitles, photos in 3D, text behind a person, PDF compare, teleprompter and a Romanian salary calculator.',
+    cta: 'See the new tools',
     close: 'Close',
   },
   craft: {

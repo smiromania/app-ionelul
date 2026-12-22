@@ -5329,9 +5329,9 @@ export default {
   },
   news: {
     label: 'Yeni araçlar',
-    title: '15 yeni uygulama',
-    text: 'Fotoğraf, RAW, vektör ve arayüz tasarımı, animasyon, belgeler, tablolar, sunumlar, PDF, video, ses ve CAD: tam donanımlı düzenleyiciler, doğrudan tarayıcınızda.',
-    cta: 'Yeni uygulamaları görün',
+    title: '9 yeni araç',
+    text: 'Video codec laboratuvarı, şarkıdan vokal kaldırma, yapay zekâ sesleri, otomatik altyazı, 3D fotoğraflar, kişinin arkasında metin, PDF karşılaştırma, prompter ve Romanya maaş hesaplayıcı.',
+    cta: 'Yeni araçları görün',
     close: 'Kapat',
   },
   craft: {

@@ -5355,9 +5355,9 @@ export default {
   },
   news: {
     label: 'Nieuwe tools',
-    title: '15 nieuwe apps',
-    text: 'Foto, RAW, vector- en UI-ontwerp, animatie, documenten, spreadsheets, presentaties, PDF, video, audio en CAD: volledige editors, gewoon in je browser.',
-    cta: 'Bekijk de nieuwe apps',
+    title: '9 nieuwe tools',
+    text: 'Videocodeclab, zang verwijderen, AI-stemmen, automatische ondertitels, foto’s in 3D, tekst achter een persoon, pdf’s vergelijken, teleprompter en een Roemeense salariscalculator.',
+    cta: 'Bekijk de nieuwe tools',
     close: 'Sluiten',
   },
   craft: {

@@ -5343,9 +5343,9 @@ export default {
   },
   news: {
     label: 'Ferramentas novas',
-    title: '15 apps novos',
-    text: 'Foto, RAW, design vetorial e de UI, animação, documentos, planilhas, apresentações, PDF, vídeo, áudio e CAD: editores completos, direto no navegador.',
-    cta: 'Ver os apps novos',
+    title: '9 ferramentas novas',
+    text: 'Laboratório de codecs de vídeo, remover a voz de músicas, vozes com IA, legendas automáticas, fotos em 3D, texto atrás de uma pessoa, comparar PDF, teleprompter e calculadora de salário da Romênia.',
+    cta: 'Ver as ferramentas novas',
     close: 'Fechar',
   },
   craft: {

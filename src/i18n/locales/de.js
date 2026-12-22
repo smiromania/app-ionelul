@@ -5380,9 +5380,9 @@ export default {
   },
   news: {
     label: 'Neue Werkzeuge',
-    title: '15 neue Apps',
-    text: 'Foto, RAW, Vektor- und UI-Design, Animation, Dokumente, Tabellen, Folien, PDF, Video, Audio und CAD – vollständige Editoren direkt im Browser.',
-    cta: 'Neue Apps ansehen',
+    title: '9 neue Werkzeuge',
+    text: 'Labor für Video-Codecs, Gesang entfernen, KI-Stimmen, automatische Untertitel, Fotos in 3D, Text hinter Personen, PDF-Vergleich, Teleprompter und ein Gehaltsrechner für Rumänien.',
+    cta: 'Neue Werkzeuge ansehen',
     close: 'Schließen',
   },
   craft: {

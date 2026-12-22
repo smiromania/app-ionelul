@@ -5352,9 +5352,9 @@ export default {
   },
   news: {
     label: 'Nowe narzędzia',
-    title: '15 nowych aplikacji',
-    text: 'Zdjęcia, RAW, grafika wektorowa i UI, animacja, dokumenty, arkusze, prezentacje, PDF, wideo, audio i CAD — pełne edytory prosto w przeglądarce.',
-    cta: 'Zobacz nowe aplikacje',
+    title: '9 nowych narzędzi',
+    text: 'Laboratorium kodeków wideo, usuwanie wokalu, głosy AI, automatyczne napisy, zdjęcia w 3D, tekst za osobą, porównywanie PDF, teleprompter i rumuński kalkulator wynagrodzeń.',
+    cta: 'Zobacz nowe narzędzia',
     close: 'Zamknij',
   },
   craft: {

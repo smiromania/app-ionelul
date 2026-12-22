@@ -5330,9 +5330,9 @@ export default {
   },
   news: {
     label: 'Új eszközök',
-    title: '15 új alkalmazás',
-    text: 'Fotó, RAW, vektor- és UI-tervezés, animáció, dokumentumok, táblázatok, diák, PDF, videó, hang és CAD – teljes szerkesztők, közvetlenül a böngésződben.',
-    cta: 'Nézd meg az új alkalmazásokat',
+    title: '9 új eszköz',
+    text: 'Videokodek-labor, énekhang eltávolítása, AI-hangok, automatikus feliratok, fotók 3D-ben, szöveg a személy mögött, PDF-összehasonlítás, súgógép és romániai bérkalkulátor.',
+    cta: 'Nézd meg az új eszközöket',
     close: 'Bezárás',
   },
   craft: {

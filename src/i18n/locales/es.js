@@ -5358,9 +5358,9 @@ export default {
   },
   news: {
     label: 'Herramientas nuevas',
-    title: '15 aplicaciones nuevas',
-    text: 'Foto, RAW, diseño vectorial y de UI, animación, documentos, hojas de cálculo, presentaciones, PDF, vídeo, audio y CAD: editores completos, en tu navegador.',
-    cta: 'Ver las aplicaciones nuevas',
+    title: '9 herramientas nuevas',
+    text: 'Laboratorio de códecs de vídeo, quitar la voz de canciones, voces con IA, subtítulos automáticos, fotos en 3D, texto detrás de una persona, comparar PDF, teleprónter y calculadora de salario de Rumanía.',
+    cta: 'Ver las herramientas nuevas',
     close: 'Cerrar',
   },
   craft: {

@@ -5322,9 +5322,9 @@ export default {
   },
   news: {
     label: 'Nové nástroje',
-    title: '15 nových aplikací',
-    text: 'Fotky, RAW, vektorová grafika a UI, animace, dokumenty, tabulky, prezentace, PDF, video, zvuk a CAD – plnohodnotné editory přímo v prohlížeči.',
-    cta: 'Zobrazit nové aplikace',
+    title: '9 nových nástrojů',
+    text: 'Laboratoř videokodeků, odstranění zpěvu, hlasy AI, automatické titulky, fotky ve 3D, text za osobou, porovnání PDF, čtecí zařízení a kalkulačka rumunské mzdy.',
+    cta: 'Zobrazit nové nástroje',
     close: 'Zavřít',
   },
   craft: {
