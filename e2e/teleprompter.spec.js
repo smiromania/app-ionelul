@@ -44,4 +44,17 @@ test.describe('Teleprompter', () => {
     await expect(page.getByLabel('Words per minute')).toHaveValue('135');
     await expect.poll(() => scrolled(page)).toBeGreaterThan(5);
   });
+
+  test('tells how long the script takes and keeps it after a reload', async ({ page }) => {
+    // Given a script of 130 words at 130 words a minute
+    await page.goto('/teleprompter');
+    await page.getByLabel('Script', { exact: true }).fill(Array(130).fill('word').join(' '));
+    await expect(page.getByText('130 words, about 01:00 at this speed.')).toBeVisible();
+
+    // When the page is reloaded
+    await page.goto('/teleprompter');
+
+    // Then the script is still there
+    await expect(page.getByText('130 words, about 01:00 at this speed.')).toBeVisible();
+  });
 });
