@@ -143,6 +143,7 @@ const ICONS = {
   'logo-maker': TbHexagonLetterL,
   'text-to-speech': TbVolume,
   'salary-calculator': TbCashBanknote,
+  'teleprompter': TbPresentation,
   'video-to-gif': TbVideo,
   'video-frame-extractor': TbSlideshow,
   'video-background-remover': TbUserScan,

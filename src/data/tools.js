@@ -89,6 +89,7 @@ export const tools = [
   { id: 'contrast-checker', category: 'utility', path: '/contrast-checker', version: '1.0.1', copy: 'contrastChecker' },
   { id: 'color-palette', category: 'utility', path: '/color-palette', version: '1.2.0', copy: 'colorPalette' },
   { id: 'screen-recorder', category: 'utility', path: '/screen-recorder', version: '1.0.0', copy: 'screenRecorder' },
+  { id: 'teleprompter', category: 'utility', path: '/teleprompter', version: '1.0.0', copy: 'teleprompter', wide: true },
   { id: 'video-to-gif', category: 'utility', path: '/video-to-gif', version: '1.0.1', copy: 'videoToGif' },
   { id: 'video-frame-extractor', category: 'utility', path: '/video-frame-extractor', version: '1.0.1', copy: 'videoFrames', wide: true },
   { id: 'video-background-remover', category: 'utility', path: '/video-background-remover', version: '1.1.1', copy: 'videoBgRemover', wide: true },
