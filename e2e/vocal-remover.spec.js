@@ -1,0 +1,50 @@
+import { unzipSync } from 'fflate';
+import { downloaded } from './support/images.js';
+import { fakeWorkers, stereoWav, wavPeak } from './support/workers.js';
+import { expect, test } from './fixtures.js';
+
+/** A "separator" that puts the left channel in the vocals and the right one in the drums. */
+const FAKE_SEPARATOR = `
+self.addEventListener('message', ({ data }) => {
+  if (data.type !== 'separate') return;
+  const silent = () => new Float32Array(data.left.length);
+  const stems = [
+    { left: data.right.slice(), right: data.right.slice() },
+    { left: silent(), right: silent() },
+    { left: silent(), right: silent() },
+    { left: data.left.slice(), right: data.left.slice() },
+  ];
+  self.postMessage({ type: 'result', id: data.id, stems, backend: 'fake' });
+});
+`;
+async function split(page) {
+  await fakeWorkers(page, { separate: FAKE_SEPARATOR });
+  await page.goto('/vocal-remover');
+  await page.locator('input[type="file"]').setInputFiles(stereoWav(2, [440, 0]));
+  await page.getByRole('button', { name: 'Split the song' }).click();
+  await expect(page.getByRole('group', { name: 'Mixer' })).toBeVisible();
+  await page.getByLabel('Format').selectOption('wav');
+}
+async function saved(page, name) {
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name, exact: true }).click();
+  const file = await download;
+  return { name: file.suggestedFilename(), buffer: await downloaded(file) };
+}
+
+test.describe('Vocal remover', () => {
+  test('saves the instrumental without the voice, and the voice alone', async ({ page }) => {
+    // Given a song with only a voice, split into stems
+    await split(page);
+
+    // When the instrumental and the vocals are saved
+    const instrumental = await saved(page, 'Instrumental');
+    const vocals = await saved(page, 'Vocals');
+
+    // Then only the vocals have sound
+    expect(instrumental.name).toBe('song-instrumental.wav');
+    expect(wavPeak(instrumental.buffer)).toBe(0);
+    expect(vocals.name).toBe('song-vocals.wav');
+    expect(wavPeak(vocals.buffer)).toBeGreaterThan(0.2);
+  });
+});
