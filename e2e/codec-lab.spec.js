@@ -61,4 +61,27 @@ test.describe('Codec lab', () => {
     // And the list can be saved
     expect((await saved(page, 'Results (CSV)')).toString('utf8')).toMatch(/"video","vp9","vp09\.00\.40\.08","720p","[^"]*SW"/);
   });
+
+  test('shows a video frame by frame, with its planes', async ({ page }) => {
+    // Given an open video
+    await open(page, 'Inspect a file');
+    await page.locator('input[type="file"]').setInputFiles(video);
+    await expect(fact(page, 'codec-summary', 'Codec')).toHaveText(/^(avc1|vp09|vp8|av01)/);
+    const frames = Number((await fact(page, 'codec-summary', 'Frames').innerText()).split(' ')[0]);
+    await expect(page.getByText(`Frame 1 of ${frames}`).first()).toBeVisible();
+
+    // When the second frame and its brightness are opened
+    await page.getByRole('button', { name: 'Next frame' }).click();
+    await page.getByRole('button', { name: 'Brightness (Y)' }).click();
+
+    // Then the frame is decoded and drawn in grey
+    const canvas = page.getByRole('img', { name: `Frame 2 of ${frames}` });
+    await expect(fact(page, 'codec-frame', 'Pixel format')).not.toHaveText('–');
+    await expect.poll(async () => (await pixels(canvas)).coloured).toBe(0);
+
+    // And the list of frames has a line for each, starting with a keyframe
+    const lines = (await saved(page, 'Results (CSV)')).toString('utf8').trim().split('\n');
+    expect(lines).toHaveLength(frames + 1);
+    expect(lines[1]).toMatch(/^1,key,0\.000000,/);
+  });
 });
