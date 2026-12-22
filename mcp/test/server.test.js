@@ -19,10 +19,12 @@ let client;
 let dir;
 
 const at = (name) => path.join(dir, name);
-const call = async (name, args) => {
-  const result = await client.callTool({ name, arguments: args });
+const call = async (name, args, options) => {
+  const result = await client.callTool({ name, arguments: args }, undefined, options);
   return { text: result.content.map((c) => c.text).join('\n'), isError: !!result.isError };
 };
+/** For calls that download an AI model first. */
+const DOWNLOADS = { timeout: 300_000 };
 const pageCount = async (file, password) =>
   (await PDFDocument.load(await readFile(file), password ? { password } : {})).getPageCount();
 
@@ -213,6 +215,7 @@ describe('server', () => {
       'currency_convert', 'logo_create', 'image_remove_background', 'speech_to_text', 'translate',
       'nutrition_targets', 'food_search', 'meal_nutrition', 'food_barcode', 'recipe_suggest',
       'archive_create', 'archive_extract',
+      'romanian_salary', 'romanian_business_tax',
       'craft_apps', 'craft_tools', 'craft_call',
     ].sort());
   });
@@ -1644,6 +1647,51 @@ describe('speech', { skip: !hasFfmpeg && 'ffmpeg is not installed' }, () => {
     // Then
     assert.equal(result.isError, true);
     assert.match(result.text, /ffmpeg found no sound to read/);
+  });
+});
+
+describe('romanian pay', () => {
+  test('romanian_salary works out the net of the minimum wage with its tax-free part', async () => {
+    // Given
+    const wage = { amount: 4325, period: '2026-2' };
+
+    // When
+    const result = await call('romanian_salary', wage);
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /^Tax-free part of the minimum wage: 200 lei a month/m);
+    assert.match(result.text, /^Net: 2,699 lei a month, 32,388 lei a year$/m);
+    assert.match(result.text, /^Employer’s cost: 4,418 lei a month/m);
+  });
+
+  test('romanian_salary finds the gross for a wanted net and warns below the minimum wage', async () => {
+    // When
+    const net = await call('romanian_salary', { amount: 6000, from: 'net', period: '2026-2' });
+    const low = await call('romanian_salary', { amount: 3000, period: '2026-2' });
+
+    // Then
+    assert.match(net.text, /^Gross: 10,257 lei a month/m);
+    assert.match(net.text, /^Net: 6,000 lei a month/m);
+    assert.match(low.text, /3,000 lei gross is below the minimum wage/);
+  });
+
+  test('romanian_business_tax ranks the ways to earn the same income', async () => {
+    // Given
+    const year = { income: 150000, expenses: 20000, period: '2026-2' };
+
+    // When
+    const { text, isError } = await call('romanian_business_tax', year);
+
+    // Then
+    assert.equal(isError, false, text);
+    const left = [...text.matchAll(/^(.+): ([\d,]+) lei left/gm)].map(([, name, sum]) => [name, Number(sum.replaceAll(',', ''))]);
+    assert.deepEqual(left, [
+      ['Company (SRL), 1% micro-company', 98220],
+      ['Company (SRL), 16% profit tax', 86868],
+      ['Sole trader (PFA)', 83430],
+      ['Employee, 10,595 lei gross a month', 74364],
+    ]);
   });
 });
 
