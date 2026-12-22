@@ -45,15 +45,18 @@ test.describe('Compare PDF', () => {
     await page.locator('.pcmp-list button').first().click();
     await expect(page.locator('.pcmp-page')).toHaveCount(2);
 
-    // Then the old page has a red mark and the new page a green one, and nothing else is coloured
+    // Then the old page has a red area and the new page a green one, apart from the coloured edges of smoothed letters
     const tints = (index) =>
       page.locator('.pcmp-page').nth(index).evaluate((canvas) => {
         const { data } = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height);
         let red = 0;
         let green = 0;
-        for (let i = 0; i < data.length; i += 4) {
-          if (data[i] > data[i + 1] + 50) red++;
-          if (data[i + 1] > data[i] + 30) green++;
+        const row = canvas.width * 4;
+        const same = (i) => [4, 8, 12, row, row * 2].every((next) => [0, 1, 2].every((c) => data[i + c] === data[i + next + c]));
+        for (let i = 0; i < data.length - row * 2 - 12; i += 4) {
+          if (Math.abs(data[i] - data[i + 1]) < 30 || !same(i)) continue;
+          if (data[i] > data[i + 1]) red++;
+          else green++;
         }
         return { red, green };
       });
