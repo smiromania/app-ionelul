@@ -71,4 +71,17 @@ test.describe('Compare PDF', () => {
     await expect(page.getByRole('heading', { name: 'The text is the same' })).toBeVisible();
     await expect(page.getByText('100% of the words are the same.')).toBeVisible();
   });
+
+  test('can ignore letter case and punctuation', async ({ page }) => {
+    // Given two versions that differ in case and in a comma
+    await compare(page, [['Payment, in cash']], [['PAYMENT in cash']]);
+    await expect(page.getByRole('heading', { name: 'Changes found: 1' })).toBeVisible();
+
+    // When both are ignored
+    await page.getByLabel('Ignore upper and lower case').check();
+    await page.getByLabel('Ignore punctuation').check();
+
+    // Then the text counts as the same
+    await expect(page.getByRole('heading', { name: 'The text is the same' })).toBeVisible();
+  });
 });
