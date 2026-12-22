@@ -285,6 +285,10 @@ export default {
       name: 'PDF vergleichen',
       description: 'Zeigt, was sich zwischen zwei PDF-Dateien geändert hat, direkt auf der Seite markiert.',
     },
+    'text-behind-image': {
+      name: 'Text hinter Person',
+      description: 'Text zwischen die Person auf einem Foto und den Hintergrund setzen.',
+    },
     'behaviour-analysis': {
       name: 'Demo Verhaltensanalyse',
       description: 'Forschungsdemo aus einer Bachelorarbeit: Ein temporales CNN bewertet Gesichtsbewegungen in einem Video oder live über die Kamera auf auffälliges Verhalten. Keine Diagnose.',
@@ -3545,6 +3549,10 @@ export default {
         title: 'PDF vergleichen – Unterschiede zwischen zwei PDFs',
         description: 'Zwei Versionen einer PDF nebeneinander vergleichen. Hinzugefügte, gelöschte und geänderte Wörter sind markiert, Scans werden per OCR gelesen. Ohne Upload.',
       },
+      'text-behind-image': {
+        title: 'Text hinter Person im Bild – kostenlos online',
+        description: 'Text hinter eine Person oder ein Objekt im Foto setzen, wie auf einem Magazincover. Die KI stellt das Motiv frei, Sie wählen Schrift und Farbe. Ohne Wasserzeichen.',
+      },
       'behaviour-analysis': {
         title: 'Demo Verhaltensanalyse – temporales CNN auf Gesichtsvideo, im Browser',
         description: 'Demo einer Bachelorarbeit: MediaPipe-Gesichtspunkte und ein temporales CNN bewerten Kopfbewegungen auf auffälliges Verhalten, aus einem Video oder der Webcam. Läuft im Browser. Keine medizinische Diagnose.',
@@ -4823,6 +4831,32 @@ export default {
       { q: 'Zählt auf eine andere Seite verschobener Text als Änderung?', a: 'Nein. Verglichen werden die ganzen Dokumente, Text, der nur auf die nächste Seite rutscht, zählt nicht.' },
       { q: 'Funktioniert es mit Scans?', a: 'Ja. Seiten ohne Text werden per OCR in der Sprache dieser Seite und auf Englisch gelesen.' },
       { q: 'Werden Änderungen in Bildern gefunden?', a: 'Die Liste enthält nur Text. Unterschiede in Bildern, Unterschriften und Zeichnungen sehen Sie mit „Überlagert“.' },
+    ],
+  },
+  textBehind: {
+    lead: 'Der Effekt vom Magazincover: Der Text steht hinter der Person und vor dem Hintergrund. Die KI findet das Motiv, Sie schreiben, verschieben und gestalten den Text.',
+    sample: 'HALLO',
+    cutting: 'Motiv wird gesucht…',
+    duplicate: 'Duplizieren',
+    behind: 'Hinter dem Motiv',
+    spacing: 'Buchstabenabstand',
+    shadow: 'Schatten',
+    picture: 'Foto und Freistellung',
+    blur: 'Hintergrund weichzeichnen',
+    dim: 'Hintergrund abdunkeln',
+    grow: 'Größe der Freistellung',
+    growHint: 'Verringern, wenn um das Motiv ein Rand des Hintergrunds zu sehen ist.',
+    feather: 'Weiche Kanten',
+    saveSubject: 'Nur das Motiv (PNG)',
+    how: [
+      { title: 'Foto öffnen', text: 'Nehmen Sie ein Foto mit klarem Motiv: eine Person, ein Tier, ein Auto oder ein Gebäude.' },
+      { title: 'Text schreiben', text: 'Ziehen Sie den Text hinter das Motiv, sodass er teilweise verdeckt ist. Fügen Sie weitere Texte davor oder dahinter hinzu.' },
+      { title: 'Herunterladen', text: 'Als PNG, JPG oder WebP speichern, ohne Wasserzeichen.' },
+    ],
+    faq: [
+      { q: 'Warum kann man meinen Text nicht lesen?', a: 'Das Motiv verdeckt zu viel davon. Machen Sie den Text größer, schieben Sie ihn höher oder erhöhen Sie den Buchstabenabstand.' },
+      { q: 'Funktionieren Umlaute?', a: 'Ja. Alle Buchstaben, die Ihr Gerät anzeigen kann, funktionieren, auch Umlaute und Kyrillisch.' },
+      { q: 'Werden meine Fotos hochgeladen?', a: 'Nein. Das KI-Modell wird einmal geladen und läuft in Ihrem Browser.' },
     ],
   },
   behaviourAnalysis: {

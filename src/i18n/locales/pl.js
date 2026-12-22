@@ -282,6 +282,10 @@ export default {
       name: 'Porównywanie PDF',
       description: 'Sprawdź, co zmieniło się między dwoma plikami PDF. Każda różnica jest zaznaczona na stronie.',
     },
+    'text-behind-image': {
+      name: 'Tekst za postacią',
+      description: 'Umieść tekst między osobą na zdjęciu a tłem.',
+    },
     'behaviour-analysis': {
       name: 'Demo analizy zachowania',
       description: 'Demo badawcze z pracy licencjackiej: temporalna sieć CNN ocenia ruch twarzy na wideo lub na żywo z kamery pod kątem nietypowego zachowania. To nie diagnoza.',
@@ -3539,6 +3543,10 @@ export default {
         title: 'Porównywanie PDF – znajdź różnice między dwoma PDF',
         description: 'Porównaj dwie wersje PDF obok siebie. Dodane, usunięte i zmienione słowa są zaznaczone, a skany czytane przez OCR. Raport do pobrania. Bez przesyłania.',
       },
+      'text-behind-image': {
+        title: 'Tekst za osobą na zdjęciu – za darmo online',
+        description: 'Umieść tekst za osobą lub przedmiotem, jak na okładce magazynu. AI wycina obiekt, a ty wybierasz czcionkę i kolor. Bez znaku wodnego.',
+      },
       'behaviour-analysis': {
         title: 'Demo analizy zachowania – temporalna CNN na wideo twarzy, w przeglądarce',
         description: 'Demo pracy licencjackiej: punkty twarzy MediaPipe i temporalna sieć CNN oceniają ruchy głowy pod kątem nietypowego zachowania, z wideo lub kamery internetowej. Działa w przeglądarce. To nie diagnoza medyczna.',
@@ -4804,6 +4812,32 @@ export default {
       { q: 'Czy tekst przesunięty na inną stronę to zmiana?', a: 'Nie. Porównywane są całe dokumenty, więc tekst, który tylko przeszedł na następną stronę, się nie liczy.' },
       { q: 'Czy działa ze skanami?', a: 'Tak. Strony bez tekstu są czytane przez OCR w języku tej strony i po angielsku.' },
       { q: 'Czy znajduje zmiany w obrazach?', a: 'Lista zawiera tylko tekst. Różnice w obrazach, podpisach i rysunkach zobaczysz w widoku „Nałożone”.' },
+    ],
+  },
+  textBehind: {
+    lead: 'Efekt okładki magazynu: tekst jest za osobą, ale przed tłem. AI znajduje obiekt, a ty piszesz, przesuwasz i stylizujesz tekst.',
+    sample: 'CZEŚĆ',
+    cutting: 'Szukanie obiektu…',
+    duplicate: 'Powiel',
+    behind: 'Za obiektem',
+    spacing: 'Odstęp między literami',
+    shadow: 'Cień',
+    picture: 'Zdjęcie i wycięcie',
+    blur: 'Rozmyj tło',
+    dim: 'Przyciemnij tło',
+    grow: 'Rozmiar wycięcia',
+    growHint: 'Zmniejsz, jeśli wokół obiektu widać obwódkę tła.',
+    feather: 'Miękkie krawędzie',
+    saveSubject: 'Sam obiekt (PNG)',
+    how: [
+      { title: 'Otwórz zdjęcie', text: 'Użyj zdjęcia z wyraźnym obiektem: osobą, zwierzęciem, samochodem lub budynkiem.' },
+      { title: 'Napisz tekst', text: 'Przeciągnij tekst za obiekt, aby był częściowo zasłonięty. Dodaj kolejne teksty, z przodu lub z tyłu.' },
+      { title: 'Pobierz', text: 'Zapisz jako PNG, JPG lub WebP, bez znaku wodnego.' },
+    ],
+    faq: [
+      { q: 'Dlaczego nie da się przeczytać tekstu?', a: 'Obiekt zasłania go za bardzo. Powiększ tekst, przesuń go wyżej lub zwiększ odstęp między literami.' },
+      { q: 'Czy działają polskie znaki?', a: 'Tak. Działają wszystkie litery, które wyświetla twoje urządzenie, w tym polskie znaki i cyrylica.' },
+      { q: 'Czy moje zdjęcia są przesyłane?', a: 'Nie. Model AI pobiera się raz i działa w przeglądarce.' },
     ],
   },
   behaviourAnalysis: {

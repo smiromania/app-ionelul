@@ -282,6 +282,10 @@ export default {
       name: 'PDF-összehasonlítás',
       description: 'Nézd meg, mi változott két PDF fájl között, minden eltérés az oldalon van jelölve.',
     },
+    'text-behind-image': {
+      name: 'Szöveg a személy mögött',
+      description: 'Helyezz szöveget a fotón látható személy és a háttér közé.',
+    },
     'behaviour-analysis': {
       name: 'Viselkedéselemző demó',
       description: 'Kutatási demó egy szakdolgozatból: egy időbeli CNN pontozza az arc mozgását videón vagy élő kamerán atipikus viselkedésre. Nem diagnózis.',
@@ -3538,6 +3542,10 @@ export default {
         title: 'PDF-összehasonlítás – két PDF közötti eltérések',
         description: 'Hasonlíts össze két PDF-változatot egymás mellett. A hozzáadott, törölt és módosított szavak jelölve vannak, a szkeneket OCR olvassa. Feltöltés nélkül.',
       },
+      'text-behind-image': {
+        title: 'Szöveg a személy mögé a fotón – ingyen, online',
+        description: 'Tegyél szöveget egy személy vagy tárgy mögé, mint egy magazin címlapján. Az MI kivágja a témát, te választasz betűt és színt. Vízjel nélkül.',
+      },
       'behaviour-analysis': {
         title: 'Viselkedéselemző demó – időbeli CNN arcvideón, a böngészőben',
         description: 'Szakdolgozati demó: a MediaPipe arcpontjai és egy időbeli CNN pontozzák a fejmozgást atipikus viselkedésre, videóból vagy webkamerából. A böngészőben fut. Nem orvosi diagnózis.',
@@ -4785,6 +4793,32 @@ export default {
       { q: 'Változásnak számít a másik oldalra került szöveg?', a: 'Nem. A teljes dokumentumokat hasonlítjuk össze, így a csak a következő oldalra csúszó szöveg nem számít.' },
       { q: 'Működik szkennelt iratokkal?', a: 'Igen. A szöveg nélküli oldalakat OCR olvassa az oldal nyelvén és angolul.' },
       { q: 'Megtalálja a képek változásait?', a: 'A listában csak szöveg van. A képek, aláírások és rajzok eltéréseit az „Egymáson” nézetben látod.' },
+    ],
+  },
+  textBehind: {
+    lead: 'A magazincímlap-hatás: a szöveg a személy mögött, de a háttér előtt van. Az MI megtalálja a témát, te megírod, mozgatod és formázod a szöveget.',
+    sample: 'SZIA',
+    cutting: 'A téma keresése…',
+    duplicate: 'Kettőzés',
+    behind: 'A téma mögött',
+    spacing: 'Betűköz',
+    shadow: 'Árnyék',
+    picture: 'Fotó és kivágás',
+    blur: 'Háttér elmosása',
+    dim: 'Háttér sötétítése',
+    grow: 'Kivágás mérete',
+    growHint: 'Csökkentsd, ha a téma körül látszik a háttér széle.',
+    feather: 'Lágy szélek',
+    saveSubject: 'Csak a téma (PNG)',
+    how: [
+      { title: 'Nyiss meg egy fotót', text: 'Olyan fotót használj, amelyen jól látszik a téma: ember, állat, autó vagy épület.' },
+      { title: 'Írd meg a szöveget', text: 'Húzd a szöveget a téma mögé, hogy részben takarva legyen. Adj hozzá további szövegeket, elé vagy mögé.' },
+      { title: 'Töltsd le', text: 'Mentsd PNG, JPG vagy WebP formátumban, vízjel nélkül.' },
+    ],
+    faq: [
+      { q: 'Miért nem olvasható a szöveg?', a: 'A téma túl sokat takar belőle. Nagyítsd meg, vidd feljebb, vagy növeld a betűközt.' },
+      { q: 'Működnek az ékezetes betűk?', a: 'Igen. Minden betű működik, amelyet az eszközöd meg tud jeleníteni, az ékezetek és a cirill betűk is.' },
+      { q: 'Feltöltitek a fotóimat?', a: 'Nem. Az MI-modell egyszer töltődik le, és a böngésződben fut.' },
     ],
   },
   behaviourAnalysis: {

@@ -285,6 +285,10 @@ export default {
       name: 'PDF vergelijken',
       description: 'Zie wat er is veranderd tussen twee PDF-bestanden, met elk verschil gemarkeerd op de pagina.',
     },
+    'text-behind-image': {
+      name: 'Tekst achter persoon',
+      description: 'Zet tekst tussen de persoon op een foto en de achtergrond.',
+    },
     'behaviour-analysis': {
       name: 'Demo gedragsanalyse',
       description: 'Onderzoeksdemo uit een bachelorscriptie: een temporeel CNN beoordeelt gezichtsbewegingen in een video of live via de camera op afwijkend gedrag. Geen diagnose.',
@@ -3545,6 +3549,10 @@ export default {
         title: 'PDF vergelijken – verschillen tussen twee PDF’s vinden',
         description: 'Vergelijk twee versies van een PDF naast elkaar. Toegevoegde, verwijderde en gewijzigde woorden zijn gemarkeerd, scans worden met OCR gelezen. Zonder upload.',
       },
+      'text-behind-image': {
+        title: 'Tekst achter een persoon op een foto – gratis online',
+        description: 'Zet tekst achter een persoon of voorwerp, zoals op de cover van een tijdschrift. AI knipt het onderwerp uit, jij kiest lettertype en kleur. Geen watermerk.',
+      },
       'behaviour-analysis': {
         title: 'Demo gedragsanalyse – temporeel CNN op gezichtsvideo, in de browser',
         description: 'Demo van een bachelorscriptie: MediaPipe-gezichtspunten en een temporeel CNN beoordelen hoofdbewegingen op afwijkend gedrag, vanuit een video of je webcam. Werkt in je browser. Geen medische diagnose.',
@@ -4801,6 +4809,32 @@ export default {
       { q: 'Telt tekst op een andere pagina als wijziging?', a: 'Nee. De hele documenten worden vergeleken, dus tekst die alleen naar de volgende pagina schuift telt niet.' },
       { q: 'Werkt het met scans?', a: 'Ja. Pagina’s zonder tekst worden met OCR gelezen in de taal van deze pagina en in het Engels.' },
       { q: 'Worden wijzigingen in afbeeldingen gevonden?', a: 'De lijst bevat alleen tekst. Gebruik ‘Over elkaar’ om verschillen in afbeeldingen, handtekeningen en tekeningen te zien.' },
+    ],
+  },
+  textBehind: {
+    lead: 'Het effect van een tijdschriftcover: de tekst staat achter de persoon en voor de achtergrond. AI vindt het onderwerp; jij schrijft, versleept en stijlt de tekst.',
+    sample: 'HALLO',
+    cutting: 'Onderwerp zoeken…',
+    duplicate: 'Dupliceren',
+    behind: 'Achter het onderwerp',
+    spacing: 'Letterafstand',
+    shadow: 'Schaduw',
+    picture: 'Foto en uitsnede',
+    blur: 'Achtergrond vervagen',
+    dim: 'Achtergrond donkerder maken',
+    grow: 'Grootte van de uitsnede',
+    growHint: 'Verlaag dit als er een rand van de achtergrond rond het onderwerp te zien is.',
+    feather: 'Zachte randen',
+    saveSubject: 'Alleen het onderwerp (PNG)',
+    how: [
+      { title: 'Open een foto', text: 'Gebruik een foto met een duidelijk onderwerp: een persoon, een dier, een auto of een gebouw.' },
+      { title: 'Schrijf de tekst', text: 'Sleep de tekst achter het onderwerp, zodat die deels bedekt is. Voeg meer teksten toe, ervoor of erachter.' },
+      { title: 'Download', text: 'Bewaar als PNG, JPG of WebP, zonder watermerk.' },
+    ],
+    faq: [
+      { q: 'Waarom kan ik mijn tekst niet lezen?', a: 'Het onderwerp bedekt er te veel van. Maak de tekst groter, zet hem hoger of vergroot de letterafstand.' },
+      { q: 'Werken letters met accenten?', a: 'Ja. Alle letters die je apparaat kan tonen werken, ook accenten en cyrillisch.' },
+      { q: 'Worden mijn foto’s geüpload?', a: 'Nee. Het AI-model wordt één keer gedownload en draait in je browser.' },
     ],
   },
   behaviourAnalysis: {

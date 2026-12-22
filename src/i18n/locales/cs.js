@@ -285,6 +285,10 @@ export default {
       name: 'Porovnání PDF',
       description: 'Zjistěte, co se změnilo mezi dvěma soubory PDF. Každý rozdíl je vyznačen na stránce.',
     },
+    'text-behind-image': {
+      name: 'Text za postavou',
+      description: 'Umístěte text mezi osobu na fotce a pozadí.',
+    },
     'behaviour-analysis': {
       name: 'Demo analýzy chování',
       description: 'Výzkumné demo z bakalářské práce: časová síť CNN hodnotí pohyb obličeje ve videu nebo živě z kamery a hledá netypické chování. Není to diagnóza.',
@@ -3538,6 +3542,10 @@ export default {
         title: 'Porovnání PDF – najděte rozdíly mezi dvěma PDF',
         description: 'Porovnejte dvě verze PDF vedle sebe. Přidaná, smazaná a změněná slova jsou vyznačena, skeny přečte OCR. Zpráva ke stažení. Zdarma, bez nahrávání.',
       },
+      'text-behind-image': {
+        title: 'Text za osobou na fotce – zdarma online',
+        description: 'Umístěte text za osobu nebo předmět jako na obálce časopisu. AI vyřízne objekt, vy vyberete písmo a barvu. Bez vodoznaku.',
+      },
       'behaviour-analysis': {
         title: 'Demo analýzy chování – časová CNN na videu obličeje, v prohlížeči',
         description: 'Demo bakalářské práce: body obličeje z MediaPipe a časová síť CNN hodnotí pohyby hlavy a hledají netypické chování, z videa nebo z webkamery. Běží v prohlížeči. Není to lékařská diagnóza.',
@@ -4783,6 +4791,32 @@ export default {
       { q: 'Je text přesunutý na jinou stránku změnou?', a: 'Ne. Porovnávají se celé dokumenty, takže text, který se jen posune na další stránku, se nepočítá.' },
       { q: 'Funguje to se skeny?', a: 'Ano. Stránky bez textu přečte OCR v jazyce této stránky a v angličtině.' },
       { q: 'Najdou se změny v obrázcích?', a: 'Seznam obsahuje jen text. Rozdíly v obrázcích, podpisech a výkresech uvidíte v zobrazení „Přes sebe“.' },
+    ],
+  },
+  textBehind: {
+    lead: 'Efekt obálky časopisu: text je za osobou a před pozadím. AI najde hlavní objekt a vy text napíšete, posunete a upravíte.',
+    sample: 'AHOJ',
+    cutting: 'Hledá se objekt…',
+    duplicate: 'Duplikovat',
+    behind: 'Za objektem',
+    spacing: 'Mezery mezi písmeny',
+    shadow: 'Stín',
+    picture: 'Fotka a výřez',
+    blur: 'Rozmazat pozadí',
+    dim: 'Ztmavit pozadí',
+    grow: 'Velikost výřezu',
+    growHint: 'Zmenšete ji, pokud je kolem objektu vidět okraj pozadí.',
+    feather: 'Měkké okraje',
+    saveSubject: 'Jen objekt (PNG)',
+    how: [
+      { title: 'Otevřete fotku', text: 'Použijte fotku s jasným objektem: osobou, zvířetem, autem nebo budovou.' },
+      { title: 'Napište text', text: 'Přetáhněte text za objekt tak, aby byl částečně zakrytý. Přidejte další texty, dopředu nebo dozadu.' },
+      { title: 'Stáhněte', text: 'Uložte jako PNG, JPG nebo WebP, bez vodoznaku.' },
+    ],
+    faq: [
+      { q: 'Proč se text nedá přečíst?', a: 'Objekt ho příliš zakrývá. Zvětšete text, posuňte ho výš nebo zvětšete mezery mezi písmeny.' },
+      { q: 'Funguje diakritika?', a: 'Ano. Fungují všechna písmena, která vaše zařízení umí zobrazit, včetně diakritiky a azbuky.' },
+      { q: 'Nahrávají se někam moje fotky?', a: 'Ne. Model AI se stáhne jednou a běží ve vašem prohlížeči.' },
     ],
   },
   behaviourAnalysis: {

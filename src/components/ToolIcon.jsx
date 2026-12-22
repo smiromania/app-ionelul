@@ -1,6 +1,7 @@
 import {
   TbCashBanknote,
   TbArrowsDiff,
+  TbStackBack,
   TbArrowsExchange,
   TbBrain,
   TbDropletOff,
@@ -146,6 +147,7 @@ const ICONS = {
   'salary-calculator': TbCashBanknote,
   'teleprompter': TbPresentation,
   'pdf-compare': TbArrowsDiff,
+  'text-behind-image': TbStackBack,
   'video-to-gif': TbVideo,
   'video-frame-extractor': TbSlideshow,
   'video-background-remover': TbUserScan,

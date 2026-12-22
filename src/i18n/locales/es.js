@@ -285,6 +285,10 @@ export default {
       name: 'Comparar PDF',
       description: 'Descubre qué ha cambiado entre dos archivos PDF, con cada diferencia marcada en la página.',
     },
+    'text-behind-image': {
+      name: 'Texto detrás de la persona',
+      description: 'Coloca texto entre la persona de una foto y el fondo.',
+    },
     'behaviour-analysis': {
       name: 'Demo de análisis del comportamiento',
       description: 'Demo de investigación de un trabajo de fin de grado: una CNN temporal puntúa el movimiento de la cara en un vídeo o con la cámara en directo para detectar comportamiento atípico. No es un diagnóstico.',
@@ -3538,6 +3542,10 @@ export default {
         title: 'Comparar PDF – encuentra diferencias entre dos PDF',
         description: 'Compara dos versiones de un PDF lado a lado. Se marcan las palabras añadidas, eliminadas y cambiadas, y los escaneos se leen con OCR. Gratis, sin subir nada.',
       },
+      'text-behind-image': {
+        title: 'Texto detrás de una persona en la foto – gratis',
+        description: 'Pon texto detrás de una persona u objeto, como en la portada de una revista. La IA recorta el sujeto y tú eliges fuente y color. Sin marca de agua.',
+      },
       'behaviour-analysis': {
         title: 'Demo de análisis del comportamiento – CNN temporal en vídeo facial, en el navegador',
         description: 'Demo de un trabajo de fin de grado: los puntos faciales de MediaPipe y una CNN temporal puntúan el movimiento de la cabeza para detectar comportamiento atípico, desde un vídeo o tu webcam. Funciona en el navegador. No es un diagnóstico médico.',
@@ -4804,6 +4812,32 @@ export default {
       { q: '¿El texto movido a otra página cuenta como cambio?', a: 'No. Se comparan los documentos completos, así que el texto que solo pasa a la página siguiente no cuenta.' },
       { q: '¿Funciona con escaneos?', a: 'Sí. Las páginas sin texto se leen con OCR en el idioma de esta página y en inglés.' },
       { q: '¿Se encuentran cambios en las imágenes?', a: 'La lista solo contiene texto. Usa «Superpuestas» para ver diferencias en imágenes, firmas y dibujos.' },
+    ],
+  },
+  textBehind: {
+    lead: 'El efecto de portada de revista: el texto queda detrás de la persona y delante del fondo. La IA encuentra el sujeto y tú escribes, mueves y das estilo al texto.',
+    sample: 'HOLA',
+    cutting: 'Buscando el sujeto…',
+    duplicate: 'Duplicar',
+    behind: 'Detrás del sujeto',
+    spacing: 'Espacio entre letras',
+    shadow: 'Sombra',
+    picture: 'Foto y recorte',
+    blur: 'Desenfocar el fondo',
+    dim: 'Oscurecer el fondo',
+    grow: 'Tamaño del recorte',
+    growHint: 'Redúcelo si se ve un borde del fondo alrededor del sujeto.',
+    feather: 'Bordes suaves',
+    saveSubject: 'Solo el sujeto (PNG)',
+    how: [
+      { title: 'Abre una foto', text: 'Usa una foto con un sujeto claro: una persona, un animal, un coche o un edificio.' },
+      { title: 'Escribe el texto', text: 'Arrastra el texto detrás del sujeto para que quede cubierto en parte. Añade más textos, delante o detrás.' },
+      { title: 'Descarga', text: 'Guarda en PNG, JPG o WebP, sin marca de agua.' },
+    ],
+    faq: [
+      { q: '¿Por qué no se lee mi texto?', a: 'El sujeto cubre demasiado. Haz el texto más grande, súbelo o aumenta el espacio entre letras.' },
+      { q: '¿Funcionan las tildes y la ñ?', a: 'Sí. Funcionan todas las letras que tu dispositivo puede mostrar, incluidas las tildes y el cirílico.' },
+      { q: '¿Se suben mis fotos?', a: 'No. El modelo de IA se descarga una vez y funciona en tu navegador.' },
     ],
   },
   behaviourAnalysis: {

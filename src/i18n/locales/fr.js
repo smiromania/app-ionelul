@@ -290,6 +290,10 @@ export default {
       name: 'Comparer des PDF',
       description: 'Voyez ce qui a changé entre deux fichiers PDF, chaque différence étant marquée sur la page.',
     },
+    'text-behind-image': {
+      name: 'Texte derrière le sujet',
+      description: 'Placez du texte entre la personne d’une photo et l’arrière-plan.',
+    },
     'behaviour-analysis': {
       name: 'Démo d’analyse comportementale',
       description: 'Démo de recherche issue d’un mémoire de licence : un CNN temporel évalue les mouvements du visage dans une vidéo ou en direct à la caméra pour repérer un comportement atypique. Pas un diagnostic.',
@@ -3552,6 +3556,10 @@ export default {
         title: 'Comparer deux PDF – trouver les différences en ligne',
         description: 'Comparez deux versions d’un PDF côte à côte. Mots ajoutés, supprimés et modifiés sont marqués, les scans sont lus par OCR. Rapport à télécharger. Sans envoi.',
       },
+      'text-behind-image': {
+        title: 'Texte derrière une personne sur photo – gratuit',
+        description: 'Placez un texte derrière une personne ou un objet, comme sur une couverture de magazine. L’IA détoure le sujet, vous choisissez police et couleur. Sans filigrane.',
+      },
       'behaviour-analysis': {
         title: 'Démo d’analyse comportementale – CNN temporel sur vidéo du visage, dans le navigateur',
         description: 'Démo d’un mémoire de licence : les repères faciaux MediaPipe et un CNN temporel évaluent les mouvements de la tête pour repérer un comportement atypique, depuis une vidéo ou votre webcam. Fonctionne dans le navigateur. Pas un diagnostic médical.',
@@ -4826,6 +4834,32 @@ export default {
       { q: 'Un texte déplacé sur une autre page compte-t-il ?', a: 'Non. Les documents entiers sont comparés : un texte qui glisse simplement à la page suivante ne compte pas.' },
       { q: 'Cela marche-t-il avec les scans ?', a: 'Oui. Les pages sans texte sont lues par OCR dans la langue de cette page et en anglais.' },
       { q: 'Les changements dans les images sont-ils trouvés ?', a: 'La liste ne contient que du texte. Utilisez « Superposées » pour voir les différences dans les images, signatures et dessins.' },
+    ],
+  },
+  textBehind: {
+    lead: 'L’effet couverture de magazine : le texte passe derrière la personne et devant l’arrière-plan. L’IA trouve le sujet ; vous écrivez, déplacez et stylisez le texte.',
+    sample: 'BONJOUR',
+    cutting: 'Recherche du sujet…',
+    duplicate: 'Dupliquer',
+    behind: 'Derrière le sujet',
+    spacing: 'Espacement des lettres',
+    shadow: 'Ombre',
+    picture: 'Photo et détourage',
+    blur: 'Flouter l’arrière-plan',
+    dim: 'Assombrir l’arrière-plan',
+    grow: 'Taille du détourage',
+    growHint: 'Réduisez-la si un bord de l’arrière-plan apparaît autour du sujet.',
+    feather: 'Bords doux',
+    saveSubject: 'Sujet seul (PNG)',
+    how: [
+      { title: 'Ouvrez une photo', text: 'Prenez une photo avec un sujet net : une personne, un animal, une voiture ou un bâtiment.' },
+      { title: 'Écrivez le texte', text: 'Faites glisser le texte derrière le sujet pour qu’il soit en partie caché. Ajoutez d’autres textes, devant ou derrière.' },
+      { title: 'Téléchargez', text: 'Enregistrez en PNG, JPG ou WebP, sans filigrane.' },
+    ],
+    faq: [
+      { q: 'Pourquoi mon texte est-il illisible ?', a: 'Le sujet en cache trop. Agrandissez le texte, montez-le ou augmentez l’espacement des lettres.' },
+      { q: 'Les accents fonctionnent-ils ?', a: 'Oui. Toutes les lettres que votre appareil peut afficher fonctionnent, y compris les accents et le cyrillique.' },
+      { q: 'Mes photos sont-elles envoyées ?', a: 'Non. Le modèle d’IA est téléchargé une fois et fonctionne dans votre navigateur.' },
     ],
   },
   behaviourAnalysis: {

@@ -282,6 +282,10 @@ export default {
       name: 'Comparar PDF',
       description: 'Veja o que mudou entre dois arquivos PDF, com cada diferença marcada na página.',
     },
+    'text-behind-image': {
+      name: 'Texto atrás da pessoa',
+      description: 'Coloque texto entre a pessoa de uma foto e o fundo.',
+    },
     'behaviour-analysis': {
       name: 'Demo de análise comportamental',
       description: 'Demo de pesquisa de um trabalho de conclusão de curso: uma CNN temporal avalia o movimento do rosto em um vídeo ou na câmera ao vivo para detectar comportamento atípico. Não é um diagnóstico.',
@@ -3535,6 +3539,10 @@ export default {
         title: 'Comparar PDF – encontre diferenças entre dois PDFs',
         description: 'Compare duas versões de um PDF lado a lado. Palavras adicionadas, removidas e alteradas são marcadas, e páginas escaneadas são lidas com OCR. Grátis.',
       },
+      'text-behind-image': {
+        title: 'Texto atrás da pessoa na foto – grátis online',
+        description: 'Coloque texto atrás de uma pessoa ou objeto, como na capa de uma revista. A IA recorta o assunto e você escolhe fonte e cor. Sem marca-d’água.',
+      },
       'behaviour-analysis': {
         title: 'Demo de análise comportamental – CNN temporal em vídeo do rosto, no navegador',
         description: 'Demo de um trabalho de conclusão de curso: os pontos faciais do MediaPipe e uma CNN temporal avaliam o movimento da cabeça para detectar comportamento atípico, a partir de um vídeo ou da sua webcam. Funciona no navegador. Não é um diagnóstico médico.',
@@ -4798,6 +4806,32 @@ export default {
       { q: 'Texto movido para outra página conta como mudança?', a: 'Não. Os documentos inteiros são comparados, então o texto que só passa para a página seguinte não conta.' },
       { q: 'Funciona com páginas escaneadas?', a: 'Sim. Páginas sem texto são lidas com OCR no idioma desta página e em inglês.' },
       { q: 'Mudanças em imagens são encontradas?', a: 'A lista tem só texto. Use “Sobrepostas” para ver diferenças em imagens, assinaturas e desenhos.' },
+    ],
+  },
+  textBehind: {
+    lead: 'O efeito de capa de revista: o texto fica atrás da pessoa e na frente do fundo. A IA encontra o assunto; você escreve, move e dá estilo ao texto.',
+    sample: 'OLÁ',
+    cutting: 'Procurando o assunto…',
+    duplicate: 'Duplicar',
+    behind: 'Atrás do assunto',
+    spacing: 'Espaço entre letras',
+    shadow: 'Sombra',
+    picture: 'Foto e recorte',
+    blur: 'Desfocar o fundo',
+    dim: 'Escurecer o fundo',
+    grow: 'Tamanho do recorte',
+    growHint: 'Diminua se aparecer uma borda do fundo em volta do assunto.',
+    feather: 'Bordas suaves',
+    saveSubject: 'Só o assunto (PNG)',
+    how: [
+      { title: 'Abra uma foto', text: 'Use uma foto com um assunto claro: uma pessoa, um animal, um carro ou um prédio.' },
+      { title: 'Escreva o texto', text: 'Arraste o texto para trás do assunto, para que fique parcialmente coberto. Adicione mais textos, na frente ou atrás.' },
+      { title: 'Baixe', text: 'Salve em PNG, JPG ou WebP, sem marca-d’água.' },
+    ],
+    faq: [
+      { q: 'Por que não consigo ler o texto?', a: 'O assunto cobre demais. Aumente o texto, mova-o para cima ou aumente o espaço entre as letras.' },
+      { q: 'Os acentos funcionam?', a: 'Sim. Funcionam todas as letras que o seu dispositivo mostra, incluindo acentos e cirílico.' },
+      { q: 'Minhas fotos são enviadas?', a: 'Não. O modelo de IA é baixado uma vez e roda no seu navegador.' },
     ],
   },
   behaviourAnalysis: {

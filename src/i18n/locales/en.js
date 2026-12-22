@@ -241,6 +241,10 @@ export default {
       name: 'Compare PDF',
       description: 'Find what changed between two PDF files, with every difference marked on the page.',
     },
+    'text-behind-image': {
+      name: 'Text Behind Subject',
+      description: 'Place text between the person in a photo and the background.',
+    },
     'behaviour-analysis': {
       name: 'Behaviour Analysis Demo',
       description: 'Research demo from a bachelor thesis: a temporal CNN scores face movement in a video or live camera for atypical behaviour. Not a diagnosis.',
@@ -3953,6 +3957,32 @@ export default {
       { q: 'Are changes in pictures found?', a: 'The list has only text. Use Overlay to see differences in pictures, signatures and drawings.' },
     ],
   },
+  textBehind: {
+    lead: 'The magazine cover effect: the text sits behind the person and in front of the background. AI finds the subject, and you write, drag and style the text.',
+    sample: 'HELLO',
+    cutting: 'Finding the subject…',
+    duplicate: 'Duplicate',
+    behind: 'Behind the subject',
+    spacing: 'Letter spacing',
+    shadow: 'Shadow',
+    picture: 'Photo and cut-out',
+    blur: 'Blur the background',
+    dim: 'Darken the background',
+    grow: 'Cut-out size',
+    growHint: 'Lower it if a rim of the background shows around the subject.',
+    feather: 'Soft edges',
+    saveSubject: 'Subject only (PNG)',
+    how: [
+      { title: 'Open a photo', text: 'Use a photo with a clear subject: a person, an animal, a car or a building.' },
+      { title: 'Write the text', text: 'Drag the text behind the subject so that it is partly covered. Add more texts, in front or behind.' },
+      { title: 'Download', text: 'Save as PNG, JPG or WebP, without a watermark.' },
+    ],
+    faq: [
+      { q: 'Why can I not read my text?', a: 'The subject covers too much of it. Make the text larger, move it higher, or increase the letter spacing.' },
+      { q: 'Can I use my own language?', a: 'Yes. All letters your device can display work, including diacritics and Cyrillic.' },
+      { q: 'Are my photos uploaded?', a: 'No. The AI model is downloaded once and runs in your browser.' },
+    ],
+  },
   behaviourAnalysis: {
     lead: 'The demo of my bachelor thesis. A convolutional network looks at five consecutive frames of your face at a time, so it sees movement rather than a still picture, and scores how much it looks like the atypical behaviour (sudden head moves, looking away, fidgeting) labelled in the training videos. Everything runs in your browser.',
     recording: 'Record like the thesis volunteers did: sit close to the camera so your eye movements are visible, look at the screen and try to keep still.',
@@ -5302,6 +5332,10 @@ export default {
       'pdf-compare': {
         title: 'Compare PDF – Find Differences Between Two PDFs',
         description: 'Compare two versions of a PDF side by side. Added, removed and changed words are marked, scans are read with OCR. Save a report. Free, no upload.',
+      },
+      'text-behind-image': {
+        title: 'Text Behind Image – Put Text Behind a Person, Free',
+        description: 'Put text behind a person or object in a photo, like on a magazine cover. AI cuts out the subject; you choose font, colour and position. No watermark.',
       },
       'behaviour-analysis': {
         title: 'Behaviour Analysis Demo – Temporal CNN on Face Video, in the Browser',

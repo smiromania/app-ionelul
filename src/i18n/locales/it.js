@@ -285,6 +285,10 @@ export default {
       name: 'Confronta PDF',
       description: 'Scopri cosa è cambiato tra due file PDF, con ogni differenza segnata sulla pagina.',
     },
+    'text-behind-image': {
+      name: 'Testo dietro la persona',
+      description: 'Metti del testo tra la persona di una foto e lo sfondo.',
+    },
     'behaviour-analysis': {
       name: 'Demo di analisi comportamentale',
       description: 'Demo di ricerca da una tesi di laurea triennale: una CNN temporale valuta il movimento del viso in un video o dalla fotocamera in diretta per individuare comportamenti atipici. Non è una diagnosi.',
@@ -3542,6 +3546,10 @@ export default {
         title: 'Confronta PDF – trova le differenze tra due PDF',
         description: 'Confronta due versioni di un PDF fianco a fianco. Parole aggiunte, tolte e cambiate sono segnate, le scansioni si leggono con l’OCR. Gratis, senza caricamenti.',
       },
+      'text-behind-image': {
+        title: 'Testo dietro una persona nella foto – gratis online',
+        description: 'Metti un testo dietro una persona o un oggetto, come sulla copertina di una rivista. L’IA scontorna il soggetto, tu scegli carattere e colore. Senza filigrana.',
+      },
       'behaviour-analysis': {
         title: 'Demo di analisi comportamentale – CNN temporale sul video del viso, nel browser',
         description: 'Demo di una tesi di laurea: i punti del viso di MediaPipe e una CNN temporale valutano i movimenti della testa per individuare comportamenti atipici, da un video o dalla webcam. Funziona nel browser. Non è una diagnosi medica.',
@@ -4811,6 +4819,32 @@ export default {
       { q: 'Il testo spostato su un’altra pagina conta come modifica?', a: 'No. Si confrontano i documenti interi, quindi il testo che scivola alla pagina dopo non conta.' },
       { q: 'Funziona con le scansioni?', a: 'Sì. Le pagine senza testo si leggono con l’OCR nella lingua di questa pagina e in inglese.' },
       { q: 'Si trovano le modifiche nelle immagini?', a: 'L’elenco contiene solo testo. Usa «Sovrapposte» per vedere le differenze in immagini, firme e disegni.' },
+    ],
+  },
+  textBehind: {
+    lead: 'L’effetto copertina di rivista: il testo sta dietro la persona e davanti allo sfondo. L’IA trova il soggetto; tu scrivi, sposti e personalizzi il testo.',
+    sample: 'CIAO',
+    cutting: 'Ricerca del soggetto…',
+    duplicate: 'Duplica',
+    behind: 'Dietro il soggetto',
+    spacing: 'Spazio tra le lettere',
+    shadow: 'Ombra',
+    picture: 'Foto e scontorno',
+    blur: 'Sfoca lo sfondo',
+    dim: 'Scurisci lo sfondo',
+    grow: 'Dimensione dello scontorno',
+    growHint: 'Riducila se si vede un bordo dello sfondo intorno al soggetto.',
+    feather: 'Bordi morbidi',
+    saveSubject: 'Solo il soggetto (PNG)',
+    how: [
+      { title: 'Apri una foto', text: 'Usa una foto con un soggetto chiaro: una persona, un animale, un’auto o un edificio.' },
+      { title: 'Scrivi il testo', text: 'Trascina il testo dietro il soggetto in modo che sia coperto in parte. Aggiungi altri testi, davanti o dietro.' },
+      { title: 'Scarica', text: 'Salva in PNG, JPG o WebP, senza filigrana.' },
+    ],
+    faq: [
+      { q: 'Perché il testo non si legge?', a: 'Il soggetto ne copre troppo. Ingrandisci il testo, spostalo più in alto o aumenta lo spazio tra le lettere.' },
+      { q: 'Le lettere accentate funzionano?', a: 'Sì. Funzionano tutte le lettere che il tuo dispositivo può mostrare, comprese quelle accentate e il cirillico.' },
+      { q: 'Le mie foto vengono caricate?', a: 'No. Il modello IA si scarica una volta e funziona nel tuo browser.' },
     ],
   },
   behaviourAnalysis: {

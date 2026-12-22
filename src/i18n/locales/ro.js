@@ -239,6 +239,10 @@ export default {
       name: 'Comparare PDF',
       description: 'Află ce s-a schimbat între două fișiere PDF, cu fiecare diferență marcată pe pagină.',
     },
+    'text-behind-image': {
+      name: 'Text în spatele persoanei',
+      description: 'Pune text între persoana dintr-o fotografie și fundal.',
+    },
     'behaviour-analysis': {
       name: 'Demo analiză comportamentală',
       description: 'Demo din lucrarea de licență: o rețea CNN temporală analizează mișcarea feței dintr-un video sau de la cameră și caută comportament atipic. Nu e un diagnostic.',
@@ -3961,6 +3965,32 @@ export default {
       { q: 'Sunt găsite schimbările din imagini?', a: 'Lista conține doar text. Folosește Suprapuse ca să vezi diferențele din imagini, semnături și desene.' },
     ],
   },
+  textBehind: {
+    lead: 'Efectul de copertă de revistă: textul stă în spatele persoanei și în fața fundalului. AI-ul găsește subiectul, iar tu scrii, muți și stilizezi textul.',
+    sample: 'SALUT',
+    cutting: 'Se caută subiectul…',
+    duplicate: 'Duplică',
+    behind: 'În spatele subiectului',
+    spacing: 'Spațiu între litere',
+    shadow: 'Umbră',
+    picture: 'Fotografie și decupaj',
+    blur: 'Estompează fundalul',
+    dim: 'Întunecă fundalul',
+    grow: 'Mărimea decupajului',
+    growHint: 'Micșoreaz-o dacă se vede o margine de fundal în jurul subiectului.',
+    feather: 'Margini moi',
+    saveSubject: 'Doar subiectul (PNG)',
+    how: [
+      { title: 'Deschide o fotografie', text: 'Folosește o fotografie cu un subiect clar: o persoană, un animal, o mașină sau o clădire.' },
+      { title: 'Scrie textul', text: 'Trage textul în spatele subiectului, ca să fie acoperit parțial. Adaugă alte texte, în față sau în spate.' },
+      { title: 'Descarcă', text: 'Salvează ca PNG, JPG sau WebP, fără filigran.' },
+    ],
+    faq: [
+      { q: 'De ce nu se poate citi textul?', a: 'Subiectul acoperă prea mult din el. Mărește textul, mută-l mai sus sau crește spațiul dintre litere.' },
+      { q: 'Merg diacriticele?', a: 'Da. Merg toate literele pe care le poate afișa dispozitivul tău, inclusiv diacriticele și alfabetul chirilic.' },
+      { q: 'Se încarcă fotografiile undeva?', a: 'Nu. Modelul AI se descarcă o singură dată și rulează în browser.' },
+    ],
+  },
   behaviourAnalysis: {
     lead: 'Demo-ul lucrării mele de licență. O rețea convoluțională se uită la câte cinci cadre consecutive cu fața ta, deci vede mișcarea, nu o poză statică, și estimează cât de mult seamănă cu comportamentul atipic (mișcări bruște ale capului, privit în altă parte, agitație) etichetat în videoclipurile de antrenare. Totul rulează în browser.',
     recording: 'Înregistrează-te ca voluntarii din licență: stai aproape de cameră, ca să se vadă mișcarea ochilor, privește ecranul și încearcă să stai nemișcat.',
@@ -5313,6 +5343,10 @@ export default {
       'pdf-compare': {
         title: 'Comparare PDF – găsește diferențele dintre două PDF-uri',
         description: 'Compară două versiuni ale unui PDF, una lângă alta. Cuvintele adăugate, șterse și schimbate sunt marcate, scanările se citesc cu OCR. Gratuit, fără încărcare.',
+      },
+      'text-behind-image': {
+        title: 'Text în spatele persoanei din poză – gratis, online',
+        description: 'Pune text în spatele unei persoane sau al unui obiect din poză, ca pe coperta unei reviste. AI-ul decupează subiectul, tu alegi fontul și culoarea. Fără filigran.',
       },
       'behaviour-analysis': {
         title: 'Demo analiză comportamentală – CNN temporal pe video, în browser',

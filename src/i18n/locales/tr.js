@@ -285,6 +285,10 @@ export default {
       name: 'PDF Karşılaştırma',
       description: 'İki PDF dosyası arasında ne değiştiğini, her farkı sayfada işaretli olarak görün.',
     },
+    'text-behind-image': {
+      name: 'Kişinin Arkasına Yazı',
+      description: 'Fotoğraftaki kişi ile arka plan arasına yazı yerleştirin.',
+    },
     'behaviour-analysis': {
       name: 'Davranış analizi demosu',
       description: 'Bir lisans tezinden araştırma demosu: zamansal bir CNN, videodaki ya da canlı kameradaki yüz hareketini atipik davranış açısından puanlar. Teşhis değildir.',
@@ -3536,6 +3540,10 @@ export default {
         title: 'PDF Karşılaştırma – İki PDF Arasındaki Farkları Bulun',
         description: 'Bir PDF’nin iki sürümünü yan yana karşılaştırın. Eklenen, silinen ve değişen kelimeler işaretlenir, taramalar OCR ile okunur. Ücretsiz, yükleme yok.',
       },
+      'text-behind-image': {
+        title: 'Fotoğrafta Kişinin Arkasına Yazı – Ücretsiz',
+        description: 'Dergi kapağındaki gibi bir kişinin veya nesnenin arkasına yazı koyun. Yapay zekâ konuyu keser, yazı tipini ve rengi siz seçersiniz. Filigran yok.',
+      },
       'behaviour-analysis': {
         title: 'Davranış analizi demosu – yüz videosunda zamansal CNN, tarayıcıda',
         description: 'Lisans tezi demosu: MediaPipe yüz noktaları ve zamansal bir CNN, baş hareketini atipik davranış açısından bir videodan ya da web kameranızdan puanlar. Tarayıcıda çalışır. Tıbbi teşhis değildir.',
@@ -4787,6 +4795,32 @@ export default {
       { q: 'Başka sayfaya geçen metin değişiklik sayılır mı?', a: 'Hayır. Belgelerin tamamı karşılaştırılır; yalnızca sonraki sayfaya kayan metin sayılmaz.' },
       { q: 'Taranmış belgelerle çalışır mı?', a: 'Evet. Metinsiz sayfalar bu sayfanın dilinde ve İngilizce olarak OCR ile okunur.' },
       { q: 'Resimlerdeki değişiklikler bulunur mu?', a: 'Listede yalnızca metin vardır. Resim, imza ve çizimlerdeki farklar için “Üst üste” görünümünü kullanın.' },
+    ],
+  },
+  textBehind: {
+    lead: 'Dergi kapağı efekti: yazı kişinin arkasında, arka planın önünde durur. Yapay zekâ konuyu bulur; siz yazıyı yazar, sürükler ve biçimlendirirsiniz.',
+    sample: 'MERHABA',
+    cutting: 'Konu aranıyor…',
+    duplicate: 'Çoğalt',
+    behind: 'Konunun arkasında',
+    spacing: 'Harf aralığı',
+    shadow: 'Gölge',
+    picture: 'Fotoğraf ve kesim',
+    blur: 'Arka planı bulanıklaştır',
+    dim: 'Arka planı karart',
+    grow: 'Kesim boyutu',
+    growHint: 'Konunun çevresinde arka plan kenarı görünüyorsa azaltın.',
+    feather: 'Yumuşak kenarlar',
+    saveSubject: 'Yalnızca konu (PNG)',
+    how: [
+      { title: 'Fotoğraf açın', text: 'Konusu belirgin bir fotoğraf kullanın: kişi, hayvan, araba veya bina.' },
+      { title: 'Yazıyı yazın', text: 'Yazıyı kısmen örtülecek şekilde konunun arkasına sürükleyin. Öne veya arkaya başka yazılar ekleyin.' },
+      { title: 'İndirin', text: 'PNG, JPG veya WebP olarak filigransız kaydedin.' },
+    ],
+    faq: [
+      { q: 'Yazım neden okunmuyor?', a: 'Konu yazının çoğunu örtüyor. Yazıyı büyütün, yukarı taşıyın veya harf aralığını artırın.' },
+      { q: 'Türkçe karakterler çalışır mı?', a: 'Evet. Cihazınızın gösterebildiği tüm harfler çalışır; Türkçe karakterler ve Kiril dahil.' },
+      { q: 'Fotoğraflarım yüklenir mi?', a: 'Hayır. Yapay zekâ modeli bir kez indirilir ve tarayıcınızda çalışır.' },
     ],
   },
   behaviourAnalysis: {

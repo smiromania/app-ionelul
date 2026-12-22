@@ -74,6 +74,7 @@ export const TOOL_PAGES = {
   'salary-calculator': () => import('./SalaryCalculator.jsx'),
   'teleprompter': () => import('./Teleprompter.jsx'),
   'pdf-compare': () => import('./PdfCompare.jsx'),
+  'text-behind-image': () => import('./TextBehindImage.jsx'),
   'video-to-gif': () => import('./VideoToGif.jsx'),
   'video-frame-extractor': () => import('./VideoFrames.jsx'),
   'video-background-remover': () => import('./VideoBackgroundRemover.jsx'),
