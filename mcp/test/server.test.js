@@ -1732,18 +1732,18 @@ describe('pdf_compare', () => {
     // Given
     await textPdf(at('blank.pdf'), [[]]);
     await textPdf(at('open.pdf'), [['Hello']]);
-    await call('pdf_edit', { file: at('open.pdf'), output: at('locked.pdf'), protect: { userPassword: 'secret' } });
+    await call('pdf_edit', { file: at('open.pdf'), output: at('compare-locked.pdf'), protect: { userPassword: 'secret' } });
 
     // When
     const blank = await call('pdf_compare', { before: at('blank.pdf'), after: at('blank.pdf') });
-    const locked = await call('pdf_compare', { before: at('open.pdf'), after: at('locked.pdf') });
-    const unlocked = await call('pdf_compare', { before: at('open.pdf'), after: at('locked.pdf'), after_password: 'secret' });
+    const locked = await call('pdf_compare', { before: at('open.pdf'), after: at('compare-locked.pdf') });
+    const unlocked = await call('pdf_compare', { before: at('open.pdf'), after: at('compare-locked.pdf'), after_password: 'secret' });
 
     // Then
     assert.equal(blank.isError, true);
     assert.match(blank.text, /Neither PDF has text/);
     assert.equal(locked.isError, true);
-    assert.match(locked.text, /locked\.pdf: password required/);
+    assert.match(locked.text, /compare-locked\.pdf: password required/);
     assert.match(unlocked.text, /100% the same text/);
   });
 });
