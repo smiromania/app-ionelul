@@ -96,4 +96,18 @@ test.describe('Codec lab', () => {
     // Then the software decoder has a result
     await expect(fact(page, 'codec-speed', 'Software')).toHaveText(/^[\d,]+ frames\/s, [\d,.]+× real time$/);
   });
+
+  test('opens an animated picture frame by frame', async ({ page }) => {
+    // Given a GIF of three greys, 200 ms each
+    await open(page, 'Inspect a file');
+    await page.locator('input[type="file"]').setInputFiles(gif([40, 120, 200], 200));
+    await expect(fact(page, 'codec-summary', 'Frames')).toHaveText('3 (5.00/s)');
+
+    // When the last frame is opened
+    await page.getByLabel('Frame', { exact: true }).fill('2');
+
+    // Then it shows the last grey
+    await expect.poll(async () => (await pixels(page.getByRole('img', { name: 'Frame 3 of 3' }))).first).toBe(200);
+    await expect(fact(page, 'codec-frame', 'Time')).toHaveText('0.400 s');
+  });
 });
