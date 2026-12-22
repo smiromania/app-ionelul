@@ -175,4 +175,21 @@ test.describe('Codec lab', () => {
     await page.getByRole('button', { name: 'Stop', exact: true }).click();
     await expect(page.getByRole('button', { name: 'Start with the test picture' })).toBeVisible();
   });
+
+  test('encodes sound at several bitrates', async ({ page }) => {
+    // Given the audio section
+    await open(page, 'Audio');
+
+    // When the test sound is encoded
+    await page.getByRole('button', { name: 'Test sound' }).click();
+    const rows = page.getByTestId('codec-audio').getByRole('row', { name: /^Opus/ });
+    await expect(rows).toHaveCount(4);
+
+    // Then the files grow with the bitrate, and can be saved
+    const csv = (await saved(page, 'Results (CSV)')).toString('utf8').split('\n').filter((line) => line.startsWith('opus,'));
+    const sizes = csv.map((line) => Number(line.split(',')[3]));
+    expect(sizes).toEqual([...sizes].sort((a, b) => a - b));
+    expect(sizes[0]).toBeLessThan(60_000);
+    expect((await saved(page, 'Download Opus, 96 kb/s')).subarray(0, 4).toString()).toBe('OggS');
+  });
 });
