@@ -137,4 +137,19 @@ test.describe('Auto subtitles', () => {
     // Then the file says who speaks on each line
     expect(srt).toBe('1\n00:00:00,000 --> 00:00:01,000\nAna: Welcome to the mountain house\n\n2\n00:00:01,000 --> 00:00:02,000\nDan: Let us go inside now\n');
   });
+
+  test('moves a line to another speaker', async ({ page }) => {
+    // Given subtitles with two speakers and their names shown
+    await open(page);
+    await createWithSpeakers(page);
+    await page.getByLabel('Show the names in the subtitles').check();
+
+    // When the second line is given to the first speaker
+    await page.getByLabel('Speaker on line 2').selectOption('Speaker 1');
+    const srt = (await saved(page, 'SRT')).toString('utf8');
+
+    // Then the file has both lines said by the same person
+    expect(srt).toContain('Speaker 1: Welcome to the mountain house');
+    expect(srt).toContain('Speaker 1: Let us go inside now');
+  });
 });
