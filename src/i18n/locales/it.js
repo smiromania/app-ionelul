@@ -301,6 +301,10 @@ export default {
       name: 'Foto in 3D',
       description: 'Trasforma una foto in una clip 3D in movimento e salvala come video o GIF.',
     },
+    'ai-voice-generator': {
+      name: 'Generatore di voce IA',
+      description: 'Trasforma il testo in voce naturale in 31 lingue e scaricala in MP3 o WAV.',
+    },
     'behaviour-analysis': {
       name: 'Demo di analisi comportamentale',
       description: 'Demo di ricerca da una tesi di laurea triennale: una CNN temporale valuta il movimento del viso in un video o dalla fotocamera in diretta per individuare comportamenti atipici. Non è una diagnosi.',
@@ -3574,6 +3578,10 @@ export default {
         title: 'Foto in 3D – anima un’immagine in video o GIF',
         description: 'Dai profondità a una foto con l’IA e trasformala in un video 3D o in una GIF. Scegli il movimento della camera o salva un’immagine 3D rosso-ciano. Gratis.',
       },
+      'ai-voice-generator': {
+        title: 'Generatore di voce IA – da testo a voce naturale, MP3',
+        description: 'Trasforma il testo in una voce IA naturale in 31 lingue e scarica MP3 o WAV. Dieci voci, dialoghi, velocità e pause. Gratis, senza account.',
+      },
       'behaviour-analysis': {
         title: 'Demo di analisi comportamentale – CNN temporale sul video del viso, nel browser',
         description: 'Demo di una tesi di laurea: i punti del viso di MediaPipe e una CNN temporale valutano i movimenti della testa per individuare comportamenti atipici, da un video o dalla webcam. Funziona nel browser. Non è una diagnosi medica.',
@@ -4974,6 +4982,41 @@ export default {
       { q: 'Perché i bordi si allungano?', a: 'La camera guarda dietro gli oggetti, dove la foto non ha informazioni. Riduci la profondità o aumenta la levigatura.' },
       { q: 'È un vero modello 3D?', a: 'No. È una foto con profondità, adatta a piccoli movimenti della camera. La mappa di profondità si può usare in programmi come Blender.' },
       { q: 'Le mie foto vengono caricate?', a: 'No. Il modello IA si scarica una volta e funziona nel tuo browser.' },
+    ],
+  },
+  aiVoice: {
+    lead: 'Voci naturali per video, lezioni e audiolibri. Scrivi o apri un testo, scegli tra dieci voci e 31 lingue e scarica la registrazione.',
+    errors: { file: 'Impossibile leggere quel file.' },
+    label: 'Testo da leggere',
+    placeholder: 'Scrivi o incolla qui il testo…',
+    count: '{n} caratteri su {max}',
+    dialogue: 'Per i dialoghi, inizia una riga con una voce, per esempio [M2].',
+    tags: { laugh: 'Risata', breath: 'Respiro', sigh: 'Sospiro' },
+    open: 'Apri PDF o Word',
+    result: 'Registrazione',
+    voice: 'Voce',
+    female: 'Donna {n}',
+    male: 'Uomo {n}',
+    speed: 'Velocità',
+    pause: 'Pausa tra i paragrafi',
+    qualities: { fast: 'Veloce', balanced: 'Equilibrata', best: 'La migliore (più lenta)' },
+    run: 'Crea la registrazione',
+    preview: 'Prova la prima parte',
+    sizeHint: 'Il modello IA pesa circa 400 MB e si scarica una sola volta.',
+    rules: 'Di’ a chi ascolta che la voce è creata dall’IA e non usarla per imitare o ingannare qualcuno.',
+    rulesLink: 'Licenza del modello',
+    how: [
+      { title: 'Aggiungi il testo', text: 'Scrivi, incolla o apri un file PDF, Word o di testo fino a 20.000 caratteri.' },
+      { title: 'Scegli la voce', text: 'Imposta lingua, voce, velocità e pause. Prova la prima parte prima di creare tutta la registrazione.' },
+      { title: 'Scarica', text: 'Salva in MP3 o WAV, con un file SRT per i sottotitoli se ti serve.' },
+    ],
+    faq: [
+      {
+        q: 'Posso usare le registrazioni a scopo commerciale?',
+        a: 'La licenza del modello (OpenRAIL-M) lo consente a certe condizioni: per esempio, devi dire che la voce è creata dall’IA e non puoi usarla per ingannare. Leggi la licenza prima di pubblicare.',
+      },
+      { q: 'In cosa è diverso da «Da testo a voce»?', a: '«Da testo a voce» usa le voci del dispositivo e parte subito. Questo strumento usa un modello IA che suona più naturale e ti dà un file.' },
+      { q: 'Il mio testo viene inviato da qualche parte?', a: 'No. Dopo il download del modello, la voce viene creata sul tuo dispositivo.' },
     ],
   },
   behaviourAnalysis: {

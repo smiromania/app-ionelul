@@ -257,6 +257,10 @@ export default {
       name: 'Photo to 3D',
       description: 'Turn a photo into a moving 3D clip and save it as a video or GIF.',
     },
+    'ai-voice-generator': {
+      name: 'AI Voice Generator',
+      description: 'Turn text into natural speech in 31 languages and download it as MP3 or WAV.',
+    },
     'behaviour-analysis': {
       name: 'Behaviour Analysis Demo',
       description: 'Research demo from a bachelor thesis: a temporal CNN scores face movement in a video or live camera for atypical behaviour. Not a diagnosis.',
@@ -4100,6 +4104,38 @@ export default {
       { q: 'Are my photos uploaded?', a: 'No. The AI model is downloaded once and runs in your browser.' },
     ],
   },
+  aiVoice: {
+    lead: 'Natural voices for videos, lessons and audiobooks. Write or open a text, choose one of ten voices and 31 languages, and download the recording.',
+    errors: { file: 'That file could not be read.' },
+    label: 'Text to read',
+    placeholder: 'Write or paste your text here…',
+    count: '{n} of {max} characters',
+    dialogue: 'For dialogues, start a line with a voice, for example [M2].',
+    tags: { laugh: 'Laugh', breath: 'Breath', sigh: 'Sigh' },
+    open: 'Open PDF or Word',
+    result: 'Recording',
+    voice: 'Voice',
+    female: 'Woman {n}',
+    male: 'Man {n}',
+    speed: 'Speed',
+    pause: 'Pause between paragraphs',
+    qualities: { fast: 'Fast', balanced: 'Balanced', best: 'Best (slower)' },
+    run: 'Create the recording',
+    preview: 'Try the first part',
+    sizeHint: 'The AI model is about 400 MB and is downloaded once.',
+    rules: 'Tell your listeners that the voice is made by AI, and do not use it to imitate or mislead anyone.',
+    rulesLink: 'Licence of the model',
+    how: [
+      { title: 'Add the text', text: 'Write, paste, or open a PDF, Word or text file of up to 20,000 characters.' },
+      { title: 'Choose the voice', text: 'Set the language, voice, speed and pauses. Try the first part before creating the whole recording.' },
+      { title: 'Download', text: 'Save as MP3 or WAV, with an SRT file for subtitles if you need it.' },
+    ],
+    faq: [
+      { q: 'May I use the recordings commercially?', a: 'The model’s licence (OpenRAIL-M) allows it, with some conditions: for example, you must say that the voice is made by AI and may not use it to deceive. Read the licence before publishing.' },
+      { q: 'How is it different from Text to Speech?', a: 'Text to Speech uses the voices already on your device and starts at once. This tool uses an AI model that sounds more natural and gives you a file.' },
+      { q: 'Is my text sent anywhere?', a: 'No. After the model is downloaded, the voice is made on your device.' },
+    ],
+  },
   behaviourAnalysis: {
     lead: 'The demo of my bachelor thesis. A convolutional network looks at five consecutive frames of your face at a time, so it sees movement rather than a still picture, and scores how much it looks like the atypical behaviour (sudden head moves, looking away, fidgeting) labelled in the training videos. Everything runs in your browser.',
     recording: 'Record like the thesis volunteers did: sit close to the camera so your eye movements are visible, look at the screen and try to keep still.',
@@ -5465,6 +5501,10 @@ export default {
       'photo-to-3d': {
         title: 'Photo to 3D – Animate a Picture into Video or GIF',
         description: 'Give any photo depth with AI and turn it into a 3D parallax video or GIF. Choose the camera motion and depth, or save a red-cyan 3D picture. Free.',
+      },
+      'ai-voice-generator': {
+        title: 'AI Voice Generator – Natural Text to Speech, MP3',
+        description: 'Turn text into a natural AI voice in 31 languages and download MP3 or WAV. Ten voices, dialogues, speed and pauses. Free, no account, runs in your browser.',
       },
       'behaviour-analysis': {
         title: 'Behaviour Analysis Demo – Temporal CNN on Face Video, in the Browser',

@@ -301,6 +301,10 @@ export default {
       name: 'Foto in 3D',
       description: 'Aus einem Foto einen bewegten 3D-Clip machen und als Video oder GIF speichern.',
     },
+    'ai-voice-generator': {
+      name: 'KI-Stimmengenerator',
+      description: 'Text in 31 Sprachen natürlich vorlesen lassen und als MP3 oder WAV herunterladen.',
+    },
     'behaviour-analysis': {
       name: 'Demo Verhaltensanalyse',
       description: 'Forschungsdemo aus einer Bachelorarbeit: Ein temporales CNN bewertet Gesichtsbewegungen in einem Video oder live über die Kamera auf auffälliges Verhalten. Keine Diagnose.',
@@ -3577,6 +3581,10 @@ export default {
         title: 'Foto in 3D – Bild als Video oder GIF animieren',
         description: 'Fotos per KI Tiefe geben und als 3D-Video oder GIF speichern. Kamerabewegung und Tiefe wählen oder ein Rot-Cyan-3D-Bild erstellen. Kostenlos.',
       },
+      'ai-voice-generator': {
+        title: 'KI-Stimmengenerator – Text in natürliche Sprache, MP3',
+        description: 'Text in eine natürliche KI-Stimme in 31 Sprachen umwandeln und als MP3 oder WAV laden. Zehn Stimmen, Dialoge, Tempo und Pausen. Kostenlos, ohne Konto.',
+      },
       'behaviour-analysis': {
         title: 'Demo Verhaltensanalyse – temporales CNN auf Gesichtsvideo, im Browser',
         description: 'Demo einer Bachelorarbeit: MediaPipe-Gesichtspunkte und ein temporales CNN bewerten Kopfbewegungen auf auffälliges Verhalten, aus einem Video oder der Webcam. Läuft im Browser. Keine medizinische Diagnose.',
@@ -4986,6 +4994,41 @@ export default {
       { q: 'Warum verziehen sich die Kanten?', a: 'Die Kamera blickt hinter Objekte, wo das Foto keine Informationen hat. Verringern Sie die Tiefe oder erhöhen Sie die Glättung.' },
       { q: 'Ist das ein echtes 3D-Modell?', a: 'Nein. Es ist ein Foto mit Tiefe, gut für kleine Kamerabewegungen. Die Tiefenkarte lässt sich in Programmen wie Blender verwenden.' },
       { q: 'Werden meine Fotos hochgeladen?', a: 'Nein. Das KI-Modell wird einmal geladen und läuft in Ihrem Browser.' },
+    ],
+  },
+  aiVoice: {
+    lead: 'Natürliche Stimmen für Videos, Unterricht und Hörbücher. Schreiben oder öffnen Sie einen Text, wählen Sie aus zehn Stimmen und 31 Sprachen und laden Sie die Aufnahme herunter.',
+    errors: { file: 'Diese Datei konnte nicht gelesen werden.' },
+    label: 'Text zum Vorlesen',
+    placeholder: 'Text hier schreiben oder einfügen…',
+    count: '{n} von {max} Zeichen',
+    dialogue: 'Für Dialoge beginnen Sie eine Zeile mit einer Stimme, zum Beispiel [M2].',
+    tags: { laugh: 'Lachen', breath: 'Atmen', sigh: 'Seufzen' },
+    open: 'PDF oder Word öffnen',
+    result: 'Aufnahme',
+    voice: 'Stimme',
+    female: 'Frau {n}',
+    male: 'Mann {n}',
+    speed: 'Tempo',
+    pause: 'Pause zwischen Absätzen',
+    qualities: { fast: 'Schnell', balanced: 'Ausgewogen', best: 'Beste (langsamer)' },
+    run: 'Aufnahme erstellen',
+    preview: 'Ersten Teil testen',
+    sizeHint: 'Das KI-Modell ist etwa 400 MB groß und wird einmal geladen.',
+    rules: 'Sagen Sie Ihren Zuhörern, dass die Stimme von einer KI stammt, und nutzen Sie sie nicht, um jemanden nachzuahmen oder zu täuschen.',
+    rulesLink: 'Lizenz des Modells',
+    how: [
+      { title: 'Text hinzufügen', text: 'Schreiben, einfügen oder eine PDF-, Word- oder Textdatei mit bis zu 20.000 Zeichen öffnen.' },
+      { title: 'Stimme wählen', text: 'Stellen Sie Sprache, Stimme, Tempo und Pausen ein. Testen Sie den ersten Teil, bevor Sie die ganze Aufnahme erstellen.' },
+      { title: 'Herunterladen', text: 'Als MP3 oder WAV speichern, bei Bedarf mit einer SRT-Datei für Untertitel.' },
+    ],
+    faq: [
+      {
+        q: 'Darf ich die Aufnahmen kommerziell nutzen?',
+        a: 'Die Lizenz des Modells (OpenRAIL-M) erlaubt es unter Bedingungen: Sie müssen zum Beispiel angeben, dass die Stimme von einer KI stammt, und dürfen damit nicht täuschen. Lesen Sie die Lizenz vor dem Veröffentlichen.',
+      },
+      { q: 'Was ist der Unterschied zu „Text zu Sprache“?', a: '„Text zu Sprache“ nutzt die Stimmen Ihres Geräts und startet sofort. Dieses Werkzeug nutzt ein KI-Modell, das natürlicher klingt und eine Datei liefert.' },
+      { q: 'Wird mein Text irgendwohin gesendet?', a: 'Nein. Nach dem Laden des Modells entsteht die Stimme auf Ihrem Gerät.' },
     ],
   },
   behaviourAnalysis: {

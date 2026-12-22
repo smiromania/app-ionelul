@@ -255,6 +255,10 @@ export default {
       name: 'Fotografie în 3D',
       description: 'Transformă o fotografie într-un clip 3D în mișcare și salveaz-o ca video sau GIF.',
     },
+    'ai-voice-generator': {
+      name: 'Generator de voce AI',
+      description: 'Transformă textul în vorbire naturală în 31 de limbi și descarc-o ca MP3 sau WAV.',
+    },
     'behaviour-analysis': {
       name: 'Demo analiză comportamentală',
       description: 'Demo din lucrarea de licență: o rețea CNN temporală analizează mișcarea feței dintr-un video sau de la cameră și caută comportament atipic. Nu e un diagnostic.',
@@ -4108,6 +4112,38 @@ export default {
       { q: 'Se încarcă fotografiile undeva?', a: 'Nu. Modelul AI se descarcă o singură dată și rulează în browser.' },
     ],
   },
+  aiVoice: {
+    lead: 'Voci naturale pentru videoclipuri, lecții și cărți audio. Scrie sau deschide un text, alege din zece voci și 31 de limbi și descarcă înregistrarea.',
+    errors: { file: 'Fișierul nu a putut fi citit.' },
+    label: 'Textul de citit',
+    placeholder: 'Scrie sau lipește textul aici…',
+    count: '{n} din {max} caractere',
+    dialogue: 'Pentru dialoguri, începe un rând cu o voce, de exemplu [M2].',
+    tags: { laugh: 'Râs', breath: 'Respirație', sigh: 'Oftat' },
+    open: 'Deschide PDF sau Word',
+    result: 'Înregistrare',
+    voice: 'Voce',
+    female: 'Femeie {n}',
+    male: 'Bărbat {n}',
+    speed: 'Viteză',
+    pause: 'Pauză între paragrafe',
+    qualities: { fast: 'Rapidă', balanced: 'Echilibrată', best: 'Cea mai bună (mai lent)' },
+    run: 'Creează înregistrarea',
+    preview: 'Încearcă prima parte',
+    sizeHint: 'Modelul AI are cam 400 MB și se descarcă o singură dată.',
+    rules: 'Spune-le ascultătorilor că vocea este făcută de AI și nu o folosi ca să imiți sau să induci în eroare pe cineva.',
+    rulesLink: 'Licența modelului',
+    how: [
+      { title: 'Adaugă textul', text: 'Scrie, lipește sau deschide un fișier PDF, Word sau text de cel mult 20.000 de caractere.' },
+      { title: 'Alege vocea', text: 'Alege limba, vocea, viteza și pauzele. Încearcă prima parte înainte de a crea toată înregistrarea.' },
+      { title: 'Descarcă', text: 'Salvează ca MP3 sau WAV, plus un fișier SRT pentru subtitrări, dacă ai nevoie.' },
+    ],
+    faq: [
+      { q: 'Pot folosi înregistrările comercial?', a: 'Licența modelului (OpenRAIL-M) permite, cu unele condiții: de exemplu, trebuie să spui că vocea este făcută de AI și nu o poți folosi ca să înșeli. Citește licența înainte de publicare.' },
+      { q: 'Prin ce diferă de Text în voce?', a: 'Text în voce folosește vocile de pe dispozitiv și pornește imediat. Această unealtă folosește un model AI care sună mai natural și îți dă un fișier.' },
+      { q: 'Textul meu este trimis undeva?', a: 'Nu. După descărcarea modelului, vocea este creată pe dispozitivul tău.' },
+    ],
+  },
   behaviourAnalysis: {
     lead: 'Demo-ul lucrării mele de licență. O rețea convoluțională se uită la câte cinci cadre consecutive cu fața ta, deci vede mișcarea, nu o poză statică, și estimează cât de mult seamănă cu comportamentul atipic (mișcări bruște ale capului, privit în altă parte, agitație) etichetat în videoclipurile de antrenare. Totul rulează în browser.',
     recording: 'Înregistrează-te ca voluntarii din licență: stai aproape de cameră, ca să se vadă mișcarea ochilor, privește ecranul și încearcă să stai nemișcat.',
@@ -5476,6 +5512,10 @@ export default {
       'photo-to-3d': {
         title: 'Fotografie în 3D – animează o poză ca video sau GIF',
         description: 'Dă adâncime oricărei fotografii cu AI și fă din ea un clip 3D sau un GIF. Alege mișcarea camerei și adâncimea sau salvează o imagine 3D roșu-cyan. Gratuit.',
+      },
+      'ai-voice-generator': {
+        title: 'Generator de voce AI – text în vorbire naturală, MP3',
+        description: 'Transformă textul într-o voce AI naturală, în română și alte 30 de limbi, și descarcă MP3 sau WAV. Zece voci, dialoguri, viteză și pauze. Gratuit, fără cont.',
       },
       'behaviour-analysis': {
         title: 'Demo analiză comportamentală – CNN temporal pe video, în browser',

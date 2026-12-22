@@ -306,6 +306,10 @@ export default {
       name: 'Photo en 3D',
       description: 'Transformez une photo en clip 3D animé et enregistrez-la en vidéo ou GIF.',
     },
+    'ai-voice-generator': {
+      name: 'Générateur de voix IA',
+      description: 'Transformez un texte en voix naturelle dans 31 langues et téléchargez-la en MP3 ou WAV.',
+    },
     'behaviour-analysis': {
       name: 'Démo d’analyse comportementale',
       description: 'Démo de recherche issue d’un mémoire de licence : un CNN temporel évalue les mouvements du visage dans une vidéo ou en direct à la caméra pour repérer un comportement atypique. Pas un diagnostic.',
@@ -3584,6 +3588,10 @@ export default {
         title: 'Photo en 3D – animer une image en vidéo ou GIF',
         description: 'Donnez du relief à une photo avec l’IA et faites-en une vidéo 3D ou un GIF. Choisissez le mouvement de caméra, ou enregistrez une image rouge-cyan. Gratuit.',
       },
+      'ai-voice-generator': {
+        title: 'Générateur de voix IA – texte en parole naturelle, MP3',
+        description: 'Transformez un texte en voix IA naturelle dans 31 langues et téléchargez-la en MP3 ou WAV. Dix voix, dialogues, vitesse et pauses. Gratuit, sans compte.',
+      },
       'behaviour-analysis': {
         title: 'Démo d’analyse comportementale – CNN temporel sur vidéo du visage, dans le navigateur',
         description: 'Démo d’un mémoire de licence : les repères faciaux MediaPipe et un CNN temporel évaluent les mouvements de la tête pour repérer un comportement atypique, depuis une vidéo ou votre webcam. Fonctionne dans le navigateur. Pas un diagnostic médical.',
@@ -4989,6 +4997,41 @@ export default {
       { q: 'Pourquoi les bords s’étirent-ils ?', a: 'La caméra regarde derrière les objets, là où la photo n’a pas d’information. Réduisez la profondeur ou augmentez le lissage.' },
       { q: 'Est-ce un vrai modèle 3D ?', a: 'Non. C’est une photo avec du relief, adaptée aux petits mouvements de caméra. La carte de profondeur peut servir dans des logiciels comme Blender.' },
       { q: 'Mes photos sont-elles envoyées ?', a: 'Non. Le modèle d’IA est téléchargé une fois et fonctionne dans votre navigateur.' },
+    ],
+  },
+  aiVoice: {
+    lead: 'Des voix naturelles pour vidéos, cours et livres audio. Écrivez ou ouvrez un texte, choisissez parmi dix voix et 31 langues, et téléchargez l’enregistrement.',
+    errors: { file: 'Ce fichier n’a pas pu être lu.' },
+    label: 'Texte à lire',
+    placeholder: 'Écrivez ou collez votre texte ici…',
+    count: '{n} caractères sur {max}',
+    dialogue: 'Pour un dialogue, commencez une ligne par une voix, par exemple [M2].',
+    tags: { laugh: 'Rire', breath: 'Respiration', sigh: 'Soupir' },
+    open: 'Ouvrir un PDF ou Word',
+    result: 'Enregistrement',
+    voice: 'Voix',
+    female: 'Femme {n}',
+    male: 'Homme {n}',
+    speed: 'Vitesse',
+    pause: 'Pause entre les paragraphes',
+    qualities: { fast: 'Rapide', balanced: 'Équilibrée', best: 'La meilleure (plus lent)' },
+    run: 'Créer l’enregistrement',
+    preview: 'Essayer le début',
+    sizeHint: 'Le modèle d’IA pèse environ 400 Mo et n’est téléchargé qu’une fois.',
+    rules: 'Dites à vos auditeurs que la voix est créée par une IA, et ne l’utilisez pas pour imiter ou tromper quelqu’un.',
+    rulesLink: 'Licence du modèle',
+    how: [
+      { title: 'Ajoutez le texte', text: 'Écrivez, collez ou ouvrez un fichier PDF, Word ou texte de 20 000 caractères au maximum.' },
+      { title: 'Choisissez la voix', text: 'Réglez la langue, la voix, la vitesse et les pauses. Essayez le début avant de créer tout l’enregistrement.' },
+      { title: 'Téléchargez', text: 'Enregistrez en MP3 ou WAV, avec un fichier SRT pour les sous-titres si besoin.' },
+    ],
+    faq: [
+      {
+        q: 'Puis-je utiliser les enregistrements commercialement ?',
+        a: 'La licence du modèle (OpenRAIL-M) le permet sous conditions : vous devez par exemple indiquer que la voix est créée par une IA et ne pas l’utiliser pour tromper. Lisez la licence avant de publier.',
+      },
+      { q: 'Quelle différence avec la synthèse vocale ?', a: 'La synthèse vocale utilise les voix de votre appareil et démarre aussitôt. Cet outil utilise un modèle d’IA plus naturel et vous donne un fichier.' },
+      { q: 'Mon texte est-il envoyé quelque part ?', a: 'Non. Une fois le modèle téléchargé, la voix est créée sur votre appareil.' },
     ],
   },
   behaviourAnalysis: {

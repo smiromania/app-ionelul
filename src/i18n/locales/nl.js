@@ -301,6 +301,10 @@ export default {
       name: 'Foto naar 3D',
       description: 'Maak van een foto een bewegende 3D-clip en bewaar die als video of GIF.',
     },
+    'ai-voice-generator': {
+      name: 'AI-stemgenerator',
+      description: 'Zet tekst om in natuurlijke spraak in 31 talen en download als MP3 of WAV.',
+    },
     'behaviour-analysis': {
       name: 'Demo gedragsanalyse',
       description: 'Onderzoeksdemo uit een bachelorscriptie: een temporeel CNN beoordeelt gezichtsbewegingen in een video of live via de camera op afwijkend gedrag. Geen diagnose.',
@@ -3577,6 +3581,10 @@ export default {
         title: 'Foto naar 3D – maak van een foto een video of GIF',
         description: 'Geef een foto diepte met AI en maak er een 3D-video of GIF van. Kies de camerabeweging, of bewaar een rood-cyaan 3D-foto. Gratis.',
       },
+      'ai-voice-generator': {
+        title: 'AI-stemgenerator – tekst naar natuurlijke spraak, MP3',
+        description: 'Zet tekst om in een natuurlijke AI-stem in 31 talen en download MP3 of WAV. Tien stemmen, dialogen, snelheid en pauzes. Gratis, zonder account.',
+      },
       'behaviour-analysis': {
         title: 'Demo gedragsanalyse – temporeel CNN op gezichtsvideo, in de browser',
         description: 'Demo van een bachelorscriptie: MediaPipe-gezichtspunten en een temporeel CNN beoordelen hoofdbewegingen op afwijkend gedrag, vanuit een video of je webcam. Werkt in je browser. Geen medische diagnose.',
@@ -4964,6 +4972,41 @@ export default {
       { q: 'Waarom rekken de randen uit?', a: 'De camera kijkt achter voorwerpen, waar de foto geen informatie heeft. Verlaag de diepte of verhoog de gladheid.' },
       { q: 'Is het een echt 3D-model?', a: 'Nee. Het is een foto met diepte, goed voor kleine camerabewegingen. De dieptekaart is te gebruiken in programma’s als Blender.' },
       { q: 'Worden mijn foto’s geüpload?', a: 'Nee. Het AI-model wordt één keer gedownload en draait in je browser.' },
+    ],
+  },
+  aiVoice: {
+    lead: 'Natuurlijke stemmen voor video’s, lessen en luisterboeken. Schrijf of open een tekst, kies uit tien stemmen en 31 talen en download de opname.',
+    errors: { file: 'Dat bestand kon niet worden gelezen.' },
+    label: 'Tekst om voor te lezen',
+    placeholder: 'Schrijf of plak je tekst hier…',
+    count: '{n} van {max} tekens',
+    dialogue: 'Begin voor dialogen een regel met een stem, bijvoorbeeld [M2].',
+    tags: { laugh: 'Lach', breath: 'Ademhaling', sigh: 'Zucht' },
+    open: 'PDF of Word openen',
+    result: 'Opname',
+    voice: 'Stem',
+    female: 'Vrouw {n}',
+    male: 'Man {n}',
+    speed: 'Snelheid',
+    pause: 'Pauze tussen alinea’s',
+    qualities: { fast: 'Snel', balanced: 'Gemiddeld', best: 'Beste (langzamer)' },
+    run: 'Opname maken',
+    preview: 'Eerste deel proberen',
+    sizeHint: 'Het AI-model is ongeveer 400 MB en wordt één keer gedownload.',
+    rules: 'Vertel je luisteraars dat de stem door AI is gemaakt, en gebruik hem niet om iemand na te doen of te misleiden.',
+    rulesLink: 'Licentie van het model',
+    how: [
+      { title: 'Voeg de tekst toe', text: 'Schrijf, plak of open een PDF-, Word- of tekstbestand van maximaal 20.000 tekens.' },
+      { title: 'Kies de stem', text: 'Stel taal, stem, snelheid en pauzes in. Probeer het eerste deel voordat je de hele opname maakt.' },
+      { title: 'Download', text: 'Bewaar als MP3 of WAV, met een SRT-bestand voor ondertitels als je dat nodig hebt.' },
+    ],
+    faq: [
+      {
+        q: 'Mag ik de opnamen commercieel gebruiken?',
+        a: 'De licentie van het model (OpenRAIL-M) staat het toe onder voorwaarden: je moet bijvoorbeeld zeggen dat de stem door AI is gemaakt en mag er niet mee misleiden. Lees de licentie voordat je publiceert.',
+      },
+      { q: 'Wat is het verschil met ‘Tekst naar spraak’?', a: 'Tekst naar spraak gebruikt de stemmen op je apparaat en start meteen. Deze tool gebruikt een AI-model dat natuurlijker klinkt en je een bestand geeft.' },
+      { q: 'Wordt mijn tekst ergens heen gestuurd?', a: 'Nee. Na het downloaden van het model wordt de stem op je apparaat gemaakt.' },
     ],
   },
   behaviourAnalysis: {
