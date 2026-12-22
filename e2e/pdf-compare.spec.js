@@ -36,4 +36,30 @@ test.describe('Compare PDF', () => {
     await expect(list.nth(1)).toContainText('Added · Page 2 of 2');
     await expect(list.nth(1).locator('ins')).toHaveText('Pets are not allowed.');
   });
+
+  test('marks the changed word on both pages', async ({ page }) => {
+    // Given a compared contract
+    await compare(page, OLD, NEW);
+
+    // When the new amount is selected
+    await page.locator('.pcmp-list button').first().click();
+    await expect(page.locator('.pcmp-page')).toHaveCount(2);
+
+    // Then the old page has a red mark and the new page a green one, and nothing else is coloured
+    const tints = (index) =>
+      page.locator('.pcmp-page').nth(index).evaluate((canvas) => {
+        const { data } = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height);
+        let red = 0;
+        let green = 0;
+        for (let i = 0; i < data.length; i += 4) {
+          if (data[i] > data[i + 1] + 50) red++;
+          if (data[i + 1] > data[i] + 30) green++;
+        }
+        return { red, green };
+      });
+    await expect.poll(async () => (await tints(0)).red).toBeGreaterThan(200);
+    await expect.poll(async () => (await tints(1)).green).toBeGreaterThan(200);
+    expect((await tints(0)).green).toBe(0);
+    expect((await tints(1)).red).toBe(0);
+  });
 });
