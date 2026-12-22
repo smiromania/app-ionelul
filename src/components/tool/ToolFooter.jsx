@@ -36,6 +36,8 @@ const CREDITS = {
   ],
   autoSubtitles: [
     { name: 'Whisper', url: 'https://github.com/openai/whisper', license: 'MIT' },
+    { name: 'pyannote segmentation', url: 'https://huggingface.co/pyannote/segmentation-3.0', license: 'MIT' },
+    { name: 'WeSpeaker', url: 'https://huggingface.co/pyannote/wespeaker-voxceleb-resnet34-LM', license: 'CC-BY-4.0' },
     { name: 'Transformers.js', url: 'https://github.com/huggingface/transformers.js', license: 'Apache-2.0' },
     { name: 'Mediabunny', url: 'https://github.com/Vanilagy/mediabunny', license: 'MPL-2.0' },
   ],
