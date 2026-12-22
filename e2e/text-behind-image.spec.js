@@ -77,4 +77,21 @@ test.describe('Text behind subject', () => {
     expect(await imageInfo(page, await downloaded(photo))).toMatchObject({ width: 600, height: 400 });
     expect(await imageInfo(page, await downloaded(subject))).toMatchObject({ width: 600, height: 400 });
   });
+
+  test('adds, duplicates and deletes texts', async ({ page }) => {
+    // Given a photo with one text
+    await open(page);
+    const texts = page.getByRole('group', { name: 'Captions' }).locator('.cc-btn');
+    await expect(texts).toHaveCount(1);
+
+    // When one is duplicated, another added, and that one deleted
+    await page.getByRole('button', { name: 'Duplicate' }).click();
+    await expect(texts).toHaveCount(2);
+    await page.getByRole('button', { name: 'Add text' }).click();
+    await expect(texts).toHaveCount(3);
+    await page.getByRole('button', { name: 'Delete' }).click();
+
+    // Then the first two are left
+    await expect(texts).toHaveText(['MMMMMMMM', 'MMMMMMMM']);
+  });
 });
