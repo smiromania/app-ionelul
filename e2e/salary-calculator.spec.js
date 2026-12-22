@@ -72,4 +72,21 @@ test.describe('Romanian salary calculator', () => {
     expect(await digits(page.locator('tr', { hasText: 'Tax-free amount' }).locator('td').first())).toBe(300);
     expect(await digits(page.getByTestId('salary-result'))).toBe(2574);
   });
+
+  test('compares a sole trader with a company', async ({ page }) => {
+    // Given the business tab
+    await page.getByRole('tab', { name: 'PFA or SRL' }).click();
+
+    // When a year's income and expenses are entered
+    await page.getByLabel('Income per year (lei)').fill('300000');
+    await page.getByLabel('Expenses per year (lei)').fill('120000');
+
+    // Then every way of working shows what is left
+    const net = (plan) => digits(page.getByTestId(`plan-${plan}`).locator('.sal-plan-net'));
+    expect(await net('micro')).toBe(138960);
+    expect(await net('profit')).toBe(117288);
+    expect(await net('pfa')).toBe(180000 - 24300 - 18000 - 13770);
+    await expect(page.getByTestId('plan-micro')).toHaveClass(/sal-best/);
+    await expect(page.getByTestId('plan-employee')).toBeVisible();
+  });
 });
