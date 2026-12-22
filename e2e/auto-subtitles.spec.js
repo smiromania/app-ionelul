@@ -61,4 +61,38 @@ test.describe('Auto subtitles', () => {
     await expect(page.getByLabel('Text 2')).toHaveValue('RO Let us go inside now');
     await expect(page.getByLabel('Start 2')).toHaveValue('1');
   });
+
+  test('burns the subtitles into the video', async ({ page }) => {
+    // Given subtitles opened from a file, in pure blue without an outline
+    await open(page);
+    await page.locator('input[accept=".srt,.vtt"]').setInputFiles({ name: 'my.srt', mimeType: 'application/x-subrip', buffer: Buffer.from('1\n00:00:00,000 --> 00:00:02,000\nMMMM MMMM\n') });
+    await expect(page.getByLabel('Text 1')).toHaveValue('MMMM MMMM');
+    await page.getByRole('button', { name: 'Classic' }).click();
+    await page.locator('#as-color').fill('#0000ff');
+    await page.getByLabel('Outline width').fill('0');
+    await page.getByLabel('Size', { exact: true }).fill('20');
+
+    // When the video is created
+    await page.getByRole('button', { name: 'Create the video' }).click();
+    await expect(page.getByRole('heading', { name: 'Your video is ready' })).toBeVisible();
+
+    // Then its frames carry the blue text and it still has sound
+    const blue = await page.locator('.sub-result').evaluate(async (el) => {
+      el.currentTime = 1;
+      await new Promise((resolve) => (el.onseeked = resolve));
+      const canvas = document.createElement('canvas');
+      canvas.width = el.videoWidth;
+      canvas.height = el.videoHeight;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(el, 0, 0);
+      const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      let count = 0;
+      for (let i = 0; i < data.length; i += 4) if (data[i + 2] > 170 && data[i] < 90 && data[i + 1] < 90) count++;
+      return count;
+    });
+    expect(blue).toBeGreaterThan(300);
+    const file = await saved(page, 'Download the video');
+    expect(file.subarray(4, 8).toString()).toBe('ftyp');
+    expect(file.includes('mp4a') || file.includes('Opus')).toBe(true);
+  });
 });
