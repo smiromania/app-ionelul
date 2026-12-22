@@ -1,0 +1,49 @@
+import { pngFile } from './support/files.js';
+import { downloaded, imageInfo } from './support/images.js';
+import { fakeWorkers } from './support/workers.js';
+import { expect, test } from './fixtures.js';
+
+/** A "depth model" that sees a near disc in the middle of every photo. */
+const FAKE_DEPTH = `
+self.addEventListener('message', ({ data }) => {
+  if (data.type !== 'depth') return;
+  const { width, height } = data.image;
+  const depth = new Uint8Array(width * height);
+  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) if (Math.hypot(x / width - 0.5, y / height - 0.5) < 0.25) depth[y * width + x] = 255;
+  self.postMessage({ type: 'result', id: data.id, width, height, depth });
+});
+`;
+const photo = pngFile(240, 180, [200, 60, 40], 'photo.png', [40, 90, 200]);
+
+async function open(page) {
+  await fakeWorkers(page, { depth: FAKE_DEPTH });
+  await page.goto('/photo-to-3d');
+  await page.locator('input[type="file"]').setInputFiles(photo);
+  await expect(page.getByLabel('3D preview')).toBeVisible();
+  await page.getByLabel('Length').fill('2');
+}
+async function saved(page, name) {
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name, exact: true }).click();
+  const file = await download;
+  return { name: file.suggestedFilename(), buffer: await downloaded(file) };
+}
+const picture = (page) => page.getByLabel('3D preview').evaluate((canvas) => canvas.toDataURL());
+
+test.describe('Photo to 3D', () => {
+  test('moves the photo, and stops when paused', async ({ page }) => {
+    // Given a photo with depth
+    await open(page);
+
+    // When the preview plays
+    const first = await picture(page);
+
+    // Then the picture changes until it is paused
+    await expect.poll(() => picture(page)).not.toBe(first);
+    await page.getByRole('button', { name: 'Pause' }).click();
+    await page.waitForTimeout(200);
+    const paused = await picture(page);
+    await page.waitForTimeout(200);
+    expect(await picture(page)).toBe(paused);
+  });
+});
