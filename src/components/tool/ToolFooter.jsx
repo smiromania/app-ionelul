@@ -34,6 +34,11 @@ const CREDITS = {
     { name: 'ormbg', url: 'https://huggingface.co/schirrmacher/ormbg', license: 'Apache-2.0' },
     { name: 'Transformers.js', url: 'https://github.com/huggingface/transformers.js', license: 'Apache-2.0' },
   ],
+  autoSubtitles: [
+    { name: 'Whisper', url: 'https://github.com/openai/whisper', license: 'MIT' },
+    { name: 'Transformers.js', url: 'https://github.com/huggingface/transformers.js', license: 'Apache-2.0' },
+    { name: 'Mediabunny', url: 'https://github.com/Vanilagy/mediabunny', license: 'MPL-2.0' },
+  ],
   behaviour: [
     { name: 'MediaPipe Face Landmarker', url: 'https://github.com/google-ai-edge/mediapipe', license: 'Apache-2.0' },
     { name: 'ONNX Runtime Web', url: 'https://github.com/microsoft/onnxruntime', license: 'MIT' },

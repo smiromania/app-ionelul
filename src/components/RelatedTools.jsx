@@ -56,6 +56,7 @@ const ALSO = {
   'teleprompter': ['auto-subtitles', 'screen-recorder', 'voice-recorder', 'video-converter'],
   'pdf-compare': ['pdf-tools', 'text-diff', 'ocr', 'document-anonymizer'],
   'text-behind-image': ['text-on-image', 'background-remover', 'photo-to-3d', 'photo-editor'],
+  'auto-subtitles': ['speech-to-text', 'teleprompter', 'video-converter', 'translator'],
   'office-to-pdf': ['pdf-tools', 'pptx-to-pdf', 'images-to-pdf'],
 };
 const MAX = 4;

@@ -245,6 +245,10 @@ export default {
       name: 'Text Behind Subject',
       description: 'Place text between the person in a photo and the background.',
     },
+    'auto-subtitles': {
+      name: 'Auto Subtitles',
+      description: 'Add subtitles to a video automatically, style them and translate them.',
+    },
     'behaviour-analysis': {
       name: 'Behaviour Analysis Demo',
       description: 'Research demo from a bachelor thesis: a temporal CNN scores face movement in a video or live camera for atypical behaviour. Not a diagnosis.',
@@ -3983,6 +3987,45 @@ export default {
       { q: 'Are my photos uploaded?', a: 'No. The AI model is downloaded once and runs in your browser.' },
     ],
   },
+  autoSubtitles: {
+    lead: 'Subtitles for your video, made automatically from speech. Correct the text, translate it, choose a style with highlighted words, and save the video with the captions on it.',
+    errors: {
+      tooLong: 'This video is longer than one hour. Split it into shorter parts.',
+      silent: 'No speech was found in this video. You can add subtitles by hand or open an SRT file.',
+      export: 'The video could not be saved. Try another browser, such as Chrome or Edge.',
+      file: 'No subtitles were found in that file.',
+    },
+    ready: 'Your video is ready',
+    saveVideo: 'Download the video',
+    subtitles: 'Subtitles',
+    editHint: 'Correct the text and the times (in seconds). Select a line to see it in the video.',
+    empty: 'Create the subtitles automatically, open an SRT or VTT file, or add lines by hand.',
+    add: 'Add a line here',
+    import: 'Open SRT or VTT',
+    create: 'Automatic subtitles',
+    run: 'Create subtitles',
+    translate: 'Translate the subtitles',
+    style: 'Style',
+    presets: { classic: 'Classic', social: 'Social media', karaoke: 'Karaoke', boxed: 'Box', single: 'One word' },
+    highlight: 'Highlight',
+    highlights: { none: 'None', word: 'The spoken word', fill: 'Up to the spoken word' },
+    words: 'Words at a time',
+    position: 'Height on screen',
+    active: 'Highlight colour',
+    box: 'Box colour',
+    boxOpacity: 'Box opacity',
+    burn: 'Create the video',
+    how: [
+      { title: 'Open a video', text: 'Drop an MP4, MOV or WebM file of up to one hour.' },
+      { title: 'Create and correct', text: 'The AI writes down what is said, with times. Fix names and words, or translate everything into another language.' },
+      { title: 'Style and save', text: 'Pick a style, change colours, size and position, then save the video or just the subtitle file.' },
+    ],
+    faq: [
+      { q: 'Which languages work?', a: 'Almost 100 languages are recognised. Choose the language yourself for better results, and the “Accurate” model for difficult recordings.' },
+      { q: 'Is the highlighted word exact?', a: 'The AI gives the time of each phrase; the words inside it are spread by their length. In most videos the difference is hard to notice.' },
+      { q: 'Is there a watermark?', a: 'No. The video has only your subtitles on it, at its original size.' },
+    ],
+  },
   behaviourAnalysis: {
     lead: 'The demo of my bachelor thesis. A convolutional network looks at five consecutive frames of your face at a time, so it sees movement rather than a still picture, and scores how much it looks like the atypical behaviour (sudden head moves, looking away, fidgeting) labelled in the training videos. Everything runs in your browser.',
     recording: 'Record like the thesis volunteers did: sit close to the camera so your eye movements are visible, look at the screen and try to keep still.',
@@ -5336,6 +5379,10 @@ export default {
       'text-behind-image': {
         title: 'Text Behind Image – Put Text Behind a Person, Free',
         description: 'Put text behind a person or object in a photo, like on a magazine cover. AI cuts out the subject; you choose font, colour and position. No watermark.',
+      },
+      'auto-subtitles': {
+        title: 'Auto Subtitles – Add Captions to Video Online, Free',
+        description: 'Create subtitles for your video with AI, edit and translate them, pick a social media style and save the video with captions, SRT or VTT. No upload.',
       },
       'behaviour-analysis': {
         title: 'Behaviour Analysis Demo – Temporal CNN on Face Video, in the Browser',

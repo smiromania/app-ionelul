@@ -75,6 +75,7 @@ export const TOOL_PAGES = {
   'teleprompter': () => import('./Teleprompter.jsx'),
   'pdf-compare': () => import('./PdfCompare.jsx'),
   'text-behind-image': () => import('./TextBehindImage.jsx'),
+  'auto-subtitles': () => import('./AutoSubtitles.jsx'),
   'video-to-gif': () => import('./VideoToGif.jsx'),
   'video-frame-extractor': () => import('./VideoFrames.jsx'),
   'video-background-remover': () => import('./VideoBackgroundRemover.jsx'),

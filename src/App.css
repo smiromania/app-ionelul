@@ -7784,3 +7784,52 @@ html[data-route-leaving] .route-view {
   margin-bottom: 0.2rem;
   color: var(--text-muted);
 }
+
+/* Automatic subtitles */
+.sub-player {
+  position: relative;
+  width: 100%;
+  margin: 0 auto 0.8rem;
+  overflow: hidden;
+  background: #000;
+  border-radius: var(--radius-md);
+}
+.sub-player video,
+.sub-player canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sub-player canvas {
+  pointer-events: none;
+}
+.sub-list {
+  max-height: 50vh;
+  margin: 0.6rem 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+.sub-list li {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+  gap: 0.6rem;
+  align-items: start;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--panel-border);
+}
+.sub-times {
+  display: grid;
+  gap: 0.3rem;
+}
+.sub-list :is(input, textarea) {
+  width: 100%;
+  padding: 0.35rem 0.5rem;
+  font: inherit;
+  font-size: 0.88rem;
+  color: var(--text-color);
+  background: var(--surface-sunken);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-sm);
+}

@@ -243,6 +243,10 @@ export default {
       name: 'Text în spatele persoanei',
       description: 'Pune text între persoana dintr-o fotografie și fundal.',
     },
+    'auto-subtitles': {
+      name: 'Subtitrări automate',
+      description: 'Adaugă automat subtitrări la un videoclip, alege-le stilul și tradu-le.',
+    },
     'behaviour-analysis': {
       name: 'Demo analiză comportamentală',
       description: 'Demo din lucrarea de licență: o rețea CNN temporală analizează mișcarea feței dintr-un video sau de la cameră și caută comportament atipic. Nu e un diagnostic.',
@@ -3991,6 +3995,45 @@ export default {
       { q: 'Se încarcă fotografiile undeva?', a: 'Nu. Modelul AI se descarcă o singură dată și rulează în browser.' },
     ],
   },
+  autoSubtitles: {
+    lead: 'Subtitrări pentru videoclipul tău, create automat din vorbire. Corectează textul, tradu-l, alege un stil cu cuvinte evidențiate și salvează videoclipul cu subtitrarea pe el.',
+    errors: {
+      tooLong: 'Videoclipul depășește o oră. Împarte-l în părți mai scurte.',
+      silent: 'Nu s-a găsit vorbire în acest videoclip. Poți adăuga subtitrări manual sau poți deschide un fișier SRT.',
+      export: 'Videoclipul nu a putut fi salvat. Încearcă alt browser, de exemplu Chrome sau Edge.',
+      file: 'Nu s-au găsit subtitrări în acest fișier.',
+    },
+    ready: 'Videoclipul este gata',
+    saveVideo: 'Descarcă videoclipul',
+    subtitles: 'Subtitrări',
+    editHint: 'Corectează textul și timpii (în secunde). Selectează un rând ca să îl vezi în videoclip.',
+    empty: 'Creează subtitrările automat, deschide un fișier SRT sau VTT ori adaugă rânduri manual.',
+    add: 'Adaugă un rând aici',
+    import: 'Deschide SRT sau VTT',
+    create: 'Subtitrări automate',
+    run: 'Creează subtitrările',
+    translate: 'Tradu subtitrările',
+    style: 'Stil',
+    presets: { classic: 'Clasic', social: 'Rețele sociale', karaoke: 'Karaoke', boxed: 'Casetă', single: 'Un cuvânt' },
+    highlight: 'Evidențiere',
+    highlights: { none: 'Fără', word: 'Cuvântul rostit', fill: 'Până la cuvântul rostit' },
+    words: 'Cuvinte odată',
+    position: 'Înălțimea pe ecran',
+    active: 'Culoarea evidențierii',
+    box: 'Culoarea casetei',
+    boxOpacity: 'Opacitatea casetei',
+    burn: 'Creează videoclipul',
+    how: [
+      { title: 'Deschide un videoclip', text: 'Trage un fișier MP4, MOV sau WebM de cel mult o oră.' },
+      { title: 'Creează și corectează', text: 'AI-ul scrie ce se spune, cu timpi. Corectează nume și cuvinte sau tradu totul în altă limbă.' },
+      { title: 'Alege stilul și salvează', text: 'Alege un stil, schimbă culorile, mărimea și poziția, apoi salvează videoclipul sau doar fișierul de subtitrare.' },
+    ],
+    faq: [
+      { q: 'Ce limbi merg?', a: 'Sunt recunoscute aproape 100 de limbi. Alege tu limba pentru rezultate mai bune și modelul „Precis” pentru înregistrări dificile.' },
+      { q: 'Este exact cuvântul evidențiat?', a: 'AI-ul dă timpul fiecărei fraze; cuvintele din ea sunt repartizate după lungime. În cele mai multe videoclipuri diferența abia se observă.' },
+      { q: 'Apare un filigran?', a: 'Nu. Pe videoclip sunt doar subtitrările tale, la mărimea originală.' },
+    ],
+  },
   behaviourAnalysis: {
     lead: 'Demo-ul lucrării mele de licență. O rețea convoluțională se uită la câte cinci cadre consecutive cu fața ta, deci vede mișcarea, nu o poză statică, și estimează cât de mult seamănă cu comportamentul atipic (mișcări bruște ale capului, privit în altă parte, agitație) etichetat în videoclipurile de antrenare. Totul rulează în browser.',
     recording: 'Înregistrează-te ca voluntarii din licență: stai aproape de cameră, ca să se vadă mișcarea ochilor, privește ecranul și încearcă să stai nemișcat.',
@@ -5347,6 +5390,10 @@ export default {
       'text-behind-image': {
         title: 'Text în spatele persoanei din poză – gratis, online',
         description: 'Pune text în spatele unei persoane sau al unui obiect din poză, ca pe coperta unei reviste. AI-ul decupează subiectul, tu alegi fontul și culoarea. Fără filigran.',
+      },
+      'auto-subtitles': {
+        title: 'Subtitrări automate – adaugă subtitrare la video, gratis',
+        description: 'Creează cu AI subtitrări pentru videoclip, corectează-le, tradu-le, alege un stil de rețele sociale și salvează videoclipul, SRT sau VTT. Fără încărcare.',
       },
       'behaviour-analysis': {
         title: 'Demo analiză comportamentală – CNN temporal pe video, în browser',
