@@ -1,4 +1,4 @@
-import { FEATURED } from '../src/data/tools.js';
+import { CATEGORIES, FEATURED, tools } from '../src/data/tools.js';
 import en from '../src/i18n/locales/en.js';
 import { expect, test } from './fixtures.js';
 
@@ -31,6 +31,28 @@ test.describe('Home page', () => {
     // Then Featured is gone and Background Remover is listed once
     await expect(page.getByRole('region', { name: 'Featured' })).toHaveCount(0);
     await expect(page.getByRole('link', { name: 'Background Remover', exact: true })).toHaveCount(1);
+  });
+
+  test('shows only the chosen category and everything again with All', async ({ page }) => {
+    // Given the English home page
+    await page.goto('/');
+    const filters = page.getByRole('group', { name: 'Filter by category' });
+    const all = filters.getByRole('button', { name: /^All/ });
+    await expect(all).toHaveAttribute('aria-pressed', 'true');
+
+    // When the Audio filter is chosen
+    await filters.getByRole('button', { name: /^Audio \d+$/ }).click();
+
+    // Then only the Audio tools are listed
+    await expect(page.locator('.tool-category').getByRole('heading', { level: 2 })).toHaveText(['Audio']);
+    await expect(page.locator('.tool-card')).toHaveCount(tools.filter((tool) => tool.category === 'audio').length);
+
+    // When All is chosen
+    await all.click();
+
+    // Then Featured and every category are back
+    await expect(page.locator('.tool-category')).toHaveCount(CATEGORIES.length + 1);
+    await expect(page).toHaveURL('/');
   });
 
   test('links to the public repository from the footer in the reader’s language', async ({ page }) => {
