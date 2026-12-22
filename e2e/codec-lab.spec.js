@@ -151,4 +151,28 @@ test.describe('Codec lab', () => {
     const file = await saved(page, 'Download VP9, 500 kb/s');
     expect(file.subarray(0, 4).toString('hex')).toBe('1a45dfa3');
   });
+
+  test('freezes the live picture after a loss until the next keyframe', async ({ page }) => {
+    // Given a live picture that never asks for keyframes
+    await open(page, 'Live');
+    await page.getByLabel('Shorter side').selectOption('180');
+    await page.getByLabel('Ask for a keyframe after a loss').uncheck();
+    await page.getByRole('button', { name: 'Start with the test picture' }).click();
+    await expect.poll(async () => Number(await page.locator('[data-stat="fps"]').innerText())).toBeGreaterThan(3);
+
+    // When packets are lost
+    await page.getByLabel('Lost packets').fill('30');
+
+    // Then the picture freezes
+    await expect(page.getByText('Frozen: waiting for a keyframe')).toBeVisible();
+
+    // When the loss ends and a keyframe is sent
+    await page.getByLabel('Lost packets').fill('0');
+    await page.getByRole('button', { name: 'Send a keyframe' }).click();
+
+    // Then the picture moves again, until it is stopped
+    await expect(page.getByText('After decoding')).toBeVisible();
+    await page.getByRole('button', { name: 'Stop', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Start with the test picture' })).toBeVisible();
+  });
 });
