@@ -4,15 +4,12 @@
  * ffmpeg decodes the sound to 48 kHz mono, RNNoise cleans it 10 ms at a
  * time, and ffmpeg encodes the result (or puts it back into the video).
  */
-import { spawn } from 'node:child_process';
 import { mkdir, rename, rm, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { z } from 'zod';
 import { besides, exists, resolve } from '../io.js';
+import { AUDIO_OUT, container, run } from '../sound.js';
 
-const FFMPEG = process.env.FFMPEG_PATH || 'ffmpeg';
-const MISSING =
-  'ffmpeg was not found. Install it (macOS: brew install ffmpeg, Debian/Ubuntu: sudo apt install ffmpeg, Windows: winget install ffmpeg) or set FFMPEG_PATH to its binary.';
 const RATE = 48000;
 const reply = (text) => ({ content: [{ type: 'text', text }] });
 
@@ -25,22 +22,6 @@ function loadRnnoise() {
     return Rnnoise.load();
   })();
   return rnnoise;
-}
-
-function run(args, { input } = {}) {
-  return new Promise((done, fail) => {
-    const child = spawn(FFMPEG, ['-hide_banner', '-nostdin', '-loglevel', 'error', ...args], { stdio: [input ? 'pipe' : 'ignore', 'pipe', 'pipe'] });
-    const out = [];
-    let log = '';
-    child.stdout.on('data', (chunk) => out.push(chunk));
-    child.stderr.on('data', (chunk) => (log = (log + chunk).slice(-4000)));
-    child.on('error', (error) => fail(error.code === 'ENOENT' ? new Error(MISSING) : error));
-    child.on('close', (code) => (code === 0 ? done(Buffer.concat(out)) : fail(new Error(`ffmpeg failed: ${log.trim().split('\n').slice(-3).join('\n')}`))));
-    if (input) {
-      child.stdin.on('error', () => {});
-      child.stdin.end(input);
-    }
-  });
 }
 
 /** `samples` (48 kHz mono) with the noise turned down; `amount` 0-1 blends with the original. */
@@ -64,14 +45,6 @@ async function clean(samples, amount) {
   return out;
 }
 
-const AUDIO_OUT = {
-  wav: ['-c:a', 'pcm_s16le'],
-  mp3: ['-c:a', 'libmp3lame', '-q:a', '3'],
-  m4a: ['-c:a', 'aac', '-b:a', '160k'],
-  flac: ['-c:a', 'flac'],
-  ogg: ['-c:a', 'libopus', '-b:a', '96k'],
-  opus: ['-c:a', 'libopus', '-b:a', '96k'],
-};
 const VIDEO_EXT = /\.(mp4|mov|m4v|mkv|webm|avi)$/i;
 
 export function register(server) {
@@ -114,7 +87,7 @@ export function register(server) {
           const codec = ext === 'webm' ? ['-c:a', 'libopus', '-b:a', '128k'] : ['-c:a', 'aac', '-b:a', '160k'];
           await run(['-i', input, ...sound, '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy', ...codec, '-shortest', '-f', ext === 'mkv' ? 'matroska' : ext === 'm4v' ? 'mp4' : ext, '-y', part], { input: pcm });
         } else {
-          await run([...sound, ...AUDIO_OUT[ext], '-f', { m4a: 'ipod', opus: 'ogg' }[ext] ?? ext, '-y', part], { input: pcm });
+          await run([...sound, ...AUDIO_OUT[ext], '-f', container(ext), '-y', part], { input: pcm });
         }
         await rename(part, target);
       } finally {

@@ -10,21 +10,18 @@
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, rename, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { CACHE, installed } from './install.js';
+import { CACHE } from './install.js';
+import { loadOrt } from './models.js';
 
 export const SCALE = 4;
 export const MODELS = {
   general: { file: 'realesr-general-x4v3.onnx', sha256: 'f6fd15399101c464784f4452da3ec401b447dd12aadd21c0ed079a0d3426b23c' },
   anime: { file: 'realesr-animevideov3.onnx', sha256: '743f7afee385a9faa47b047febb53dc9305218079098b361c86c816229c22b00' },
 };
-/* global __ORT_NODE_VERSION__ -- set by build.mjs */
-const ORT_VERSION = __ORT_NODE_VERSION__;
 const SOURCE = process.env.IONELUL_UPSCALE_MODELS ?? 'https://app.ionelul.com/models/upscale/';
 /** Kept part of each tile and the context around it, in input pixels (as in the app). */
 const CORE = 256;
 const PAD = 24;
-
-const loadOrt = () => installed('onnxruntime-node', ORT_VERSION, () => import('onnxruntime-node'));
 
 async function model(key) {
   const { file, sha256 } = MODELS[key];
