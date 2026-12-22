@@ -129,4 +129,23 @@ test.describe('Compare PDF', () => {
     const [r, g] = await page.locator('.pcmp-page').evaluate((canvas) => [...canvas.getContext('2d').getImageData(canvas.width / 2, canvas.height / 2, 1, 1).data]);
     expect(g).toBeGreaterThan(r + 50);
   });
+
+  test('asks for the password of a protected file', async ({ page }) => {
+    // Given a protected new version
+    const doc = await PDFDocument.create();
+    doc.addPage([595, 842]).drawText('The rent is 450 euro.', { x: 60, y: 760, size: 18, font: await doc.embedFont(StandardFonts.Helvetica) });
+    doc.encrypt({ userPassword: 'secret', ownerPassword: 'secret' });
+    const locked = { name: 'locked.pdf', mimeType: 'application/pdf', buffer: Buffer.from(await doc.save()) };
+    await page.goto('/pdf-compare');
+    await page.locator('input[type="file"]').setInputFiles([await textPdf('old.pdf', [['The rent is 400 euro.']]), locked]);
+    await page.getByRole('button', { name: 'Compare', exact: true }).click();
+    await expect(page.getByRole('alert')).toContainText('This PDF is protected.');
+
+    // When the password is entered
+    await page.getByLabel('Password').fill('secret');
+    await page.getByRole('button', { name: 'Compare', exact: true }).click();
+
+    // Then the files are compared
+    await expect(page.locator('.pcmp-list del')).toHaveText('400');
+  });
 });
