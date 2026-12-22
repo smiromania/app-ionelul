@@ -28,4 +28,20 @@ test.describe('Teleprompter', () => {
     await page.getByRole('button', { name: 'Back to the start' }).click();
     expect(await scrolled(page)).toBe(0);
   });
+
+  test('is driven from the keyboard', async ({ page }) => {
+    // Given a script, no countdown and the screen in focus
+    await page.goto('/teleprompter');
+    await page.getByLabel('Script', { exact: true }).fill(SCRIPT);
+    await page.getByLabel('Countdown').fill('0');
+    await page.getByRole('group', { name: 'Teleprompter' }).focus();
+
+    // When the arrow and space keys are pressed
+    await page.keyboard.press('ArrowUp');
+    await page.keyboard.press('Space');
+
+    // Then the speed goes up and the text moves
+    await expect(page.getByLabel('Words per minute')).toHaveValue('135');
+    await expect.poll(() => scrolled(page)).toBeGreaterThan(5);
+  });
 });
