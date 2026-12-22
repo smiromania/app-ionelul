@@ -167,4 +167,17 @@ test.describe('Auto subtitles', () => {
     await expect(page.getByLabel('Start 2')).toHaveValue('1');
     await expect(page.getByLabel('Speaker on line 2')).toHaveValue('1');
   });
+
+  test('keeps the subtitles when only one voice is found', async ({ page }) => {
+    // Given a recording with a single voice
+    await open(page, { diarize: FAKE_SPEAKERS.replace('speaker: 1', 'speaker: 0') });
+
+    // When the speakers are told apart
+    await createWithSpeakers(page);
+
+    // Then the page says so and the subtitles stay, without speakers
+    await expect(page.getByRole('alert')).toContainText('Only one voice was found.');
+    await expect(page.getByLabel('Text 2')).toHaveValue('Let us go inside now');
+    await expect(page.getByLabel('Speaker on line 1')).toHaveCount(0);
+  });
 });
