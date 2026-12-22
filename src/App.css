@@ -5197,6 +5197,55 @@ del.diff-del {
   border-color: var(--accent, #77c800);
 }
 
+.tool-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 1.25rem;
+}
+.tool-filter {
+  flex: none;
+  padding: 7px 12px;
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--text-color);
+  background: var(--surface-sunken);
+  border: 1px solid var(--panel-border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.tool-filter:hover:not(:disabled) {
+  border-color: var(--lime-border);
+}
+.tool-filter.active {
+  color: var(--bg-color);
+  background: var(--lime);
+  border-color: var(--lime);
+}
+.tool-filter:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+}
+.tool-filter:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.tool-filter__count {
+  margin-left: 2px;
+  font-size: 0.78rem;
+  opacity: 0.75;
+}
+@media (max-width: 600px) {
+  /* One swipeable row; the padding leaves room for the focus ring. */
+  .tool-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 0 -4px 1rem;
+    padding: 4px;
+  }
+}
+
 .pptx-previews {
   list-style: none;
   margin: 0;

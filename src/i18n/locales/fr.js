@@ -60,6 +60,8 @@ export default {
     contributeCta: 'Contribuer sur GitHub',
     searchLabel: 'Rechercher des outils',
     searchPlaceholder: 'Rechercher : PDF, QR, arrière-plan, compresser...',
+    filterLabel: 'Filtrer par catégorie',
+    filterAll: 'Tous',
     resultsCount: '{n} outil(s) trouvé(s)',
     noResults: 'Aucun outil ne correspond à cette recherche. Essayez un autre mot ou envoyez un avis pour le demander.',
   },

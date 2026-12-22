@@ -55,6 +55,8 @@ export default {
     contributeCta: 'Contribuir no GitHub',
     searchLabel: 'Buscar ferramentas',
     searchPlaceholder: 'Buscar ferramentas: PDF, QR, fundo, comprimir...',
+    filterLabel: 'Filtrar por categoria',
+    filterAll: 'Todas',
     resultsCount: '{n} ferramenta(s) encontrada(s)',
     noResults: 'Nenhuma ferramenta corresponde à busca. Tente outra palavra ou envie feedback para pedi-la.',
   },

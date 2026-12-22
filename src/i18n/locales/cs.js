@@ -55,6 +55,8 @@ export default {
     contributeCta: 'Přispět na GitHubu',
     searchLabel: 'Hledat nástroje',
     searchPlaceholder: 'Hledat nástroje: PDF, QR, pozadí, komprese...',
+    filterLabel: 'Filtrovat podle kategorie',
+    filterAll: 'Vše',
     resultsCount: 'Nalezené nástroje: {n}',
     noResults: 'Hledání neodpovídá žádný nástroj. Zkuste jiné slovo nebo pošlete zpětnou vazbu a nástroj si vyžádejte.',
   },

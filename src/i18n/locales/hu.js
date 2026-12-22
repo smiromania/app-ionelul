@@ -55,6 +55,8 @@ export default {
     contributeCta: 'Közreműködés a GitHubon',
     searchLabel: 'Eszközök keresése',
     searchPlaceholder: 'Eszközök keresése: PDF, QR, háttér, tömörítés...',
+    filterLabel: 'Szűrés kategória szerint',
+    filterAll: 'Összes',
     resultsCount: '{n} eszköz található',
     noResults: 'Egyetlen eszköz sem felel meg a keresésnek. Próbálj másik szót, vagy küldj visszajelzést, ha kéred az eszközt.',
   },
