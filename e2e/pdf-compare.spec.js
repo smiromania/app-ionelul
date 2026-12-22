@@ -84,4 +84,26 @@ test.describe('Compare PDF', () => {
     // Then the text counts as the same
     await expect(page.getByRole('heading', { name: 'The text is the same' })).toBeVisible();
   });
+
+  test('downloads the report and the list of changes', async ({ page }) => {
+    // Given a compared contract
+    await compare(page, OLD, NEW);
+    await expect(page.locator('.pcmp-list li')).toHaveCount(2);
+
+    // When the report is downloaded
+    let download = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'PDF with changes marked' }).click();
+    const report = await downloaded(await download);
+
+    // Then it has one landscape sheet per pair of pages
+    expect(await pdfPageSizes(report)).toEqual([
+      [842, 595],
+      [842, 595],
+    ]);
+
+    // And the list opens in a spreadsheet
+    download = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'List of changes (CSV)' }).click();
+    expect((await downloaded(await download)).toString('utf8')).toContain('"1","Changed","1","1","400","450"');
+  });
 });
