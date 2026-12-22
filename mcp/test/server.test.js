@@ -217,6 +217,7 @@ describe('server', () => {
       'archive_create', 'archive_extract',
       'romanian_salary', 'romanian_business_tax',
       'pdf_compare',
+      'text_to_speech',
       'craft_apps', 'craft_tools', 'craft_call',
     ].sort());
   });
@@ -1743,6 +1744,36 @@ describe('pdf_compare', () => {
     assert.equal(locked.isError, true);
     assert.match(locked.text, /locked\.pdf: password required/);
     assert.match(unlocked.text, /100% the same text/);
+  });
+});
+
+describe('text_to_speech', { skip: !hasFfmpeg && 'ffmpeg is not installed' }, () => {
+  test('text_to_speech reads a dialogue that can be understood and writes its subtitles', async () => {
+    // Given
+    const text = '[F1] The invoice is due on Friday.\n[M2] Please send the signed contract to the office.';
+
+    // When
+    const result = await call('text_to_speech', { text, output: at('dialogue.mp3'), subtitles: 'srt' }, DOWNLOADS);
+    const heard = await call('speech_to_text', { file: at('dialogue.mp3'), model: 'tiny', language: 'en' }, DOWNLOADS);
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /dialogue\.mp3, \d+ kB: \d+\.\d s in en \(detected\), voice F1, M2/);
+    assert.match(await readFile(at('dialogue.srt'), 'utf8'), /^1\n00:00:00,000 --> .+\nThe invoice is due on Friday\.\n\n2\n.+\nPlease send the signed contract to the office\.\n$/);
+    assert.match(heard.text, /invoice[^]*Friday[^]*contract[^]*office/i);
+  });
+
+  test('text_to_speech asks for an output and one source before it downloads anything', async () => {
+    // When
+    const noOutput = await call('text_to_speech', { text: 'Hello' });
+    const both = await call('text_to_speech', { text: 'Hello', file: at('a.txt'), output: at('hello.mp3') });
+    const format = await call('text_to_speech', { text: 'Hello', output: at('hello.xyz') });
+
+    // Then
+    assert.match(noOutput.text, /Pass output/);
+    assert.match(both.text, /not both/);
+    assert.match(format.text, /Pick an output ending in wav, mp3/);
+    assert.ok([noOutput, both, format].every((result) => result.isError));
   });
 });
 
