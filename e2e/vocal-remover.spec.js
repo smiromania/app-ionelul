@@ -86,4 +86,15 @@ test.describe('Vocal remover', () => {
     await expect.poll(async () => Number(await page.getByLabel('Position in the song').inputValue())).toBeGreaterThan(0.2);
     await page.getByRole('button', { name: 'Pause' }).click();
   });
+
+  test('refuses a file that is not audio', async ({ page }) => {
+    // Given the page
+    await page.goto('/vocal-remover');
+
+    // When a broken file is opened
+    await page.locator('input[type="file"]').setInputFiles({ name: 'song.mp3', mimeType: 'audio/mpeg', buffer: Buffer.from('not a song') });
+
+    // Then the page says it can't be read
+    await expect(page.getByRole('alert')).toContainText('This file could not be read.');
+  });
 });
