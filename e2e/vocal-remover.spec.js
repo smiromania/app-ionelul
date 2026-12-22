@@ -72,4 +72,18 @@ test.describe('Vocal remover', () => {
     // Then the ZIP has the four stems and the instrumental
     expect(Object.keys(unzipSync(zip.buffer)).sort()).toEqual(['bass', 'drums', 'instrumental', 'other', 'vocals'].map((stem) => `song-${stem}.mp3`));
   });
+
+  test('plays, mutes and solos the stems', async ({ page }) => {
+    // Given a split song
+    await split(page);
+
+    // When it plays with the vocals soloed
+    await page.getByRole('button', { name: 'Solo: Vocals' }).click();
+    await page.getByRole('button', { name: 'Play', exact: true }).click();
+
+    // Then the position moves and only the vocals stay lit
+    await expect(page.locator('.stem-row--off')).toHaveCount(3);
+    await expect.poll(async () => Number(await page.getByLabel('Position in the song').inputValue())).toBeGreaterThan(0.2);
+    await page.getByRole('button', { name: 'Pause' }).click();
+  });
 });
