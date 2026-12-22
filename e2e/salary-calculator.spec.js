@@ -26,4 +26,18 @@ test.describe('Romanian salary calculator', () => {
       expect(await digits(page.locator('tr', { hasText: 'Total employer cost' }).locator('td').first())).toBe(cost);
     });
   }
+
+  test('finds the gross salary for a wanted net pay', async ({ page }) => {
+    // Given a reader who knows the net pay
+    await page.getByLabel('I know the').selectOption('net');
+
+    // When 2,981 lei are entered
+    await page.getByLabel('Amount per month (lei)').fill('2981');
+
+    // Then the gross salary gives exactly that net pay
+    const gross = await digits(page.getByTestId('salary-result'));
+    await page.getByLabel('I know the').selectOption('gross');
+    await page.getByLabel('Amount per month (lei)').fill(String(gross));
+    expect(await digits(page.getByTestId('salary-result'))).toBe(2981);
+  });
 });
