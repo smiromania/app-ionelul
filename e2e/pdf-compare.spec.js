@@ -1,0 +1,39 @@
+import { PDFDocument, StandardFonts } from '@cantoo/pdf-lib';
+import { pdfPageSizes, pngFile } from './support/files.js';
+import { downloaded } from './support/images.js';
+import { expect, test } from './fixtures.js';
+
+async function textPdf(name, pages) {
+  const doc = await PDFDocument.create();
+  const font = await doc.embedFont(StandardFonts.Helvetica);
+  for (const lines of pages) {
+    const page = doc.addPage([595, 842]);
+    lines.forEach((line, i) => page.drawText(line, { x: 60, y: 760 - i * 30, size: 18, font }));
+  }
+  return { name, mimeType: 'application/pdf', buffer: Buffer.from(await doc.save()) };
+}
+const OLD = [['The rent is 400 euro a month.', 'It is paid on day five.', 'The deposit is one month.'], ['Signed in Cluj.']];
+const NEW = [['The rent is 450 euro a month.', 'It is paid on day five.'], ['The deposit is one month.', 'Pets are not allowed.', 'Signed in Cluj.']];
+
+async function compare(page, before, after) {
+  await page.goto('/pdf-compare');
+  await page.locator('input[type="file"]').setInputFiles([await textPdf('old.pdf', before), await textPdf('new.pdf', after)]);
+  await page.getByRole('button', { name: 'Compare', exact: true }).click();
+}
+
+test.describe('Compare PDF', () => {
+  test('lists what changed and ignores text that only moved to the next page', async ({ page }) => {
+    // Given two versions of a contract, When they are compared
+    await compare(page, OLD, NEW);
+
+    // Then only the new amount and the new sentence are changes
+    await expect(page.getByRole('heading', { name: 'Changes found: 2' })).toBeVisible();
+    const list = page.locator('.pcmp-list li');
+    await expect(list).toHaveCount(2);
+    await expect(list.nth(0)).toContainText('Changed');
+    await expect(list.nth(0).locator('del')).toHaveText('400');
+    await expect(list.nth(0).locator('ins')).toHaveText('450');
+    await expect(list.nth(1)).toContainText('Added · Page 2 of 2');
+    await expect(list.nth(1).locator('ins')).toHaveText('Pets are not allowed.');
+  });
+});
