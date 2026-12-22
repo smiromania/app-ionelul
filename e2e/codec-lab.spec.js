@@ -1,0 +1,64 @@
+import { readFileSync } from 'node:fs';
+import gifenc from 'gifenc';
+import { downloaded } from './support/images.js';
+import { expect, test } from './fixtures.js';
+
+const video = { name: 'clip.mp4', mimeType: 'video/mp4', buffer: readFileSync(new URL('./support/media/tiny.mp4', import.meta.url)) };
+
+/** An animated GIF whose frames are the given greys, each shown for `ms`. */
+function gif(greys, ms) {
+  const encoder = gifenc.GIFEncoder();
+  for (const grey of greys) encoder.writeFrame(new Uint8Array(32 * 32), 32, 32, { palette: [[grey, grey, grey], [255, 0, 0]], delay: ms });
+  encoder.finish();
+  return { name: 'greys.gif', mimeType: 'image/gif', buffer: Buffer.from(encoder.bytes()) };
+}
+async function open(page, tab) {
+  await page.goto('/codec-lab');
+  await page.getByRole('tab', { name: tab }).click();
+}
+async function saved(page, name) {
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name, exact: true }).click();
+  return downloaded(await download);
+}
+const fact = (page, list, name) => page.getByTestId(list).locator('div').filter({ has: page.locator('dt', { hasText: new RegExp(`^${name}$`) }) }).locator('dd');
+const pixels = (canvas) =>
+  canvas.evaluate((el) => {
+    const { data } = el.getContext('2d').getImageData(0, 0, el.width, el.height);
+    let coloured = 0;
+    let sum = 0;
+    for (let i = 0; i < data.length; i += 4) {
+      if (data[i] !== data[i + 1] || data[i] !== data[i + 2]) coloured++;
+      sum += data[i] + data[i + 1] + data[i + 2];
+    }
+    return { coloured, first: data[0], mean: sum / (data.length / 4) / 3 };
+  });
+/** Encodes one second of the test picture with VP8 and VP9 at four bitrates. */
+async function compare(page) {
+  await open(page, 'Compare codecs');
+  await page.getByLabel('Shorter side').selectOption('180');
+  await page.getByLabel('Length').fill('1');
+  for (const name of ['H.264 / AVC', 'AV1']) await page.getByLabel(name).uncheck();
+  await page.getByLabel('VP8').check();
+  await page.getByLabel('250 kb/s').check();
+  await page.getByLabel('4000 kb/s').uncheck();
+  await page.getByRole('button', { name: 'Run the test (8)' }).click();
+  await expect(page.getByRole('button', { name: 'Results (JSON)' })).toBeEnabled({ timeout: 25_000 });
+}
+
+test.describe('Codec lab', () => {
+  test('lists what the browser can decode and encode', async ({ page }) => {
+    // Given the page, When the browser has answered
+    await page.goto('/codec-lab');
+    const support = page.getByTestId('codec-support');
+
+    // Then the free codecs work in both directions
+    const vp9 = support.getByRole('table').first().getByRole('row', { name: /^VP9/ });
+    await expect(vp9.getByRole('cell')).toHaveText(Array(6).fill(/HW|SW/));
+    await expect(support.getByRole('row', { name: 'Opus Yes Yes' })).toBeVisible();
+    await expect(support.getByRole('row', { name: 'VideoEncoder Yes' })).toBeVisible();
+
+    // And the list can be saved
+    expect((await saved(page, 'Results (CSV)')).toString('utf8')).toMatch(/"video","vp9","vp09\.00\.40\.08","720p","[^"]*SW"/);
+  });
+});
