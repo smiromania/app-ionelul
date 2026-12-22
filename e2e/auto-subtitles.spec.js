@@ -152,4 +152,19 @@ test.describe('Auto subtitles', () => {
     expect(srt).toContain('Speaker 1: Welcome to the mountain house');
     expect(srt).toContain('Speaker 1: Let us go inside now');
   });
+
+  test('cuts a line where another person starts a sentence', async ({ page }) => {
+    // Given one line in which two people speak
+    const oneLine = FAKE_WHISPER.replace(/chunks: \[[\s\S]*?\n {2}\]/, "chunks: [{ text: ' Are you ready? Yes, I am.', timestamp: [0, 2] }]");
+    await open(page, { transcribe: oneLine });
+
+    // When the subtitles are created with the speakers told apart
+    await createWithSpeakers(page);
+
+    // Then each person has their own line
+    await expect(page.getByLabel('Text 1')).toHaveValue('Are you ready?');
+    await expect(page.getByLabel('Text 2')).toHaveValue('Yes, I am.');
+    await expect(page.getByLabel('Start 2')).toHaveValue('1');
+    await expect(page.getByLabel('Speaker on line 2')).toHaveValue('1');
+  });
 });
