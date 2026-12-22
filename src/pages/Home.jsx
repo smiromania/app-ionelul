@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useState, useSyncExternalStore } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { TbBrandGithub, TbMessageReport, TbSearch } from 'react-icons/tb';
 import ToolCard from '../components/ToolCard';
 import { CATEGORIES, FEATURED, tools } from '../data/tools';
@@ -19,15 +19,39 @@ function matches(tool, terms, t) {
   return terms.every((term) => haystack.includes(term));
 }
 
+const noop = () => () => {};
+
+/** False while hydrating: the prerendered page knows nothing of the URL's query. */
+const useHydrated = () => useSyncExternalStore(noop, () => true, () => false);
+
 export default function Home() {
   const { locale, t, to } = useI18n();
   useSeo({ locale, ...pageMeta(locale, 'home'), basePath: '/', jsonLd: pageJsonLd(locale, 'home') });
 
   const [query, setQuery] = useState('');
   const terms = fold(query).split(/\s+/).filter(Boolean);
-  const visible = terms.length ? tools.filter((tool) => matches(tool, terms, t)) : tools;
-  // Hidden while searching so results don't list the same tool twice.
-  const featured = terms.length ? [] : FEATURED.map((id) => tools.find((tool) => tool.id === id));
+  const found = terms.length ? tools.filter((tool) => matches(tool, terms, t)) : tools;
+  const counts = new Map(CATEGORIES.map((id) => [id, found.filter((tool) => tool.category === id).length]));
+
+  // Kept in the URL so Back from a tool returns to the same filter.
+  const [searchParams, setSearchParams] = useSearchParams();
+  const wanted = useHydrated() ? searchParams.get('category') : null;
+  // A search with no match in the chosen category shows its matches everywhere else.
+  const active = counts.get(wanted) ? wanted : null;
+  const visible = active ? found.filter((tool) => tool.category === active) : found;
+  const filtering = terms.length > 0 || active !== null;
+  // Hidden while filtering so results don't list the same tool twice.
+  const featured = filtering ? [] : FEATURED.map((id) => tools.find((tool) => tool.id === id));
+
+  const choose = (id) =>
+    setSearchParams(
+      (params) => {
+        if (id) params.set('category', id);
+        else params.delete('category');
+        return params;
+      },
+      { replace: true },
+    );
 
   return (
     <section className="tab-section tab-section--wide">
@@ -60,7 +84,24 @@ export default function Home() {
           spellCheck={false}
         />
       </div>
-      {terms.length > 0 && (
+      <div className="tool-filters" role="group" aria-label={t.home.filterLabel}>
+        {[null, ...CATEGORIES].map((id) => {
+          const count = id ? counts.get(id) : found.length;
+          return (
+            <button
+              key={id ?? 'all'}
+              type="button"
+              className={active === id ? 'tool-filter active' : 'tool-filter'}
+              aria-pressed={active === id}
+              disabled={id !== null && count === 0}
+              onClick={() => choose(id)}
+            >
+              {id ? t.categories[id] : t.home.filterAll} <span className="tool-filter__count">{count}</span>
+            </button>
+          );
+        })}
+      </div>
+      {filtering && (
         <p className="field-hint" role="status">
           {visible.length ? t.home.resultsCount.replace('{n}', visible.length) : t.home.noResults}
         </p>

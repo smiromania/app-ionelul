@@ -55,6 +55,8 @@ export default {
     contributeCta: 'Auf GitHub mitwirken',
     searchLabel: 'Tools durchsuchen',
     searchPlaceholder: 'Tools suchen: PDF, QR, Hintergrund, komprimieren ...',
+    filterLabel: 'Nach Kategorie filtern',
+    filterAll: 'Alle',
     resultsCount: '{n} Tool(s) gefunden',
     noResults: 'Kein Tool passt zu dieser Suche. Versuchen Sie ein anderes Wort oder senden Sie Feedback, um es sich zu wünschen.',
   },

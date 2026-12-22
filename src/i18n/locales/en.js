@@ -75,6 +75,8 @@ export default {
     toolsHeading: 'Tools',
     searchLabel: 'Search tools',
     searchPlaceholder: 'Search tools: PDF, QR, background, compress...',
+    filterLabel: 'Filter by category',
+    filterAll: 'All',
     resultsCount: '{n} tool(s) found',
     noResults: 'No tool matches that search. Try another word, or send feedback to ask for it.',
     soon: 'Soon',

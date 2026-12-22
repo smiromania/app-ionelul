@@ -55,6 +55,8 @@ export default {
     contributeCta: 'Bijdragen op GitHub',
     searchLabel: 'Tools zoeken',
     searchPlaceholder: 'Tools zoeken: PDF, QR, achtergrond, comprimeren...',
+    filterLabel: 'Filteren op categorie',
+    filterAll: 'Alle',
     resultsCount: '{n} tool(s) gevonden',
     noResults: 'Geen tool past bij deze zoekopdracht. Probeer een ander woord of stuur feedback om de tool aan te vragen.',
   },

@@ -55,6 +55,8 @@ export default {
     contributeCta: "GitHub'da katkıda bulun",
     searchLabel: 'Araç ara',
     searchPlaceholder: 'Araç ara: PDF, QR, arka plan, sıkıştırma...',
+    filterLabel: 'Kategoriye göre filtrele',
+    filterAll: 'Tümü',
     resultsCount: '{n} araç bulundu',
     noResults: 'Bu aramayla eşleşen araç yok. Başka bir kelime deneyin ya da aracı istemek için geri bildirim gönderin.',
   },

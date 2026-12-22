@@ -73,6 +73,8 @@ export default {
     toolsHeading: 'Unelte',
     searchLabel: 'Caută unelte',
     searchPlaceholder: 'Caută unelte: PDF, QR, fundal, comprimare...',
+    filterLabel: 'Filtrează după categorie',
+    filterAll: 'Toate',
     resultsCount: '{n} unealtă/unelte găsite',
     noResults: 'Nicio unealtă nu se potrivește. Încearcă alt cuvânt sau trimite un mesaj ca s-o cerem.',
     soon: 'În curând',

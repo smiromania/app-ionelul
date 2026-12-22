@@ -55,6 +55,8 @@ export default {
     contributeCta: 'Współtwórz na GitHubie',
     searchLabel: 'Szukaj narzędzi',
     searchPlaceholder: 'Szukaj narzędzi: PDF, QR, tło, kompresja...',
+    filterLabel: 'Filtruj według kategorii',
+    filterAll: 'Wszystkie',
     resultsCount: 'Znalezione narzędzia: {n}',
     noResults: 'Żadne narzędzie nie pasuje do wyszukiwania. Spróbuj innego słowa lub wyślij opinię, aby je zamówić.',
   },
