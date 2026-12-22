@@ -1732,7 +1732,7 @@ describe('pdf_compare', () => {
     // Given
     await textPdf(at('blank.pdf'), [[]]);
     await textPdf(at('open.pdf'), [['Hello']]);
-    await call('pdf_edit', { file: at('open.pdf'), output: at('locked.pdf'), protect: { password: 'secret' } });
+    await call('pdf_edit', { file: at('open.pdf'), output: at('locked.pdf'), protect: { userPassword: 'secret' } });
 
     // When
     const blank = await call('pdf_compare', { before: at('blank.pdf'), after: at('blank.pdf') });
