@@ -60,4 +60,16 @@ test.describe('Vocal remover', () => {
     // Then the mix has it at half its level
     expect(wavPeak(mix.buffer)).toBeCloseTo(0.122, 2);
   });
+
+  test('downloads all the stems as MP3 in one ZIP', async ({ page }) => {
+    // Given a split song
+    await split(page);
+    await page.getByLabel('Format').selectOption('mp3');
+
+    // When everything is downloaded
+    const zip = await saved(page, 'All stems (ZIP)');
+
+    // Then the ZIP has the four stems and the instrumental
+    expect(Object.keys(unzipSync(zip.buffer)).sort()).toEqual(['bass', 'drums', 'instrumental', 'other', 'vocals'].map((stem) => `song-${stem}.mp3`));
+  });
 });
