@@ -1,0 +1,39 @@
+import { downloaded } from './support/images.js';
+import { fakeWorkers, wavPeak } from './support/workers.js';
+import { expect, test } from './fixtures.js';
+
+/** A "voice" that beeps for a second per part and names each part's voice in its cue. */
+const FAKE_VOICE = `
+self.addEventListener('message', ({ data }) => {
+  if (data.type !== 'speak') return;
+  const rate = 44100;
+  const samples = Float32Array.from({ length: rate * data.parts.length }, (_, i) => Math.sin(i / 16) * 0.5);
+  const cues = data.parts.map((part, i) => ({ text: part.voice + ' ' + data.lang + ' ' + part.text, start: i, end: i + 1 }));
+  self.postMessage({ type: 'result', id: data.id, samples, rate, cues });
+});
+`;
+async function saved(page, name) {
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name, exact: true }).click();
+  return downloaded(await download);
+}
+
+test.describe('AI voice generator', () => {
+  test.beforeEach(({ page }) => fakeWorkers(page, { speak: FAKE_VOICE }));
+
+  test('reads a dialogue with a voice for each speaker', async ({ page }) => {
+    // Given a dialogue in Romanian, whose second line has its own voice
+    await page.goto('/ai-voice-generator');
+    await page.locator('#aiv-lang').selectOption('ro');
+    await page.getByLabel('Text to read').fill('Bună ziua!\n[M2] Salut, ce mai faci?');
+
+    // When the recording is created
+    await page.getByRole('button', { name: 'Create the recording' }).click();
+    await expect(page.locator('audio')).toBeVisible();
+
+    // Then the subtitles show who says what and when
+    const srt = (await saved(page, 'Download SRT')).toString('utf8');
+    expect(srt).toContain('00:00:00,000 --> 00:00:01,000\nF1 ro Bună ziua!');
+    expect(srt).toContain('00:00:01,000 --> 00:00:02,000\nM2 ro Salut, ce mai faci?');
+  });
+});
