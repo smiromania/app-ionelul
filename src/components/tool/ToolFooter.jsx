@@ -39,6 +39,11 @@ const CREDITS = {
     { name: 'Transformers.js', url: 'https://github.com/huggingface/transformers.js', license: 'Apache-2.0' },
     { name: 'Mediabunny', url: 'https://github.com/Vanilagy/mediabunny', license: 'MPL-2.0' },
   ],
+  demucs: [
+    { name: 'HTDemucs', url: 'https://github.com/facebookresearch/demucs', license: 'MIT' },
+    { name: 'demucs-web', url: 'https://github.com/timcsy/demucs-web', license: 'MIT' },
+    { name: 'ONNX Runtime Web', url: 'https://github.com/microsoft/onnxruntime', license: 'MIT' },
+  ],
   behaviour: [
     { name: 'MediaPipe Face Landmarker', url: 'https://github.com/google-ai-edge/mediapipe', license: 'Apache-2.0' },
     { name: 'ONNX Runtime Web', url: 'https://github.com/microsoft/onnxruntime', license: 'MIT' },

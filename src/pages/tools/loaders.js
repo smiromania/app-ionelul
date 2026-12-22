@@ -76,6 +76,7 @@ export const TOOL_PAGES = {
   'pdf-compare': () => import('./PdfCompare.jsx'),
   'text-behind-image': () => import('./TextBehindImage.jsx'),
   'auto-subtitles': () => import('./AutoSubtitles.jsx'),
+  'vocal-remover': () => import('./VocalRemover.jsx'),
   'video-to-gif': () => import('./VideoToGif.jsx'),
   'video-frame-extractor': () => import('./VideoFrames.jsx'),
   'video-background-remover': () => import('./VideoBackgroundRemover.jsx'),

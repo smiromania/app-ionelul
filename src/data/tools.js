@@ -78,6 +78,7 @@ export const tools = [
   { id: 'translator', category: 'text', path: '/translator', version: '1.0.1', copy: 'translator', wide: true },
   { id: 'romanian-diacritics', category: 'text', path: '/romanian-diacritics', version: '1.0.0', copy: 'diacritics' },
   { id: 'speech-to-text', category: 'audio', path: '/speech-to-text', version: '1.2.1', copy: 'speech' },
+  { id: 'vocal-remover', category: 'audio', path: '/vocal-remover', version: '1.0.0', copy: 'vocalRemover', wide: true },
   { id: 'voice-recorder', category: 'audio', path: '/voice-recorder', version: '1.1.0', copy: 'voiceRecorder' },
   { id: 'text-to-speech', category: 'audio', path: '/text-to-speech', version: '1.0.0', copy: 'textToSpeech' },
   { id: 'salary-calculator', category: 'utility', path: '/salary-calculator', version: '1.0.0', copy: 'salary', wide: true },

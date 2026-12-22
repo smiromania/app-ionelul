@@ -57,6 +57,7 @@ const ALSO = {
   'pdf-compare': ['pdf-tools', 'text-diff', 'ocr', 'document-anonymizer'],
   'text-behind-image': ['text-on-image', 'background-remover', 'photo-to-3d', 'photo-editor'],
   'auto-subtitles': ['speech-to-text', 'teleprompter', 'video-converter', 'translator'],
+  'vocal-remover': ['video-to-audio', 'speech-to-text', 'voice-recorder', 'ai-voice-generator'],
   'office-to-pdf': ['pdf-tools', 'pptx-to-pdf', 'images-to-pdf'],
 };
 const MAX = 4;
