@@ -218,6 +218,7 @@ describe('server', () => {
       'romanian_salary', 'romanian_business_tax',
       'pdf_compare',
       'text_to_speech',
+      'audio_separate',
       'craft_apps', 'craft_tools', 'craft_call',
     ].sort());
   });
@@ -1774,6 +1775,46 @@ describe('text_to_speech', { skip: !hasFfmpeg && 'ffmpeg is not installed' }, ()
     assert.match(both.text, /not both/);
     assert.match(format.text, /Pick an output ending in wav, mp3/);
     assert.ok([noOutput, both, format].every((result) => result.isError));
+  });
+});
+
+describe('audio_separate', { skip: !hasFfmpeg && 'ffmpeg is not installed' }, () => {
+  /** Mean volume in dB of a file's sound after a filter. */
+  const volume = (file, filter) => {
+    const { stderr } = spawnSync('ffmpeg', ['-i', file, '-af', `${filter},volumedetect`, '-f', 'null', '-'], { encoding: 'utf8' });
+    return Number(stderr.match(/mean_volume: (-?[\d.]+) dB/)[1]);
+  };
+  const BASS = 'bandpass=f=70:w=20';
+  const VOICE = 'highpass=f=300';
+
+  test('audio_separate parts a voice from a bass note', async () => {
+    // Given
+    const speech = fileURLToPath(new URL('fixtures/speech-en.mp3', import.meta.url));
+    execFileSync('ffmpeg', ['-v', 'error', '-i', speech, '-f', 'lavfi', '-i', 'sine=frequency=70:duration=6', '-filter_complex', '[0]apad=whole_dur=6[v];[1]volume=2[b];[v][b]amix=inputs=2:normalize=0,aformat=channel_layouts=stereo', at('song.wav')]);
+
+    // When
+    const result = await call('audio_separate', { file: at('song.wav'), format: 'wav' }, DOWNLOADS);
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /song\.wav: 6\.0 s separated/);
+    assert.ok(volume(at('song-instrumental.wav'), BASS) - volume(at('song-vocals.wav'), BASS) > 15);
+    assert.ok(volume(at('song-vocals.wav'), VOICE) - volume(at('song-instrumental.wav'), VOICE) > 8);
+  });
+
+  test('audio_separate refuses a wrong range and existing files', async () => {
+    // Given
+    await writeFile(at('tune.wav'), 'x');
+    await writeFile(at('tune-vocals.mp3'), 'keep');
+
+    // When
+    const range = await call('audio_separate', { file: at('tune.wav'), start: 5, end: 4 });
+    const kept = await call('audio_separate', { file: at('tune.wav'), parts: ['vocals'] });
+
+    // Then
+    assert.match(range.text, /end must be after start/);
+    assert.match(kept.text, /tune-vocals\.mp3 already exists/);
+    assert.equal(await readFile(at('tune-vocals.mp3'), 'utf8'), 'keep');
   });
 });
 
