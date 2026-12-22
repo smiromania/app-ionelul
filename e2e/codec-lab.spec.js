@@ -110,4 +110,27 @@ test.describe('Codec lab', () => {
     await expect.poll(async () => (await pixels(page.getByRole('img', { name: 'Frame 3 of 3' }))).first).toBe(200);
     await expect(fact(page, 'codec-frame', 'Time')).toHaveText('0.400 s');
   });
+
+  test('compares codecs by size, quality and speed', async ({ page }) => {
+    // Given two codecs encoded at four bitrates
+    await compare(page);
+
+    // When the results are saved
+    const report = JSON.parse((await saved(page, 'Results (JSON)')).toString('utf8'));
+
+    // Then more bits give more quality, for both codecs
+    expect(report.clip).toMatchObject({ width: 320, height: 180, fps: 30, frames: 30 });
+    for (const family of ['vp8', 'vp9']) {
+      const runs = report.results.filter((run) => run.family === family);
+      expect(runs.map((run) => run.kbps)).toEqual([250, 500, 1000, 2000]);
+      expect(runs.every((run) => run.frames === 30 && run.keyframes >= 1 && run.encodeFps > 0 && run.decodeFps > 0)).toBe(true);
+      expect(runs.at(-1).psnr).toBeGreaterThan(runs[0].psnr + 3);
+      expect(runs.at(-1).bytes).toBeGreaterThan(runs[0].bytes);
+      expect(runs.at(-1).ssim).toBeLessThanOrEqual(1);
+    }
+
+    // And the page sums them up in a chart and a BD-rate
+    await expect(page.getByRole('img', { name: 'Quality by bitrate' }).locator('polyline')).toHaveCount(2);
+    await expect(fact(page, 'codec-bd', 'VP9')).toHaveText(/^[+-]?[\d.]+%$/);
+  });
 });
