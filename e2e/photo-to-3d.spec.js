@@ -46,4 +46,23 @@ test.describe('Photo to 3D', () => {
     await page.waitForTimeout(200);
     expect(await picture(page)).toBe(paused);
   });
+
+  test('saves a video of the chosen length', async ({ page }) => {
+    // Given a small photo with depth
+    await open(page);
+
+    // When the video is saved
+    const video = await saved(page, 'Video (MP4)');
+
+    // Then it is an MP4 of two seconds
+    expect(video.name).toBe('photo-3d.mp4');
+    const info = await page.evaluate(async (bytes) => {
+      const el = document.createElement('video');
+      el.src = URL.createObjectURL(new Blob([Uint8Array.from(bytes)], { type: 'video/mp4' }));
+      await new Promise((resolve, reject) => ((el.onloadedmetadata = resolve), (el.onerror = reject)));
+      return { duration: el.duration, long: Math.max(el.videoWidth, el.videoHeight) };
+    }, [...video.buffer]);
+    expect(info.duration).toBeCloseTo(2, 1);
+    expect(info.long).toBe(240);
+  });
 });
