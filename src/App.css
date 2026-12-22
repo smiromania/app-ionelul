@@ -7702,3 +7702,85 @@ html[data-route-leaving] .route-view {
   margin: 0 auto 0.8rem;
   border-radius: var(--radius-md);
 }
+
+/* AI jobs: download and progress */
+.ai-job {
+  margin: 0.8rem 0;
+}
+.ai-job .tool-progress {
+  width: 100%;
+}
+
+/* PDF compare */
+.pcmp-files,
+.pcmp-pages {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.pcmp > .panel-group,
+.pcmp > .bgr-workspace {
+  margin-bottom: 1rem;
+}
+.pcmp-files strong {
+  overflow-wrap: anywhere;
+}
+.pcmp-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-bottom: 0.8rem;
+}
+.pcmp-bar .scan-modes {
+  margin: 0;
+}
+.pcmp-bar .tool-actions {
+  align-items: center;
+  margin: 0;
+}
+.pcmp-view {
+  min-height: 200px;
+}
+.pcmp-page {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-sm);
+}
+.pcmp-list {
+  max-height: 60vh;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+.pcmp-list button {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  font: inherit;
+  font-size: 0.88rem;
+  text-align: left;
+  color: var(--text-color);
+  overflow-wrap: anywhere;
+  background: none;
+  border: 1px solid transparent;
+  border-bottom-color: var(--panel-border);
+  cursor: pointer;
+}
+.pcmp-list button:hover,
+.pcmp-list button:focus-visible {
+  background: var(--surface-2);
+}
+.pcmp-list button.active {
+  border-color: var(--lime);
+  border-radius: var(--radius-sm);
+}
+.pcmp-list small {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--text-muted);
+}

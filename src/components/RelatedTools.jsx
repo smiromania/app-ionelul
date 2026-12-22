@@ -54,6 +54,7 @@ const ALSO = {
   'pdf-to-excel': ['pdf-tools', 'ocr', 'office-to-pdf'],
   'salary-calculator': ['invoice-maker', 'e-factura', 'letter-generator', 'unit-converter'],
   'teleprompter': ['auto-subtitles', 'screen-recorder', 'voice-recorder', 'video-converter'],
+  'pdf-compare': ['pdf-tools', 'text-diff', 'ocr', 'document-anonymizer'],
   'office-to-pdf': ['pdf-tools', 'pptx-to-pdf', 'images-to-pdf'],
 };
 const MAX = 4;

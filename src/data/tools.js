@@ -66,6 +66,7 @@ export const tools = [
   { id: 'video-converter', category: 'utility', path: '/video-converter', version: '1.0.1', copy: 'videoConverter' },
   { id: 'video-compressor', category: 'utility', path: '/video-compressor', version: '1.0.1', copy: 'videoCompressor' },
   { id: 'video-to-audio', category: 'audio', path: '/video-to-audio', version: '1.0.1', copy: 'videoToAudio' },
+  { id: 'pdf-compare', category: 'document', path: '/pdf-compare', version: '1.0.0', copy: 'pdfCompare', wide: true },
   { id: 'office-to-pdf', category: 'document', path: '/office-to-pdf', version: '1.0.0', copy: 'officeToPdf' },
   { id: 'pdf-to-excel', category: 'document', path: '/pdf-to-excel', version: '1.0.0', copy: 'pdfToExcel' },
   { id: 'unit-converter', category: 'utility', path: '/unit-converter', version: '1.0.0', copy: 'unitConverter' },
