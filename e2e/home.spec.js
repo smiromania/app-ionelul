@@ -55,6 +55,31 @@ test.describe('Home page', () => {
     await expect(page).toHaveURL('/');
   });
 
+  test('keeps the category filter after going back from a tool and after a reload', async ({ page }) => {
+    // Given the home page filtered by Legal
+    await page.goto('/');
+    const legal = page.getByRole('group', { name: 'Filter by category' }).getByRole('button', { name: /^Legal/ });
+    const headings = page.locator('.tool-category').getByRole('heading', { level: 2 });
+    await legal.click();
+    await expect(page).toHaveURL('/?category=legal');
+
+    // When a tool is opened and the reader goes back
+    await page.getByRole('link', { name: en.tools['deadline-calculator'].name, exact: true }).click();
+    await expect(page.getByRole('heading', { level: 1, name: en.tools['deadline-calculator'].name })).toBeVisible();
+    await page.goBack();
+
+    // Then the filter is still on
+    await expect(legal).toHaveAttribute('aria-pressed', 'true');
+    await expect(headings).toHaveText(['Legal']);
+
+    // When the page is reloaded
+    await page.reload();
+
+    // Then the filter is still on
+    await expect(legal).toHaveAttribute('aria-pressed', 'true');
+    await expect(headings).toHaveText(['Legal']);
+  });
+
   test('links to the public repository from the footer in the reader’s language', async ({ page }) => {
     // Given the Romanian home page
     await page.goto('/ro');
