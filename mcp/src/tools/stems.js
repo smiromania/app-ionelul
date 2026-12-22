@@ -9,7 +9,7 @@ import { AUDIO_OUT, checkTarget, run, saveSound } from '../sound.js';
 
 const reply = (text) => ({ content: [{ type: 'text', text }] });
 /** All four stems are held in memory at once. */
-const MAX_SECONDS = 15 * 60;
+const MAX_SECONDS = 10 * 60;
 const PARTS = ['instrumental', ...STEMS];
 
 let engine = null;
