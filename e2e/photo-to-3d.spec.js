@@ -78,4 +78,18 @@ test.describe('Photo to 3D', () => {
     expect(gif.buffer.subarray(0, 6).toString()).toBe('GIF89a');
     expect(gif.buffer.includes('NETSCAPE2.0')).toBe(true);
   });
+
+  test('saves the 3D glasses picture, the pair and the depth map', async ({ page }) => {
+    // Given a photo with depth
+    await open(page);
+
+    // When the pictures are saved
+    const glasses = await imageInfo(page, (await saved(page, 'For red-cyan glasses')).buffer);
+    const pair = await imageInfo(page, (await saved(page, 'Side by side (VR)')).buffer);
+    const depth = await saved(page, 'Depth map');
+
+    // Then the pair is twice as wide as the single picture
+    expect(pair).toMatchObject({ width: glasses.width * 2, height: glasses.height });
+    expect(depth.name).toBe('photo-depth.png');
+  });
 });
