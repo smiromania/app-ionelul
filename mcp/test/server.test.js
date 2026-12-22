@@ -216,6 +216,7 @@ describe('server', () => {
       'nutrition_targets', 'food_search', 'meal_nutrition', 'food_barcode', 'recipe_suggest',
       'archive_create', 'archive_extract',
       'romanian_salary', 'romanian_business_tax',
+      'pdf_compare',
       'craft_apps', 'craft_tools', 'craft_call',
     ].sort());
   });
@@ -1692,6 +1693,56 @@ describe('romanian pay', () => {
       ['Sole trader (PFA)', 83430],
       ['Employee, 10,595 lei gross a month', 74364],
     ]);
+  });
+});
+
+describe('pdf_compare', () => {
+  test('pdf_compare lists the changes and writes a marked report and a CSV', async () => {
+    // Given
+    await textPdf(at('v1.pdf'), [['The rent is 500 euro a month.', 'The tenant pays the bills.'], ['Signed in Cluj.']]);
+    await textPdf(at('v2.pdf'), [['The rent is 650 euro a month.', 'The tenant pays all the bills.'], ['Signed in Cluj.']]);
+
+    // When
+    const result = await call('pdf_compare', { before: at('v1.pdf'), after: at('v2.pdf'), report: at('compared.pdf'), csv: at('compared.csv') });
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    assert.match(result.text, /% the same text, 2 changes \(1 changed, 1 added, 0 removed\)/);
+    assert.match(result.text, /^1\. p\. 1 \/ 1: "500" became "650"$/m);
+    assert.match(result.text, /^2\. p\. 1 \/ 1: added "all"$/m);
+    assert.equal(await pageCount(at('compared.pdf')), 2);
+    assert.match(await readFile(at('compared.csv'), 'utf8'), /"1","changed","1","1","500","650"/);
+  });
+
+  test('pdf_compare finds no changes in the same text with other page breaks', async () => {
+    // Given
+    await textPdf(at('flow1.pdf'), [['One two three', 'four five six']]);
+    await textPdf(at('flow2.pdf'), [['One two three'], ['four five six']]);
+
+    // When
+    const result = await call('pdf_compare', { before: at('flow1.pdf'), after: at('flow2.pdf') });
+
+    // Then
+    assert.match(result.text, /: 100% the same text, 0 changes/);
+  });
+
+  test('pdf_compare says when a PDF has no text and which one needs a password', async () => {
+    // Given
+    await textPdf(at('blank.pdf'), [[]]);
+    await textPdf(at('open.pdf'), [['Hello']]);
+    await call('pdf_edit', { file: at('open.pdf'), output: at('locked.pdf'), protect: { password: 'secret' } });
+
+    // When
+    const blank = await call('pdf_compare', { before: at('blank.pdf'), after: at('blank.pdf') });
+    const locked = await call('pdf_compare', { before: at('open.pdf'), after: at('locked.pdf') });
+    const unlocked = await call('pdf_compare', { before: at('open.pdf'), after: at('locked.pdf'), after_password: 'secret' });
+
+    // Then
+    assert.equal(blank.isError, true);
+    assert.match(blank.text, /Neither PDF has text/);
+    assert.equal(locked.isError, true);
+    assert.match(locked.text, /locked\.pdf: password required/);
+    assert.match(unlocked.text, /100% the same text/);
   });
 });
 
