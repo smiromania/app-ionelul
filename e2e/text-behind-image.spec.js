@@ -1,0 +1,49 @@
+import { pngFile } from './support/files.js';
+import { downloaded, imageInfo } from './support/images.js';
+import { fakeWorkers } from './support/workers.js';
+import { expect, test } from './fixtures.js';
+
+/** A "segmenter" that finds a subject in the middle third of every photo. */
+const FAKE_SEGMENTER = `
+self.addEventListener('message', ({ data }) => {
+  if (data.type !== 'segment') return;
+  const { width, height } = data.image;
+  const mask = new Uint8Array(width * height);
+  for (let y = 0; y < height; y++) mask.fill(255, y * width + Math.round(width / 3), y * width + Math.round((width * 2) / 3));
+  self.postMessage({ type: 'result', id: data.id, width, height, mask });
+});
+`;
+/** The share of pure green pixels (the text) inside and outside the subject. */
+const greenShare = (page) =>
+  page.locator('.pe-canvas').evaluate((canvas) => {
+    const { width, height } = canvas;
+    const { data } = canvas.getContext('2d').getImageData(0, 0, width, height);
+    const found = { subject: 0, background: 0 };
+    for (let i = 0; i < data.length; i += 4) {
+      if (data[i + 1] < 200 || data[i] > 60) continue;
+      const x = ((i / 4) % width) / width;
+      if (x > 0.36 && x < 0.64) found.subject++;
+      else if (x < 0.31 || x > 0.69) found.background++;
+    }
+    return found;
+  });
+
+async function open(page) {
+  await fakeWorkers(page, { segment: FAKE_SEGMENTER });
+  await page.goto('/text-behind-image');
+  await page.locator('input[type="file"]').setInputFiles(pngFile(600, 400, [90, 40, 40], 'photo.png'));
+  await page.getByRole('textbox', { name: 'Text', exact: true }).fill('MMMMMMMM');
+  await page.getByLabel('Size', { exact: true }).fill('30');
+  await page.locator('#tbi-color').fill('#00ff00');
+}
+
+test.describe('Text behind subject', () => {
+  test('hides the text behind the subject and shows it on the background', async ({ page }) => {
+    // Given a photo whose subject fills the middle, When a wide text is written
+    await open(page);
+
+    // Then the text shows beside the subject and never on it
+    await expect.poll(async () => (await greenShare(page)).background).toBeGreaterThan(500);
+    expect((await greenShare(page)).subject).toBe(0);
+  });
+});
