@@ -36,4 +36,20 @@ test.describe('AI voice generator', () => {
     expect(srt).toContain('00:00:00,000 --> 00:00:01,000\nF1 ro Bună ziua!');
     expect(srt).toContain('00:00:01,000 --> 00:00:02,000\nM2 ro Salut, ce mai faci?');
   });
+
+  test('downloads the recording as MP3 and WAV', async ({ page }) => {
+    // Given a recording
+    await page.goto('/ai-voice-generator');
+    await page.getByLabel('Text to read').fill('Hello there.');
+    await page.getByRole('button', { name: 'Create the recording' }).click();
+
+    // When both files are downloaded
+    const mp3 = await saved(page, 'Download MP3');
+    const wav = await saved(page, 'Download WAV');
+
+    // Then they hold the sound
+    expect(mp3.length).toBeGreaterThan(5000);
+    expect(wav.length).toBe(44 + 44100 * 2);
+    expect(wavPeak(wav)).toBeCloseTo(0.5, 1);
+  });
 });
