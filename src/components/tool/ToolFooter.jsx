@@ -24,6 +24,36 @@ const CREDITS = {
     { name: 'YOLOS plate detector', url: 'https://huggingface.co/nickmuchi/yolos-small-finetuned-license-plate-detection', license: 'YOLOS: Apache-2.0' },
     { name: 'Transformers.js', url: 'https://github.com/huggingface/transformers.js', license: 'Apache-2.0' },
   ],
+  pdfCompare: [
+    { name: 'PDF.js', url: 'https://github.com/mozilla/pdf.js', license: 'Apache-2.0' },
+    { name: 'jsdiff', url: 'https://github.com/kpdecker/jsdiff', license: 'BSD-3-Clause' },
+    { name: 'Tesseract.js', url: 'https://github.com/naptha/tesseract.js', license: 'Apache-2.0' },
+    { name: 'pdf-lib', url: 'https://github.com/cantoo-scribe/pdf-lib', license: 'MIT' },
+  ],
+  textBehind: [
+    { name: 'ormbg', url: 'https://huggingface.co/schirrmacher/ormbg', license: 'Apache-2.0' },
+    { name: 'Transformers.js', url: 'https://github.com/huggingface/transformers.js', license: 'Apache-2.0' },
+  ],
+  autoSubtitles: [
+    { name: 'Whisper', url: 'https://github.com/openai/whisper', license: 'MIT' },
+    { name: 'Transformers.js', url: 'https://github.com/huggingface/transformers.js', license: 'Apache-2.0' },
+    { name: 'Mediabunny', url: 'https://github.com/Vanilagy/mediabunny', license: 'MPL-2.0' },
+  ],
+  demucs: [
+    { name: 'HTDemucs', url: 'https://github.com/facebookresearch/demucs', license: 'MIT' },
+    { name: 'demucs-web', url: 'https://github.com/timcsy/demucs-web', license: 'MIT' },
+    { name: 'ONNX Runtime Web', url: 'https://github.com/microsoft/onnxruntime', license: 'MIT' },
+  ],
+  depth: [
+    { name: 'Depth Anything V2 Small', url: 'https://huggingface.co/onnx-community/depth-anything-v2-small', license: 'Apache-2.0' },
+    { name: 'Transformers.js', url: 'https://github.com/huggingface/transformers.js', license: 'Apache-2.0' },
+    { name: 'Mediabunny', url: 'https://github.com/Vanilagy/mediabunny', license: 'MPL-2.0' },
+  ],
+  supertonic: [
+    { name: 'Supertonic 3', url: 'https://huggingface.co/Supertone/supertonic-3', license: 'OpenRAIL-M' },
+    { name: 'ONNX Runtime Web', url: 'https://github.com/microsoft/onnxruntime', license: 'MIT' },
+  ],
+  codecLab: [{ name: 'Mediabunny', url: 'https://github.com/Vanilagy/mediabunny', license: 'MPL-2.0' }],
   behaviour: [
     { name: 'MediaPipe Face Landmarker', url: 'https://github.com/google-ai-edge/mediapipe', license: 'Apache-2.0' },
     { name: 'ONNX Runtime Web', url: 'https://github.com/microsoft/onnxruntime', license: 'MIT' },

@@ -12,7 +12,7 @@ test.describe('News of the new tools', () => {
     await page.route(/^https?:\/\/(?!localhost[:/])/, (route) => route.abort());
     await page.goto('/');
     const toast = page.getByRole('complementary', { name: 'New tools' });
-    await expect(toast).toContainText('15 new apps');
+    await expect(toast).toContainText('9 new tools');
 
     // When it is closed and the site visited again
     await toast.getByRole('button', { name: 'Close' }).click();
@@ -23,18 +23,18 @@ test.describe('News of the new tools', () => {
     await expect(toast).toHaveCount(0);
   });
 
-  test('the news toast leads to the new apps on the home page', async ({ context }) => {
+  test('the news toast leads to the new tools in the changelog', async ({ context }) => {
     // Given the toast on another page
     const page = await context.newPage();
     await page.route(/^https?:\/\/(?!localhost[:/])/, (route) => route.abort());
     await page.goto('/mcp');
 
     // When its link is followed
-    await page.getByRole('complementary', { name: 'New tools' }).getByRole('button', { name: 'See the new apps' }).click();
+    await page.getByRole('complementary', { name: 'New tools' }).getByRole('button', { name: 'See the new tools' }).click();
 
-    // Then the Design section of the home page is in view and the toast is gone
-    await expect(page).toHaveURL(/\/#category-design$/);
-    await expect(page.getByRole('heading', { level: 2, name: '# Design' })).toBeInViewport();
+    // Then the changelog shows the new tools and the toast is gone
+    await expect(page).toHaveURL(/\/changelog$/);
+    await expect(page.locator('main').getByRole('link', { name: /Vocal Remover/ }).first()).toBeVisible();
     await expect(page.getByRole('complementary', { name: 'New tools' })).toHaveCount(0);
   });
 
