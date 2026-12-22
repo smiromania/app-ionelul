@@ -47,4 +47,17 @@ test.describe('Vocal remover', () => {
     expect(vocals.name).toBe('song-vocals.wav');
     expect(wavPeak(vocals.buffer)).toBeGreaterThan(0.2);
   });
+
+  test('saves the mix at the chosen volumes', async ({ page }) => {
+    // Given the karaoke mix, which leaves the voice out
+    await split(page);
+    await expect(page.getByRole('button', { name: 'Karaoke' })).toHaveAttribute('aria-pressed', 'true');
+
+    // When the voice is brought back at half volume
+    await page.getByLabel('Volume: Vocals').fill('50');
+    const mix = await saved(page, 'My mix');
+
+    // Then the mix has it at half its level
+    expect(wavPeak(mix.buffer)).toBeCloseTo(0.122, 2);
+  });
 });
