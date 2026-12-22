@@ -46,4 +46,19 @@ test.describe('Auto subtitles', () => {
     // Then the file has the corrected text with its times
     expect(srt).toBe('1\n00:00:00,000 --> 00:00:01,000\nWelcome to the mountain house\n\n2\n00:00:01,000 --> 00:00:02,000\nLet us go outside now\n');
   });
+
+  test('translates every line and keeps the times', async ({ page }) => {
+    // Given English subtitles
+    await open(page);
+    await page.getByRole('button', { name: 'Create subtitles' }).click();
+
+    // When they are translated into Romanian
+    await page.getByLabel('Translate into').selectOption('ro');
+    await page.getByRole('button', { name: 'Translate', exact: true }).click();
+
+    // Then every line changes and the times stay
+    await expect(page.getByLabel('Text 1')).toHaveValue('RO Welcome to the mountain house');
+    await expect(page.getByLabel('Text 2')).toHaveValue('RO Let us go inside now');
+    await expect(page.getByLabel('Start 2')).toHaveValue('1');
+  });
 });
