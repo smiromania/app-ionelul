@@ -306,6 +306,10 @@ export default {
       name: 'Kodeklabor',
       description: 'Vizsgálj meg egy videót képkockánként, és hasonlítsd össze a H.264, H.265, VP8, VP9 és AV1 kodeket.',
     },
+    'car-diagnostics': {
+      name: 'Autódiagnosztika (OBD2)',
+      description: 'Olvasd ki az autód hibakódjait és érzékelőit a böngészőben, OBD2-adapterrel.',
+    },
     'behaviour-analysis': {
       name: 'Viselkedéselemző demó',
       description: 'Kutatási demó egy szakdolgozatból: egy időbeli CNN pontozza az arc mozgását videón vagy élő kamerán atipikus viselkedésre. Nem diagnózis.',
@@ -3586,6 +3590,10 @@ export default {
         title: 'Kodeklabor – Videokodekek összehasonlítása, WebCodecs',
         description: 'Vizsgáld a videó képkockáit, hasonlítsd össze a H.264, HEVC, VP9 és AV1 méretét, sebességét, PSNR- és SSIM-értékét, élőben is. Ingyenes.',
       },
+      'car-diagnostics': {
+        title: 'Ingyenes OBD2 autódiagnosztika a böngészőben – hibakódok',
+        description: 'Csatlakoztass egy ELM327 adaptert Bluetoothon vagy USB-n, és lásd a hibakódokat, érzékelőket és a digitális műszerfalat a böngészőben. Ingyenes, telepítés nélkül.',
+      },
       'behaviour-analysis': {
         title: 'Viselkedéselemző demó – időbeli CNN arcvideón, a böngészőben',
         description: 'Szakdolgozati demó: a MediaPipe arcpontjai és egy időbeli CNN pontozzák a fejmozgást atipikus viselkedésre, videóból vagy webkamerából. A böngészőben fut. Nem orvosi diagnózis.',
@@ -5134,6 +5142,29 @@ export default {
       { q: 'Feltöltődnek a fájljaim?', a: 'Nem. Minden a saját eszközödön fut.' },
     ],
   },
+  obd: {
+    lead: 'Kövesd élőben az autód sebességét, hőmérsékleteit és hibakódjait egy OBD2-csatlakozóba dugott ELM327 vagy STN adapterrel. Az eszköz neve Bord, és a saját oldalán fut: obd.ionelul.com.',
+    open: 'Bord megnyitása',
+    hint: 'Új lapon nyílik meg, románul vagy angolul. Nincs adaptered? Próbáld ki ott egy szimulált autóval.',
+    shot: 'A Bord műszerfala egy szimulált autó fordulatszámával, sebességével és hőmérsékleteivel',
+    connect: 'Adapterek ebben a böngészőben',
+    yes: 'Elérhető',
+    no: 'Itt nem érhető el: használj Chrome-ot vagy Edge-et',
+    classic: 'Klasszikus Bluetooth vagy USB-kábel',
+    wifi: 'Egy kis programmal a számítógépen',
+    how: [
+      { title: 'Dugd be az adaptert', text: 'Tedd az OBD2-csatlakozóba, amely általában a műszerfal alatt van, és add rá a gyújtást.' },
+      { title: 'Csatlakozz', text: 'Nyisd meg a Bordot, válaszd a Bluetooth, USB vagy Wi-Fi módot, majd az adaptert a listából.' },
+      { title: 'Olvasd ki és rögzítsd', text: 'Nézd meg a műszerfalat és a hibakódokat magyarázattal, ellenőrizd a károsanyag-teszteket, és exportálj egy utat CSV-be.' },
+    ],
+    faq: [
+      { q: 'Milyen autókkal működik?', a: 'A szabványos OBD2-vel rendelkezőkkel: a legtöbb benzines az EU-ban 2001-től, dízel 2004-től, valamint a legtöbb amerikai autó 1996-tól. Több mint 700 modellhez extra érzékelőket tartalmazó profil is van.' },
+      { q: 'Milyen adapter kell?', a: 'Bluetooth, USB vagy Wi-Fi kapcsolatú ELM327 vagy STN adapter.' },
+      { q: 'Kárt tehet az autóban?', a: 'A Bord csak olvasható módban indul. Az íráshoz Expert szint, álló autó és megerősítés kell, a modulok programozása pedig le van tiltva. Szimulátorral ellenőrizték, nem valódi autóval. Vezetés közben ne kezeld.' },
+      { q: 'Működik iPhone-on?', a: 'Safariban nem. Egy Bluetooth LE adapter működhet Web Bluetooth-t támogató böngészőben, például a Bluefyban.' },
+      { q: 'Feltöltődnek az autóm adatai?', a: 'Nem. A böngésződben maradnak.' },
+    ],
+  },
   behaviourAnalysis: {
     lead: 'A szakdolgozatom demója. Egy konvolúciós háló egyszerre öt egymást követő képkockát néz az arcodról, így mozgást lát, nem állóképet, és pontozza, mennyire hasonlít a tanítóvideókban megjelölt atipikus viselkedésre (hirtelen fejmozgás, félrenézés, fészkelődés). Minden a böngésződben fut.',
     recording: 'Vedd fel magad úgy, mint a szakdolgozat önkéntesei: ülj közel a kamerához, hogy látszódjon a szemed mozgása, nézd a képernyőt, és próbálj mozdulatlan maradni.',
@@ -5334,8 +5365,8 @@ export default {
   },
   news: {
     label: 'Új eszközök',
-    title: '9 új eszköz',
-    text: 'Videokodek-labor, énekhang eltávolítása, AI-hangok, automatikus feliratok, fotók 3D-ben, szöveg a személy mögött, PDF-összehasonlítás, súgógép és romániai bérkalkulátor.',
+    title: '10 új eszköz',
+    text: 'OBD2 autódiagnosztika, videokodek-labor, énekhang eltávolítása, AI-hangok, automatikus feliratok, fotók 3D-ben, szöveg a személy mögött, PDF-összehasonlítás, súgógép és romániai bérkalkulátor.',
     cta: 'Nézd meg az új eszközöket',
     close: 'Bezárás',
   },

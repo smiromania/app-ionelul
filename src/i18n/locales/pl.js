@@ -306,6 +306,10 @@ export default {
       name: 'Laboratorium kodeków',
       description: 'Zbadaj wideo klatka po klatce i porównaj H.264, H.265, VP8, VP9 i AV1.',
     },
+    'car-diagnostics': {
+      name: 'Diagnostyka auta (OBD2)',
+      description: 'Odczytaj kody błędów i czujniki samochodu w przeglądarce, przez adapter OBD2.',
+    },
     'behaviour-analysis': {
       name: 'Demo analizy zachowania',
       description: 'Demo badawcze z pracy licencjackiej: temporalna sieć CNN ocenia ruch twarzy na wideo lub na żywo z kamery pod kątem nietypowego zachowania. To nie diagnoza.',
@@ -3587,6 +3591,10 @@ export default {
         title: 'Laboratorium kodeków – porównaj kodeki z WebCodecs',
         description: 'Zbadaj klatki wideo, porównaj H.264, HEVC, VP9 i AV1 pod względem rozmiaru, szybkości, PSNR i SSIM i testuj na żywo z utratą pakietów. Za darmo.',
       },
+      'car-diagnostics': {
+        title: 'Darmowa diagnostyka OBD2 w przeglądarce – odczyt kodów błędów',
+        description: 'Połącz adapter ELM327 przez Bluetooth lub USB i zobacz kody błędów, czujniki oraz cyfrowe zegary w przeglądarce. Za darmo, bez instalacji i konta.',
+      },
       'behaviour-analysis': {
         title: 'Demo analizy zachowania – temporalna CNN na wideo twarzy, w przeglądarce',
         description: 'Demo pracy licencjackiej: punkty twarzy MediaPipe i temporalna sieć CNN oceniają ruchy głowy pod kątem nietypowego zachowania, z wideo lub kamery internetowej. Działa w przeglądarce. To nie diagnoza medyczna.',
@@ -5153,6 +5161,32 @@ export default {
       { q: 'Czy moje pliki są wysyłane?', a: 'Nie. Wszystko działa na Twoim urządzeniu.' },
     ],
   },
+  obd: {
+    lead: 'Zobacz na żywo prędkość, temperatury i kody błędów samochodu, przez adapter ELM327 lub STN w gnieździe OBD2. Narzędzie nazywa się Bord i działa na własnej stronie, obd.ionelul.com.',
+    open: 'Otwórz Bord',
+    hint: 'Otwiera się w nowej karcie, po rumuńsku lub angielsku. Nie masz adaptera? Wypróbuj je tam z symulowanym autem.',
+    shot: 'Zegary Bord z obrotami, prędkością i temperaturami symulowanego auta',
+    connect: 'Adaptery w tej przeglądarce',
+    yes: 'Dostępne',
+    no: 'Niedostępne tutaj: użyj Chrome lub Edge',
+    classic: 'Bluetooth Classic lub kabel USB',
+    wifi: 'Z małym programem na komputerze',
+    how: [
+      { title: 'Podłącz adapter', text: 'Włóż go do gniazda OBD2, zwykle pod deską rozdzielczą, i włącz zapłon.' },
+      { title: 'Połącz', text: 'Otwórz Bord, wybierz Bluetooth, USB lub Wi-Fi i wskaż adapter na liście.' },
+      { title: 'Odczytuj i nagrywaj', text: 'Zobacz zegary i kody błędów z objaśnieniami, sprawdź testy emisji i wyeksportuj przejazd do CSV.' },
+    ],
+    faq: [
+      { q: 'Z jakimi autami działa?', a: 'Ze standardowym OBD2: większość aut benzynowych w UE od 2001 r. i diesli od 2004 r. oraz większość aut z USA od 1996 r. Ponad 700 modeli ma też profile z dodatkowymi czujnikami.' },
+      { q: 'Jakiego adaptera potrzebuję?', a: 'Adaptera ELM327 lub STN z Bluetooth, USB lub Wi-Fi.' },
+      {
+        q: 'Czy może uszkodzić auto?',
+        a: 'Bord uruchamia się w trybie tylko do odczytu. Zapis wymaga poziomu Expert, zatrzymanego auta i potwierdzenia, a programowanie modułów jest zablokowane. Sprawdzono go z symulatorem, a nie z prawdziwym autem. Nie obsługuj go podczas jazdy.',
+      },
+      { q: 'Czy działa na iPhonie?', a: 'Nie w Safari. Adapter Bluetooth LE może działać w przeglądarce z Web Bluetooth, na przykład Bluefy.' },
+      { q: 'Czy dane mojego auta są wysyłane?', a: 'Nie. Zostają w Twojej przeglądarce.' },
+    ],
+  },
   behaviourAnalysis: {
     lead: 'Demo mojej pracy licencjackiej. Sieć konwolucyjna patrzy naraz na pięć kolejnych klatek z Twoją twarzą, więc widzi ruch, a nie nieruchomy obraz, i ocenia, jak bardzo przypomina on nietypowe zachowanie (nagłe ruchy głowy, odwracanie wzroku, wiercenie się) oznaczone w filmach treningowych. Wszystko działa w Twojej przeglądarce.',
     recording: 'Nagraj się tak jak ochotnicy z pracy: usiądź blisko kamery, żeby było widać ruchy Twoich oczu, patrz na ekran i staraj się siedzieć nieruchomo.',
@@ -5356,8 +5390,8 @@ export default {
   },
   news: {
     label: 'Nowe narzędzia',
-    title: '9 nowych narzędzi',
-    text: 'Laboratorium kodeków wideo, usuwanie wokalu, głosy AI, automatyczne napisy, zdjęcia w 3D, tekst za osobą, porównywanie PDF, teleprompter i rumuński kalkulator wynagrodzeń.',
+    title: '10 nowych narzędzi',
+    text: 'Diagnostyka auta OBD2, laboratorium kodeków wideo, usuwanie wokalu, głosy AI, automatyczne napisy, zdjęcia w 3D, tekst za osobą, porównywanie PDF, teleprompter i rumuński kalkulator wynagrodzeń.',
     cta: 'Zobacz nowe narzędzia',
     close: 'Zamknij',
   },

@@ -309,6 +309,10 @@ export default {
       name: 'Laboratoř kodeků',
       description: 'Prozkoumejte video snímek po snímku a porovnejte H.264, H.265, VP8, VP9 a AV1.',
     },
+    'car-diagnostics': {
+      name: 'Diagnostika auta (OBD2)',
+      description: 'Čtěte chybové kódy a senzory auta v prohlížeči přes adaptér OBD2.',
+    },
     'behaviour-analysis': {
       name: 'Demo analýzy chování',
       description: 'Výzkumné demo z bakalářské práce: časová síť CNN hodnotí pohyb obličeje ve videu nebo živě z kamery a hledá netypické chování. Není to diagnóza.',
@@ -3586,6 +3590,10 @@ export default {
         title: 'Laboratoř kodeků – porovnání kodeků s WebCodecs',
         description: 'Prozkoumejte snímky videa, porovnejte H.264, HEVC, VP9 a AV1 podle velikosti, rychlosti, PSNR a SSIM a vyzkoušejte ztráty paketů naživo. Zdarma.',
       },
+      'car-diagnostics': {
+        title: 'Bezplatná diagnostika OBD2 v prohlížeči – čtení chybových kódů',
+        description: 'Připojte adaptér ELM327 přes Bluetooth nebo USB a sledujte chybové kódy, senzory a digitální přístrojovku v prohlížeči. Zdarma, bez instalace a účtu.',
+      },
       'behaviour-analysis': {
         title: 'Demo analýzy chování – časová CNN na videu obličeje, v prohlížeči',
         description: 'Demo bakalářské práce: body obličeje z MediaPipe a časová síť CNN hodnotí pohyby hlavy a hledají netypické chování, z videa nebo z webkamery. Běží v prohlížeči. Není to lékařská diagnóza.',
@@ -5132,6 +5140,29 @@ export default {
       { q: 'Nahrávají se moje soubory?', a: 'Ne. Vše běží ve vašem zařízení.' },
     ],
   },
+  obd: {
+    lead: 'Sledujte živě rychlost, teploty a chybové kódy auta přes adaptér ELM327 nebo STN v zásuvce OBD2. Nástroj se jmenuje Bord a běží na vlastním webu, obd.ionelul.com.',
+    open: 'Otevřít Bord',
+    hint: 'Otevře se na nové kartě, v rumunštině nebo angličtině. Nemáte adaptér? Vyzkoušejte ho tam se simulovaným autem.',
+    shot: 'Přístrojovka Bord s otáčkami, rychlostí a teplotami simulovaného auta',
+    connect: 'Adaptéry v tomto prohlížeči',
+    yes: 'Dostupné',
+    no: 'Zde nedostupné: použijte Chrome nebo Edge',
+    classic: 'Klasický Bluetooth nebo kabel USB',
+    wifi: 'S malým programem v počítači',
+    how: [
+      { title: 'Zapojte adaptér', text: 'Zasuňte ho do zásuvky OBD2, obvykle pod palubní deskou, a zapněte zapalování.' },
+      { title: 'Připojte se', text: 'Otevřete Bord, zvolte Bluetooth, USB nebo Wi-Fi a vyberte adaptér ze seznamu.' },
+      { title: 'Čtěte a nahrávejte', text: 'Prohlédněte si přístrojovku a chybové kódy s vysvětlením, zkontrolujte emisní testy a exportujte jízdu do CSV.' },
+    ],
+    faq: [
+      { q: 'S jakými auty funguje?', a: 'S auty se standardním OBD2: většina benzinových v EU od roku 2001 a dieselů od roku 2004 a většina aut v USA od roku 1996. Více než 700 modelů má také profily s dalšími senzory.' },
+      { q: 'Jaký adaptér potřebuji?', a: 'Adaptér ELM327 nebo STN s Bluetooth, USB nebo Wi-Fi.' },
+      { q: 'Může auto poškodit?', a: 'Bord se spouští v režimu jen pro čtení. Zápis vyžaduje úroveň Expert, stojící auto a potvrzení a programování modulů je blokováno. Byl ověřen se simulátorem, ne se skutečným autem. Neobsluhujte ho za jízdy.' },
+      { q: 'Funguje na iPhonu?', a: 'V Safari ne. Adaptér Bluetooth LE může fungovat v prohlížeči s Web Bluetooth, například Bluefy.' },
+      { q: 'Nahrávají se data mého auta?', a: 'Ne. Zůstávají ve vašem prohlížeči.' },
+    ],
+  },
   behaviourAnalysis: {
     lead: 'Demo mé bakalářské práce. Konvoluční síť sleduje vždy pět po sobě jdoucích snímků vašeho obličeje, takže vidí pohyb, ne statický obrázek, a hodnotí, jak moc se podobá netypickému chování (prudké pohyby hlavy, pohled jinam, neklid) označenému v trénovacích videích. Vše běží ve vašem prohlížeči.',
     recording: 'Nahrajte se jako dobrovolníci z práce: seďte blízko kamery, aby byly vidět pohyby vašich očí, dívejte se na obrazovku a snažte se sedět bez hnutí.',
@@ -5326,8 +5357,8 @@ export default {
   },
   news: {
     label: 'Nové nástroje',
-    title: '9 nových nástrojů',
-    text: 'Laboratoř videokodeků, odstranění zpěvu, hlasy AI, automatické titulky, fotky ve 3D, text za osobou, porovnání PDF, čtecí zařízení a kalkulačka rumunské mzdy.',
+    title: '10 nových nástrojů',
+    text: 'Diagnostika auta OBD2, laboratoř videokodeků, odstranění zpěvu, hlasy AI, automatické titulky, fotky ve 3D, text za osobou, porovnání PDF, čtecí zařízení a kalkulačka rumunské mzdy.',
     cta: 'Zobrazit nové nástroje',
     close: 'Zavřít',
   },

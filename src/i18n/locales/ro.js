@@ -263,6 +263,10 @@ export default {
       name: 'Laborator de codecuri',
       description: 'Vezi un videoclip cadru cu cadru și compară H.264, H.265, VP8, VP9 și AV1.',
     },
+    'car-diagnostics': {
+      name: 'Diagnoză auto (OBD2)',
+      description: 'Citește erorile și senzorii mașinii în browser, printr-un adaptor OBD2.',
+    },
     'behaviour-analysis': {
       name: 'Demo analiză comportamentală',
       description: 'Demo din lucrarea de licență: o rețea CNN temporală analizează mișcarea feței dintr-un video sau de la cameră și caută comportament atipic. Nu e un diagnostic.',
@@ -4280,6 +4284,32 @@ export default {
       { q: 'Fișierele mele se încarcă undeva?', a: 'Nu. Totul rulează pe dispozitivul tău.' },
     ],
   },
+  obd: {
+    lead: 'Vezi în timp real viteza, temperaturile și erorile mașinii, printr-un adaptor ELM327 sau STN pus în mufa OBD2. Unealta se numește Bord și rulează pe site-ul ei, obd.ionelul.com.',
+    open: 'Deschide Bord',
+    hint: 'Se deschide într-o filă nouă, în română sau engleză. Nu ai adaptor? Încearcă acolo cu o mașină simulată.',
+    shot: 'Bordul digital Bord, cu turația, viteza și temperaturile unei mașini simulate',
+    connect: 'Adaptoare în acest browser',
+    yes: 'Disponibil',
+    no: 'Indisponibil aici: folosește Chrome sau Edge',
+    classic: 'Bluetooth clasic sau cablu USB',
+    wifi: 'Cu un program mic pe calculator',
+    how: [
+      { title: 'Montează adaptorul', text: 'Pune-l în mufa OBD2, de obicei sub bord, și pornește contactul.' },
+      { title: 'Conectează-te', text: 'Deschide Bord, alege Bluetooth, USB sau Wi-Fi și selectează adaptorul din listă.' },
+      { title: 'Citește și înregistrează', text: 'Vezi bordul și erorile cu explicații, verifică testele de emisii și exportă un drum în CSV.' },
+    ],
+    faq: [
+      { q: 'Pe ce mașini merge?', a: 'Pe cele cu OBD2 standard: majoritatea mașinilor pe benzină din UE din 2001 și diesel din 2004, plus majoritatea celor din SUA din 1996. Pentru peste 700 de modele există și profiluri cu senzori suplimentari.' },
+      { q: 'Ce adaptor îmi trebuie?', a: 'Un adaptor ELM327 sau STN cu Bluetooth, USB sau Wi-Fi.' },
+      {
+        q: 'Poate strica mașina?',
+        a: 'Bord pornește în modul doar citire. Scrierea cere nivelul Expert, mașina oprită și o confirmare, iar programarea modulelor este blocată. A fost verificat cu un simulator, nu cu o mașină reală. Nu îl folosi în timp ce conduci.',
+      },
+      { q: 'Merge pe iPhone?', a: 'Nu în Safari. Un adaptor Bluetooth LE poate merge într-un browser cu Web Bluetooth, de exemplu Bluefy.' },
+      { q: 'Se trimit undeva datele mașinii?', a: 'Nu. Rămân în browserul tău.' },
+    ],
+  },
   behaviourAnalysis: {
     lead: 'Demo-ul lucrării mele de licență. O rețea convoluțională se uită la câte cinci cadre consecutive cu fața ta, deci vede mișcarea, nu o poză statică, și estimează cât de mult seamănă cu comportamentul atipic (mișcări bruște ale capului, privit în altă parte, agitație) etichetat în videoclipurile de antrenare. Totul rulează în browser.',
     recording: 'Înregistrează-te ca voluntarii din licență: stai aproape de cameră, ca să se vadă mișcarea ochilor, privește ecranul și încearcă să stai nemișcat.',
@@ -5657,6 +5687,10 @@ export default {
         title: 'Laborator de codecuri – compară codecuri video cu WebCodecs',
         description: 'Analizează cadrele unui video, compară H.264, HEVC, VP9 și AV1 după mărime, viteză, PSNR și SSIM și testează transmisia live cu pierderi. Gratuit.',
       },
+      'car-diagnostics': {
+        title: 'Diagnoză auto OBD2 gratuită în browser – citește erorile mașinii',
+        description: 'Conectează un adaptor ELM327 prin Bluetooth sau USB și vezi erorile, senzorii și un bord digital în browser. Gratuit, fără instalare, fără cont.',
+      },
       'behaviour-analysis': {
         title: 'Demo analiză comportamentală – CNN temporal pe video, în browser',
         description: 'Demo de licență: reperele faciale MediaPipe și o rețea CNN temporală evaluează mișcarea capului pentru comportament atipic, dintr-un video sau de la cameră. Rulează în browser. Nu e un diagnostic medical.',
@@ -5994,8 +6028,8 @@ export default {
   },
   news: {
     label: 'Unelte noi',
-    title: '9 unelte noi',
-    text: 'Laborator de codecuri video, eliminare voce din melodii, voci AI, subtitrări automate, fotografii în 3D, text în spatele persoanei, comparare PDF, teleprompter și calculator de salariu.',
+    title: '10 unelte noi',
+    text: 'Diagnoză auto OBD2, laborator de codecuri video, eliminare voce din melodii, voci AI, subtitrări automate, fotografii în 3D, text în spatele persoanei, comparare PDF, teleprompter și calculator de salariu.',
     cta: 'Vezi uneltele noi',
     close: 'Închide',
   },

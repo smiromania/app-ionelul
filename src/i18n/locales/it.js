@@ -309,6 +309,10 @@ export default {
       name: 'Laboratorio dei codec',
       description: 'Esamina un video fotogramma per fotogramma e confronta H.264, H.265, VP8, VP9 e AV1.',
     },
+    'car-diagnostics': {
+      name: 'Diagnosi auto (OBD2)',
+      description: 'Leggi i codici di errore e i sensori dell’auto nel browser, con un adattatore OBD2.',
+    },
     'behaviour-analysis': {
       name: 'Demo di analisi comportamentale',
       description: 'Demo di ricerca da una tesi di laurea triennale: una CNN temporale valuta il movimento del viso in un video o dalla fotocamera in diretta per individuare comportamenti atipici. Non è una diagnosi.',
@@ -3590,6 +3594,10 @@ export default {
         title: 'Laboratorio dei codec – Confronta i codec con WebCodecs',
         description: 'Esamina i fotogrammi di un video, confronta H.264, HEVC, VP9 e AV1 per dimensione, velocità, PSNR e SSIM e prova la diretta con perdite. Gratis.',
       },
+      'car-diagnostics': {
+        title: 'Diagnosi auto OBD2 gratis nel browser – leggi i codici di errore',
+        description: 'Collega un adattatore ELM327 via Bluetooth o USB e vedi codici di errore, sensori e un cruscotto digitale nel browser. Gratis, senza installazione né account.',
+      },
       'behaviour-analysis': {
         title: 'Demo di analisi comportamentale – CNN temporale sul video del viso, nel browser',
         description: 'Demo di una tesi di laurea: i punti del viso di MediaPipe e una CNN temporale valutano i movimenti della testa per individuare comportamenti atipici, da un video o dalla webcam. Funziona nel browser. Non è una diagnosi medica.',
@@ -5166,6 +5174,35 @@ export default {
       { q: 'I miei file vengono caricati?', a: 'No. Tutto avviene sul tuo dispositivo.' },
     ],
   },
+  obd: {
+    lead: 'Vedi in tempo reale velocità, temperature e codici di errore dell’auto, con un adattatore ELM327 o STN nella presa OBD2. Lo strumento si chiama Bord e funziona sul suo sito, obd.ionelul.com.',
+    open: 'Apri Bord',
+    hint: 'Si apre in una nuova scheda, in rumeno o inglese. Non hai un adattatore? Provalo lì con un’auto simulata.',
+    shot: 'Il cruscotto di Bord con giri motore, velocità e temperature di un’auto simulata',
+    connect: 'Adattatori in questo browser',
+    yes: 'Disponibile',
+    no: 'Non disponibile qui: usa Chrome o Edge',
+    classic: 'Bluetooth classico o cavo USB',
+    wifi: 'Con un piccolo programma sul computer',
+    how: [
+      { title: 'Inserisci l’adattatore', text: 'Mettilo nella presa OBD2, di solito sotto il cruscotto, e accendi il quadro.' },
+      { title: 'Collegati', text: 'Apri Bord, scegli Bluetooth, USB o Wi-Fi e seleziona l’adattatore dall’elenco.' },
+      { title: 'Leggi e registra', text: 'Vedi il cruscotto e i codici di errore spiegati, controlla i test sulle emissioni ed esporta un viaggio in CSV.' },
+    ],
+    faq: [
+      {
+        q: 'Con quali auto funziona?',
+        a: 'Con quelle dotate di OBD2 standard: la maggior parte delle auto a benzina nell’UE dal 2001 e diesel dal 2004, e la maggior parte di quelle USA dal 1996. Oltre 700 modelli hanno anche profili con sensori aggiuntivi.',
+      },
+      { q: 'Quale adattatore mi serve?', a: 'Un adattatore ELM327 o STN con Bluetooth, USB o Wi-Fi.' },
+      {
+        q: 'Può danneggiare l’auto?',
+        a: 'Bord parte in sola lettura. La scrittura richiede il livello Expert, l’auto ferma e una conferma, e la programmazione dei moduli è bloccata. È stato verificato con un simulatore, non con un’auto reale. Non usarlo mentre guidi.',
+      },
+      { q: 'Funziona su iPhone?', a: 'Non in Safari. Un adattatore Bluetooth LE può funzionare in un browser con Web Bluetooth, come Bluefy.' },
+      { q: 'I dati della mia auto vengono caricati?', a: 'No. Restano nel tuo browser.' },
+    ],
+  },
   behaviourAnalysis: {
     lead: 'La demo della mia tesi di laurea. Una rete convoluzionale guarda cinque fotogrammi consecutivi del tuo viso alla volta, quindi vede il movimento e non un’immagine ferma, e valuta quanto somiglia al comportamento atipico (movimenti bruschi della testa, sguardo altrove, irrequietezza) etichettato nei video di addestramento. Tutto funziona nel tuo browser.',
     recording: 'Registrati come i volontari della tesi: siediti vicino alla fotocamera così che i movimenti degli occhi siano visibili, guarda lo schermo e cerca di restare fermo.',
@@ -5372,8 +5409,8 @@ export default {
   },
   news: {
     label: 'Nuovi strumenti',
-    title: '9 nuovi strumenti',
-    text: 'Laboratorio dei codec video, rimozione della voce dai brani, voci AI, sottotitoli automatici, foto in 3D, testo dietro una persona, confronto PDF, teleprompter e calcolo dello stipendio in Romania.',
+    title: '10 nuovi strumenti',
+    text: 'Diagnosi auto OBD2, laboratorio dei codec video, rimozione della voce dai brani, voci AI, sottotitoli automatici, foto in 3D, testo dietro una persona, confronto PDF, teleprompter e calcolo dello stipendio in Romania.',
     cta: 'Scopri i nuovi strumenti',
     close: 'Chiudi',
   },

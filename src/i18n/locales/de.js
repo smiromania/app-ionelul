@@ -309,6 +309,10 @@ export default {
       name: 'Codec-Labor',
       description: 'Videos Bild für Bild untersuchen und H.264, H.265, VP8, VP9 und AV1 vergleichen.',
     },
+    'car-diagnostics': {
+      name: 'Fahrzeugdiagnose (OBD2)',
+      description: 'Fehlercodes und Sensoren Ihres Autos im Browser auslesen, über einen OBD2-Adapter.',
+    },
     'behaviour-analysis': {
       name: 'Demo Verhaltensanalyse',
       description: 'Forschungsdemo aus einer Bachelorarbeit: Ein temporales CNN bewertet Gesichtsbewegungen in einem Video oder live über die Kamera auf auffälliges Verhalten. Keine Diagnose.',
@@ -3593,6 +3597,10 @@ export default {
         title: 'Codec-Labor – Video-Codecs mit WebCodecs vergleichen',
         description: 'Videobilder untersuchen, H.264, HEVC, VP9 und AV1 nach Größe, Tempo, PSNR und SSIM vergleichen und Live-Kodierung mit Paketverlust testen. Kostenlos.',
       },
+      'car-diagnostics': {
+        title: 'Kostenlose OBD2-Diagnose im Browser – Fehlercodes auslesen',
+        description: 'ELM327-Adapter per Bluetooth oder USB verbinden und Fehlercodes, Sensoren und ein digitales Cockpit im Browser sehen. Kostenlos, ohne Installation und Konto.',
+      },
       'behaviour-analysis': {
         title: 'Demo Verhaltensanalyse – temporales CNN auf Gesichtsvideo, im Browser',
         description: 'Demo einer Bachelorarbeit: MediaPipe-Gesichtspunkte und ein temporales CNN bewerten Kopfbewegungen auf auffälliges Verhalten, aus einem Video oder der Webcam. Läuft im Browser. Keine medizinische Diagnose.',
@@ -5178,6 +5186,32 @@ export default {
       { q: 'Werden meine Dateien hochgeladen?', a: 'Nein. Alles läuft auf Ihrem Gerät.' },
     ],
   },
+  obd: {
+    lead: 'Sehen Sie Geschwindigkeit, Temperaturen und Fehlercodes Ihres Autos live, über einen ELM327- oder STN-Adapter in der OBD2-Buchse. Das Werkzeug heißt Bord und läuft auf einer eigenen Seite, obd.ionelul.com.',
+    open: 'Bord öffnen',
+    hint: 'Öffnet sich in einem neuen Tab, auf Rumänisch oder Englisch. Kein Adapter? Probieren Sie es dort mit einem simulierten Auto.',
+    shot: 'Das Cockpit von Bord mit Drehzahl, Geschwindigkeit und Temperaturen eines simulierten Autos',
+    connect: 'Adapter in diesem Browser',
+    yes: 'Verfügbar',
+    no: 'Hier nicht verfügbar: Chrome oder Edge verwenden',
+    classic: 'Bluetooth Classic oder USB-Kabel',
+    wifi: 'Mit einem kleinen Programm auf dem Computer',
+    how: [
+      { title: 'Adapter einstecken', text: 'Stecken Sie ihn in die OBD2-Buchse, meist unter dem Armaturenbrett, und schalten Sie die Zündung ein.' },
+      { title: 'Verbinden', text: 'Öffnen Sie Bord, wählen Sie Bluetooth, USB oder WLAN und dann Ihren Adapter aus der Liste.' },
+      { title: 'Auslesen und aufzeichnen', text: 'Sehen Sie das Cockpit und die Fehlercodes mit Erklärungen, prüfen Sie die Abgastests und exportieren Sie eine Fahrt als CSV.' },
+    ],
+    faq: [
+      { q: 'Welche Autos funktionieren?', a: 'Autos mit Standard-OBD2: die meisten Benziner in der EU ab 2001 und Diesel ab 2004 sowie die meisten US-Autos ab 1996. Für über 700 Modelle gibt es auch Profile mit zusätzlichen Sensoren.' },
+      { q: 'Welchen Adapter brauche ich?', a: 'Einen ELM327- oder STN-Adapter mit Bluetooth, USB oder WLAN.' },
+      {
+        q: 'Kann es dem Auto schaden?',
+        a: 'Bord startet im Nur-Lese-Modus. Schreiben erfordert die Stufe Expert, ein stehendes Auto und eine Bestätigung; das Programmieren von Steuergeräten ist gesperrt. Es wurde mit einem Simulator geprüft, nicht mit einem echten Auto. Bedienen Sie es nicht während der Fahrt.',
+      },
+      { q: 'Funktioniert es auf dem iPhone?', a: 'Nicht in Safari. Ein Bluetooth-LE-Adapter kann in einem Browser mit Web Bluetooth funktionieren, zum Beispiel Bluefy.' },
+      { q: 'Werden die Daten meines Autos hochgeladen?', a: 'Nein. Sie bleiben in Ihrem Browser.' },
+    ],
+  },
   behaviourAnalysis: {
     lead: 'Die Demo meiner Bachelorarbeit. Ein Faltungsnetz betrachtet jeweils fünf aufeinanderfolgende Bilder Ihres Gesichts, sieht also Bewegung statt eines Standbilds, und bewertet, wie sehr sie dem auffälligen Verhalten (plötzliche Kopfbewegungen, Wegschauen, Zappeln) aus den Trainingsvideos ähnelt. Alles läuft in Ihrem Browser.',
     recording: 'Nehmen Sie sich so auf wie die Freiwilligen der Arbeit: Sitzen Sie nah an der Kamera, damit Ihre Augenbewegungen sichtbar sind, schauen Sie auf den Bildschirm und versuchen Sie, still zu sitzen.',
@@ -5384,8 +5418,8 @@ export default {
   },
   news: {
     label: 'Neue Werkzeuge',
-    title: '9 neue Werkzeuge',
-    text: 'Labor für Video-Codecs, Gesang entfernen, KI-Stimmen, automatische Untertitel, Fotos in 3D, Text hinter Personen, PDF-Vergleich, Teleprompter und ein Gehaltsrechner für Rumänien.',
+    title: '10 neue Werkzeuge',
+    text: 'OBD2-Fahrzeugdiagnose, Labor für Video-Codecs, Gesang entfernen, KI-Stimmen, automatische Untertitel, Fotos in 3D, Text hinter Personen, PDF-Vergleich, Teleprompter und ein Gehaltsrechner für Rumänien.',
     cta: 'Neue Werkzeuge ansehen',
     close: 'Schließen',
   },

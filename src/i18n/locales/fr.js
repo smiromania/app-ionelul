@@ -314,6 +314,10 @@ export default {
       name: 'Labo des codecs',
       description: 'Examinez une vidéo image par image et comparez H.264, H.265, VP8, VP9 et AV1.',
     },
+    'car-diagnostics': {
+      name: 'Diagnostic auto (OBD2)',
+      description: 'Lire les codes défaut et les capteurs de votre voiture dans le navigateur, avec un adaptateur OBD2.',
+    },
     'behaviour-analysis': {
       name: 'Démo d’analyse comportementale',
       description: 'Démo de recherche issue d’un mémoire de licence : un CNN temporel évalue les mouvements du visage dans une vidéo ou en direct à la caméra pour repérer un comportement atypique. Pas un diagnostic.',
@@ -3600,6 +3604,10 @@ export default {
         title: 'Labo des codecs – Comparer les codecs avec WebCodecs',
         description: 'Examinez les images d’une vidéo, comparez H.264, HEVC, VP9 et AV1 (taille, vitesse, PSNR, SSIM) et testez le direct avec pertes de paquets. Gratuit.',
       },
+      'car-diagnostics': {
+        title: 'Diagnostic auto OBD2 gratuit en ligne – lire les codes défaut',
+        description: 'Connectez un adaptateur ELM327 en Bluetooth ou USB et voyez codes défaut, capteurs et tableau de bord dans le navigateur. Gratuit, sans installation ni compte.',
+      },
       'behaviour-analysis': {
         title: 'Démo d’analyse comportementale – CNN temporel sur vidéo du visage, dans le navigateur',
         description: 'Démo d’un mémoire de licence : les repères faciaux MediaPipe et un CNN temporel évaluent les mouvements de la tête pour repérer un comportement atypique, depuis une vidéo ou votre webcam. Fonctionne dans le navigateur. Pas un diagnostic médical.',
@@ -5181,6 +5189,35 @@ export default {
       { q: 'Mes fichiers sont-ils envoyés ?', a: 'Non. Tout se passe sur votre appareil.' },
     ],
   },
+  obd: {
+    lead: 'Voyez en direct la vitesse, les températures et les codes défaut de votre voiture, avec un adaptateur ELM327 ou STN dans la prise OBD2. L’outil s’appelle Bord et fonctionne sur son propre site, obd.ionelul.com.',
+    open: 'Ouvrir Bord',
+    hint: 'S’ouvre dans un nouvel onglet, en roumain ou en anglais. Pas d’adaptateur ? Essayez-le avec une voiture simulée.',
+    shot: 'Le tableau de bord de Bord avec le régime, la vitesse et les températures d’une voiture simulée',
+    connect: 'Adaptateurs dans ce navigateur',
+    yes: 'Disponible',
+    no: 'Indisponible ici : utilisez Chrome ou Edge',
+    classic: 'Bluetooth classique ou câble USB',
+    wifi: 'Avec un petit programme sur votre ordinateur',
+    how: [
+      { title: 'Branchez l’adaptateur', text: 'Placez-le dans la prise OBD2, souvent sous le tableau de bord, et mettez le contact.' },
+      { title: 'Connectez-vous', text: 'Ouvrez Bord, choisissez Bluetooth, USB ou Wi-Fi, puis votre adaptateur dans la liste.' },
+      { title: 'Lisez et enregistrez', text: 'Voyez le tableau de bord et les codes défaut expliqués, vérifiez les tests d’émissions et exportez un trajet en CSV.' },
+    ],
+    faq: [
+      {
+        q: 'Quelles voitures sont compatibles ?',
+        a: 'Celles avec OBD2 standard : la plupart des voitures essence de l’UE depuis 2001 et diesel depuis 2004, et la plupart des voitures américaines depuis 1996. Plus de 700 modèles ont aussi des profils avec des capteurs supplémentaires.',
+      },
+      { q: 'Quel adaptateur me faut-il ?', a: 'Un adaptateur ELM327 ou STN en Bluetooth, USB ou Wi-Fi.' },
+      {
+        q: 'Peut-il abîmer la voiture ?',
+        a: 'Bord démarre en lecture seule. L’écriture exige le niveau Expert, une voiture à l’arrêt et une confirmation, et la programmation des modules est bloquée. Il a été vérifié avec un simulateur, pas avec une vraie voiture. Ne l’utilisez pas en conduisant.',
+      },
+      { q: 'Fonctionne-t-il sur iPhone ?', a: 'Pas dans Safari. Un adaptateur Bluetooth LE peut fonctionner dans un navigateur avec Web Bluetooth, comme Bluefy.' },
+      { q: 'Les données de ma voiture sont-elles envoyées ?', a: 'Non. Elles restent dans votre navigateur.' },
+    ],
+  },
   behaviourAnalysis: {
     lead: 'La démo de mon mémoire de licence. Un réseau convolutif regarde cinq images consécutives de votre visage à la fois : il voit donc le mouvement plutôt qu’une image figée, et estime à quel point il ressemble au comportement atypique (mouvements brusques de la tête, regard ailleurs, agitation) étiqueté dans les vidéos d’entraînement. Tout fonctionne dans votre navigateur.',
     recording: 'Enregistrez-vous comme les volontaires du mémoire : asseyez-vous près de la caméra pour que les mouvements de vos yeux soient visibles, regardez l’écran et essayez de rester immobile.',
@@ -5393,8 +5430,8 @@ export default {
   },
   news: {
     label: 'Nouveaux outils',
-    title: '9 nouveaux outils',
-    text: 'Labo des codecs vidéo, suppression de la voix, voix IA, sous-titres automatiques, photos en 3D, texte derrière une personne, comparaison de PDF, téléprompteur et calculateur de salaire roumain.',
+    title: '10 nouveaux outils',
+    text: 'Diagnostic auto OBD2, labo des codecs vidéo, suppression de la voix, voix IA, sous-titres automatiques, photos en 3D, texte derrière une personne, comparaison de PDF, téléprompteur et calculateur de salaire roumain.',
     cta: 'Voir les nouveaux outils',
     close: 'Fermer',
   },
