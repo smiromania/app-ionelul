@@ -57,4 +57,25 @@ test.describe('Teleprompter', () => {
     // Then the script is still there
     await expect(page.getByText('130 words, about 01:00 at this speed.')).toBeVisible();
   });
+
+  test('records the camera while the text scrolls and downloads the video', async ({ page }) => {
+    // Given a script and the camera on
+    await page.goto('/teleprompter');
+    await page.getByLabel('Script', { exact: true }).fill(SCRIPT);
+    await page.getByLabel('Countdown').fill('0');
+    await page.getByRole('button', { name: 'Turn on the camera' }).click();
+
+    // When a recording is made
+    await page.getByRole('button', { name: 'Start recording' }).click();
+    await expect.poll(() => scrolled(page)).toBeGreaterThan(30);
+    await expect(page.locator('.tp-rec')).toContainText('00:01');
+    await page.getByRole('button', { name: 'Stop', exact: true }).click();
+
+    // Then the video can be watched and downloaded
+    const download = page.waitForEvent('download');
+    await page.getByRole('button', { name: /^Download (MP4|WEBM)$/ }).click();
+    const file = await download;
+    expect(file.suggestedFilename()).toMatch(/^teleprompter\.(mp4|webm)$/);
+    expect(readFileSync(await file.path()).length).toBeGreaterThan(5000);
+  });
 });
