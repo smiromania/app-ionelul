@@ -1,0 +1,29 @@
+import { downloaded } from './support/images.js';
+import { expect, test } from './fixtures.js';
+
+const digits = async (locator) => Number((await locator.innerText()).replace(/\D/g, ''));
+
+test.describe('Romanian salary calculator', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2026-12-22T10:00:00'));
+    await page.goto('/salary-calculator');
+  });
+
+  for (const [gross, net, cost] of [
+    [4325, 2699, 4418],
+    [5000, 2981, 5113],
+    [6325, 3700, 6467],
+  ]) {
+    test(`works out the net pay and the employer's cost of ${gross} lei gross`, async ({ page }) => {
+      // Given the rules of the second half of 2026
+      await expect(page.getByLabel('Period')).toHaveValue('2026-2');
+
+      // When a gross salary is entered
+      await page.getByLabel('Amount per month (lei)').fill(String(gross));
+
+      // Then the net pay and the total cost match the published examples
+      expect(await digits(page.getByTestId('salary-result'))).toBe(net);
+      expect(await digits(page.locator('tr', { hasText: 'Total employer cost' }).locator('td').first())).toBe(cost);
+    });
+  }
+});
