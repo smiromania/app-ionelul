@@ -133,4 +133,22 @@ test.describe('Codec lab', () => {
     await expect(page.getByRole('img', { name: 'Quality by bitrate' }).locator('polyline')).toHaveCount(2);
     await expect(fact(page, 'codec-bd', 'VP9')).toHaveText(/^[+-]?[\d.]+%$/);
   });
+
+  test('shows where a codec changed the picture, and saves the encoded video', async ({ page }) => {
+    // Given the encoded test picture
+    await compare(page);
+    const look = page.getByTestId('codec-look');
+    await page.getByLabel('Show only the differences').check();
+    await expect.poll(async () => (await pixels(look)).mean).toBeGreaterThan(1);
+
+    // When the original is compared with itself
+    await page.getByLabel('Right', { exact: true }).selectOption('original');
+
+    // Then no difference is left
+    await expect.poll(async () => (await pixels(look)).mean).toBe(0);
+
+    // And each encoded video can be saved
+    const file = await saved(page, 'Download VP9, 500 kb/s');
+    expect(file.subarray(0, 4).toString('hex')).toBe('1a45dfa3');
+  });
 });
