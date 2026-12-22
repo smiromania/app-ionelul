@@ -1,0 +1,49 @@
+import { readFileSync } from 'node:fs';
+import { downloaded } from './support/images.js';
+import { fakeWorkers } from './support/workers.js';
+import { expect, test } from './fixtures.js';
+
+const FAKE_WHISPER = `
+self.addEventListener('message', ({ data }) => {
+  if (data.type !== 'transcribe') return;
+  self.postMessage({ type: 'result', id: data.id, language: 'en', text: 'x', chunks: [
+    { text: ' Welcome to the mountain house', timestamp: [0, 1] },
+    { text: ' Let us go inside now', timestamp: [1, 2] },
+  ] });
+});
+`;
+const FAKE_TRANSLATOR = `
+self.addEventListener('message', ({ data }) => {
+  if (data.type !== 'translate') return;
+  self.postMessage({ type: 'result', id: data.id, chunks: data.chunks.map((chunk) => 'RO ' + chunk) });
+});
+`;
+const video = { name: 'clip.mp4', mimeType: 'video/mp4', buffer: readFileSync(new URL('./support/media/watermark.mp4', import.meta.url)) };
+
+async function open(page) {
+  await fakeWorkers(page, { transcribe: FAKE_WHISPER, translate: FAKE_TRANSLATOR });
+  await page.goto('/auto-subtitles');
+  await page.locator('input[type="file"]').setInputFiles(video);
+  await expect(page.locator('.sub-player')).toBeVisible();
+}
+async function saved(page, name) {
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name, exact: true }).click();
+  return downloaded(await download);
+}
+
+test.describe('Auto subtitles', () => {
+  test('writes the subtitles from the speech and saves them corrected', async ({ page }) => {
+    // Given a video whose speech was written down
+    await open(page);
+    await page.getByRole('button', { name: 'Create subtitles' }).click();
+    await expect(page.getByLabel('Text 1')).toHaveValue('Welcome to the mountain house');
+
+    // When a line is corrected and the file is saved
+    await page.getByLabel('Text 2').fill('Let us go outside now');
+    const srt = (await saved(page, 'SRT')).toString('utf8');
+
+    // Then the file has the corrected text with its times
+    expect(srt).toBe('1\n00:00:00,000 --> 00:00:01,000\nWelcome to the mountain house\n\n2\n00:00:01,000 --> 00:00:02,000\nLet us go outside now\n');
+  });
+});
