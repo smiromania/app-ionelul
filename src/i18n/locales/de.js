@@ -297,6 +297,10 @@ export default {
       name: 'Gesang entfernen',
       description: 'Songs in Gesang, Schlagzeug, Bass und andere Instrumente zerlegen und Karaoke-Versionen erstellen.',
     },
+    'photo-to-3d': {
+      name: 'Foto in 3D',
+      description: 'Aus einem Foto einen bewegten 3D-Clip machen und als Video oder GIF speichern.',
+    },
     'behaviour-analysis': {
       name: 'Demo Verhaltensanalyse',
       description: 'Forschungsdemo aus einer Bachelorarbeit: Ein temporales CNN bewertet Gesichtsbewegungen in einem Video oder live über die Kamera auf auffälliges Verhalten. Keine Diagnose.',
@@ -3569,6 +3573,10 @@ export default {
         title: 'Gesang entfernen – Karaoke aus jedem Song, kostenlos',
         description: 'Gesang aus Songs entfernen oder per KI in Gesang, Schlagzeug, Bass und Instrumente trennen. Spuren mischen, als MP3 oder WAV speichern. Ohne Upload.',
       },
+      'photo-to-3d': {
+        title: 'Foto in 3D – Bild als Video oder GIF animieren',
+        description: 'Fotos per KI Tiefe geben und als 3D-Video oder GIF speichern. Kamerabewegung und Tiefe wählen oder ein Rot-Cyan-3D-Bild erstellen. Kostenlos.',
+      },
       'behaviour-analysis': {
         title: 'Demo Verhaltensanalyse – temporales CNN auf Gesichtsvideo, im Browser',
         description: 'Demo einer Bachelorarbeit: MediaPipe-Gesichtspunkte und ein temporales CNN bewerten Kopfbewegungen auf auffälliges Verhalten, aus einem Video oder der Webcam. Läuft im Browser. Keine medizinische Diagnose.',
@@ -4949,6 +4957,35 @@ export default {
       { q: 'Wie lange dauert es?', a: 'Auf einem Computer mit guter Grafikkarte kürzer als der Song. Ohne WebGPU rechnet der Prozessor, das kann ein Mehrfaches der Songlänge dauern.' },
       { q: 'Verschwindet die Stimme ganz?', a: 'Meist fast vollständig. Starker Hall, Hintergrundgesang und alte Aufnahmen können Spuren hinterlassen.' },
       { q: 'Darf ich das Ergebnis veröffentlichen?', a: 'Das Trennen ändert nichts am Urheberrecht. Zum Veröffentlichen brauchen Sie die Erlaubnis der Rechteinhaber.' },
+    ],
+  },
+  photoTo3d: {
+    lead: 'Erwecken Sie ein Foto zum Leben. Die KI misst, wie weit alles im Bild entfernt ist, dann bewegt sich eine virtuelle Kamera hindurch. Speichern Sie das Ergebnis als Video, GIF oder 3D-Bild.',
+    errors: { webgl: 'Dieser Browser kann keine 3D-Grafik zeichnen (WebGL ist aus).', video: 'Dieser Browser kann keine Videos erstellen. Speichern Sie ein GIF oder nutzen Sie Chrome oder Edge.' },
+    measuring: 'Tiefe wird gemessen…',
+    preview: '3D-Vorschau',
+    pointerHint: 'Bewegen Sie den Zeiger über das Foto, um die Kamera selbst zu steuern.',
+    motion: 'Kamerabewegung',
+    motions: { orbit: 'Kreis', horizontal: 'Links und rechts', vertical: 'Auf und ab', zoom: 'Zoom', dolly: 'Zoom und Schwenk', drift: 'Liegende Acht' },
+    strength: 'Tiefe',
+    focus: 'Ruhepunkt',
+    focusHint: 'Was an seinem Platz bleibt: 0% der Hintergrund, 100% der Vordergrund.',
+    smooth: 'Glättung',
+    smoothHint: 'Erhöhen, wenn Kanten zerrissen aussehen.',
+    seconds: 'Länge',
+    invert: 'Nah und fern vertauschen',
+    size: 'Lange Seite des Videos',
+    saveVideo: 'Video (MP4)',
+    pictures: { anaglyph: 'Für Rot-Cyan-Brillen', stereo: 'Nebeneinander (VR)', depth: 'Tiefenkarte' },
+    how: [
+      { title: 'Foto öffnen', text: 'Am besten eignen sich Fotos mit klarem Vorder- und Hintergrund.' },
+      { title: 'Bewegung wählen', text: 'Wählen Sie eine Kamerabewegung und stellen Sie die Tiefe ein. Der Clip läuft ohne sichtbaren Schnitt in Schleife.' },
+      { title: 'Speichern', text: 'Laden Sie ein Video, ein GIF, ein Bild für 3D-Brillen oder die Tiefenkarte für andere Programme herunter.' },
+    ],
+    faq: [
+      { q: 'Warum verziehen sich die Kanten?', a: 'Die Kamera blickt hinter Objekte, wo das Foto keine Informationen hat. Verringern Sie die Tiefe oder erhöhen Sie die Glättung.' },
+      { q: 'Ist das ein echtes 3D-Modell?', a: 'Nein. Es ist ein Foto mit Tiefe, gut für kleine Kamerabewegungen. Die Tiefenkarte lässt sich in Programmen wie Blender verwenden.' },
+      { q: 'Werden meine Fotos hochgeladen?', a: 'Nein. Das KI-Modell wird einmal geladen und läuft in Ihrem Browser.' },
     ],
   },
   behaviourAnalysis: {

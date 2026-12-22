@@ -294,6 +294,10 @@ export default {
       name: 'Remover voz de músicas',
       description: 'Separe uma música em voz, bateria, baixo e outros instrumentos e crie um karaokê.',
     },
+    'photo-to-3d': {
+      name: 'Foto em 3D',
+      description: 'Transforme uma foto num clipe 3D em movimento e salve como vídeo ou GIF.',
+    },
     'behaviour-analysis': {
       name: 'Demo de análise comportamental',
       description: 'Demo de pesquisa de um trabalho de conclusão de curso: uma CNN temporal avalia o movimento do rosto em um vídeo ou na câmera ao vivo para detectar comportamento atípico. Não é um diagnóstico.',
@@ -3559,6 +3563,10 @@ export default {
         title: 'Remover voz de música – karaokê grátis online',
         description: 'Tire a voz de qualquer música ou separe com IA voz, bateria, baixo e instrumentos. Mixe as faixas e salve em MP3 ou WAV. Grátis, sem enviar arquivos.',
       },
+      'photo-to-3d': {
+        title: 'Foto em 3D – anime uma imagem em vídeo ou GIF',
+        description: 'Dê profundidade a qualquer foto com IA e transforme-a em vídeo 3D ou GIF. Escolha o movimento da câmera ou salve uma imagem 3D vermelho-ciano. Grátis.',
+      },
       'behaviour-analysis': {
         title: 'Demo de análise comportamental – CNN temporal em vídeo do rosto, no navegador',
         description: 'Demo de um trabalho de conclusão de curso: os pontos faciais do MediaPipe e uma CNN temporal avaliam o movimento da cabeça para detectar comportamento atípico, a partir de um vídeo ou da sua webcam. Funciona no navegador. Não é um diagnóstico médico.',
@@ -4924,6 +4932,35 @@ export default {
       { q: 'Quanto tempo leva?', a: 'Num computador com boa placa de vídeo, menos que a duração da música. Sem WebGPU, o processador faz o trabalho e pode levar várias vezes essa duração.' },
       { q: 'A voz some por completo?', a: 'Normalmente quase por completo. Eco forte, vocais de apoio e gravações antigas podem deixar vestígios.' },
       { q: 'Posso publicar o resultado?', a: 'Separar uma música não muda os direitos autorais. Para publicar, você precisa da autorização dos titulares.' },
+    ],
+  },
+  photoTo3d: {
+    lead: 'Dê vida a uma foto. A IA mede a distância de cada coisa e uma câmera virtual se move pela imagem. Salve o resultado como vídeo, GIF ou imagem 3D.',
+    errors: { webgl: 'Este navegador não consegue desenhar gráficos 3D (o WebGL está desligado).', video: 'Este navegador não consegue criar vídeos. Salve um GIF ou tente o Chrome ou o Edge.' },
+    measuring: 'Medindo a profundidade…',
+    preview: 'Prévia em 3D',
+    pointerHint: 'Mova o ponteiro sobre a foto para mover a câmera você mesmo.',
+    motion: 'Movimento da câmera',
+    motions: { orbit: 'Círculo', horizontal: 'Esquerda e direita', vertical: 'Cima e baixo', zoom: 'Zoom', dolly: 'Zoom e deslize', drift: 'Forma de oito' },
+    strength: 'Profundidade',
+    focus: 'Ponto fixo',
+    focusHint: 'O que fica no lugar: 0% o fundo, 100% o primeiro plano.',
+    smooth: 'Suavização',
+    smoothHint: 'Aumente se as bordas parecerem rasgadas.',
+    seconds: 'Duração',
+    invert: 'Trocar perto e longe',
+    size: 'Lado maior do vídeo',
+    saveVideo: 'Vídeo (MP4)',
+    pictures: { anaglyph: 'Para óculos vermelho-ciano', stereo: 'Lado a lado (VR)', depth: 'Mapa de profundidade' },
+    how: [
+      { title: 'Abra uma foto', text: 'Fotos com primeiro plano e fundo bem definidos funcionam melhor.' },
+      { title: 'Escolha o movimento', text: 'Escolha um movimento de câmera e ajuste a profundidade. O clipe se repete sem corte visível.' },
+      { title: 'Salve', text: 'Baixe um vídeo, um GIF, uma imagem para óculos 3D ou o mapa de profundidade para outros programas.' },
+    ],
+    faq: [
+      { q: 'Por que as bordas se esticam?', a: 'A câmera olha atrás dos objetos, onde a foto não tem informação. Diminua a profundidade ou aumente a suavização.' },
+      { q: 'É um modelo 3D de verdade?', a: 'Não. É uma foto com profundidade, boa para pequenos movimentos de câmera. O mapa de profundidade pode ser usado em programas como o Blender.' },
+      { q: 'Minhas fotos são enviadas?', a: 'Não. O modelo de IA é baixado uma vez e roda no seu navegador.' },
     ],
   },
   behaviourAnalysis: {

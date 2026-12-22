@@ -37,6 +37,7 @@ export const tools = [
   { id: 'photo-editor', category: 'image', path: '/photo-editor', version: '1.2.0', copy: 'photoEditor', wide: true },
   { id: 'text-on-image', category: 'image', path: '/text-on-image', version: '1.1.0', copy: 'textOnImage', wide: true },
   { id: 'text-behind-image', category: 'image', path: '/text-behind-image', version: '1.0.0', copy: 'textBehind', wide: true },
+  { id: 'photo-to-3d', category: 'image', path: '/photo-to-3d', version: '1.0.0', copy: 'photoTo3d', wide: true },
   { id: 'logo-maker', category: 'image', path: '/logo-maker', version: '1.0.0', copy: 'logoMaker' },
   { id: 'collage-maker', category: 'image', path: '/collage-maker', version: '1.1.0', copy: 'collage', wide: true },
   { id: 'gif-maker', category: 'image', path: '/gif-maker', version: '1.1.0', copy: 'gifMaker' },

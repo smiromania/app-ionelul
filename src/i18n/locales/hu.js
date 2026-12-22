@@ -294,6 +294,10 @@ export default {
       name: 'Énekhang eltávolítása',
       description: 'Bontsd a dalt énekre, dobra, basszusra és más hangszerekre, és készíts karaokealapot.',
     },
+    'photo-to-3d': {
+      name: 'Fotóból 3D',
+      description: 'Alakíts egy fotót mozgó 3D-klippé, és mentsd videóként vagy GIF-ként.',
+    },
     'behaviour-analysis': {
       name: 'Viselkedéselemző demó',
       description: 'Kutatási demó egy szakdolgozatból: egy időbeli CNN pontozza az arc mozgását videón vagy élő kamerán atipikus viselkedésre. Nem diagnózis.',
@@ -3562,6 +3566,10 @@ export default {
         title: 'Énekhang eltávolítása dalokból – ingyenes karaoke',
         description: 'Vedd ki az éneket egy dalból, vagy bontsd MI-vel énekre, dobra, basszusra és hangszerekre. Keverd a sávokat, mentsd MP3 vagy WAV fájlba. Feltöltés nélkül.',
       },
+      'photo-to-3d': {
+        title: 'Fotóból 3D – kép animálása videóvá vagy GIF-fé',
+        description: 'Adj mélységet egy fotónak MI-vel, és készíts belőle 3D-videót vagy GIF-et. Válassz kameramozgást, vagy ments vörös-cián 3D-képet. Ingyenes.',
+      },
       'behaviour-analysis': {
         title: 'Viselkedéselemző demó – időbeli CNN arcvideón, a böngészőben',
         description: 'Szakdolgozati demó: a MediaPipe arcpontjai és egy időbeli CNN pontozzák a fejmozgást atipikus viselkedésre, videóból vagy webkamerából. A böngészőben fut. Nem orvosi diagnózis.',
@@ -4911,6 +4919,35 @@ export default {
       { q: 'Mennyi ideig tart?', a: 'Jó videokártyával rövidebb ideig, mint a dal hossza. WebGPU nélkül a processzor dolgozik, ez a dal hosszának többszöröse is lehet.' },
       { q: 'Teljesen eltűnik a hang?', a: 'Általában szinte teljesen. Az erős visszhang, a háttérvokál és a régi felvételek nyomot hagyhatnak.' },
       { q: 'Közzétehetem az eredményt?', a: 'A szétbontás nem változtat a dal szerzői jogain. A közzétételhez a jogtulajdonosok engedélye kell.' },
+    ],
+  },
+  photoTo3d: {
+    lead: 'Keltsd életre a fotót. Az MI megméri, milyen messze van minden a képen, majd egy virtuális kamera mozog benne. Mentsd az eredményt videóként, GIF-ként vagy 3D-képként.',
+    errors: { webgl: 'Ez a böngésző nem tud 3D-grafikát rajzolni (a WebGL ki van kapcsolva).', video: 'Ez a böngésző nem tud videót készíteni. Ments GIF-et, vagy próbáld a Chrome-ot vagy az Edge-et.' },
+    measuring: 'Mélység mérése…',
+    preview: '3D-előnézet',
+    pointerHint: 'Mozgasd a mutatót a fotó felett, hogy te irányítsd a kamerát.',
+    motion: 'Kameramozgás',
+    motions: { orbit: 'Kör', horizontal: 'Balra-jobbra', vertical: 'Fel-le', zoom: 'Zoom', dolly: 'Zoom és csúsztatás', drift: 'Nyolcas' },
+    strength: 'Mélység',
+    focus: 'Nyugvópont',
+    focusHint: 'Ami a helyén marad: 0% a háttér, 100% az előtér.',
+    smooth: 'Simítás',
+    smoothHint: 'Növeld, ha a szélek szakadtnak tűnnek.',
+    seconds: 'Hossz',
+    invert: 'Közel és távol felcserélése',
+    size: 'A videó hosszabb oldala',
+    saveVideo: 'Videó (MP4)',
+    pictures: { anaglyph: 'Vörös-cián szemüveghez', stereo: 'Egymás mellett (VR)', depth: 'Mélységtérkép' },
+    how: [
+      { title: 'Nyiss meg egy fotót', text: 'A jól elkülönülő előterű és hátterű fotók működnek a legjobban.' },
+      { title: 'Válaszd ki a mozgást', text: 'Válassz kameramozgást, és állítsd be a mélységet. A klip látható vágás nélkül ismétlődik.' },
+      { title: 'Mentsd el', text: 'Tölts le videót, GIF-et, képet 3D-szemüveghez vagy mélységtérképet más programokhoz.' },
+    ],
+    faq: [
+      { q: 'Miért nyúlnak meg a szélek?', a: 'A kamera a tárgyak mögé néz, ahol a fotón nincs információ. Csökkentsd a mélységet, vagy növeld a simítást.' },
+      { q: 'Ez valódi 3D-modell?', a: 'Nem. Ez egy mélységgel bíró fotó, kis kameramozgásokhoz jó. A mélységtérkép olyan programokban használható, mint a Blender.' },
+      { q: 'Feltöltitek a fotóimat?', a: 'Nem. Az MI-modell egyszer töltődik le, és a böngésződben fut.' },
     ],
   },
   behaviourAnalysis: {

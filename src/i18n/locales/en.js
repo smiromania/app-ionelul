@@ -253,6 +253,10 @@ export default {
       name: 'Vocal Remover',
       description: 'Split a song into vocals, drums, bass and other instruments, and make a karaoke track.',
     },
+    'photo-to-3d': {
+      name: 'Photo to 3D',
+      description: 'Turn a photo into a moving 3D clip and save it as a video or GIF.',
+    },
     'behaviour-analysis': {
       name: 'Behaviour Analysis Demo',
       description: 'Research demo from a bachelor thesis: a temporal CNN scores face movement in a video or live camera for atypical behaviour. Not a diagnosis.',
@@ -4067,6 +4071,35 @@ export default {
       { q: 'May I publish the result?', a: 'Separating a song does not change its copyright. For publishing you need the permission of the rights holders.' },
     ],
   },
+  photoTo3d: {
+    lead: 'Bring a photo to life. AI measures how far everything in the picture is, then a virtual camera moves through it. Save the result as a video, a GIF or a 3D picture.',
+    errors: { webgl: 'This browser cannot draw 3D graphics (WebGL is off).', video: 'This browser cannot create videos. Save a GIF, or try Chrome or Edge.' },
+    measuring: 'Measuring the depth…',
+    preview: '3D preview',
+    pointerHint: 'Move the pointer over the photo to move the camera yourself.',
+    motion: 'Camera motion',
+    motions: { orbit: 'Circle', horizontal: 'Left and right', vertical: 'Up and down', zoom: 'Zoom', dolly: 'Zoom and slide', drift: 'Figure eight' },
+    strength: 'Depth',
+    focus: 'Still point',
+    focusHint: 'What stays in place: 0% the background, 100% the foreground.',
+    smooth: 'Smoothing',
+    smoothHint: 'Raise it if edges look torn.',
+    seconds: 'Length',
+    invert: 'Swap near and far',
+    size: 'Longest side of the video',
+    saveVideo: 'Video (MP4)',
+    pictures: { anaglyph: 'For red-cyan glasses', stereo: 'Side by side (VR)', depth: 'Depth map' },
+    how: [
+      { title: 'Open a photo', text: 'Photos with a clear foreground and background work best.' },
+      { title: 'Choose the motion', text: 'Pick a camera motion and set the depth. The clip loops without a visible cut.' },
+      { title: 'Save it', text: 'Download a video, a GIF, a picture for 3D glasses, or the depth map for other programs.' },
+    ],
+    faq: [
+      { q: 'Why do the edges stretch?', a: 'The camera looks behind objects, where the photo has no information. Lower the depth or raise the smoothing.' },
+      { q: 'Is it a real 3D model?', a: 'No. It is a photo with depth, good for small camera motions. The depth map can be used in programs such as Blender.' },
+      { q: 'Are my photos uploaded?', a: 'No. The AI model is downloaded once and runs in your browser.' },
+    ],
+  },
   behaviourAnalysis: {
     lead: 'The demo of my bachelor thesis. A convolutional network looks at five consecutive frames of your face at a time, so it sees movement rather than a still picture, and scores how much it looks like the atypical behaviour (sudden head moves, looking away, fidgeting) labelled in the training videos. Everything runs in your browser.',
     recording: 'Record like the thesis volunteers did: sit close to the camera so your eye movements are visible, look at the screen and try to keep still.',
@@ -5428,6 +5461,10 @@ export default {
       'vocal-remover': {
         title: 'Vocal Remover – Make Karaoke and Split Songs, Free',
         description: 'Remove the vocals from any song or split it into vocals, drums, bass and instruments with AI. Mix the stems, save MP3 or WAV. Free, no upload.',
+      },
+      'photo-to-3d': {
+        title: 'Photo to 3D – Animate a Picture into Video or GIF',
+        description: 'Give any photo depth with AI and turn it into a 3D parallax video or GIF. Choose the camera motion and depth, or save a red-cyan 3D picture. Free.',
       },
       'behaviour-analysis': {
         title: 'Behaviour Analysis Demo – Temporal CNN on Face Video, in the Browser',

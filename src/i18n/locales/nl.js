@@ -297,6 +297,10 @@ export default {
       name: 'Zang verwijderen',
       description: 'Splits een nummer in zang, drums, bas en andere instrumenten en maak een karaokeversie.',
     },
+    'photo-to-3d': {
+      name: 'Foto naar 3D',
+      description: 'Maak van een foto een bewegende 3D-clip en bewaar die als video of GIF.',
+    },
     'behaviour-analysis': {
       name: 'Demo gedragsanalyse',
       description: 'Onderzoeksdemo uit een bachelorscriptie: een temporeel CNN beoordeelt gezichtsbewegingen in een video of live via de camera op afwijkend gedrag. Geen diagnose.',
@@ -3569,6 +3573,10 @@ export default {
         title: 'Zang verwijderen uit muziek – gratis karaoke maken',
         description: 'Haal de zang uit een nummer of splits het met AI in zang, drums, bas en instrumenten. Mix de sporen en bewaar als MP3 of WAV. Gratis, zonder upload.',
       },
+      'photo-to-3d': {
+        title: 'Foto naar 3D – maak van een foto een video of GIF',
+        description: 'Geef een foto diepte met AI en maak er een 3D-video of GIF van. Kies de camerabeweging, of bewaar een rood-cyaan 3D-foto. Gratis.',
+      },
       'behaviour-analysis': {
         title: 'Demo gedragsanalyse – temporeel CNN op gezichtsvideo, in de browser',
         description: 'Demo van een bachelorscriptie: MediaPipe-gezichtspunten en een temporeel CNN beoordelen hoofdbewegingen op afwijkend gedrag, vanuit een video of je webcam. Werkt in je browser. Geen medische diagnose.',
@@ -4927,6 +4935,35 @@ export default {
       { q: 'Hoe lang duurt het?', a: 'Op een computer met een goede videokaart korter dan het nummer zelf. Zonder WebGPU doet de processor het werk en kan het meerdere keren de lengte van het nummer duren.' },
       { q: 'Verdwijnt de stem helemaal?', a: 'Meestal bijna helemaal. Sterke echo, achtergrondzang en oude opnamen kunnen sporen achterlaten.' },
       { q: 'Mag ik het resultaat publiceren?', a: 'Splitsen verandert niets aan het auteursrecht. Om te publiceren heb je toestemming van de rechthebbenden nodig.' },
+    ],
+  },
+  photoTo3d: {
+    lead: 'Breng een foto tot leven. AI meet hoe ver alles in beeld weg is, daarna beweegt een virtuele camera erdoor. Bewaar het resultaat als video, GIF of 3D-foto.',
+    errors: { webgl: 'Deze browser kan geen 3D-beelden tekenen (WebGL staat uit).', video: 'Deze browser kan geen video’s maken. Bewaar een GIF of probeer Chrome of Edge.' },
+    measuring: 'Diepte meten…',
+    preview: '3D-voorbeeld',
+    pointerHint: 'Beweeg de aanwijzer over de foto om zelf de camera te bewegen.',
+    motion: 'Camerabeweging',
+    motions: { orbit: 'Cirkel', horizontal: 'Links en rechts', vertical: 'Op en neer', zoom: 'Zoom', dolly: 'Zoomen en schuiven', drift: 'Achtje' },
+    strength: 'Diepte',
+    focus: 'Vast punt',
+    focusHint: 'Wat op zijn plaats blijft: 0% de achtergrond, 100% de voorgrond.',
+    smooth: 'Gladheid',
+    smoothHint: 'Verhoog dit als randen gescheurd lijken.',
+    seconds: 'Lengte',
+    invert: 'Dichtbij en ver omwisselen',
+    size: 'Lange zijde van de video',
+    saveVideo: 'Video (MP4)',
+    pictures: { anaglyph: 'Voor rood-cyaanbril', stereo: 'Naast elkaar (VR)', depth: 'Dieptekaart' },
+    how: [
+      { title: 'Open een foto', text: 'Foto’s met een duidelijke voor- en achtergrond werken het best.' },
+      { title: 'Kies de beweging', text: 'Kies een camerabeweging en stel de diepte in. De clip herhaalt zonder zichtbare overgang.' },
+      { title: 'Bewaar', text: 'Download een video, een GIF, een foto voor een 3D-bril of de dieptekaart voor andere programma’s.' },
+    ],
+    faq: [
+      { q: 'Waarom rekken de randen uit?', a: 'De camera kijkt achter voorwerpen, waar de foto geen informatie heeft. Verlaag de diepte of verhoog de gladheid.' },
+      { q: 'Is het een echt 3D-model?', a: 'Nee. Het is een foto met diepte, goed voor kleine camerabewegingen. De dieptekaart is te gebruiken in programma’s als Blender.' },
+      { q: 'Worden mijn foto’s geüpload?', a: 'Nee. Het AI-model wordt één keer gedownload en draait in je browser.' },
     ],
   },
   behaviourAnalysis: {

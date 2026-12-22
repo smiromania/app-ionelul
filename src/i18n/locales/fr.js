@@ -302,6 +302,10 @@ export default {
       name: 'Suppression de la voix',
       description: 'Séparez une chanson en voix, batterie, basse et autres instruments, et créez un karaoké.',
     },
+    'photo-to-3d': {
+      name: 'Photo en 3D',
+      description: 'Transformez une photo en clip 3D animé et enregistrez-la en vidéo ou GIF.',
+    },
     'behaviour-analysis': {
       name: 'Démo d’analyse comportementale',
       description: 'Démo de recherche issue d’un mémoire de licence : un CNN temporel évalue les mouvements du visage dans une vidéo ou en direct à la caméra pour repérer un comportement atypique. Pas un diagnostic.',
@@ -3576,6 +3580,10 @@ export default {
         title: 'Supprimer la voix d’une chanson – karaoké gratuit',
         description: 'Retirez la voix d’une chanson ou séparez voix, batterie, basse et instruments avec l’IA. Mixez les pistes, enregistrez en MP3 ou WAV. Gratuit, sans envoi.',
       },
+      'photo-to-3d': {
+        title: 'Photo en 3D – animer une image en vidéo ou GIF',
+        description: 'Donnez du relief à une photo avec l’IA et faites-en une vidéo 3D ou un GIF. Choisissez le mouvement de caméra, ou enregistrez une image rouge-cyan. Gratuit.',
+      },
       'behaviour-analysis': {
         title: 'Démo d’analyse comportementale – CNN temporel sur vidéo du visage, dans le navigateur',
         description: 'Démo d’un mémoire de licence : les repères faciaux MediaPipe et un CNN temporel évaluent les mouvements de la tête pour repérer un comportement atypique, depuis une vidéo ou votre webcam. Fonctionne dans le navigateur. Pas un diagnostic médical.',
@@ -4952,6 +4960,35 @@ export default {
       { q: 'Combien de temps faut-il ?', a: 'Avec une bonne carte graphique, moins que la durée de la chanson. Sans WebGPU, le processeur fait le travail et cela peut prendre plusieurs fois la durée de la chanson.' },
       { q: 'La voix disparaît-elle complètement ?', a: 'En général presque complètement. Un écho fort, des chœurs ou un vieil enregistrement peuvent laisser des traces.' },
       { q: 'Puis-je publier le résultat ?', a: 'Séparer une chanson ne change pas ses droits d’auteur. Pour publier, il vous faut l’accord des ayants droit.' },
+    ],
+  },
+  photoTo3d: {
+    lead: 'Donnez vie à une photo. L’IA mesure la distance de chaque élément, puis une caméra virtuelle s’y déplace. Enregistrez le résultat en vidéo, GIF ou image 3D.',
+    errors: { webgl: 'Ce navigateur ne peut pas afficher de graphismes 3D (WebGL est désactivé).', video: 'Ce navigateur ne peut pas créer de vidéos. Enregistrez un GIF, ou essayez Chrome ou Edge.' },
+    measuring: 'Mesure de la profondeur…',
+    preview: 'Aperçu 3D',
+    pointerHint: 'Passez le pointeur sur la photo pour déplacer vous-même la caméra.',
+    motion: 'Mouvement de caméra',
+    motions: { orbit: 'Cercle', horizontal: 'Gauche-droite', vertical: 'Haut-bas', zoom: 'Zoom', dolly: 'Zoom et glissement', drift: 'Forme de huit' },
+    strength: 'Profondeur',
+    focus: 'Point fixe',
+    focusHint: 'Ce qui reste en place : 0% l’arrière-plan, 100% le premier plan.',
+    smooth: 'Lissage',
+    smoothHint: 'Augmentez-le si les bords semblent déchirés.',
+    seconds: 'Durée',
+    invert: 'Inverser proche et lointain',
+    size: 'Grand côté de la vidéo',
+    saveVideo: 'Vidéo (MP4)',
+    pictures: { anaglyph: 'Pour lunettes rouge-cyan', stereo: 'Côte à côte (VR)', depth: 'Carte de profondeur' },
+    how: [
+      { title: 'Ouvrez une photo', text: 'Les photos avec un premier plan et un arrière-plan nets donnent les meilleurs résultats.' },
+      { title: 'Choisissez le mouvement', text: 'Choisissez un mouvement de caméra et réglez la profondeur. Le clip tourne en boucle sans coupure visible.' },
+      { title: 'Enregistrez', text: 'Téléchargez une vidéo, un GIF, une image pour lunettes 3D ou la carte de profondeur pour d’autres logiciels.' },
+    ],
+    faq: [
+      { q: 'Pourquoi les bords s’étirent-ils ?', a: 'La caméra regarde derrière les objets, là où la photo n’a pas d’information. Réduisez la profondeur ou augmentez le lissage.' },
+      { q: 'Est-ce un vrai modèle 3D ?', a: 'Non. C’est une photo avec du relief, adaptée aux petits mouvements de caméra. La carte de profondeur peut servir dans des logiciels comme Blender.' },
+      { q: 'Mes photos sont-elles envoyées ?', a: 'Non. Le modèle d’IA est téléchargé une fois et fonctionne dans votre navigateur.' },
     ],
   },
   behaviourAnalysis: {

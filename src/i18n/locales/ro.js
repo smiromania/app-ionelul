@@ -251,6 +251,10 @@ export default {
       name: 'Eliminare voce din melodii',
       description: 'Desparte o melodie în voce, tobe, bas și alte instrumente și fă un negativ de karaoke.',
     },
+    'photo-to-3d': {
+      name: 'Fotografie în 3D',
+      description: 'Transformă o fotografie într-un clip 3D în mișcare și salveaz-o ca video sau GIF.',
+    },
     'behaviour-analysis': {
       name: 'Demo analiză comportamentală',
       description: 'Demo din lucrarea de licență: o rețea CNN temporală analizează mișcarea feței dintr-un video sau de la cameră și caută comportament atipic. Nu e un diagnostic.',
@@ -4075,6 +4079,35 @@ export default {
       { q: 'Pot publica rezultatul?', a: 'Separarea nu schimbă drepturile de autor ale melodiei. Pentru publicare ai nevoie de acordul titularilor de drepturi.' },
     ],
   },
+  photoTo3d: {
+    lead: 'Dă viață unei fotografii. AI-ul măsoară cât de departe este fiecare lucru din imagine, apoi o cameră virtuală se mișcă prin ea. Salvează rezultatul ca video, GIF sau imagine 3D.',
+    errors: { webgl: 'Acest browser nu poate desena grafică 3D (WebGL este oprit).', video: 'Acest browser nu poate crea videoclipuri. Salvează un GIF sau încearcă Chrome ori Edge.' },
+    measuring: 'Se măsoară adâncimea…',
+    preview: 'Previzualizare 3D',
+    pointerHint: 'Mișcă indicatorul peste fotografie ca să muți tu camera.',
+    motion: 'Mișcarea camerei',
+    motions: { orbit: 'Cerc', horizontal: 'Stânga-dreapta', vertical: 'Sus-jos', zoom: 'Zoom', dolly: 'Zoom și alunecare', drift: 'Forma cifrei opt' },
+    strength: 'Adâncime',
+    focus: 'Punct fix',
+    focusHint: 'Ce rămâne pe loc: 0% fundalul, 100% prim-planul.',
+    smooth: 'Netezire',
+    smoothHint: 'Mărește-o dacă marginile par rupte.',
+    seconds: 'Durată',
+    invert: 'Inversează aproape și departe',
+    size: 'Latura lungă a videoclipului',
+    saveVideo: 'Video (MP4)',
+    pictures: { anaglyph: 'Pentru ochelari roșu-cyan', stereo: 'Alăturat (VR)', depth: 'Harta de adâncime' },
+    how: [
+      { title: 'Deschide o fotografie', text: 'Cel mai bine merg fotografiile cu prim-plan și fundal clare.' },
+      { title: 'Alege mișcarea', text: 'Alege mișcarea camerei și reglează adâncimea. Clipul se repetă fără tăietură vizibilă.' },
+      { title: 'Salvează', text: 'Descarcă un video, un GIF, o imagine pentru ochelari 3D sau harta de adâncime pentru alte programe.' },
+    ],
+    faq: [
+      { q: 'De ce se întind marginile?', a: 'Camera privește în spatele obiectelor, unde fotografia nu are informații. Scade adâncimea sau mărește netezirea.' },
+      { q: 'Este un model 3D adevărat?', a: 'Nu. Este o fotografie cu adâncime, potrivită pentru mișcări mici ale camerei. Harta de adâncime poate fi folosită în programe precum Blender.' },
+      { q: 'Se încarcă fotografiile undeva?', a: 'Nu. Modelul AI se descarcă o singură dată și rulează în browser.' },
+    ],
+  },
   behaviourAnalysis: {
     lead: 'Demo-ul lucrării mele de licență. O rețea convoluțională se uită la câte cinci cadre consecutive cu fața ta, deci vede mișcarea, nu o poză statică, și estimează cât de mult seamănă cu comportamentul atipic (mișcări bruște ale capului, privit în altă parte, agitație) etichetat în videoclipurile de antrenare. Totul rulează în browser.',
     recording: 'Înregistrează-te ca voluntarii din licență: stai aproape de cameră, ca să se vadă mișcarea ochilor, privește ecranul și încearcă să stai nemișcat.',
@@ -5439,6 +5472,10 @@ export default {
       'vocal-remover': {
         title: 'Eliminare voce din melodii – negative de karaoke gratis',
         description: 'Scoate vocea din orice melodie sau desparte-o cu AI în voce, tobe, bas și instrumente. Mixează pistele și salvează MP3 sau WAV. Gratuit, fără încărcare.',
+      },
+      'photo-to-3d': {
+        title: 'Fotografie în 3D – animează o poză ca video sau GIF',
+        description: 'Dă adâncime oricărei fotografii cu AI și fă din ea un clip 3D sau un GIF. Alege mișcarea camerei și adâncimea sau salvează o imagine 3D roșu-cyan. Gratuit.',
       },
       'behaviour-analysis': {
         title: 'Demo analiză comportamentală – CNN temporal pe video, în browser',

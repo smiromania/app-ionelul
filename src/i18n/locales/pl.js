@@ -294,6 +294,10 @@ export default {
       name: 'Usuwanie wokalu',
       description: 'Rozdziel piosenkę na wokal, perkusję, bas i inne instrumenty i zrób podkład karaoke.',
     },
+    'photo-to-3d': {
+      name: 'Zdjęcie w 3D',
+      description: 'Zamień zdjęcie w ruchomy klip 3D i zapisz go jako wideo lub GIF.',
+    },
     'behaviour-analysis': {
       name: 'Demo analizy zachowania',
       description: 'Demo badawcze z pracy licencjackiej: temporalna sieć CNN ocenia ruch twarzy na wideo lub na żywo z kamery pod kątem nietypowego zachowania. To nie diagnoza.',
@@ -3563,6 +3567,10 @@ export default {
         title: 'Usuwanie wokalu z piosenki – darmowe karaoke',
         description: 'Usuń wokal z piosenki lub rozdziel ją z AI na wokal, perkusję, bas i instrumenty. Zmiksuj ścieżki i zapisz MP3 lub WAV. Za darmo, bez przesyłania.',
       },
+      'photo-to-3d': {
+        title: 'Zdjęcie w 3D – ożyw obraz jako wideo lub GIF',
+        description: 'Nadaj zdjęciu głębię z AI i zamień je w wideo 3D lub GIF. Wybierz ruch kamery albo zapisz obraz 3D czerwono-cyjanowy. Za darmo.',
+      },
       'behaviour-analysis': {
         title: 'Demo analizy zachowania – temporalna CNN na wideo twarzy, w przeglądarce',
         description: 'Demo pracy licencjackiej: punkty twarzy MediaPipe i temporalna sieć CNN oceniają ruchy głowy pod kątem nietypowego zachowania, z wideo lub kamery internetowej. Działa w przeglądarce. To nie diagnoza medyczna.',
@@ -4930,6 +4938,35 @@ export default {
       { q: 'Ile to trwa?', a: 'Na komputerze z dobrą kartą graficzną krócej niż sama piosenka. Bez WebGPU pracuje procesor i może to trwać kilka razy dłużej niż piosenka.' },
       { q: 'Czy głos zniknie całkowicie?', a: 'Zwykle prawie całkowicie. Silne echo, chórki i stare nagrania mogą zostawić ślady.' },
       { q: 'Czy mogę opublikować wynik?', a: 'Rozdzielenie piosenki nie zmienia praw autorskich. Do publikacji potrzebujesz zgody ich właścicieli.' },
+    ],
+  },
+  photoTo3d: {
+    lead: 'Ożyw zdjęcie. AI mierzy, jak daleko jest każdy element, a potem wirtualna kamera porusza się po obrazie. Zapisz wynik jako wideo, GIF lub obraz 3D.',
+    errors: { webgl: 'Ta przeglądarka nie potrafi rysować grafiki 3D (WebGL jest wyłączony).', video: 'Ta przeglądarka nie potrafi tworzyć wideo. Zapisz GIF albo spróbuj Chrome lub Edge.' },
+    measuring: 'Mierzenie głębi…',
+    preview: 'Podgląd 3D',
+    pointerHint: 'Przesuwaj wskaźnik nad zdjęciem, aby samodzielnie poruszać kamerą.',
+    motion: 'Ruch kamery',
+    motions: { orbit: 'Okrąg', horizontal: 'W lewo i w prawo', vertical: 'W górę i w dół', zoom: 'Zoom', dolly: 'Zoom z przesunięciem', drift: 'Ósemka' },
+    strength: 'Głębia',
+    focus: 'Punkt nieruchomy',
+    focusHint: 'Co zostaje na miejscu: 0% tło, 100% pierwszy plan.',
+    smooth: 'Wygładzanie',
+    smoothHint: 'Zwiększ, jeśli krawędzie wyglądają na poszarpane.',
+    seconds: 'Długość',
+    invert: 'Zamień blisko i daleko',
+    size: 'Dłuższy bok wideo',
+    saveVideo: 'Wideo (MP4)',
+    pictures: { anaglyph: 'Do okularów czerwono-cyjanowych', stereo: 'Obok siebie (VR)', depth: 'Mapa głębi' },
+    how: [
+      { title: 'Otwórz zdjęcie', text: 'Najlepiej działają zdjęcia z wyraźnym pierwszym planem i tłem.' },
+      { title: 'Wybierz ruch', text: 'Wybierz ruch kamery i ustaw głębię. Klip zapętla się bez widocznego cięcia.' },
+      { title: 'Zapisz', text: 'Pobierz wideo, GIF, obraz do okularów 3D lub mapę głębi do innych programów.' },
+    ],
+    faq: [
+      { q: 'Dlaczego krawędzie się rozciągają?', a: 'Kamera zagląda za obiekty, gdzie zdjęcie nie ma informacji. Zmniejsz głębię lub zwiększ wygładzanie.' },
+      { q: 'Czy to prawdziwy model 3D?', a: 'Nie. To zdjęcie z głębią, dobre do małych ruchów kamery. Mapy głębi można użyć w programach takich jak Blender.' },
+      { q: 'Czy moje zdjęcia są przesyłane?', a: 'Nie. Model AI pobiera się raz i działa w przeglądarce.' },
     ],
   },
   behaviourAnalysis: {

@@ -297,6 +297,10 @@ export default {
       name: 'Vokal Kaldırma',
       description: 'Şarkıyı vokal, davul, bas ve diğer enstrümanlara ayırın, karaoke altyapısı yapın.',
     },
+    'photo-to-3d': {
+      name: 'Fotoğraftan 3D',
+      description: 'Fotoğrafı hareketli bir 3D klibe dönüştürün, video veya GIF olarak kaydedin.',
+    },
     'behaviour-analysis': {
       name: 'Davranış analizi demosu',
       description: 'Bir lisans tezinden araştırma demosu: zamansal bir CNN, videodaki ya da canlı kameradaki yüz hareketini atipik davranış açısından puanlar. Teşhis değildir.',
@@ -3560,6 +3564,10 @@ export default {
         title: 'Vokal Kaldırma – Şarkıdan Ücretsiz Karaoke Yapın',
         description: 'Şarkıdan vokali kaldırın ya da yapay zekâ ile vokal, davul, bas ve enstrümanlara ayırın. Kanalları karıştırın, MP3 veya WAV kaydedin. Yükleme yok.',
       },
+      'photo-to-3d': {
+        title: 'Fotoğraftan 3D – Resmi Video veya GIF Yapın',
+        description: 'Yapay zekâ ile fotoğrafa derinlik verin, 3D video veya GIF yapın. Kamera hareketini seçin ya da kırmızı-camgöbeği 3D resim kaydedin. Ücretsiz.',
+      },
       'behaviour-analysis': {
         title: 'Davranış analizi demosu – yüz videosunda zamansal CNN, tarayıcıda',
         description: 'Lisans tezi demosu: MediaPipe yüz noktaları ve zamansal bir CNN, baş hareketini atipik davranış açısından bir videodan ya da web kameranızdan puanlar. Tarayıcıda çalışır. Tıbbi teşhis değildir.',
@@ -4913,6 +4921,35 @@ export default {
       { q: 'Ne kadar sürer?', a: 'İyi bir ekran kartı olan bilgisayarda şarkının süresinden kısa. WebGPU yoksa işi işlemci yapar ve şarkının birkaç katı sürebilir.' },
       { q: 'Ses tamamen kaybolur mu?', a: 'Genellikle neredeyse tamamen. Güçlü yankı, geri vokaller ve eski kayıtlar iz bırakabilir.' },
       { q: 'Sonucu yayımlayabilir miyim?', a: 'Ayırmak şarkının telif hakkını değiştirmez. Yayımlamak için hak sahiplerinin izni gerekir.' },
+    ],
+  },
+  photoTo3d: {
+    lead: 'Fotoğrafa hayat verin. Yapay zekâ resimdeki her şeyin uzaklığını ölçer, sonra sanal bir kamera içinde hareket eder. Sonucu video, GIF veya 3D resim olarak kaydedin.',
+    errors: { webgl: 'Bu tarayıcı 3D grafik çizemiyor (WebGL kapalı).', video: 'Bu tarayıcı video oluşturamıyor. GIF kaydedin ya da Chrome veya Edge deneyin.' },
+    measuring: 'Derinlik ölçülüyor…',
+    preview: '3D önizleme',
+    pointerHint: 'Kamerayı kendiniz hareket ettirmek için imleci fotoğrafın üzerinde gezdirin.',
+    motion: 'Kamera hareketi',
+    motions: { orbit: 'Daire', horizontal: 'Sola ve sağa', vertical: 'Yukarı ve aşağı', zoom: 'Yakınlaştırma', dolly: 'Yakınlaştırma ve kaydırma', drift: 'Sekiz çizme' },
+    strength: 'Derinlik',
+    focus: 'Sabit nokta',
+    focusHint: 'Yerinde kalan: %0 arka plan, %100 ön plan.',
+    smooth: 'Yumuşatma',
+    smoothHint: 'Kenarlar yırtık görünüyorsa artırın.',
+    seconds: 'Süre',
+    invert: 'Yakın ile uzağı değiştir',
+    size: 'Videonun uzun kenarı',
+    saveVideo: 'Video (MP4)',
+    pictures: { anaglyph: 'Kırmızı-camgöbeği gözlük için', stereo: 'Yan yana (VR)', depth: 'Derinlik haritası' },
+    how: [
+      { title: 'Fotoğraf açın', text: 'Ön planı ve arka planı belirgin fotoğraflar en iyi sonucu verir.' },
+      { title: 'Hareketi seçin', text: 'Bir kamera hareketi seçin ve derinliği ayarlayın. Klip görünür bir kesinti olmadan yinelenir.' },
+      { title: 'Kaydedin', text: 'Video, GIF, 3D gözlük için resim veya başka programlar için derinlik haritası indirin.' },
+    ],
+    faq: [
+      { q: 'Kenarlar neden uzuyor?', a: 'Kamera nesnelerin arkasına bakar, orada fotoğrafta bilgi yoktur. Derinliği azaltın veya yumuşatmayı artırın.' },
+      { q: 'Gerçek bir 3D model mi?', a: 'Hayır. Küçük kamera hareketleri için uygun, derinliği olan bir fotoğraftır. Derinlik haritası Blender gibi programlarda kullanılabilir.' },
+      { q: 'Fotoğraflarım yüklenir mi?', a: 'Hayır. Yapay zekâ modeli bir kez indirilir ve tarayıcınızda çalışır.' },
     ],
   },
   behaviourAnalysis: {

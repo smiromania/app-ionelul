@@ -77,6 +77,7 @@ export const TOOL_PAGES = {
   'text-behind-image': () => import('./TextBehindImage.jsx'),
   'auto-subtitles': () => import('./AutoSubtitles.jsx'),
   'vocal-remover': () => import('./VocalRemover.jsx'),
+  'photo-to-3d': () => import('./PhotoTo3d.jsx'),
   'video-to-gif': () => import('./VideoToGif.jsx'),
   'video-frame-extractor': () => import('./VideoFrames.jsx'),
   'video-background-remover': () => import('./VideoBackgroundRemover.jsx'),

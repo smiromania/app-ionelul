@@ -297,6 +297,10 @@ export default {
       name: 'Quitar la voz de canciones',
       description: 'Separa una canción en voz, batería, bajo y otros instrumentos, y crea un karaoke.',
     },
+    'photo-to-3d': {
+      name: 'Foto a 3D',
+      description: 'Convierte una foto en un clip 3D en movimiento y guárdalo como vídeo o GIF.',
+    },
     'behaviour-analysis': {
       name: 'Demo de análisis del comportamiento',
       description: 'Demo de investigación de un trabajo de fin de grado: una CNN temporal puntúa el movimiento de la cara en un vídeo o con la cámara en directo para detectar comportamiento atípico. No es un diagnóstico.',
@@ -3562,6 +3566,10 @@ export default {
         title: 'Quitar la voz de una canción – karaoke gratis',
         description: 'Quita la voz de cualquier canción o sepárala con IA en voz, batería, bajo e instrumentos. Mezcla las pistas y guarda MP3 o WAV. Gratis, sin subir archivos.',
       },
+      'photo-to-3d': {
+        title: 'Foto a 3D – anima una imagen en vídeo o GIF',
+        description: 'Da profundidad a cualquier foto con IA y conviértela en un vídeo 3D o GIF. Elige el movimiento de cámara o guarda una imagen 3D rojo-cian. Gratis.',
+      },
       'behaviour-analysis': {
         title: 'Demo de análisis del comportamiento – CNN temporal en vídeo facial, en el navegador',
         description: 'Demo de un trabajo de fin de grado: los puntos faciales de MediaPipe y una CNN temporal puntúan el movimiento de la cabeza para detectar comportamiento atípico, desde un vídeo o tu webcam. Funciona en el navegador. No es un diagnóstico médico.',
@@ -4930,6 +4938,35 @@ export default {
       { q: '¿Cuánto tarda?', a: 'En un ordenador con buena tarjeta gráfica, menos que la duración de la canción. Sin WebGPU trabaja el procesador y puede tardar varias veces esa duración.' },
       { q: '¿Desaparece la voz por completo?', a: 'Normalmente casi por completo. El eco fuerte, los coros y las grabaciones antiguas pueden dejar restos.' },
       { q: '¿Puedo publicar el resultado?', a: 'Separar una canción no cambia sus derechos de autor. Para publicarla necesitas el permiso de los titulares.' },
+    ],
+  },
+  photoTo3d: {
+    lead: 'Da vida a una foto. La IA mide a qué distancia está cada cosa y una cámara virtual se mueve por la imagen. Guarda el resultado como vídeo, GIF o imagen 3D.',
+    errors: { webgl: 'Este navegador no puede dibujar gráficos 3D (WebGL está desactivado).', video: 'Este navegador no puede crear vídeos. Guarda un GIF o prueba Chrome o Edge.' },
+    measuring: 'Midiendo la profundidad…',
+    preview: 'Vista previa 3D',
+    pointerHint: 'Mueve el puntero sobre la foto para mover tú la cámara.',
+    motion: 'Movimiento de cámara',
+    motions: { orbit: 'Círculo', horizontal: 'Izquierda y derecha', vertical: 'Arriba y abajo', zoom: 'Zoom', dolly: 'Zoom y desplazamiento', drift: 'Forma de ocho' },
+    strength: 'Profundidad',
+    focus: 'Punto fijo',
+    focusHint: 'Lo que queda en su sitio: 0% el fondo, 100% el primer plano.',
+    smooth: 'Suavizado',
+    smoothHint: 'Auméntalo si los bordes parecen rotos.',
+    seconds: 'Duración',
+    invert: 'Intercambiar cerca y lejos',
+    size: 'Lado largo del vídeo',
+    saveVideo: 'Vídeo (MP4)',
+    pictures: { anaglyph: 'Para gafas rojo-cian', stereo: 'Lado a lado (VR)', depth: 'Mapa de profundidad' },
+    how: [
+      { title: 'Abre una foto', text: 'Funcionan mejor las fotos con primer plano y fondo claros.' },
+      { title: 'Elige el movimiento', text: 'Elige un movimiento de cámara y ajusta la profundidad. El clip se repite sin corte visible.' },
+      { title: 'Guárdalo', text: 'Descarga un vídeo, un GIF, una imagen para gafas 3D o el mapa de profundidad para otros programas.' },
+    ],
+    faq: [
+      { q: '¿Por qué se estiran los bordes?', a: 'La cámara mira detrás de los objetos, donde la foto no tiene información. Reduce la profundidad o aumenta el suavizado.' },
+      { q: '¿Es un modelo 3D de verdad?', a: 'No. Es una foto con profundidad, buena para movimientos pequeños de cámara. El mapa de profundidad sirve en programas como Blender.' },
+      { q: '¿Se suben mis fotos?', a: 'No. El modelo de IA se descarga una vez y funciona en tu navegador.' },
     ],
   },
   behaviourAnalysis: {

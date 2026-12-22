@@ -297,6 +297,10 @@ export default {
       name: 'Odstranění zpěvu',
       description: 'Rozdělte skladbu na zpěv, bicí, basu a další nástroje a vytvořte karaoke.',
     },
+    'photo-to-3d': {
+      name: 'Fotka do 3D',
+      description: 'Proměňte fotku v pohyblivý 3D klip a uložte ho jako video nebo GIF.',
+    },
     'behaviour-analysis': {
       name: 'Demo analýzy chování',
       description: 'Výzkumné demo z bakalářské práce: časová síť CNN hodnotí pohyb obličeje ve videu nebo živě z kamery a hledá netypické chování. Není to diagnóza.',
@@ -3562,6 +3566,10 @@ export default {
         title: 'Odstranění zpěvu ze skladby – karaoke zdarma',
         description: 'Odstraňte zpěv ze skladby nebo ji pomocí AI rozdělte na zpěv, bicí, basu a nástroje. Smíchejte stopy a uložte MP3 nebo WAV. Zdarma, bez nahrávání.',
       },
+      'photo-to-3d': {
+        title: 'Fotka do 3D – rozhýbejte obrázek jako video nebo GIF',
+        description: 'Dejte fotce hloubku pomocí AI a vytvořte z ní 3D video nebo GIF. Vyberte pohyb kamery, nebo uložte červeno-azurový 3D obrázek. Zdarma.',
+      },
       'behaviour-analysis': {
         title: 'Demo analýzy chování – časová CNN na videu obličeje, v prohlížeči',
         description: 'Demo bakalářské práce: body obličeje z MediaPipe a časová síť CNN hodnotí pohyby hlavy a hledají netypické chování, z videa nebo z webkamery. Běží v prohlížeči. Není to lékařská diagnóza.',
@@ -4909,6 +4917,35 @@ export default {
       { q: 'Jak dlouho to trvá?', a: 'Na počítači s dobrou grafickou kartou kratší dobu, než je délka skladby. Bez WebGPU pracuje procesor a může to trvat několikanásobek délky skladby.' },
       { q: 'Zmizí hlas úplně?', a: 'Obvykle téměř úplně. Silná ozvěna, doprovodné vokály a staré nahrávky mohou zanechat stopy.' },
       { q: 'Mohu výsledek zveřejnit?', a: 'Rozdělení skladby nemění její autorská práva. Ke zveřejnění potřebujete souhlas držitelů práv.' },
+    ],
+  },
+  photoTo3d: {
+    lead: 'Oživte fotku. AI změří, jak daleko je vše na snímku, a virtuální kamera se jím pak pohybuje. Výsledek uložte jako video, GIF nebo 3D obrázek.',
+    errors: { webgl: 'Tento prohlížeč neumí kreslit 3D grafiku (WebGL je vypnuté).', video: 'Tento prohlížeč neumí vytvářet videa. Uložte GIF, nebo zkuste Chrome či Edge.' },
+    measuring: 'Měří se hloubka…',
+    preview: '3D náhled',
+    pointerHint: 'Pohybujte ukazatelem nad fotkou a ovládejte kameru sami.',
+    motion: 'Pohyb kamery',
+    motions: { orbit: 'Kruh', horizontal: 'Doleva a doprava', vertical: 'Nahoru a dolů', zoom: 'Zoom', dolly: 'Zoom s posunem', drift: 'Osmička' },
+    strength: 'Hloubka',
+    focus: 'Pevný bod',
+    focusHint: 'Co zůstává na místě: 0% pozadí, 100% popředí.',
+    smooth: 'Vyhlazení',
+    smoothHint: 'Zvyšte ho, pokud okraje vypadají roztrhaně.',
+    seconds: 'Délka',
+    invert: 'Prohodit blízké a vzdálené',
+    size: 'Delší strana videa',
+    saveVideo: 'Video (MP4)',
+    pictures: { anaglyph: 'Pro červeno-azurové brýle', stereo: 'Vedle sebe (VR)', depth: 'Hloubková mapa' },
+    how: [
+      { title: 'Otevřete fotku', text: 'Nejlépe fungují fotky s jasným popředím a pozadím.' },
+      { title: 'Vyberte pohyb', text: 'Vyberte pohyb kamery a nastavte hloubku. Klip se opakuje bez viditelného střihu.' },
+      { title: 'Uložte', text: 'Stáhněte video, GIF, obrázek pro 3D brýle nebo hloubkovou mapu pro jiné programy.' },
+    ],
+    faq: [
+      { q: 'Proč se okraje natahují?', a: 'Kamera se dívá za objekty, kde fotka nemá informace. Snižte hloubku nebo zvyšte vyhlazení.' },
+      { q: 'Je to skutečný 3D model?', a: 'Ne. Je to fotka s hloubkou, vhodná pro malé pohyby kamery. Hloubkovou mapu lze použít v programech, jako je Blender.' },
+      { q: 'Nahrávají se někam moje fotky?', a: 'Ne. Model AI se stáhne jednou a běží ve vašem prohlížeči.' },
     ],
   },
   behaviourAnalysis: {

@@ -297,6 +297,10 @@ export default {
       name: 'Rimuovi voce dalle canzoni',
       description: 'Dividi una canzone in voce, batteria, basso e altri strumenti e crea una base karaoke.',
     },
+    'photo-to-3d': {
+      name: 'Foto in 3D',
+      description: 'Trasforma una foto in una clip 3D in movimento e salvala come video o GIF.',
+    },
     'behaviour-analysis': {
       name: 'Demo di analisi comportamentale',
       description: 'Demo di ricerca da una tesi di laurea triennale: una CNN temporale valuta il movimento del viso in un video o dalla fotocamera in diretta per individuare comportamenti atipici. Non è una diagnosi.',
@@ -3566,6 +3570,10 @@ export default {
         title: 'Rimuovi la voce da una canzone – basi karaoke gratis',
         description: 'Togli la voce da una canzone o dividila con l’IA in voce, batteria, basso e strumenti. Mixa le tracce e salva in MP3 o WAV. Gratis, senza caricamenti.',
       },
+      'photo-to-3d': {
+        title: 'Foto in 3D – anima un’immagine in video o GIF',
+        description: 'Dai profondità a una foto con l’IA e trasformala in un video 3D o in una GIF. Scegli il movimento della camera o salva un’immagine 3D rosso-ciano. Gratis.',
+      },
       'behaviour-analysis': {
         title: 'Demo di analisi comportamentale – CNN temporale sul video del viso, nel browser',
         description: 'Demo di una tesi di laurea: i punti del viso di MediaPipe e una CNN temporale valutano i movimenti della testa per individuare comportamenti atipici, da un video o dalla webcam. Funziona nel browser. Non è una diagnosi medica.',
@@ -4937,6 +4945,35 @@ export default {
       { q: 'Quanto tempo ci vuole?', a: 'Su un computer con una buona scheda grafica, meno della durata della canzone. Senza WebGPU lavora il processore e può servire più volte quella durata.' },
       { q: 'La voce sparisce del tutto?', a: 'Di solito quasi del tutto. Eco forte, cori e vecchie registrazioni possono lasciare tracce.' },
       { q: 'Posso pubblicare il risultato?', a: 'Separare una canzone non ne cambia il diritto d’autore. Per pubblicarla serve il permesso dei titolari dei diritti.' },
+    ],
+  },
+  photoTo3d: {
+    lead: 'Dai vita a una foto. L’IA misura quanto è lontana ogni cosa, poi una camera virtuale si muove nell’immagine. Salva il risultato come video, GIF o immagine 3D.',
+    errors: { webgl: 'Questo browser non può disegnare grafica 3D (WebGL è disattivato).', video: 'Questo browser non può creare video. Salva una GIF oppure prova Chrome o Edge.' },
+    measuring: 'Misurazione della profondità…',
+    preview: 'Anteprima 3D',
+    pointerHint: 'Muovi il puntatore sulla foto per spostare tu la camera.',
+    motion: 'Movimento della camera',
+    motions: { orbit: 'Cerchio', horizontal: 'Sinistra e destra', vertical: 'Su e giù', zoom: 'Zoom', dolly: 'Zoom e scorrimento', drift: 'Forma di otto' },
+    strength: 'Profondità',
+    focus: 'Punto fermo',
+    focusHint: 'Ciò che resta fermo: 0% lo sfondo, 100% il primo piano.',
+    smooth: 'Levigatura',
+    smoothHint: 'Aumentala se i bordi sembrano strappati.',
+    seconds: 'Durata',
+    invert: 'Scambia vicino e lontano',
+    size: 'Lato lungo del video',
+    saveVideo: 'Video (MP4)',
+    pictures: { anaglyph: 'Per occhiali rosso-ciano', stereo: 'Affiancate (VR)', depth: 'Mappa di profondità' },
+    how: [
+      { title: 'Apri una foto', text: 'Vanno meglio le foto con primo piano e sfondo ben distinti.' },
+      { title: 'Scegli il movimento', text: 'Scegli un movimento della camera e regola la profondità. La clip si ripete senza stacchi visibili.' },
+      { title: 'Salva', text: 'Scarica un video, una GIF, un’immagine per occhiali 3D o la mappa di profondità per altri programmi.' },
+    ],
+    faq: [
+      { q: 'Perché i bordi si allungano?', a: 'La camera guarda dietro gli oggetti, dove la foto non ha informazioni. Riduci la profondità o aumenta la levigatura.' },
+      { q: 'È un vero modello 3D?', a: 'No. È una foto con profondità, adatta a piccoli movimenti della camera. La mappa di profondità si può usare in programmi come Blender.' },
+      { q: 'Le mie foto vengono caricate?', a: 'No. Il modello IA si scarica una volta e funziona nel tuo browser.' },
     ],
   },
   behaviourAnalysis: {
