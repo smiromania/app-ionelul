@@ -46,4 +46,16 @@ test.describe('Text behind subject', () => {
     await expect.poll(async () => (await greenShare(page)).background).toBeGreaterThan(500);
     expect((await greenShare(page)).subject).toBe(0);
   });
+
+  test('can bring the text in front', async ({ page }) => {
+    // Given a text behind the subject
+    await open(page);
+    await expect.poll(async () => (await greenShare(page)).background).toBeGreaterThan(500);
+
+    // When it is moved in front
+    await page.getByLabel('Behind the subject').uncheck();
+
+    // Then it covers the subject too
+    await expect.poll(async () => (await greenShare(page)).subject).toBeGreaterThan(500);
+  });
 });
