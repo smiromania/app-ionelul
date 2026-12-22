@@ -59,4 +59,17 @@ test.describe('Romanian salary calculator', () => {
     expect(young).toBeGreaterThan(withDependant);
     expect(await digits(net)).toBe(young + 10);
   });
+
+  test('uses the smaller tax-free amount and minimum wage of each period', async ({ page }) => {
+    // Given the first half of 2026
+    await page.getByLabel('Period').selectOption('2026-1');
+
+    // When the minimum wage is used
+    await page.getByRole('button', { name: /Use the minimum wage/ }).click();
+
+    // Then the 300 lei tax-free amount of that period applies
+    await expect(page.getByLabel('Amount per month (lei)')).toHaveValue('4050');
+    expect(await digits(page.locator('tr', { hasText: 'Tax-free amount' }).locator('td').first())).toBe(300);
+    expect(await digits(page.getByTestId('salary-result'))).toBe(2574);
+  });
 });
