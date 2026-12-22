@@ -89,4 +89,18 @@ test.describe('Romanian salary calculator', () => {
     await expect(page.getByTestId('plan-micro')).toHaveClass(/sal-best/);
     await expect(page.getByTestId('plan-employee')).toBeVisible();
   });
+
+  test('shows euros and downloads the table', async ({ page }) => {
+    // Given a salary and an exchange rate
+    await page.getByLabel('Amount per month (lei)').fill('5000');
+    await page.getByLabel('Lei for 1 euro').fill('5');
+
+    // When the table is downloaded
+    const download = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'CSV' }).click();
+
+    // Then the page shows euros and the file has the month and the year
+    await expect(page.locator('.sal-total')).toContainText('596 €');
+    expect((await downloaded(await download)).toString('utf8')).toContain('"Net salary","2981","35772"');
+  });
 });
