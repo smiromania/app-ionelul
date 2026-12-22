@@ -80,6 +80,30 @@ test.describe('Home page', () => {
     await expect(headings).toHaveText(['Legal']);
   });
 
+  test('searches inside the chosen category and falls back to all when it has no match', async ({ page }) => {
+    // Given the home page filtered by Image
+    await page.goto('/?category=image');
+    const filters = page.getByRole('group', { name: 'Filter by category' });
+    const image = filters.getByRole('button', { name: /^Image/ });
+    const search = page.getByRole('searchbox', { name: 'Search tools' });
+    await expect(image).toHaveAttribute('aria-pressed', 'true');
+
+    // When the tools are searched for "background"
+    await search.fill('background');
+
+    // Then only the matching Image tools are listed
+    await expect(page.locator('.tool-category').getByRole('heading', { level: 2 })).toHaveText(['Image']);
+    await expect(page.getByRole('link', { name: 'Background Remover', exact: true })).toBeVisible();
+
+    // When the search matches nothing in Image
+    await search.fill('teleprompter');
+
+    // Then the match from the other category shows and Image can't be chosen
+    await expect(page.getByRole('link', { name: en.tools.teleprompter.name, exact: true })).toBeVisible();
+    await expect(filters.getByRole('button', { name: /^All/ })).toHaveAttribute('aria-pressed', 'true');
+    await expect(image).toBeDisabled();
+  });
+
   test('links to the public repository from the footer in the reader’s language', async ({ page }) => {
     // Given the Romanian home page
     await page.goto('/ro');
