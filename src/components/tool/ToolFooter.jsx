@@ -53,6 +53,7 @@ const CREDITS = {
     { name: 'Supertonic 3', url: 'https://huggingface.co/Supertone/supertonic-3', license: 'OpenRAIL-M' },
     { name: 'ONNX Runtime Web', url: 'https://github.com/microsoft/onnxruntime', license: 'MIT' },
   ],
+  codecLab: [{ name: 'Mediabunny', url: 'https://github.com/Vanilagy/mediabunny', license: 'MPL-2.0' }],
   behaviour: [
     { name: 'MediaPipe Face Landmarker', url: 'https://github.com/google-ai-edge/mediapipe', license: 'Apache-2.0' },
     { name: 'ONNX Runtime Web', url: 'https://github.com/microsoft/onnxruntime', license: 'MIT' },

@@ -96,6 +96,7 @@ export const tools = [
   { id: 'screen-recorder', category: 'utility', path: '/screen-recorder', version: '1.0.0', copy: 'screenRecorder' },
   { id: 'teleprompter', category: 'utility', path: '/teleprompter', version: '1.0.0', copy: 'teleprompter', wide: true },
   { id: 'auto-subtitles', category: 'utility', path: '/auto-subtitles', version: '1.0.0', copy: 'autoSubtitles', wide: true },
+  { id: 'codec-lab', category: 'utility', path: '/codec-lab', version: '1.0.0', copy: 'codecLab', wide: true },
   { id: 'video-to-gif', category: 'utility', path: '/video-to-gif', version: '1.0.1', copy: 'videoToGif' },
   { id: 'video-frame-extractor', category: 'utility', path: '/video-frame-extractor', version: '1.0.1', copy: 'videoFrames', wide: true },
   { id: 'video-background-remover', category: 'utility', path: '/video-background-remover', version: '1.1.1', copy: 'videoBgRemover', wide: true },

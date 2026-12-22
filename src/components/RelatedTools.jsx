@@ -60,6 +60,7 @@ const ALSO = {
   'vocal-remover': ['video-to-audio', 'speech-to-text', 'voice-recorder', 'ai-voice-generator'],
   'photo-to-3d': ['text-behind-image', 'gif-maker', 'photo-restorer', 'image-upscaler'],
   'ai-voice-generator': ['text-to-speech', 'auto-subtitles', 'translator', 'vocal-remover'],
+  'codec-lab': ['video-converter', 'video-frame-extractor', 'screen-recorder', 'auto-subtitles'],
   'office-to-pdf': ['pdf-tools', 'pptx-to-pdf', 'images-to-pdf'],
 };
 const MAX = 4;

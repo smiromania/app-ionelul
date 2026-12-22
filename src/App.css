@@ -7882,3 +7882,204 @@ html[data-route-leaving] .route-view {
 .stem-row > input {
   width: 100%;
 }
+
+/* Codec lab */
+.scan-modes.codec-tabs,
+.scan-modes.codec-choice {
+  margin: 0 0 1rem;
+}
+.scan-modes.codec-choice {
+  max-width: none;
+}
+.scan-modes.codec-tabs {
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  max-width: 760px;
+}
+.codec-lab .dropzone + .tool-actions {
+  margin-top: 1rem;
+}
+.codec-lab .panel-group {
+  margin-bottom: 1rem;
+}
+.codec-scroll {
+  overflow-x: auto;
+}
+.codec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+.codec-table th,
+.codec-table td {
+  padding: 0.45rem 0.6rem;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--panel-border);
+}
+.codec-table--numbers :is(th, td):not(:first-child) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.codec-table thead th {
+  vertical-align: bottom;
+  color: var(--text-muted);
+}
+.codec-table thead small {
+  display: block;
+  font-weight: 400;
+}
+.codec-table audio {
+  width: 220px;
+  height: 34px;
+}
+.codec-yes {
+  color: var(--lime);
+}
+.codec-no {
+  color: var(--text-subtle);
+}
+.codec-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem;
+}
+.codec-frame {
+  display: block;
+  max-width: 100%;
+  max-height: 65vh;
+  margin: 0 auto 0.8rem;
+  background: #000;
+  border-radius: var(--radius-md);
+}
+.codec-steps {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+.codec-steps input {
+  flex: 1;
+  min-width: 0;
+}
+.codec-bars,
+.codec-chart {
+  position: relative;
+  margin: 0.4rem 0;
+}
+.codec-bars canvas {
+  display: block;
+  width: 100%;
+  cursor: pointer;
+}
+.codec-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.codec-chart text {
+  font-size: 12px;
+  fill: var(--text-muted);
+}
+.codec-chart .codec-name {
+  fill: var(--text-color);
+}
+.codec-grid {
+  stroke: var(--panel-border);
+}
+.codec-dot {
+  stroke: var(--surface-1);
+  stroke-width: 2;
+}
+.codec-tip {
+  position: absolute;
+  top: 0;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  color: var(--text-color);
+  background: var(--bg-color);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-sm);
+  pointer-events: none;
+}
+.codec-legend {
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+.codec-legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+.codec-facts {
+  margin: 0 0 0.6rem;
+}
+.codec-facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.3rem 0;
+  font-size: 0.88rem;
+  border-bottom: 1px solid var(--panel-border-soft);
+}
+.codec-facts dt {
+  color: var(--text-muted);
+}
+.codec-facts dd {
+  margin: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.codec-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 0.8rem;
+  margin: 0 0 1rem;
+}
+.codec-tiles dt {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.codec-tiles dd {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+.codec-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 1rem;
+}
+.codec-pair figure {
+  margin: 0;
+}
+.codec-pair figcaption {
+  margin-bottom: 0.8rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+.codec-ladder {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.codec-sub {
+  margin: 1.2rem 0 0.4rem;
+  font-size: 1rem;
+}
+.codec-empty {
+  padding: 3rem 1rem;
+  text-align: center;
+  color: var(--text-muted);
+  border: 1px dashed var(--panel-border);
+  border-radius: var(--radius-lg);
+}
+.codec-lab input[type='file'][aria-label] {
+  max-width: 100%;
+  margin-bottom: 0.8rem;
+}
