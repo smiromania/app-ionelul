@@ -65,4 +65,12 @@ test.describe('AI voice generator', () => {
     // Then only that part is read
     expect((await saved(page, 'Download SRT')).toString('utf8')).not.toContain('Second part.');
   });
+
+  test('starts with the language of the page', async ({ page }) => {
+    // Given the German page, When it opens
+    await page.goto('/de/ai-voice-generator');
+
+    // Then German is chosen
+    await expect(page.locator('#aiv-lang')).toHaveValue('de');
+  });
 });
