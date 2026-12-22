@@ -109,7 +109,8 @@ function session(id) {
       const client = new Client({ name: 'app-ionelul', version: '1' });
       const transport = new StdioClientTransport({ command, args: ['mcp', ...(ARGS[id]?.() ?? [])], stderr: 'ignore' });
       transport.onclose = () => sessions.delete(id);
-      await client.connect(transport);
+      // macOS checks a new binary on its first start, which can take over a minute.
+      await client.connect(transport, { timeout: 180_000 });
       return client;
     })();
     promise.catch(() => sessions.delete(id));
