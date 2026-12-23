@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { TbColorPicker, TbDownload, TbLoader2, TbPhotoPlus, TbPlayerStop, TbVideo, TbWand } from 'react-icons/tb';
+import JobPip from '../../components/tool/JobPip';
 import FileDrop from '../../components/tool/FileDrop';
 import HexColorField from '../../components/tool/HexColorField';
 import RangeField from '../../components/tool/RangeField';
@@ -370,9 +371,12 @@ export default function VideoBackgroundRemover() {
                     <span style={{ width: `${Math.max(2, job.share * 100)}%` }} />
                   </div>
                   <p className="field-hint">{s.working.replace('{pct}', Math.round(job.share * 100)).replace('{frames}', job.frames)}</p>
-                  <button type="button" className="social-btn" onClick={() => exportRef.current?.cancel()}>
-                    <TbPlayerStop aria-hidden="true" /> {s.stop}
-                  </button>
+                  <div className="tool-actions">
+                    <button type="button" className="social-btn" onClick={() => exportRef.current?.cancel()}>
+                      <TbPlayerStop aria-hidden="true" /> {s.stop}
+                    </button>
+                    <JobPip value={job.share} text={s.working.replace('{pct}', Math.round(job.share * 100)).replace('{frames}', job.frames)} />
+                  </div>
                 </div>
               ) : (
                 <button type="button" className="contact-btn" onClick={exportVideo} disabled={background.kind === 'image' && !background.image}>

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { TbAlertTriangle, TbCamera, TbCircleCheck, TbDownload, TbPlayerPlay, TbPlayerStop, TbVideo, TbX } from 'react-icons/tb';
+import JobPip from '../../components/tool/JobPip';
 import FileDrop from '../../components/tool/FileDrop';
 import RangeField from '../../components/tool/RangeField';
 import ToolFooter from '../../components/tool/ToolFooter';
@@ -189,6 +190,13 @@ function VideoMode({ s }) {
   }
 
   const summary = analysis && summarize(analysis, threshold / 100);
+  const progressText =
+    progress &&
+    (progress.loading
+      ? s.loading
+      : (progress.stage === 'download' ? s.downloadingConverter : progress.stage === 'convert' ? s.converting : s.progress)
+          .replace('{pct}', Math.round((progress.done / progress.total) * 100))
+          .replace('{n}', progress.points));
 
   function exportCsv() {
     const rows = ['second,probability', ...analysis.points.map((p) => `${p.sec.toFixed(3)},${p.prob.toFixed(4)}`)];
@@ -202,13 +210,10 @@ function VideoMode({ s }) {
         {progress && (
           <div className="ba-progress">
             <progress max={progress.total} value={progress.done} aria-label={s.analyzing} />
-            <span>
-              {progress.loading
-                ? s.loading
-                : (progress.stage === 'download' ? s.downloadingConverter : progress.stage === 'convert' ? s.converting : s.progress)
-                    .replace('{pct}', Math.round((progress.done / progress.total) * 100))
-                    .replace('{n}', progress.points)}
-            </span>
+            <span>{progressText}</span>
+            <div className="tool-actions">
+              <JobPip value={progress.done / progress.total} text={progressText} />
+            </div>
           </div>
         )}
         {analysis && (

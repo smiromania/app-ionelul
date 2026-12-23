@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { TbArrowBackUp, TbCut, TbDownload, TbEraser, TbFocus2, TbLoader2, TbPlayerStop, TbScan, TbTrash, TbVideo, TbX } from 'react-icons/tb';
+import JobPip from '../../components/tool/JobPip';
 import FileDrop from '../../components/tool/FileDrop';
 import PreviewDock from '../../components/tool/PreviewDock';
 import RangeField from '../../components/tool/RangeField';
@@ -639,9 +640,12 @@ export default function VideoWatermarkRemover() {
                     <span style={{ width: `${Math.max(2, job.share * 100)}%` }} />
                   </div>
                   <p className="field-hint">{s.working.replace('{pct}', Math.round(job.share * 100)).replace('{frames}', job.frames)}</p>
-                  <button type="button" className="social-btn" onClick={() => exportRef.current?.cancel()}>
-                    <TbPlayerStop aria-hidden="true" /> {s.stop}
-                  </button>
+                  <div className="tool-actions">
+                    <button type="button" className="social-btn" onClick={() => exportRef.current?.cancel()}>
+                      <TbPlayerStop aria-hidden="true" /> {s.stop}
+                    </button>
+                    <JobPip value={job.share} text={s.working.replace('{pct}', Math.round(job.share * 100)).replace('{frames}', job.frames)} />
+                  </div>
                 </div>
               ) : (
                 <button type="button" className="contact-btn" onClick={exportVideo} disabled={!marked || busy}>
