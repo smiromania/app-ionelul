@@ -115,4 +115,28 @@ test.describe('Progress on top', () => {
     expect(await shownOnTop(page)).toMatch(/\d+%/);
     await expect(page.locator('#fake-pip')).toHaveCount(0);
   });
+
+  test('shows a video watermark removal in the always-on-top window', async ({ page }) => {
+    // Given a video with a marked watermark being removed
+    await fakePip(page);
+    await page.goto('/video-watermark-remover');
+    await page.locator('input[type="file"]').first().setInputFiles(media('hd.mp4'));
+    const stage = page.getByTestId('vwr-paint');
+    await expect(stage).toBeVisible();
+    await stage.evaluate((element) => element.scrollIntoView({ block: 'center' }));
+    const box = await stage.boundingBox();
+    await page.mouse.move(box.x + box.width * 0.4, box.y + box.height * 0.4);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width * 0.6, box.y + box.height * 0.6, { steps: 5 });
+    await page.mouse.up();
+    await page.getByRole('button', { name: 'Remove watermark (MP4)' }).click();
+
+    // When its progress is kept on top
+    await page.getByRole('button', { name: 'Keep on top' }).click();
+
+    // Then the window shows the progress and closes once the video is ready
+    await expect(page.getByRole('button', { name: /^Download MP4/ })).toBeVisible({ timeout: 60_000 });
+    expect(await shownOnTop(page)).toMatch(/\d+%/);
+    await expect(page.locator('#fake-pip')).toHaveCount(0);
+  });
 });
