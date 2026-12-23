@@ -1764,6 +1764,31 @@ describe('text_to_speech', { skip: !hasFfmpeg && 'ffmpeg is not installed' }, ()
     assert.match(heard.text, /invoice[^]*Friday[^]*contract[^]*office/i);
   });
 
+  test('speech_to_text tells the speakers of a dialogue apart', async () => {
+    // Given
+    const text = [
+      '[F1] Good morning, and welcome to our show about the mountains.',
+      '[M2] Thank you for the invitation, I am very happy to be here.',
+      '[F1] Please tell us how you started to climb so many years ago.',
+      '[M2] My father took me to the mountains when I was a small child.',
+    ].join('\n');
+    await call('text_to_speech', { text, output: at('interview.mp3') }, DOWNLOADS);
+
+    // When
+    const options = { file: at('interview.mp3'), model: 'tiny', language: 'en' };
+    const dialogue = await call('speech_to_text', { ...options, speakers: true }, DOWNLOADS);
+    const subtitles = await call('speech_to_text', { ...options, speaker_count: 2, format: 'srt' }, DOWNLOADS);
+
+    // Then
+    assert.equal(dialogue.isError, false, dialogue.text);
+    assert.match(dialogue.text, /segments, 2 speakers\n/);
+    const said = (await readFile(at('interview.txt'), 'utf8')).split('\n\n');
+    assert.deepEqual(said.map((turn) => turn.slice(0, 11)), ['Speaker 1: ', 'Speaker 2: ', 'Speaker 1: ', 'Speaker 2: ']);
+    assert.match(said[3], /father/);
+    assert.equal(subtitles.isError, false, subtitles.text);
+    assert.match(await readFile(at('interview.srt'), 'utf8'), /^1\n00:00:00,\d{3} --> .+\nSpeaker 1: Good morning/);
+  });
+
   test('text_to_speech asks for an output and one source before it downloads anything', async () => {
     // When
     const noOutput = await call('text_to_speech', { text: 'Hello' });
