@@ -6,6 +6,7 @@ import RangeField from '../../components/tool/RangeField';
 import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
 import { tools } from '../../data/tools';
+import useJobActivity from '../../hooks/useJobActivity';
 import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
@@ -32,6 +33,7 @@ export default function VideoUpscaler() {
   const [backend, setBackend] = useState(null);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(null); // null, or { stage: 'read' | 'download' | 'convert', share }
+  useJobActivity(loading !== null && loading.stage !== 'read');
   const [busy, setBusy] = useState(null); // { stage: 'download' | 'preview' | 'frames', share, frame?, total? }
   const [preview, setPreview] = useState(null); // { before, after, seconds }
   const [result, setResult] = useState(null); // { blob, url, ext }

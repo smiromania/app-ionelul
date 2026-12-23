@@ -5,6 +5,7 @@ import FileDrop from '../../components/tool/FileDrop';
 import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
 import { tools } from '../../data/tools';
+import useJobActivity from '../../hooks/useJobActivity';
 import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
@@ -33,6 +34,7 @@ export default function VideoConverter() {
   const [settings, setSettings] = useState({ container: 'mp4', video: 'copy', audio: 'copy', height: 0, quality: 'medium' });
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(null); // null, or the download share while reading needs ffmpeg
+  useJobActivity(loading > 0);
   const [progress, setProgress] = useState(null); // { stage: 'download' | 'convert', share }
   const [result, setResult] = useState(null); // { blob, url, ext, playable }
   const job = useRef(null);

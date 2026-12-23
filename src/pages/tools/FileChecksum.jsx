@@ -4,6 +4,7 @@ import FileDrop from '../../components/tool/FileDrop';
 import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
 import { tools } from '../../data/tools';
+import useJobActivity from '../../hooks/useJobActivity';
 import useSeo from '../../hooks/useSeo';
 import { intlLocale } from '../../i18n/locales';
 import useI18n from '../../i18n/useI18n';
@@ -37,6 +38,7 @@ export default function FileChecksum() {
   const [mode, setMode] = useState('files');
   const [algos, setAlgos] = useState(DEFAULT_ALGOS);
   const [items, setItems] = useState([]);
+  useJobActivity(items.some((item) => item.busy));
   const [expected, setExpected] = useState(new Map());
   const [compare, setCompare] = useState('');
   const [text, setText] = useState('');

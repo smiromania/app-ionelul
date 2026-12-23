@@ -4,6 +4,7 @@ import FileDrop from '../../components/tool/FileDrop';
 import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
 import { tools } from '../../data/tools';
+import useJobActivity from '../../hooks/useJobActivity';
 import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
@@ -30,6 +31,7 @@ export default function AltTextGenerator() {
   const [detail, setDetail] = useState('short');
   const [language, setLanguage] = useState(() => (LANGUAGES.includes(locale) ? locale : 'en'));
   const [status, setStatus] = useState(null); // null | { stage: 'download', pct, model } | { stage: 'running', done, total }
+  useJobActivity(status !== null);
   const [error, setError] = useState(null);
   const [notice, setNotice] = useState(null);
   const captioner = useRef(null);

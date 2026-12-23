@@ -6,6 +6,7 @@ import RangeField from '../../components/tool/RangeField';
 import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
 import { tools } from '../../data/tools';
+import useJobActivity from '../../hooks/useJobActivity';
 import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
@@ -40,6 +41,7 @@ export default function PassportPhoto() {
   const [background, setBackground] = useState('white');
   const [adjust, setAdjust] = useState(DEFAULT_ADJUST);
   const [stage, setStage] = useState('idle'); // idle | face | background | ready | error
+  useJobActivity(stage === 'face' || stage === 'background');
   const [errorKey, setErrorKey] = useState(null);
   const [work, setWork] = useState(null); // { source, mask, head }
   const segmenterRef = useRef(null);

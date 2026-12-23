@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { TbArrowBackUp, TbCut, TbDownload, TbEraser, TbFocus2, TbLoader2, TbPlayerStop, TbScan, TbTrash, TbVideo, TbX } from 'react-icons/tb';
+import JobPip from '../../components/tool/JobPip';
 import FileDrop from '../../components/tool/FileDrop';
 import PreviewDock from '../../components/tool/PreviewDock';
 import RangeField from '../../components/tool/RangeField';
@@ -7,6 +8,7 @@ import SplitSlider from '../../components/tool/SplitSlider';
 import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
 import { tools } from '../../data/tools';
+import useJobActivity from '../../hooks/useJobActivity';
 import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
@@ -76,6 +78,7 @@ export default function VideoWatermarkRemover() {
   const [tracking, setTracking] = useState(null); // null | { share } while following the watermark | { error }
   const [model, setModel] = useState(null); // null | { pct } while the AI model downloads
   const [previewing, setPreviewing] = useState(false);
+  useJobActivity(model !== null || detect === 'working' || (tracking !== null && !tracking.error));
   const [job, setJob] = useState(null); // { share, frames } while exporting
   const [result, setResult] = useState(null); // { blob, url, ext }
 
@@ -637,9 +640,12 @@ export default function VideoWatermarkRemover() {
                     <span style={{ width: `${Math.max(2, job.share * 100)}%` }} />
                   </div>
                   <p className="field-hint">{s.working.replace('{pct}', Math.round(job.share * 100)).replace('{frames}', job.frames)}</p>
-                  <button type="button" className="social-btn" onClick={() => exportRef.current?.cancel()}>
-                    <TbPlayerStop aria-hidden="true" /> {s.stop}
-                  </button>
+                  <div className="tool-actions">
+                    <button type="button" className="social-btn" onClick={() => exportRef.current?.cancel()}>
+                      <TbPlayerStop aria-hidden="true" /> {s.stop}
+                    </button>
+                    <JobPip value={job.share} text={s.working.replace('{pct}', Math.round(job.share * 100)).replace('{frames}', job.frames)} />
+                  </div>
                 </div>
               ) : (
                 <button type="button" className="contact-btn" onClick={exportVideo} disabled={!marked || busy}>

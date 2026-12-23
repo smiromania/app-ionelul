@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import useJobActivity from '../../hooks/useJobActivity';
 
 /** The first MIME type in `candidates` this browser can record, or '' to let it choose. */
 export function pickMime(candidates) {
@@ -21,6 +22,7 @@ export const extensionFor = (mime) => (mime.includes('mp4') ? 'mp4' : mime.inclu
  */
 export default function useRecorder({ getStream, mimes, videoBitsPerSecond }) {
   const [state, setState] = useState('idle');
+  useJobActivity(state === 'recording');
   const [seconds, setSeconds] = useState(0);
   const [result, setResult] = useState(null); // { blob, url, mime }
   const [error, setError] = useState(null);

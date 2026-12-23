@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { TbCopy, TbDownload, TbLoader2, TbPhotoPlus, TbRotateClockwise2, TbTrash, TbX } from 'react-icons/tb';
+import JobPip from '../../components/tool/JobPip';
 import FileDrop from '../../components/tool/FileDrop';
 import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
@@ -199,6 +200,9 @@ export default function OcrTool() {
 
   const selected = items.find((item) => item.id === selectedId) ?? null;
   const busy = items.some((item) => item.status === 'working' || item.resultKey !== keyOf(item));
+  const readCount = items.filter((item) => item.resultKey === keyOf(item)).length;
+  const working = items.find((item) => item.status === 'working' && item.resultKey !== keyOf(item));
+  const readShare = items.length ? (readCount + (working?.progress ?? 0) / 100) / items.length : 0;
 
   async function copy(text) {
     try {
@@ -263,6 +267,11 @@ export default function OcrTool() {
                 />
               </label>
             </div>
+            {busy && (
+              <div className="tool-actions">
+                <JobPip value={readShare} text={`${s.reading} ${Math.round(readShare * 100)}%`} />
+              </div>
+            )}
             {errors.length > 0 && (
               <p className="form-status form-status--error" role="alert">
                 {errors.join(' ')}

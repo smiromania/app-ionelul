@@ -7,6 +7,7 @@ import RelatedTools from '../../components/RelatedTools';
 import { needsConversion, toBrowserImage } from '../../components/tool/browserImage';
 import { IMAGE_ACCEPT } from '../../components/tool/useImageFiles';
 import { tools } from '../../data/tools';
+import useJobActivity from '../../hooks/useJobActivity';
 import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
@@ -65,6 +66,7 @@ export default function ImagesToPdf() {
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState([]);
   const [busy, setBusy] = useState(false);
+  useJobActivity(busy);
   const [status, setStatus] = useState(null);
 
   async function addFiles(files) {

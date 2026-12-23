@@ -21,6 +21,7 @@ import ToolHeader from '../../components/tool/ToolHeader';
 import RelatedTools from '../../components/RelatedTools';
 import useImageFiles, { IMAGE_ACCEPT } from '../../components/tool/useImageFiles';
 import { tools } from '../../data/tools';
+import useJobActivity from '../../hooks/useJobActivity';
 import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
@@ -200,6 +201,7 @@ export default function DocumentScanner() {
   const [thumbs, setThumbs] = useState({});
   const [loadError, setLoadError] = useState(null);
   const [exporting, setExporting] = useState(null); // { done, total }
+  useJobActivity(exporting !== null);
 
   const resultRef = useRef(null);
 

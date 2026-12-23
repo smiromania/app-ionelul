@@ -41,6 +41,7 @@ import RelatedTools from '../../components/RelatedTools';
 import { CONVERTED_ACCEPT, needsConversion, toBrowserImage } from '../../components/tool/browserImage';
 import useImageFiles, { IMAGE_ACCEPT } from '../../components/tool/useImageFiles';
 import { tools } from '../../data/tools';
+import useJobActivity from '../../hooks/useJobActivity';
 import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
@@ -443,6 +444,7 @@ export default function PdfTools() {
   // --- Tools -----------------------------------------------------------------
   const [tool, setTool] = useState('organize');
   const [busy, setBusy] = useState(null);
+  useJobActivity(busy !== null);
   const [status, setStatus] = useState(null); // { ok?: string, error?: string }
   const [fileName, setFileName] = useState('');
   const [split, setSplit] = useState({ mode: 'ranges', ranges: '', every: 1 });

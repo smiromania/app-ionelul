@@ -7,6 +7,7 @@ import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
 import { tools } from '../../data/tools';
 import useIsClient from '../../hooks/useIsClient';
+import useJobActivity from '../../hooks/useJobActivity';
 import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
@@ -45,6 +46,7 @@ export default function PhotoRestorer() {
   const [colour, setColour] = useState({ on: false, detail: 384 });
   const [showMarks, setShowMarks] = useState(false);
   const [status, setStatus] = useState(null); // null | { step, ... } | { step: 'error' }
+  useJobActivity(status !== null && status.step !== 'error');
   const [result, setResult] = useState(null); // { url, blob, faces }
   const originalRef = useRef(null);
   const marksRef = useRef(null);

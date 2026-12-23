@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { TbColorPicker, TbDownload, TbLoader2, TbPhotoPlus, TbPlayerStop, TbVideo, TbWand } from 'react-icons/tb';
+import JobPip from '../../components/tool/JobPip';
 import FileDrop from '../../components/tool/FileDrop';
 import HexColorField from '../../components/tool/HexColorField';
 import RangeField from '../../components/tool/RangeField';
@@ -7,6 +8,7 @@ import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
 import { toBrowserImage } from '../../components/tool/browserImage';
 import { tools } from '../../data/tools';
+import useJobActivity from '../../hooks/useJobActivity';
 import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
@@ -39,6 +41,7 @@ export default function VideoBackgroundRemover() {
   const [size, setSize] = useState(0);
   const [range, setRange] = useState({ start: 0, end: 0 });
   const [model, setModel] = useState(null); // null | { stage: 'download', share } | { stage: 'ready' }
+  useJobActivity(model?.stage === 'download');
   const [job, setJob] = useState(null); // { share, frames } while exporting
   const [result, setResult] = useState(null); // { blob, url, ext }
   const videoRef = useRef(null);
@@ -368,9 +371,12 @@ export default function VideoBackgroundRemover() {
                     <span style={{ width: `${Math.max(2, job.share * 100)}%` }} />
                   </div>
                   <p className="field-hint">{s.working.replace('{pct}', Math.round(job.share * 100)).replace('{frames}', job.frames)}</p>
-                  <button type="button" className="social-btn" onClick={() => exportRef.current?.cancel()}>
-                    <TbPlayerStop aria-hidden="true" /> {s.stop}
-                  </button>
+                  <div className="tool-actions">
+                    <button type="button" className="social-btn" onClick={() => exportRef.current?.cancel()}>
+                      <TbPlayerStop aria-hidden="true" /> {s.stop}
+                    </button>
+                    <JobPip value={job.share} text={s.working.replace('{pct}', Math.round(job.share * 100)).replace('{frames}', job.frames)} />
+                  </div>
                 </div>
               ) : (
                 <button type="button" className="contact-btn" onClick={exportVideo} disabled={background.kind === 'image' && !background.image}>

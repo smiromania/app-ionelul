@@ -6,6 +6,7 @@ import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
 import { tools } from '../../data/tools';
 import useIsClient from '../../hooks/useIsClient';
+import useJobActivity from '../../hooks/useJobActivity';
 import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
@@ -32,6 +33,7 @@ export default function Translator() {
   const [summaryTarget, setSummaryTarget] = useState('');
   const [output, setOutput] = useState('');
   const [status, setStatus] = useState(null); // null | { stage: 'file' | 'download' | 'translate', ... } | { stage: 'error', message }
+  useJobActivity(status !== null && status.stage !== 'error');
   const [fileName, setFileName] = useState(null);
   const translator = useRef(null);
   const runRef = useRef(0);

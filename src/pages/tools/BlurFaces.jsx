@@ -6,6 +6,7 @@ import RangeField from '../../components/tool/RangeField';
 import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
 import { tools } from '../../data/tools';
+import useJobActivity from '../../hooks/useJobActivity';
 import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
@@ -102,6 +103,7 @@ export default function BlurFaces() {
   const [preview, setPreview] = useState(null); // { id, url, aspect }
   const [errors, setErrors] = useState([]);
   const [busy, setBusy] = useState(false);
+  useJobActivity(busy || items.some((item) => item.status === 'detecting' || item.status === 'plates'));
   const [plateDownload, setPlateDownload] = useState(null); // { loaded, total } while the model downloads
   const bitmaps = useRef(new Map());
   const plateDetector = useRef(null);
