@@ -7,6 +7,7 @@ import SplitSlider from '../../components/tool/SplitSlider';
 import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
 import { tools } from '../../data/tools';
+import useJobActivity from '../../hooks/useJobActivity';
 import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
@@ -96,6 +97,7 @@ export default function WatermarkRemover() {
   const [brush, setBrush] = useState(30);
   const [split, setSplit] = useState(50);
   const [status, setStatus] = useState(null); // null | { kind: 'download', pct } | { kind: 'work', done, total } | { kind: 'error' }
+  useJobActivity(status !== null && status.kind !== 'error');
   const [marked, setMarked] = useState(false);
   const [undoCount, setUndoCount] = useState(0);
   const [markUndoCount, setMarkUndoCount] = useState(0);

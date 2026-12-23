@@ -7,6 +7,7 @@ import SplitSlider from '../../components/tool/SplitSlider';
 import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
 import { tools } from '../../data/tools';
+import useJobActivity from '../../hooks/useJobActivity';
 import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
@@ -76,6 +77,7 @@ export default function VideoWatermarkRemover() {
   const [tracking, setTracking] = useState(null); // null | { share } while following the watermark | { error }
   const [model, setModel] = useState(null); // null | { pct } while the AI model downloads
   const [previewing, setPreviewing] = useState(false);
+  useJobActivity(model !== null || detect === 'working' || (tracking !== null && !tracking.error));
   const [job, setJob] = useState(null); // { share, frames } while exporting
   const [result, setResult] = useState(null); // { blob, url, ext }
 

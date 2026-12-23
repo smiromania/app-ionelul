@@ -10,6 +10,7 @@ import SplitSlider from '../../components/tool/SplitSlider';
 import ToolHeader from '../../components/tool/ToolHeader';
 import RelatedTools from '../../components/RelatedTools';
 import { tools } from '../../data/tools';
+import useJobActivity from '../../hooks/useJobActivity';
 import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
@@ -79,6 +80,7 @@ export default function BackgroundRemover() {
   const [formats, setFormats] = useState(['png']);
   const [split, setSplit] = useState(50);
   const [exporting, setExporting] = useState(false);
+  useJobActivity(phase === 'working' || exporting);
   // compare: before/after slider; restore / erase: brush on the preview
   const [tool, setTool] = useState('compare');
   const [brush, setBrush] = useState(40); // diameter in screen pixels

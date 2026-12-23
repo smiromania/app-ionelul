@@ -7,6 +7,7 @@ import RangeField from '../../components/tool/RangeField';
 import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
 import { tools } from '../../data/tools';
+import useJobActivity from '../../hooks/useJobActivity';
 import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
@@ -45,6 +46,7 @@ export default function GifMaker() {
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
   const [progress, setProgress] = useState(null); // frames encoded so far
+  useJobActivity(progress !== null);
   const [result, setResult] = useState(null); // { blob, url }
   const previewRef = useRef(null);
   const set = (key) => (value) => setSettings((current) => ({ ...current, [key]: value }));

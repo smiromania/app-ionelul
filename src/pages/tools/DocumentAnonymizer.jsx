@@ -4,6 +4,7 @@ import FileDrop from '../../components/tool/FileDrop';
 import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
 import { tools } from '../../data/tools';
+import useJobActivity from '../../hooks/useJobActivity';
 import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
@@ -54,6 +55,7 @@ export default function DocumentAnonymizer() {
   const [ai, setAi] = useState({ status: 'idle' }); // idle | downloading | running | done | error
   const [modelEntities, setModelEntities] = useState([]);
   const [exporting, setExporting] = useState(false);
+  useJobActivity(reading !== null || exporting || ai.status === 'downloading' || ai.status === 'running');
   const [notice, setNotice] = useState(null);
   const finder = useRef(null);
 

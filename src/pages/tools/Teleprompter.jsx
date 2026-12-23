@@ -6,6 +6,7 @@ import TextEditor from '../../components/tool/TextEditor';
 import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
 import { tools } from '../../data/tools';
+import useJobActivity from '../../hooks/useJobActivity';
 import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
@@ -31,6 +32,7 @@ export default function Teleprompter() {
   const [camera, setCamera] = useState(null); // the live MediaStream
   const [cameraError, setCameraError] = useState(null);
   const [rolling, setRolling] = useState(false);
+  useJobActivity(rolling);
   const [count, setCount] = useState(null);
   const stage = useRef(null);
   const videoRef = useRef(null);

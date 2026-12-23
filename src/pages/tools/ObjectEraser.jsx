@@ -7,6 +7,7 @@ import SplitSlider from '../../components/tool/SplitSlider';
 import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
 import { tools } from '../../data/tools';
+import useJobActivity from '../../hooks/useJobActivity';
 import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
@@ -83,6 +84,7 @@ export default function ObjectEraser() {
   const [objects, setObjects] = useState([]); // [{ points: [{ x, y, label }], mask: { mask, width, height } }]
   const [painted, setPainted] = useState(0); // brush strokes, to redraw and enable Erase
   const [status, setStatus] = useState(null); // null | { kind: 'model', pct } | { kind: 'embed' } | { kind: 'select' } | { kind: 'download', model, pct } | { kind: 'work', done, total } | { kind: 'error' }
+  useJobActivity(status !== null && status.kind !== 'error');
   const [undoCount, setUndoCount] = useState(0);
   const [saving, setSaving] = useState(false);
 

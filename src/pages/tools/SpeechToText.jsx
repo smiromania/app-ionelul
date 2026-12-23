@@ -4,6 +4,7 @@ import FileDrop from '../../components/tool/FileDrop';
 import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
 import { tools } from '../../data/tools';
+import useJobActivity from '../../hooks/useJobActivity';
 import useSeo from '../../hooks/useSeo';
 import { intlLocale } from '../../i18n/locales';
 import useI18n from '../../i18n/useI18n';
@@ -46,6 +47,9 @@ export default function SpeechToText() {
   const [subTarget, setSubTarget] = useState(() => (locale === 'en' ? 'ro' : locale));
   const [translated, setTranslated] = useState(null); // { lang, chunks }
   const [subStatus, setSubStatus] = useState(null); // null | { stage: 'download', pct } | { stage: 'running', done, total } | { stage: 'error' }
+  useJobActivity(
+    recording !== null || ['download', 'denoise', 'running'].includes(status.stage) || (subStatus !== null && subStatus.stage !== 'error'),
+  );
   const translatorRef = useRef(null);
 
   const transcriberRef = useRef(null);

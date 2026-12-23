@@ -3,13 +3,16 @@ import { useEffect } from 'react';
 const clearBadge = () => navigator.clearAppBadge?.().catch(() => {});
 
 /**
- * For as long as the calling component is mounted (a long job is running):
+ * While `active` (a long job is running) and the calling component is mounted:
  * keeps the screen awake (Screen Wake Lock), and if the job ends while the
  * reader is in another tab or app, marks the installed app's icon (Badging)
  * until they come back.
+ *
+ * @param {boolean} [active]
  */
-export default function useJobActivity() {
+export default function useJobActivity(active = true) {
   useEffect(() => {
+    if (!active) return undefined;
     let lock = null;
     let ended = false;
     const acquire = async () => {
@@ -39,5 +42,5 @@ export default function useJobActivity() {
         document.addEventListener('visibilitychange', () => !document.hidden && clearBadge(), { once: true });
       }
     };
-  }, []);
+  }, [active]);
 }

@@ -5,6 +5,7 @@ import RangeField from '../../components/tool/RangeField';
 import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
 import { tools } from '../../data/tools';
+import useJobActivity from '../../hooks/useJobActivity';
 import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
@@ -287,6 +288,7 @@ function VideoMode({ s }) {
 
 function CameraMode({ s }) {
   const [on, setOn] = useState(false);
+  useJobActivity(on);
   const [threshold, setThreshold] = useState(50);
   const [showMesh, setShowMesh] = useState(true);
   const [live, setLive] = useState(null); // { status, ema, history, pctInattentive, episode, peak, fps }

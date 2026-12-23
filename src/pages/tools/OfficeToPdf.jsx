@@ -4,6 +4,7 @@ import FileDrop from '../../components/tool/FileDrop';
 import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
 import { tools } from '../../data/tools';
+import useJobActivity from '../../hooks/useJobActivity';
 import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
@@ -24,6 +25,7 @@ export default function OfficeToPdf() {
   const [file, setFile] = useState(null);
   const [options, setOptions] = useState({ pageNumbers: false, gridlines: true });
   const [progress, setProgress] = useState(null); // { reading: true } or { text }
+  useJobActivity(progress !== null);
   const [error, setError] = useState(null);
   const [result, setResult] = useState(null); // { blob, name, pages, warnings, previews: dataUrl[] }
 

@@ -7,6 +7,7 @@ import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
 import { CONVERTED_ACCEPT, toBrowserImage } from '../../components/tool/browserImage';
 import { tools } from '../../data/tools';
+import useJobActivity from '../../hooks/useJobActivity';
 import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
@@ -51,6 +52,7 @@ export default function ImageUpscaler() {
   const [source, setSource] = useState(null); // { canvas, url, name, width, height }
   const [model, setModel] = useState('x2');
   const [status, setStatus] = useState({ stage: 'idle' }); // idle | download | running | done | error
+  useJobActivity(['download', 'running', 'faceModel', 'faces'].includes(status.stage));
   const [result, setResult] = useState(null); // { canvas, url, width, height }
   const [format, setFormat] = useState('png');
   const [sharpen, setSharpen] = useState(0);

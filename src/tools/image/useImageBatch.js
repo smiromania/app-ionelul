@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import useJobActivity from '../../hooks/useJobActivity';
 import { isJxlFile, needsConversion, toBrowserImage } from '../../components/tool/browserImage';
 import { decodeFile, isSupportedInput, releaseCanvas, saveBlob } from './codecs';
 
@@ -177,6 +178,7 @@ export default function useImageBatch({ process, settingsKey, itemKey = () => ''
     after: finished.reduce((sum, item) => sum + item.result.bytes.length, 0),
   };
   const busy = items.some((item) => item.status === 'working' || item.resultKey !== keyOf(item));
+  useJobActivity(busy || loading);
 
   return {
     items,

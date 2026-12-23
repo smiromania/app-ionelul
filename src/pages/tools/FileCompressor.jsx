@@ -4,6 +4,7 @@ import FileDrop from '../../components/tool/FileDrop';
 import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
 import { tools } from '../../data/tools';
+import useJobActivity from '../../hooks/useJobActivity';
 import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
@@ -28,6 +29,7 @@ export default function FileCompressor() {
   const [level, setLevel] = useState('normal');
   const [name, setName] = useState('');
   const [busy, setBusy] = useState(false);
+  useJobActivity(busy);
   const [result, setResult] = useState(null);
   const [archive, setArchive] = useState(null);
   const [error, setError] = useState(null);

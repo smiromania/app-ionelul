@@ -5,6 +5,7 @@ import FileDrop from '../../components/tool/FileDrop';
 import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
 import { tools } from '../../data/tools';
+import useJobActivity from '../../hooks/useJobActivity';
 import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
@@ -25,6 +26,7 @@ export default function PdfToExcel() {
   const [file, setFile] = useState(null);
   const [extracted, setExtracted] = useState(null); // { pages, hasText }
   const [progress, setProgress] = useState(null); // { done, total } or { reading: true }
+  useJobActivity(progress !== null);
   const [error, setError] = useState(null);
   const [needPassword, setNeedPassword] = useState(false);
   const [password, setPassword] = useState('');

@@ -3,6 +3,7 @@ import { TbDownload, TbLoader2, TbMicrophone, TbPlayerPause, TbPlayerPlay, TbPla
 import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
 import { tools } from '../../data/tools';
+import useJobActivity from '../../hooks/useJobActivity';
 import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
@@ -54,6 +55,7 @@ export default function VoiceRecorder() {
   const [convertError, setConvertError] = useState(false);
   const [clean, setClean] = useState(null); // { blob, url, of } of the recording with the noise removed
   const [cleaning, setCleaning] = useState(false);
+  useJobActivity(converting || cleaning);
 
   const getStream = useCallback(async () => ({ stream: await navigator.mediaDevices.getUserMedia({ audio: options }) }), [options]);
   const rec = useRecorder({ getStream, mimes: MIMES });

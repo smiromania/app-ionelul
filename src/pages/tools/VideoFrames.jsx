@@ -5,6 +5,7 @@ import RangeField from '../../components/tool/RangeField';
 import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
 import { tools } from '../../data/tools';
+import useJobActivity from '../../hooks/useJobActivity';
 import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
@@ -39,6 +40,7 @@ export default function VideoFrames() {
   const [frames, setFrames] = useState([]); // [{ time, blob, url }]
   const [progress, setProgress] = useState(null); // { stage: 'scan' | 'extract', done, total }
   const [zipping, setZipping] = useState(false);
+  useJobActivity(progress !== null || zipping);
   const videoRef = useRef(null);
   const handleRef = useRef(null); // the opened mediabunny input and track
   const abortRef = useRef(null);

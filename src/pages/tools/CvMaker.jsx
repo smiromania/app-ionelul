@@ -3,6 +3,7 @@ import { TbClipboardCopy, TbDownload, TbFileText, TbPlayerPlay, TbPlus, TbRefres
 import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
 import { tools } from '../../data/tools';
+import useJobActivity from '../../hooks/useJobActivity';
 import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
@@ -128,6 +129,7 @@ function CvForm({ saved }) {
   // Hand edits to the LaTeX; null while it follows the form.
   const [custom, setCustom] = useState(null);
   const [engine, setEngine] = useState({ stage: 'idle', progress: 0 });
+  useJobActivity(engine.stage === 'loading' || engine.stage === 'compiling');
   const [result, setResult] = useState(null); // { pdf, pages: [dataUrl] }
   const [errors, setErrors] = useState([]);
   const [notice, setNotice] = useState(null);

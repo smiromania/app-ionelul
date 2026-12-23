@@ -7,6 +7,7 @@ import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
 import { toBrowserImage } from '../../components/tool/browserImage';
 import { tools } from '../../data/tools';
+import useJobActivity from '../../hooks/useJobActivity';
 import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
@@ -39,6 +40,7 @@ export default function VideoBackgroundRemover() {
   const [size, setSize] = useState(0);
   const [range, setRange] = useState({ start: 0, end: 0 });
   const [model, setModel] = useState(null); // null | { stage: 'download', share } | { stage: 'ready' }
+  useJobActivity(model?.stage === 'download');
   const [job, setJob] = useState(null); // { share, frames } while exporting
   const [result, setResult] = useState(null); // { blob, url, ext }
   const videoRef = useRef(null);

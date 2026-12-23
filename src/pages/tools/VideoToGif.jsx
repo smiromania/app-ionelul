@@ -5,6 +5,7 @@ import RangeField from '../../components/tool/RangeField';
 import ToolFooter from '../../components/tool/ToolFooter';
 import ToolHeader from '../../components/tool/ToolHeader';
 import { tools } from '../../data/tools';
+import useJobActivity from '../../hooks/useJobActivity';
 import useSeo from '../../hooks/useSeo';
 import useI18n from '../../i18n/useI18n';
 import { pageJsonLd, pageMeta } from '../../seo/siteMeta';
@@ -46,6 +47,7 @@ export default function VideoToGif() {
   const [settings, setSettings] = useState({ fps: 10, width: 480 });
   const [error, setError] = useState(null);
   const [progress, setProgress] = useState(null); // { stage: 'frames' | 'encode', done, total }
+  useJobActivity(progress !== null);
   const [result, setResult] = useState(null); // { blob, url }
   const videoRef = useRef(null);
 
