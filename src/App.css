@@ -7872,7 +7872,18 @@ html[data-route-leaving] .route-view {
   display: grid;
   gap: 0.3rem;
 }
-.sub-list :is(input, textarea) {
+.sub-line {
+  display: grid;
+  gap: 0.3rem;
+}
+.sub-list .sub-line select {
+  border-left-width: 0.35rem;
+}
+.sub-person {
+  display: grid;
+  gap: 0.4rem;
+}
+.sub-list :is(input, textarea, select) {
   width: 100%;
   padding: 0.35rem 0.5rem;
   font: inherit;

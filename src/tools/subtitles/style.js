@@ -14,10 +14,13 @@ export const PRESETS = {
 };
 export const HIGHLIGHTS = ['none', 'word', 'fill'];
 
-/** [{ start, end, words: [{ text, start, end }] }] with at most `perCaption` words each. */
+/** Speakers' colours, in the order they are first heard. */
+export const SPEAKER_COLORS = ['#ffffff', '#5ccfff', '#ffa3c7', '#a6f06a', '#ffb84d', '#c9a6ff'];
+
+/** [{ start, end, color, words: [{ text, start, end }] }] with at most `perCaption` words each. */
 export function toCaptions(segments, perCaption) {
   const captions = [];
-  for (const { text, start, end } of segments) {
+  for (const { text, start, end, color } of segments) {
     const words = text.split(/\s+/).filter(Boolean);
     if (!words.length || end <= start) continue;
     const weights = words.map((word) => word.length + 1.5);
@@ -32,7 +35,7 @@ export function toCaptions(segments, perCaption) {
     const groups = Math.ceil(timed.length / perCaption);
     for (let g = 0; g < groups; g++) {
       const group = timed.slice(Math.round((g * timed.length) / groups), Math.round(((g + 1) * timed.length) / groups));
-      captions.push({ start: group[0].start, end: group[group.length - 1].end, words: group });
+      captions.push({ start: group[0].start, end: group[group.length - 1].end, color, words: group });
     }
   }
   return captions;
@@ -81,7 +84,7 @@ export function drawCaption(ctx, width, height, captions, style, time) {
     }
     for (const word of words) {
       const lit = style.highlight === 'word' ? time >= word.start && time < word.end : style.highlight === 'fill' && time >= word.start;
-      ctx.fillStyle = lit ? style.active : style.color;
+      ctx.fillStyle = lit ? style.active : (caption.color ?? style.color);
       ctx.fillText(word.text, left + word.x, y);
     }
   });

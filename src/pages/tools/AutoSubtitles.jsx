@@ -15,8 +15,10 @@ import { readTextFile, saveBlob, saveText } from '../../tools/files';
 import { FONTS } from '../../tools/image/text';
 import { loadScriptFont } from '../../tools/pdf/signature';
 import { LANGUAGES, SPEECH_MODELS } from '../../tools/speech/models';
+import { SPEAKERS_MB } from '../../tools/speakers/diarize';
+import { MAX_SPEAKERS, assignSpeakers } from '../../tools/speakers/speakers';
 import { normalizeChunks, toSrt, toVtt } from '../../tools/speech/subtitles';
-import { HIGHLIGHTS, PRESETS, drawCaption, parseSubtitles, toCaptions } from '../../tools/subtitles/style';
+import { HIGHLIGHTS, PRESETS, SPEAKER_COLORS, drawCaption, parseSubtitles, toCaptions } from '../../tools/subtitles/style';
 import { LANGUAGES as TARGETS, detectLanguage, route, routeSize } from '../../tools/translate/languages';
 
 const TOOL = tools.find((tool) => tool.id === 'auto-subtitles');
@@ -36,8 +38,10 @@ export default function AutoSubtitles() {
   const [video, setVideo] = useState(null); // { file, url, name, info }
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
-  const [options, setOptions] = useState({ model: 'base', language: '' });
-  const [segments, setSegments] = useState([]); // [{ id, text, start, end }]
+  const [options, setOptions] = useState({ model: 'base', language: '', speakers: false, count: 0 });
+  const [segments, setSegments] = useState([]); // [{ id, text, start, end, speaker? }]
+  const [people, setPeople] = useState([]); // [{ name, color }], by segment.speaker
+  const [showNames, setShowNames] = useState(false);
   const [spoken, setSpoken] = useState(null);
   const [target, setTarget] = useState(locale === 'en' ? 'ro' : 'en');
   const [style, setStyle] = useState({ ...PRESETS.social, position: 78 });
@@ -64,7 +68,18 @@ export default function AutoSubtitles() {
   useEffect(() => () => result && URL.revokeObjectURL(result.url), [result]);
 
   const sorted = useMemo(() => [...segments].sort((a, b) => a.start - b.start), [segments]);
-  const captions = useMemo(() => toCaptions(sorted, style.words), [sorted, style.words]);
+  // The subtitles as they are shown and saved, with the speakers' names and colours.
+  const lines = useMemo(
+    () =>
+      sorted.map((segment) => {
+        const person = people[segment.speaker];
+        if (!person) return segment;
+        const name = person.name.trim();
+        return { ...segment, color: person.color, text: showNames && name ? `${name}: ${segment.text}` : segment.text };
+      }),
+    [sorted, people, showNames],
+  );
+  const captions = useMemo(() => toCaptions(lines, style.words), [lines, style.words]);
 
   // The captions are drawn over the player, frame by frame, as they will be on the export.
   useEffect(() => {
@@ -105,6 +120,7 @@ export default function AutoSubtitles() {
       }
       setVideo({ file, info, url: URL.createObjectURL(file), name: file.name.replace(/\.[^.]+$/, '') });
       setSegments([]);
+      setPeople([]);
       setResult(null);
       setSpoken(null);
     } catch (loadError) {
@@ -124,7 +140,7 @@ export default function AutoSubtitles() {
     } catch (runError) {
       if (runError.message !== 'cancelled' && runError.name !== 'ConversionCanceledError') {
         console.error(runError);
-        setError(runError.code === 'silent' ? s.errors.silent : message);
+        setError(s.errors[runError.code] ?? message);
       }
     } finally {
       cancelJob.current = null;
@@ -132,6 +148,29 @@ export default function AutoSubtitles() {
     }
   }
   const download = ({ loaded, total }) => (total && loaded < total ? { stage: 'download', loaded, total } : { stage: 'starting' });
+
+  /** Finds who says each line. The subtitles stay even if this fails. */
+  async function tellApart(chunks, samples, update) {
+    update({ stage: 'starting' });
+    let turns;
+    try {
+      const { findSpeakers } = await import('../../tools/speakers/client');
+      const search = findSpeakers(samples, {
+        cuts: chunks.map((chunk) => chunk.start),
+        count: options.count,
+        onDownload: (event) => update(download(event)),
+        onProgress: (share) => update({ stage: 'working', share }),
+      });
+      cancelJob.current = search.cancel;
+      turns = await search.turns;
+    } catch (speakersError) {
+      throw speakersError.message === 'cancelled' ? speakersError : Object.assign(speakersError, { code: 'speakers' });
+    }
+    const found = new Set(turns.map((turn) => turn.speaker)).size;
+    if (found < 2) throw Object.assign(new Error('one speaker'), { code: 'oneSpeaker' });
+    edited(withIds(assignSpeakers(chunks, turns)));
+    setPeople(SPEAKER_COLORS.slice(0, found).map((color, i) => ({ name: s.speaker.replace('{n}', i + 1), color })));
+  }
 
   const transcribe = () =>
     run('speech', sp.errors.failed, async (update) => {
@@ -149,11 +188,14 @@ export default function AutoSubtitles() {
       try {
         const { samples, duration } = await decodeAudio(video.file);
         if (canceled) return;
+        const copy = options.speakers ? samples.slice() : null;
         const output = await transcriber.transcribe(options.model, samples, { language: options.language || null, task: 'transcribe' });
         const chunks = normalizeChunks(output.chunks, duration);
         if (!chunks.length) throw Object.assign(new Error('no speech'), { code: 'silent' });
         edited(withIds(chunks));
+        setPeople([]);
         setSpoken(output.language || options.language || null);
+        if (copy) await tellApart(chunks, copy, update);
       } finally {
         transcriber.terminate();
       }
@@ -223,6 +265,7 @@ export default function AutoSubtitles() {
     setError(found.length ? null : s.errors.file);
     if (found.length) {
       edited(withIds(found));
+      setPeople([]);
       setSpoken(null);
     }
   }
@@ -230,7 +273,11 @@ export default function AutoSubtitles() {
   const change = (id, patch) => edited(segments.map((segment) => (segment.id === id ? { ...segment, ...patch } : segment)));
   function add() {
     const start = round(videoRef.current.currentTime);
-    edited([...segments, ...withIds([{ text: c.newText, start, end: round(Math.min(video.info.duration, start + 2)) }])]);
+    edited([...segments, ...withIds([{ text: c.newText, start, end: round(Math.min(video.info.duration, start + 2)), speaker: people.length ? (sorted.findLast((segment) => segment.start <= start)?.speaker ?? 0) : undefined }])]);
+  }
+  function changePerson(index, patch) {
+    setPeople(people.map((person, i) => (i === index ? { ...person, ...patch } : person)));
+    setResult(null);
   }
   const set = (key) => (value) => {
     setStyle((current) => ({ ...current, [key]: value }));
@@ -297,15 +344,31 @@ export default function AutoSubtitles() {
                         />
                       ))}
                     </div>
-                    <textarea
-                      rows={2}
-                      value={segment.text}
-                      aria-label={`${c.text} ${i + 1}`}
-                      onFocus={() => {
-                        videoRef.current.currentTime = segment.start + 0.01;
-                      }}
-                      onChange={(e) => change(segment.id, { text: e.target.value })}
-                    />
+                    <div className="sub-line">
+                      {people.length > 0 && (
+                        <select
+                          value={segment.speaker ?? 0}
+                          aria-label={s.speakerOf.replace('{n}', i + 1)}
+                          style={{ borderLeftColor: people[segment.speaker]?.color }}
+                          onChange={(e) => change(segment.id, { speaker: Number(e.target.value) })}
+                        >
+                          {people.map((person, p) => (
+                            <option key={p} value={p}>
+                              {person.name.trim() || s.speaker.replace('{n}', p + 1)}
+                            </option>
+                          ))}
+                        </select>
+                      )}
+                      <textarea
+                        rows={2}
+                        value={segment.text}
+                        aria-label={`${c.text} ${i + 1}`}
+                        onFocus={() => {
+                          videoRef.current.currentTime = segment.start + 0.01;
+                        }}
+                        onChange={(e) => change(segment.id, { text: e.target.value })}
+                      />
+                    </div>
                     <button type="button" className="icon-btn icon-btn--danger" aria-label={`${c.remove} ${i + 1}`} onClick={() => edited(segments.filter((item) => item.id !== segment.id))}>
                       <TbTrash aria-hidden="true" />
                     </button>
@@ -320,10 +383,10 @@ export default function AutoSubtitles() {
                   <TbFileText aria-hidden="true" /> {s.import}
                   <input type="file" accept=".srt,.vtt" className="visually-hidden" onChange={importFile} />
                 </label>
-                <button type="button" className="social-btn" disabled={!segments.length} onClick={() => saveText(toSrt(sorted), `${video.name}.srt`, 'application/x-subrip')}>
+                <button type="button" className="social-btn" disabled={!segments.length} onClick={() => saveText(toSrt(lines), `${video.name}.srt`, 'application/x-subrip')}>
                   <TbDownload aria-hidden="true" /> SRT
                 </button>
-                <button type="button" className="social-btn" disabled={!segments.length} onClick={() => saveText(toVtt(sorted), `${video.name}.vtt`, 'text/vtt')}>
+                <button type="button" className="social-btn" disabled={!segments.length} onClick={() => saveText(toVtt(lines), `${video.name}.vtt`, 'text/vtt')}>
                   <TbDownload aria-hidden="true" /> VTT
                 </button>
               </div>
@@ -355,10 +418,54 @@ export default function AutoSubtitles() {
                   ))}
                 </select>
               </div>
+              <label className="check-field">
+                <input type="checkbox" checked={options.speakers} onChange={(e) => setOptions({ ...options, speakers: e.target.checked })} />
+                {s.tellApart}
+              </label>
+              {options.speakers && (
+                <div className="field">
+                  <label htmlFor="as-count">{s.count}</label>
+                  <select id="as-count" value={options.count} onChange={(e) => setOptions({ ...options, count: Number(e.target.value) })}>
+                    <option value={0}>{sp.autoDetect}</option>
+                    {Array.from({ length: MAX_SPEAKERS - 1 }, (_, i) => (
+                      <option key={i} value={i + 2}>
+                        {i + 2}
+                      </option>
+                    ))}
+                  </select>
+                  <small className="field-hint">{s.countHint.replace('{mb}', SPEAKERS_MB)}</small>
+                </div>
+              )}
               <button type="button" className="contact-btn" onClick={transcribe}>
                 <TbTextCaption aria-hidden="true" /> {segments.length ? sp.again : s.run}
               </button>
             </fieldset>
+
+            {people.length > 0 && (
+              <fieldset className="panel-group" disabled={Boolean(job)}>
+                <legend>{s.speakers}</legend>
+                {people.map((person, i) => (
+                  <div key={i} className="sub-person">
+                    <div className="field">
+                      <label htmlFor={`as-name-${i}`}>{s.name.replace('{n}', i + 1)}</label>
+                      <input id={`as-name-${i}`} type="text" maxLength={40} value={person.name} onChange={(e) => changePerson(i, { name: e.target.value })} />
+                    </div>
+                    <HexColorField id={`as-person-${i}`} label={s.personColor.replace('{n}', i + 1)} value={person.color} onChange={(color) => changePerson(i, { color })} />
+                  </div>
+                ))}
+                <label className="check-field">
+                  <input
+                    type="checkbox"
+                    checked={showNames}
+                    onChange={(e) => {
+                      setShowNames(e.target.checked);
+                      setResult(null);
+                    }}
+                  />
+                  {s.showNames}
+                </label>
+              </fieldset>
+            )}
 
             {segments.length > 0 && (
               <fieldset className="panel-group" disabled={Boolean(job)}>
@@ -422,7 +529,7 @@ export default function AutoSubtitles() {
               <RangeField label={s.words} value={style.words} min={1} max={16} onChange={set('words')} />
               <RangeField label={c.size} value={style.size} min={2} max={20} step={0.5} unit="%" onChange={set('size')} />
               <RangeField label={s.position} value={style.position} min={5} max={95} unit="%" onChange={set('position')} />
-              <HexColorField id="as-color" label={c.color} value={style.color} onChange={set('color')} />
+              {!people.length && <HexColorField id="as-color" label={c.color} value={style.color} onChange={set('color')} />}
               {style.highlight !== 'none' && <HexColorField id="as-active" label={s.active} value={style.active} onChange={set('active')} />}
               <HexColorField id="as-outline" label={c.stroke} value={style.outlineColor} onChange={set('outlineColor')} />
               <RangeField label={c.strokeWidth} value={style.outline} min={0} max={30} unit="%" onChange={set('outline')} />

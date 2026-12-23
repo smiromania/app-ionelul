@@ -18,13 +18,27 @@ self.addEventListener('message', ({ data }) => {
   self.postMessage({ type: 'result', id: data.id, chunks: data.chunks.map((chunk) => 'RO ' + chunk) });
 });
 `;
+/** Ana says the first line, and Dan the second. */
+const FAKE_SPEAKERS = `
+self.addEventListener('message', ({ data }) => {
+  if (data.type !== 'diarize') return;
+  self.postMessage({ type: 'result', turns: [
+    { start: 0, end: 1, speaker: 0 },
+    { start: 1, end: 2, speaker: 1 },
+  ] });
+});
+`;
 const video = { name: 'clip.mp4', mimeType: 'video/mp4', buffer: readFileSync(new URL('./support/media/watermark.mp4', import.meta.url)) };
 
-async function open(page) {
-  await fakeWorkers(page, { transcribe: FAKE_WHISPER, translate: FAKE_TRANSLATOR });
+async function open(page, fakes = {}) {
+  await fakeWorkers(page, { transcribe: FAKE_WHISPER, translate: FAKE_TRANSLATOR, diarize: FAKE_SPEAKERS, ...fakes });
   await page.goto('/auto-subtitles');
   await page.locator('input[type="file"]').setInputFiles(video);
   await expect(page.locator('.sub-player')).toBeVisible();
+}
+async function createWithSpeakers(page) {
+  await page.getByLabel('Tell the speakers apart').check();
+  await page.getByRole('button', { name: 'Create subtitles' }).click();
 }
 async function saved(page, name) {
   const download = page.waitForEvent('download');
@@ -105,5 +119,65 @@ test.describe('Auto subtitles', () => {
 
     // Then the page says so
     await expect(page.getByRole('alert')).toHaveText('No subtitles were found in that file.');
+  });
+
+  test('tells the speakers apart and saves their names', async ({ page }) => {
+    // Given subtitles made with two speakers told apart
+    await open(page);
+    await createWithSpeakers(page);
+    await expect(page.getByLabel('Speaker on line 1')).toHaveValue('0');
+    await expect(page.getByLabel('Speaker on line 2')).toHaveValue('1');
+
+    // When the speakers get names, shown in the subtitles
+    await page.getByLabel('Name 1', { exact: true }).fill('Ana');
+    await page.getByLabel('Name 2', { exact: true }).fill('Dan');
+    await page.getByLabel('Show the names in the subtitles').check();
+    const srt = (await saved(page, 'SRT')).toString('utf8');
+
+    // Then the file says who speaks on each line
+    expect(srt).toBe('1\n00:00:00,000 --> 00:00:01,000\nAna: Welcome to the mountain house\n\n2\n00:00:01,000 --> 00:00:02,000\nDan: Let us go inside now\n');
+  });
+
+  test('moves a line to another speaker', async ({ page }) => {
+    // Given subtitles with two speakers and their names shown
+    await open(page);
+    await createWithSpeakers(page);
+    await page.getByLabel('Show the names in the subtitles').check();
+
+    // When the second line is given to the first speaker
+    await page.getByLabel('Speaker on line 2').selectOption('Speaker 1');
+    const srt = (await saved(page, 'SRT')).toString('utf8');
+
+    // Then the file has both lines said by the same person
+    expect(srt).toContain('Speaker 1: Welcome to the mountain house');
+    expect(srt).toContain('Speaker 1: Let us go inside now');
+  });
+
+  test('cuts a line where another person starts a sentence', async ({ page }) => {
+    // Given one line in which two people speak
+    const oneLine = FAKE_WHISPER.replace(/chunks: \[[\s\S]*?\n {2}\]/, "chunks: [{ text: ' Are you ready? Yes, I am.', timestamp: [0, 2] }]");
+    await open(page, { transcribe: oneLine });
+
+    // When the subtitles are created with the speakers told apart
+    await createWithSpeakers(page);
+
+    // Then each person has their own line
+    await expect(page.getByLabel('Text 1')).toHaveValue('Are you ready?');
+    await expect(page.getByLabel('Text 2')).toHaveValue('Yes, I am.');
+    await expect(page.getByLabel('Start 2')).toHaveValue('1');
+    await expect(page.getByLabel('Speaker on line 2')).toHaveValue('1');
+  });
+
+  test('keeps the subtitles when only one voice is found', async ({ page }) => {
+    // Given a recording with a single voice
+    await open(page, { diarize: FAKE_SPEAKERS.replace('speaker: 1', 'speaker: 0') });
+
+    // When the speakers are told apart
+    await createWithSpeakers(page);
+
+    // Then the page says so and the subtitles stay, without speakers
+    await expect(page.getByRole('alert')).toContainText('Only one voice was found.');
+    await expect(page.getByLabel('Text 2')).toHaveValue('Let us go inside now');
+    await expect(page.getByLabel('Speaker on line 1')).toHaveCount(0);
   });
 });
