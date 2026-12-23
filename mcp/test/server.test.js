@@ -1771,6 +1771,21 @@ describe('text_to_speech', { skip: !hasFfmpeg && 'ffmpeg is not installed' }, ()
     assert.match(heard[1], /contract[^]*office/i);
   });
 
+  test('text_to_speech makes the sound of a tag and leaves it out of the subtitles', async () => {
+    // Given
+    const text = 'Astăzi a fost o zi lungă. <breath> Acum merg acasă.';
+
+    // When
+    const result = await call('text_to_speech', { text, language: 'ro', voice: 'M1', output: at('breath.wav'), subtitles: 'srt' }, DOWNLOADS);
+    const srt = await readFile(at('breath.srt'), 'utf8');
+
+    // Then
+    assert.equal(result.isError, false, result.text);
+    const [, end, start] = srt.match(/^1\n00:00:00,000 --> 00:00:(\S+)\nAstăzi a fost o zi lungă\.\n\n2\n00:00:(\S+) --> .+\nAcum merg acasă\.\n$/);
+    const seconds = (stamp) => Number(stamp.replace(',', '.'));
+    assert.ok(seconds(start) - seconds(end) > 0.2, srt);
+  });
+
   test('speech_to_text tells the speakers of a dialogue apart', async () => {
     // Given
     const text = [
