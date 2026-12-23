@@ -1755,13 +1755,20 @@ describe('text_to_speech', { skip: !hasFfmpeg && 'ffmpeg is not installed' }, ()
 
     // When
     const result = await call('text_to_speech', { text, output: at('dialogue.mp3'), subtitles: 'srt' }, DOWNLOADS);
-    const heard = await call('speech_to_text', { file: at('dialogue.mp3'), model: 'tiny', language: 'en' }, DOWNLOADS);
+    const srt = await readFile(at('dialogue.srt'), 'utf8');
+    const heard = [];
+    for (const [i, [, from, to]] of [...srt.matchAll(/(\S+) --> (\S+)/g)].entries()) {
+      spawnSync('ffmpeg', ['-y', '-i', at('dialogue.mp3'), '-ss', from.replace(',', '.'), '-to', to.replace(',', '.'), at(`line-${i}.wav`)]);
+      heard.push((await call('speech_to_text', { file: at(`line-${i}.wav`), model: 'tiny', language: 'en' }, DOWNLOADS)).text);
+    }
 
     // Then
     assert.equal(result.isError, false, result.text);
     assert.match(result.text, /dialogue\.mp3, \d+ kB: \d+\.\d s in en \(detected\), voice F1, M2/);
-    assert.match(await readFile(at('dialogue.srt'), 'utf8'), /^1\n00:00:00,000 --> .+\nThe invoice is due on Friday\.\n\n2\n.+\nPlease send the signed contract to the office\.\n$/);
-    assert.match(heard.text, /invoice[^]*Friday[^]*contract[^]*office/i);
+    assert.match(srt, /^1\n00:00:00,000 --> .+\nThe invoice is due on Friday\.\n\n2\n.+\nPlease send the signed contract to the office\.\n$/);
+    assert.equal(heard.length, 2);
+    assert.match(heard[0], /invoice[^]*Friday/i);
+    assert.match(heard[1], /contract[^]*office/i);
   });
 
   test('speech_to_text tells the speakers of a dialogue apart', async () => {
