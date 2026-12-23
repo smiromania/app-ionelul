@@ -139,4 +139,20 @@ test.describe('Progress on top', () => {
     expect(await shownOnTop(page)).toMatch(/\d+%/);
     await expect(page.locator('#fake-pip')).toHaveCount(0);
   });
+
+  test('keeps one always-on-top window for a whole batch of images being read', async ({ page }) => {
+    // Given two images being read
+    await fakePip(page);
+    await page.goto('/ocr');
+    await page.locator('input[type="file"]').first().setInputFiles([media('portrait.jpg'), media('../../../public/icon-512.png')]);
+
+    // When their progress is kept on top
+    await page.getByRole('button', { name: 'Keep on top' }).click();
+
+    // Then the window goes past the first image and closes once both are read
+    await expect(page.getByRole('button', { name: 'Keep on top' })).toHaveCount(0, { timeout: 60_000 });
+    const percents = [...(await shownOnTop(page)).matchAll(/Reading text\.\.\. (\d+)%/g)].map((match) => Number(match[1]));
+    expect(Math.max(...percents)).toBeGreaterThanOrEqual(50);
+    await expect(page.locator('#fake-pip')).toHaveCount(0);
+  });
 });
