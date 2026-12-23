@@ -28,6 +28,17 @@ async function fakePip(page) {
   });
 }
 
+/** Records Wake Lock calls in window.__log. */
+async function fakeWakeLock(page) {
+  await page.addInitScript(() => {
+    window.__log = [];
+    Object.defineProperty(navigator, 'wakeLock', {
+      configurable: true,
+      value: { request: async () => (window.__log.push('lock'), { release: async () => window.__log.push('release') }) },
+    });
+  });
+}
+
 const shownOnTop = (page) => page.evaluate(() => window.__pipLog.join('\n'));
 
 test.describe('Progress on top', () => {
@@ -169,5 +180,21 @@ test.describe('Progress on top', () => {
     await expect(page.getByRole('button', { name: 'Keep on top' })).toHaveCount(0, { timeout: 60_000 });
     expect(await shownOnTop(page)).toMatch(/\S/);
     await expect(page.locator('#fake-pip')).toHaveCount(0);
+  });
+
+  test('keeps the screen awake in a tool without the always-on-top window', async ({ page }) => {
+    // Given a video ready to become a GIF
+    await fakeWakeLock(page);
+    await page.goto('/video-to-gif');
+    await page.locator('input[type="file"]').first().setInputFiles(media('h264.mp4'));
+    const create = page.getByRole('button', { name: 'Create GIF', exact: true });
+    await expect(create).toBeEnabled();
+    expect(await page.evaluate(() => window.__log)).toEqual([]);
+
+    // When the GIF is made
+    await create.click();
+
+    // Then the screen lock is taken for the job and released at the end
+    await expect.poll(() => page.evaluate(() => window.__log), { timeout: 60_000 }).toEqual(['lock', 'release']);
   });
 });
