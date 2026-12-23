@@ -28,6 +28,8 @@ async function fakePip(page) {
   });
 }
 
+const shownOnTop = (page) => page.evaluate(() => window.__pipLog.join('\n'));
+
 test.describe('Progress on top', () => {
   test('shows a running conversion in the always-on-top window and closes it when done', async ({ page }) => {
     // Given a video being re-encoded to WebM on a browser with Picture-in-Picture
@@ -95,5 +97,22 @@ test.describe('Progress on top', () => {
 
     // Then the screen lock was taken and released, the icon was badged at the end and cleared on return
     expect(await page.evaluate(() => window.__log)).toEqual(['lock', 'release', 'badge', 'clear']);
+  });
+
+  test('shows a video background removal in the always-on-top window', async ({ page }) => {
+    // Given a video whose background colour is being removed
+    await fakePip(page);
+    await page.goto('/video-background-remover');
+    await page.locator('input[type="file"]').first().setInputFiles(media('hd.mp4'));
+    await page.getByText('Background colour', { exact: true }).first().click();
+    await page.getByRole('button', { name: 'Remove background (WebM)' }).click();
+
+    // When its progress is kept on top
+    await page.getByRole('button', { name: 'Keep on top' }).click();
+
+    // Then the window shows the progress and closes once the video is ready
+    await expect(page.getByRole('button', { name: /^Download WEBM/ })).toBeVisible({ timeout: 60_000 });
+    expect(await shownOnTop(page)).toMatch(/\d+%/);
+    await expect(page.locator('#fake-pip')).toHaveCount(0);
   });
 });
