@@ -80,7 +80,7 @@ Requires Node.js 20 or newer. `@latest` makes npx check for a new version each t
 | `video_remove_background` | Key out a green/blue screen or plain wall (colour found from the frame edges, or given) into a transparent WebM (VP9 alpha) or an MP4 on a new colour; sound kept |
 | `video_remove_watermark` | Remove a logo, channel watermark, date stamp or burnt-in text that stays in place: areas given in pixels or found automatically by comparing frames, filled from around them (delogo) or blurred; MP4, sound kept |
 | `audio_denoise` | Remove background noise (fans, traffic, hum, keyboard) with RNNoise from any audio or video; WAV/MP3/M4A/FLAC/OGG, or the video with its sound cleaned |
-| `speech_to_text` | Transcribe any audio or video with Whisper AI into text, SRT or WebVTT subtitles; about 100 languages detected automatically, or translated into English |
+| `speech_to_text` | Transcribe any audio or video with Whisper AI into text, SRT or WebVTT subtitles; about 100 languages detected automatically, or translated into English; can tell up to 6 speakers apart |
 | `text_to_speech` | Text or a `.txt`/`.md` file read by natural AI voices (Supertonic 3, 31 languages, 10 voices, dialogues) into WAV/MP3/M4A/FLAC/OGG, with SRT or WebVTT subtitles |
 | `audio_separate` | A song split into vocals, drums, bass and other instruments with HTDemucs: karaoke, a cappella, or a mix at your own volumes |
 
@@ -139,7 +139,7 @@ The Craft apps are [storytold](https://github.com/storytold)'s open-source edito
 
 `text_to_speech` and `audio_separate` run on the same ONNX Runtime. Their models are downloaded from the Hugging Face hub on first use, checked against their sha256 and cached in `~/.cache/app-ionelul-mcp`: Supertonic 3 (398 MB, OpenRAIL-M, whose [licence](https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE) forbids harmful uses such as impersonation) and HTDemucs (181 MB, MIT).
 
-`image_remove_background`, `speech_to_text` and `translate` run the web app's AI models (ormbg, Whisper, OPUS-MT and M2M100) with Transformers.js on ONNX Runtime. Like ONNX Runtime for upscaling, Transformers.js (about 450 MB with ONNX Runtime) is not part of the package: the first call installs it with npm into `~/.cache/app-ionelul-mcp`, and each model is downloaded from the Hugging Face hub into `~/.cache/app-ionelul-mcp/huggingface`. Your files stay on your machine.
+`image_remove_background`, `speech_to_text` and `translate` run the web app's AI models (ormbg, Whisper, pyannote and WeSpeaker for telling speakers apart, OPUS-MT and M2M100) with Transformers.js on ONNX Runtime. Like ONNX Runtime for upscaling, Transformers.js (about 450 MB with ONNX Runtime) is not part of the package: the first call installs it with npm into `~/.cache/app-ionelul-mcp`, and each model is downloaded from the Hugging Face hub into `~/.cache/app-ionelul-mcp/huggingface`. Your files stay on your machine.
 
 `food_barcode` and `currency_convert` make one public request each (the barcode to Open Food Facts, the rate list from the ECB via Frankfurter); nothing else about you is sent.
 
