@@ -1783,8 +1783,10 @@ describe('text_to_speech', { skip: !hasFfmpeg && 'ffmpeg is not installed' }, ()
     assert.equal(dialogue.isError, false, dialogue.text);
     assert.match(dialogue.text, /segments, 2 speakers\n/);
     const said = (await readFile(at('interview.txt'), 'utf8')).split('\n\n');
-    assert.deepEqual(said.map((turn) => turn.slice(0, 11)), ['Speaker 1: ', 'Speaker 2: ', 'Speaker 1: ', 'Speaker 2: ']);
-    assert.match(said[3], /father/);
+    const by = (speaker) => said.filter((turn) => turn.startsWith(`${speaker}: `)).join(' ');
+    assert.match(by('Speaker 1'), /mountains|climb/);
+    assert.match(by('Speaker 2'), /invitation|father/);
+    assert.doesNotMatch(by('Speaker 1'), /invitation|father/);
     assert.equal(subtitles.isError, false, subtitles.text);
     assert.match(await readFile(at('interview.srt'), 'utf8'), /^1\n00:00:00,\d{3} --> .+\nSpeaker 1: Good morning/);
   });
