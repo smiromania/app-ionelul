@@ -41,6 +41,11 @@ async function fakeWakeLock(page) {
 
 const shownOnTop = (page) => page.evaluate(() => window.__pipLog.join('\n'));
 
+test.use({
+  permissions: ['microphone'],
+  launchOptions: { args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] },
+});
+
 test.describe('Progress on top', () => {
   test('shows a running conversion in the always-on-top window and closes it when done', async ({ page }) => {
     // Given a video being re-encoded to WebM on a browser with Picture-in-Picture
@@ -196,5 +201,19 @@ test.describe('Progress on top', () => {
 
     // Then the screen lock is taken for the job and released at the end
     await expect.poll(() => page.evaluate(() => window.__log), { timeout: 60_000 }).toEqual(['lock', 'release']);
+  });
+
+  test('keeps the screen awake while the voice is recorded', async ({ page }) => {
+    // Given the voice recorder
+    await fakeWakeLock(page);
+    await page.goto('/voice-recorder');
+
+    // When a recording is started
+    await page.getByRole('button', { name: 'Start recording', exact: true }).click();
+
+    // Then the screen lock is held until the recording is stopped
+    await expect.poll(() => page.evaluate(() => window.__log)).toEqual(['lock']);
+    await page.getByRole('button', { name: 'Stop', exact: true }).click();
+    await expect.poll(() => page.evaluate(() => window.__log)).toEqual(['lock', 'release']);
   });
 });
