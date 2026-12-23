@@ -8,7 +8,7 @@ self.addEventListener('message', ({ data }) => {
   if (data.type !== 'speak') return;
   const rate = 44100;
   const samples = Float32Array.from({ length: rate * data.parts.length }, (_, i) => Math.sin(i / 16) * 0.5);
-  const cues = data.parts.map((part, i) => ({ text: part.voice + ' ' + data.lang + ' ' + part.text, start: i, end: i + 1 }));
+  const cues = data.parts.map((part, i) => ({ text: part.voice + ' ' + data.lang + ' ' + (part.tag ? 'sound:' + part.tag : part.text), start: i, end: i + 1 }));
   self.postMessage({ type: 'result', id: data.id, samples, rate, cues });
 });
 `;
@@ -35,6 +35,25 @@ test.describe('AI voice generator', () => {
     const srt = (await saved(page, 'Download SRT')).toString('utf8');
     expect(srt).toContain('00:00:00,000 --> 00:00:01,000\nF1 ro Bună ziua!');
     expect(srt).toContain('00:00:01,000 --> 00:00:02,000\nM2 ro Salut, ce mai faci?');
+  });
+
+  test('makes the sound of a tag instead of reading it out', async ({ page }) => {
+    // Given a Romanian text with a breath between two sentences
+    await page.goto('/ai-voice-generator');
+    await page.locator('#aiv-lang').selectOption('ro');
+    const text = page.getByLabel('Text to read');
+    await text.fill('Bună ziua!');
+    await page.getByRole('button', { name: '+ Breath' }).click();
+    await text.press('ControlOrMeta+End');
+    await text.pressSequentially('Ce mai faci?');
+
+    // When the recording is created
+    await page.getByRole('button', { name: 'Create the recording' }).click();
+    await expect(page.locator('audio')).toBeVisible();
+
+    // Then the breath is a sound of its own and no text holds the tag
+    const srt = (await saved(page, 'Download SRT')).toString('utf8');
+    expect(srt.match(/^F1 ro .*$/gm)).toEqual(['F1 ro Bună ziua!', 'F1 ro sound:breath', 'F1 ro Ce mai faci?']);
   });
 
   test('downloads the recording as MP3 and WAV', async ({ page }) => {
