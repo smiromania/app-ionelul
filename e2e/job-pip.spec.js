@@ -155,4 +155,19 @@ test.describe('Progress on top', () => {
     expect(Math.max(...percents)).toBeGreaterThanOrEqual(50);
     await expect(page.locator('#fake-pip')).toHaveCount(0);
   });
+
+  test('shows a behaviour analysis in the always-on-top window', async ({ page }) => {
+    // Given a video being analysed
+    await fakePip(page);
+    await page.goto('/behaviour-analysis');
+    await page.locator('input[type="file"]').first().setInputFiles(media('h264.mp4'));
+
+    // When its progress is kept on top
+    await page.getByRole('button', { name: 'Keep on top' }).click();
+
+    // Then the window shows the progress and closes at the end
+    await expect(page.getByRole('button', { name: 'Keep on top' })).toHaveCount(0, { timeout: 60_000 });
+    expect(await shownOnTop(page)).toMatch(/\S/);
+    await expect(page.locator('#fake-pip')).toHaveCount(0);
+  });
 });
