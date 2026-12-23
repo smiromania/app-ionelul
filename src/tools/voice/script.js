@@ -1,8 +1,10 @@
 /**
  * Turns the text to read into pieces the model can say in one go. A line
  * may start with a voice in square brackets, "[M2] Hello", which holds until
- * the next one; that makes dialogues.
+ * the next one; that makes dialogues. A sound such as <laugh> is a piece of its own.
  */
+export const TAGS = ['laugh', 'breath', 'sigh'];
+const TAG = new RegExp(`<(${TAGS.join('|')})>`, 'i');
 const MARK = /^\s*\[([FM][1-5])\]\s*/i;
 
 function split(text, max) {
@@ -28,7 +30,7 @@ function split(text, max) {
   return out;
 }
 
-/** [{ voice, text }] in reading order. */
+/** [{ voice, text }] and [{ voice, tag }] in reading order. */
 export function parseScript(text, { voice, lang }) {
   const max = lang === 'ko' || lang === 'ja' ? 120 : 300;
   const parts = [];
@@ -37,7 +39,14 @@ export function parseScript(text, { voice, lang }) {
   const flush = () => {
     const joined = paragraph.join(' ').trim();
     paragraph = [];
-    if (joined) for (const piece of split(joined, max)) parts.push({ voice: speaker, text: piece });
+    // Splitting on a pattern with a group leaves the tags at the odd places.
+    joined.split(TAG).forEach((piece, i) => {
+      if (i % 2) parts.push({ voice: speaker, tag: piece.toLowerCase() });
+      else {
+        const words = i ? piece.replace(/^[\s,.;:!?…]+/, '') : piece;
+        if (/[\p{L}\p{N}]/u.test(words)) for (const text of split(words, max)) parts.push({ voice: speaker, text });
+      }
+    });
   };
   for (const line of text.split('\n')) {
     const mark = line.match(MARK);

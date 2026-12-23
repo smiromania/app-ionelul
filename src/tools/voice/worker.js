@@ -2,7 +2,7 @@
  * Speech from text with Supertonic 3 on ONNX Runtime (see speak.js).
  * Follows Supertone's own web example (MIT).
  *
- * Messages in:  { type: 'speak', id, parts: [{ voice, text }], lang, speed, steps, pause }
+ * Messages in:  { type: 'speak', id, parts: [{ voice, text } | { voice, tag }], lang, speed, steps, pause }
  * Messages out: { type: 'download', loaded, total }
  *               { type: 'progress', done, total }
  *               { type: 'result', id, samples, rate, cues: [{ text, start, end }] }

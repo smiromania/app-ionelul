@@ -15,11 +15,10 @@ import { clock, toSrt } from '../../tools/speech/subtitles';
 import { encodeAudio } from '../../tools/stems/audio';
 import { DOCUMENT_ACCEPT, extractText } from '../../tools/translate/extract';
 import { LANGUAGES, LICENSE_URL, VOICES } from '../../tools/voice/model';
-import { parseScript } from '../../tools/voice/script';
+import { TAGS, parseScript } from '../../tools/voice/script';
 
 const TOOL = tools.find((tool) => tool.id === 'ai-voice-generator');
 const STEPS = { fast: 5, balanced: 8, best: 16 };
-const TAGS = ['laugh', 'breath', 'sigh'];
 const MAX_CHARS = 20000;
 
 export default function AiVoice() {
@@ -186,7 +185,7 @@ export default function AiVoice() {
                 <button type="button" className="contact-btn" onClick={() => run(parts)} disabled={!parts.length}>
                   <TbSpeakerphone aria-hidden="true" /> {s.run}
                 </button>
-                <button type="button" className="social-btn" onClick={() => run(parts.slice(0, 1))} disabled={parts.length < 2}>
+                <button type="button" className="social-btn" onClick={() => run(parts.slice(0, parts.findIndex((part) => part.text) + 1 || 1))} disabled={parts.length < 2}>
                   {s.preview}
                 </button>
               </div>
